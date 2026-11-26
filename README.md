@@ -1,6 +1,6 @@
 # Fleqi
 
-> **Durable rule — two-track build.** Track A = building AI agents (you code; I must tell you BEFORE starting any AI-agent implementation). Track B = entire remaining parts. **I never touch Track A code (DL-085).** Parallel work = one worktree/branch per TD item, lead merges one by one, QA reruns each merge (DL-084). Full record: `TODO.md` top banner + DL-082–085 in `docs/04-delivery/hackathon.md`. This survives new sessions and compaction via TODO RA-01.
+> **Durable rule — two-track build.** **Track A = the six AI agents** (Conversion Orchestrator + worker agents; prompts, output schemas, agent run loop, Critic prompts) — **you code, I never touch it (DL-085)**. **Track B = everything else** (frontend, backend, code services, data/contracts, infra, tests, demo) — **I build it with worktrees + subagents (DL-086)**. I announce before any AI-agent step. Parallel work = one worktree/branch per TD item, lead merges one by one, QA reruns each merge (DL-084). Full record: `TODO.md` top banner + DL-082–086 in `docs/04-delivery/hackathon.md`.
 
 Navigation index only. This file adds no authority, criteria, evidence or claims. For rules, read `AGENTS.md`; for status, read `TODO.md`.
 
