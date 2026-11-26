@@ -1,0 +1,12 @@
+{
+  "contract_version": "0.1.1",
+  "reset_id": "018f4c1e-0000-7000-8000-000000000108",
+  "environment_id": "env_local_wv0",
+  "status": "completed",
+  "cleared": {
+    "rows_deleted": 0,
+    "objects_deleted": 0
+  },
+  "preserved": ["audit_log", "evidence_index", "approval_records"],
+  "completed_at": "2026-11-26T00:01:00.000Z"
+}

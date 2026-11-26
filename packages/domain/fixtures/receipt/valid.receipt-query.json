@@ -1,0 +1,27 @@
+{
+  "contract_version": "0.1.1",
+  "receipt_id": "018f4c1e-0000-7000-8000-000000000106",
+  "kind": "query",
+  "workspace_id": "018f4c1e-0000-7000-8000-000000000001",
+  "subject": {
+    "mission_id": "018f4c1e-0000-7000-8000-000000000103",
+    "run_id": "018f4c1e-0000-7000-8000-000000000102"
+  },
+  "value": {
+    "value_number": 0,
+    "unit": "count"
+  },
+  "query": {
+    "query_id": "4123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "query_version": "q-activation-v1",
+    "metric_contract_version": "metric-contract-v1",
+    "manifest_hash": "5123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "source_as_of": "2026-11-26T00:00:00.000Z",
+    "data_age_seconds": 0,
+    "inputs": {}
+  },
+  "simulated": true,
+  "issued_at": "2026-11-26T00:00:01.000Z",
+  "evidence_refs": ["018f4c1e-0000-7000-8000-000000000107"],
+  "redacted": true
+}

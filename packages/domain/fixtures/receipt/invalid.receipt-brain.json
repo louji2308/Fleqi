@@ -1,0 +1,13 @@
+{
+  "contract_version": "0.1.1",
+  "receipt_id": "018f4c1e-0000-7000-8000-00000000010c",
+  "kind": "brain",
+  "workspace_id": "018f4c1e-0000-7000-8000-000000000001",
+  "subject": {
+    "mission_id": "018f4c1e-0000-7000-8000-000000000103"
+  },
+  "simulated": true,
+  "issued_at": "2026-11-26T00:00:01.000Z",
+  "evidence_refs": ["018f4c1e-0000-7000-8000-000000000107"],
+  "redacted": true
+}

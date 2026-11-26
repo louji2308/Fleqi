@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "contract_version": "0.1.1",
+  "error": {
+    "code": "E_STALE_DATA",
+    "what_failed": "Billing data is past its limit",
+    "retryable": false,
+    "what_was_protected": "Sends are on hold. Nothing was sent.",
+    "action": "check_connection",
+    "reference_id": "01J0000000000000000000000"
+  }
+}

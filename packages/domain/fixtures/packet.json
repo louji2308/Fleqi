@@ -1,0 +1,69 @@
+{
+  "contract_version": "0.1.1",
+  "item": "TD-1-02",
+  "status": "draft",
+  "sources_of_truth": "packages/domain/src/version.ts#CONTRACT_FAMILIES",
+  "families": [
+    {
+      "family": "event",
+      "valid": ["event/valid.event-record.json"],
+      "rejected": ["event/invalid.event-record.json"]
+    },
+    {
+      "family": "run-tool-grant",
+      "valid": [
+        "run/valid.agent-run.json",
+        "run/valid.run-token.json",
+        "run/valid.tool-call.json",
+        "run/valid.grant-matrix.json"
+      ],
+      "rejected": [
+        "run/invalid.run-token.json",
+        "run/invalid.tool-call.json",
+        "run/invalid.grant-matrix.json"
+      ]
+    },
+    {
+      "family": "seed",
+      "valid": ["seed/valid.seed-manifest.json"],
+      "rejected": ["seed/invalid.seed-manifest.json"]
+    },
+    {
+      "family": "result-error",
+      "valid": ["result/valid.operation-result.json", "result/valid.operation-error.json"],
+      "rejected": ["result/invalid.operation-error.json"]
+    },
+    {
+      "family": "receipt",
+      "valid": [
+        "receipt/valid.receipt-query.json",
+        "receipt/valid.receipt-fact.json",
+        "receipt/valid.receipt-brain.json"
+      ],
+      "rejected": [
+        "receipt/invalid.receipt-query.json",
+        "receipt/invalid.receipt-fact.json",
+        "receipt/invalid.receipt-brain.json"
+      ]
+    },
+    {
+      "family": "evidence",
+      "valid": ["evidence/valid.evidence-entry.json"],
+      "rejected": ["evidence/invalid.evidence-entry.json"]
+    },
+    {
+      "family": "environment",
+      "valid": ["environment/valid.environment-identity.json"],
+      "rejected": ["environment/invalid.environment-identity.json"]
+    },
+    {
+      "family": "reset",
+      "valid": ["reset/valid.reset-request.json", "reset/valid.reset-outcome.json"],
+      "rejected": [
+        "reset/invalid.reset-request.json",
+        "reset/invalid.reset-unapproved-environment.json",
+        "reset/invalid.reset-outcome.json"
+      ]
+    }
+  ]
+}

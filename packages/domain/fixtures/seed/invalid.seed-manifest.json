@@ -1,0 +1,34 @@
+{
+  "contract_version": "0.1.1",
+  "seed_id": "SD-02-kestrel-v1",
+  "rng_seed": "fixture-rng-2026-11-26",
+  "reference_time": "2026-11-26T00:00:00.000Z",
+  "sample_site": "https://synthetic.fleqi.test/site",
+  "metric_contract_version": "metric-contract-v1",
+  "inputs": [
+    {
+      "source": "crm",
+      "snapshot_uri": "s3://fleqi-fixtures/wv0/crm-snapshot.json",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "row_count": 1,
+      "simulated": true
+    }
+  ],
+  "outputs": [
+    {
+      "zone": "raw",
+      "manifest_uri": "s3://fleqi-fixtures/wv0/manifest.raw.json",
+      "sha256": "3123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "row_count": 1,
+      "simulated": true
+    }
+  ],
+  "expected_counts": {
+    "accounts": 1,
+    "contacts": 1,
+    "product_events": 1,
+    "billing_records": 1
+  },
+  "lineage": [],
+  "is_simulated": false
+}
