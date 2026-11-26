@@ -27,6 +27,12 @@ export type ToolCallId = z.infer<typeof ToolCallIdSchema>;
 export const ReceiptIdSchema = uuid().brand<"ReceiptId">();
 export type ReceiptId = z.infer<typeof ReceiptIdSchema>;
 
+export const FactVersionIdSchema = uuid().brand<"FactVersionId">();
+export type FactVersionId = z.infer<typeof FactVersionIdSchema>;
+
+export const BrainVersionIdSchema = uuid().brand<"BrainVersionId">();
+export type BrainVersionId = z.infer<typeof BrainVersionIdSchema>;
+
 export const EvidenceIdSchema = uuid().brand<"EvidenceId">();
 export type EvidenceId = z.infer<typeof EvidenceIdSchema>;
 

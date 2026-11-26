@@ -1,22 +1,24 @@
-# Fleqi contract packet (draft v0.1.0)
+# Fleqi contract packet (draft v0.1.1)
 
 **Item:** TD-1-02 · **Lane:** LN-01 lead/integration · **Status:** draft for consumer feedback
-**Version:** `0.1.0` (`CONTRACT_VERSION` in `packages/domain/src/version.ts`)
+**Version:** `0.1.1` (`CONTRACT_VERSION` in `packages/domain/src/version.ts`)
 
-This is the WV-0 typed contract packet: the shared shapes a producer and consumer must agree on before GATE-01. It contains schemas and fixtures only. It contains no product behaviour, no database grants and no AI-agent code.
+This is the WV-0 typed contract packet: the shared shapes a producer and consumer must agree on before GATE-01. It contains schemas and fixtures only. It contains no product behaviour, no DB GRANT statements or migrations, and no AI-agent code.
 
 ## What a consumer opens
 
-| Family | Package file | Source followed |
+Governing sections are defined **once** in `CONTRACT_FAMILIES` (`packages/domain/src/version.ts`). The third column below names the family id there; `fixtures/packet.json` points at the same list instead of copying it.
+
+| Family | Package file | Source list id |
 |---|---|---|
-| Event | `src/contracts/event.ts` | ARCH §12.6, §13.2; TT §8 |
-| Run, tool call, grant | `src/contracts/run.ts` | ARCH §6.1, §6.3, §6.4, §8.4, §16.6 |
-| Seed manifest | `src/contracts/seed.ts` | implementation-plan WV-0; workflow-and-ui-demo SD-02; ARCH §8.8 |
-| Result and typed error | `src/contracts/result.ts` | ARCH §13.4, §7.7, §6.3 |
-| Receipt | `src/contracts/receipt.ts` | ARCH §13.9, §8.8; workflow-and-ui-demo receipt rules |
-| Evidence index | `src/contracts/evidence.ts` | implementation-plan EX-01; SD-04; AGENTS.md DOD-08 |
-| Environment identity | `src/contracts/environment.ts` | implementation-plan Infrastructure and profile; ARCH §5.5 |
-| Restricted reset | `src/contracts/reset.ts` | TODO TD-1-08; EX-01; ARCH §8.11 |
+| Event | `src/contracts/event.ts` | `event` |
+| Run, tool call, grant | `src/contracts/run.ts` | `run-tool-grant` |
+| Seed manifest | `src/contracts/seed.ts` | `seed` |
+| Result and typed error | `src/contracts/result.ts` | `result-error` |
+| Receipt | `src/contracts/receipt.ts` | `receipt` |
+| Evidence index | `src/contracts/evidence.ts` | `evidence` |
+| Environment identity | `src/contracts/environment.ts` | `environment` |
+| Restricted reset | `src/contracts/reset.ts` | `reset` |
 
 Every schema is Zod-first: parse at the boundary, never cast (TT §3). Each file exports the schema, its inferred TypeScript type and a doc comment naming the source section.
 
@@ -68,14 +70,16 @@ pnpm build
 ## Deliberate non-goals
 
 - **No AI-agent files.** This tree contains no `packages/prompts/**`, no `apps/worker/src/agents/**` and no `apps/` code. Track B only.
-- **No frozen list duplicated.** ARCH §16.6 freezes 44 tools and 46 grants. This packet exports the counts (`FROZEN_TOOL_COUNT`, `FROZEN_GRANT_COUNT`) and validates grant shape/duplicates, but the authoritative names stay in ARCH §4.3/§8.4 and the `packages/tool-gateway` snapshot test. Tool names in fixtures are `tool_0001`-style placeholders.
+- **No frozen list duplicated.** ARCH §16.6 freezes 44 tools and 46 tool grants. This packet exports the counts (`FROZEN_TOOL_COUNT`, `FROZEN_TOOL_GRANT_COUNT`) and validates grant shape/duplicates, but the authoritative names stay in ARCH §4.3/§8.4 and the `packages/tool-gateway` snapshot test. Tool names in fixtures are `tool_0001`-style placeholders.
 - **No production profile.** `EnvironmentIdentity.production` is the literal `false`; the packet describes the isolated nonproduction environment only.
-- **No DB grants or migrations.** Catalogue grants are TD-1-03/LN-02 work.
+- **No DB GRANT statements or migrations.** The packet includes the grant-matrix *shape* (`GrantMatrixSchema`) for validation only; catalogue grants, per-table ownership and migrations are TD-1-03/LN-02 work.
 
 ## Open points for consumer feedback
 
-1. `RunTokenClaims` mirrors ARCH §6.3 exactly; consumers should confirm whether `mission_id` is optional for non-mission agents.
-2. Event type/source enums are a draft classification; connector payload schemas stay with each connector.
-3. `ErrorCode` starts from ARCH §7.7 and §6.3 plus reset/validation codes. Additions need an owner decision.
-4. `EvidenceEntry` enforces DOD-08 identity separation structurally (different actor **and** lane). Confirm this matches the QA harness.
-5. Runtime target is Node 22 LTS (TT §2). The build host used Node 24; `engines` allows `>=22` and the mismatch is recorded in the handoff.
+1. **F4 (open):** `RunTokenClaims.write_scopes` validates store names but cannot enforce that a scope is the agent's own store. The agent→store mapping is needed from TD-1-03/LN-02 before this can be a hard check.
+2. **F5 (open):** `GrantLevelSchema` cannot express the analyst's "saved SQL via DuckDB" warehouse cell in ARCH §8.4. The authoritative matrix stays in `packages/tool-gateway`; this packet does not model that cell.
+3. `RunTokenClaims` mirrors ARCH §6.3 exactly; consumers should confirm whether `mission_id` is optional for non-mission agents.
+4. Event type/source enums are a draft classification; connector payload schemas stay with each connector.
+5. `ErrorCode` starts from ARCH §7.7 and §6.3 plus reset/validation codes. Additions need an owner decision.
+6. `EvidenceEntry` enforces DOD-08 identity separation structurally (different actor **and** lane). Confirm this matches the QA harness.
+7. Runtime target is Node 22 LTS (TT §2). The build host used Node 24; `engines` allows `>=22` and the mismatch is recorded in the handoff.

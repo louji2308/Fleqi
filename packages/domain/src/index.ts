@@ -1,5 +1,5 @@
 /**
- * @fleqi/domain — draft typed contract packet v0.1.0 (TD-1-02).
+ * @fleqi/domain - draft typed contract packet v0.1.1 (TD-1-02).
  *
  * Eight families: event, run/tool/grant, seed, result/error, receipt,
  * evidence, environment identity and restricted reset. Every schema follows a

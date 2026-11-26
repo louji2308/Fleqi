@@ -92,7 +92,7 @@ export const EvidenceEntrySchema = z
     contract_version: ContractVersionSchema,
     evidence_id: EvidenceIdSchema,
     exit_id: ExitIdSchema,
-    item_id: z.string().regex(/^TD-\d-\d{2}$/, "expected a TODO item ID such as TD-1-02"),
+    item_id: z.string().regex(/^TD-\d+-\d{2}$/, "expected a TODO item ID such as TD-1-02 or TD-10-02"),
     revision: EvidenceRevisionSchema,
     environment: EnvironmentIdentitySchema,
     fixture: EvidenceFixtureSchema,

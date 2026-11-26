@@ -1,8 +1,8 @@
 {
-  "contract_version": "0.1.0",
+  "contract_version": "0.1.1",
   "reset_id": "018f4c1e-0000-7000-8000-000000000108",
   "environment": {
-    "contract_version": "0.1.0",
+    "contract_version": "0.1.1",
     "environment_id": "env_local_wv0",
     "kind": "local",
     "cloud_account_ref": "aws:****1234",

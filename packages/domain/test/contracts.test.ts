@@ -4,7 +4,10 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { ZodTypeAny } from "zod";
 import {
+  AGENT_DB_ROLE,
+  AgentNameSchema,
   AgentRunSchema,
+  CONTRACT_FAMILIES,
   CONTRACT_PACKET,
   CONTRACT_VERSION,
   EnvironmentIdentitySchema,
@@ -48,6 +51,8 @@ const validCases: ValidCase[] = [
   { family: "result-error", file: "result/valid.operation-result.json", schema: OperationResultSchema },
   { family: "result-error", file: "result/valid.operation-error.json", schema: OperationResultSchema },
   { family: "receipt", file: "receipt/valid.receipt-query.json", schema: ReceiptSchema },
+  { family: "receipt", file: "receipt/valid.receipt-fact.json", schema: ReceiptSchema },
+  { family: "receipt", file: "receipt/valid.receipt-brain.json", schema: ReceiptSchema },
   { family: "evidence", file: "evidence/valid.evidence-entry.json", schema: EvidenceEntrySchema },
   { family: "environment", file: "environment/valid.environment-identity.json", schema: EnvironmentIdentitySchema },
   { family: "reset", file: "reset/valid.reset-request.json", schema: ResetRequestSchema },
@@ -98,6 +103,18 @@ const rejectedCases: RejectedCase[] = [
     expectedPath: "query"
   },
   {
+    family: "receipt",
+    file: "receipt/invalid.receipt-fact.json",
+    schema: ReceiptSchema,
+    expectedPath: "value.claim_text"
+  },
+  {
+    family: "receipt",
+    file: "receipt/invalid.receipt-brain.json",
+    schema: ReceiptSchema,
+    expectedPath: "subject.brain_version_id"
+  },
+  {
     family: "evidence",
     file: "evidence/invalid.evidence-entry.json",
     schema: EvidenceEntrySchema,
@@ -132,7 +149,7 @@ const rejectedCases: RejectedCase[] = [
 describe("contract packet version", () => {
   it("exports a semver draft version", () => {
     expect(CONTRACT_VERSION).toMatch(/^\d+\.\d+\.\d+$/);
-    expect(CONTRACT_VERSION).toBe("0.1.0");
+    expect(CONTRACT_VERSION).toBe("0.1.1");
   });
 
   it("describes all eight contract families", () => {
@@ -146,9 +163,14 @@ describe("contract packet version", () => {
   it("keeps the fixture packet index in step with the source", () => {
     const packet = readJson("packet.json") as {
       contract_version: string;
+      sources_of_truth: string;
       families: Array<{ family: string; valid: string[]; rejected: string[] }>;
     };
     expect(packet.contract_version).toBe(CONTRACT_VERSION);
+    expect(packet.sources_of_truth).toBe(CONTRACT_PACKET.sources_of_truth);
+    expect(packet.families.map((family) => family.family)).toEqual(
+      CONTRACT_FAMILIES.map((family) => family.id)
+    );
     expect(packet.families).toHaveLength(8);
 
     for (const family of packet.families) {
@@ -162,6 +184,36 @@ describe("contract packet version", () => {
     const covered = new Set([...validCases, ...rejectedCases].map((testCase) => testCase.file));
     const listed = packet.families.flatMap((family) => [...family.valid, ...family.rejected]);
     expect(listed.filter((file) => !covered.has(file))).toEqual([]);
+  });
+});
+
+describe("agent roles", () => {
+  it("maps every logical agent to its exact ARCH §8.4 DB role", () => {
+    expect(AGENT_DB_ROLE).toEqual({
+      buyer_brain: "agent_brain",
+      conversion_analyst: "agent_analyst",
+      conversion_orchestrator: "agent_orchestrator",
+      lead_followup: "agent_followup",
+      conversion_messenger: "agent_messenger",
+      critic: "agent_critic"
+    });
+    expect(Object.keys(AGENT_DB_ROLE).sort()).toEqual([...AgentNameSchema.options].sort());
+    expect(Object.values(AGENT_DB_ROLE).sort()).toEqual([
+      "agent_analyst",
+      "agent_brain",
+      "agent_critic",
+      "agent_followup",
+      "agent_messenger",
+      "agent_orchestrator"
+    ]);
+  });
+});
+
+describe("evidence item ids", () => {
+  it("accepts a multi-digit phase item id", () => {
+    const entry = readJson("evidence/valid.evidence-entry.json") as Record<string, unknown>;
+    const result = validateContract(EvidenceEntrySchema, { ...entry, item_id: "TD-10-02" });
+    expect(result.ok, result.ok ? "" : JSON.stringify(result.error)).toBe(true);
   });
 });
 

@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.1.0",
+  "contract_version": "0.1.1",
   "environment_id": "env_local_wv0",
   "kind": "local",
   "cloud_account_ref": "aws:****1234",

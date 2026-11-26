@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.1.0",
+  "contract_version": "0.1.1",
   "schema_version": "1.0",
   "event_id": "018f4c1e-0000-7000-8000-000000000104",
   "type": "product_event",

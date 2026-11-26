@@ -1,17 +1,16 @@
 {
-  "contract_version": "0.1.0",
+  "contract_version": "0.1.1",
   "item": "TD-1-02",
   "status": "draft",
+  "sources_of_truth": "packages/domain/src/version.ts#CONTRACT_FAMILIES",
   "families": [
     {
       "family": "event",
-      "sources": ["ARCH §12.6", "ARCH §13.2", "TT §8"],
       "valid": ["event/valid.event-record.json"],
       "rejected": ["event/invalid.event-record.json"]
     },
     {
       "family": "run-tool-grant",
-      "sources": ["ARCH §6.1", "ARCH §6.3", "ARCH §6.4", "ARCH §8.4", "ARCH §16.6"],
       "valid": [
         "run/valid.agent-run.json",
         "run/valid.run-token.json",
@@ -26,37 +25,39 @@
     },
     {
       "family": "seed",
-      "sources": ["implementation-plan WV-0", "workflow-and-ui-demo SD-02", "ARCH §8.8"],
       "valid": ["seed/valid.seed-manifest.json"],
       "rejected": ["seed/invalid.seed-manifest.json"]
     },
     {
       "family": "result-error",
-      "sources": ["ARCH §13.4", "ARCH §7.7", "ARCH §6.3"],
       "valid": ["result/valid.operation-result.json", "result/valid.operation-error.json"],
       "rejected": ["result/invalid.operation-error.json"]
     },
     {
       "family": "receipt",
-      "sources": ["ARCH §13.9", "ARCH §8.8"],
-      "valid": ["receipt/valid.receipt-query.json"],
-      "rejected": ["receipt/invalid.receipt-query.json"]
+      "valid": [
+        "receipt/valid.receipt-query.json",
+        "receipt/valid.receipt-fact.json",
+        "receipt/valid.receipt-brain.json"
+      ],
+      "rejected": [
+        "receipt/invalid.receipt-query.json",
+        "receipt/invalid.receipt-fact.json",
+        "receipt/invalid.receipt-brain.json"
+      ]
     },
     {
       "family": "evidence",
-      "sources": ["implementation-plan EX-01", "workflow-and-ui-demo SD-04", "AGENTS.md DOD-08"],
       "valid": ["evidence/valid.evidence-entry.json"],
       "rejected": ["evidence/invalid.evidence-entry.json"]
     },
     {
       "family": "environment",
-      "sources": ["implementation-plan Infrastructure and profile", "ARCH §5.5"],
       "valid": ["environment/valid.environment-identity.json"],
       "rejected": ["environment/invalid.environment-identity.json"]
     },
     {
       "family": "reset",
-      "sources": ["TODO TD-1-08", "implementation-plan EX-01", "ARCH §8.11"],
       "valid": ["reset/valid.reset-request.json", "reset/valid.reset-outcome.json"],
       "rejected": [
         "reset/invalid.reset-request.json",

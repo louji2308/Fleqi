@@ -21,10 +21,21 @@ import {
  * The authoritative list lives in ARCH §4.3/§8.4 and in the
  * `packages/tool-gateway` snapshot test; inventing names here would fork it.
  */
-export const FROZEN_TOOL_COUNT = 44;
-export const FROZEN_GRANT_COUNT = 46;
 
-/** Runtime agent roles from ARCH §6.1 (DB role `agent_<name>`). */
+/** Frozen tool count from ARCH §16.6 (44 tool names). */
+export const FROZEN_TOOL_COUNT = 44;
+
+/**
+ * Frozen tool-grant count from ARCH §16.6 (46 grants over the 44 tools).
+ * This is NOT the number of rows in the ARCH §8.4 store matrix.
+ */
+export const FROZEN_TOOL_GRANT_COUNT = 46;
+
+/**
+ * Logical runtime agent labels from ARCH §6.1. Postgres roles are not derived
+ * mechanically from these labels; use AGENT_DB_ROLE for the exact §8.4/§20
+ * role names.
+ */
 export const AgentNameSchema = z.enum([
   "buyer_brain",
   "conversion_analyst",
@@ -34,6 +45,17 @@ export const AgentNameSchema = z.enum([
   "critic"
 ]);
 export type AgentName = z.infer<typeof AgentNameSchema>;
+
+/** Logical agent label to exact Postgres role (ARCH §8.4, §20). */
+export const AGENT_DB_ROLE = {
+  buyer_brain: "agent_brain",
+  conversion_analyst: "agent_analyst",
+  conversion_orchestrator: "agent_orchestrator",
+  lead_followup: "agent_followup",
+  conversion_messenger: "agent_messenger",
+  critic: "agent_critic"
+} as const satisfies Record<AgentName, string>;
+export type AgentDbRole = (typeof AGENT_DB_ROLE)[AgentName];
 
 /** Stores from OF §3 / ARCH §8.2. */
 export const StoreNameSchema = z.enum([
@@ -218,13 +240,15 @@ export const AgentGrantSchema = z
 export type AgentGrant = z.infer<typeof AgentGrantSchema>;
 
 /**
- * A grant snapshot. The packet validates shape and duplicate pairs; the frozen
- * 46-row content is checked against ARCH §8.4 by the tool-gateway snapshot test.
+ * A grant snapshot. The packet validates shape and duplicate pairs only.
+ * The authoritative ARCH §8.4 matrix content is checked by the
+ * `packages/tool-gateway` snapshot test. There is no row cap here: the frozen
+ * 46 in ARCH §16.6 counts tool grants in §4.3, not store-matrix rows.
  */
 export const GrantMatrixSchema = z
   .object({
     contract_version: ContractVersionSchema,
-    grants: z.array(AgentGrantSchema).min(1).max(FROZEN_GRANT_COUNT)
+    grants: z.array(AgentGrantSchema).min(1)
   })
   .strict()
   .superRefine((matrix, ctx) => {

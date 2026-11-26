@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { ContractVersionSchema } from "../version.js";
 import {
+  BrainVersionIdSchema,
   EvidenceIdSchema,
+  FactVersionIdSchema,
   IsoDateTimeSchema,
   MissionIdSchema,
   ReceiptIdSchema,
@@ -21,11 +23,17 @@ import {
  * version, inputs, numerator/denominator; replay shows the original run
  * separately).
  *
+ * A fact receipt carries `fact_version_id` plus the quoted `claim_text`; a
+ * brain receipt carries `brain_version_id`. Text never overloads
+ * `value_number`.
+ *
  * A receipt is always redacted: addresses, tokens, provider payloads and
  * holdout identities are not part of this shape.
  */
 export const ReceiptKindSchema = z.enum([
   "query",
+  "fact",
+  "brain",
   "approval",
   "send",
   "tool_call",
@@ -40,6 +48,8 @@ export const ReceiptSubjectSchema = z
   .object({
     mission_id: MissionIdSchema.optional(),
     run_id: RunIdSchema.optional(),
+    fact_version_id: FactVersionIdSchema.optional(),
+    brain_version_id: BrainVersionIdSchema.optional(),
     decision_id: z.string().min(1).max(200).optional(),
     intent_id: z.string().min(1).max(200).optional(),
     batch_id: z.string().min(1).max(200).optional()
@@ -52,6 +62,8 @@ export const ReceiptValueSchema = z
     value_number: z.number().optional(),
     numerator: z.number().int().nonnegative().optional(),
     denominator: z.number().int().nonnegative().optional(),
+    /** A claim or fact quoted by the receipt. Never a substitute for a number. */
+    claim_text: z.string().min(1).max(2000).optional(),
     unit: z.string().min(1).max(40).optional()
   })
   .strict()
@@ -120,7 +132,7 @@ export const ReceiptSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["subject"],
-        message: "a receipt must name at least one mission, run, decision, intent or batch"
+        message: "a receipt must name at least one mission, run, fact, brain, decision, intent or batch"
       });
     }
     if (receipt.kind === "query") {
@@ -144,6 +156,29 @@ export const ReceiptSchema = z
         code: z.ZodIssueCode.custom,
         path: ["query"],
         message: "only a query receipt carries a query block"
+      });
+    }
+    if (receipt.kind === "fact") {
+      if (receipt.subject.fact_version_id === undefined) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["subject", "fact_version_id"],
+          message: "a fact receipt must name its fact version"
+        });
+      }
+      if (receipt.value?.claim_text === undefined) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["value", "claim_text"],
+          message: "a fact receipt must quote the claim text it resolves"
+        });
+      }
+    }
+    if (receipt.kind === "brain" && receipt.subject.brain_version_id === undefined) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["subject", "brain_version_id"],
+        message: "a brain receipt must name its brain version"
       });
     }
   });
