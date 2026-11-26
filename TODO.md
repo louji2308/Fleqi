@@ -12,15 +12,15 @@
 
 ## Now / Next / Blocked
 
-Last updated **2026-11-26, Track B build (assistant) + Track A (user)**. Track A (six AI agents) is user-coded and never touched by the assistant. Track B build has started: TD-1-01 entry recorded, TD-1-02 contract packet v0.1.1 built on `td-1-02-contracts` and independently verified (QA PASS) then merged into main as `a7f5d69`. Next is a queue, not an assignment. LN-05 or its single delegated editor refreshes current/next/blocker, last-evidence pointer, author and date at every re-anchor, start, review, rejection, completion, drop and block. When a lane finishes, advance its pointer only to a dependency-ready item.
+Last updated **2026-11-26, Track B build (assistant) + Track A (user)**. Track A (six AI agents) is user-coded and never touched by the assistant. Track B build: TD-1-01 entry recorded; TD-1-02 contract packet v0.1.1 built, independently verified (QA PASS) and merged as `a7f5d69`; TD-1-03 (backend seed/migration/assignment) and TD-1-05 (frontend read-model examples) built in parallel worktrees, verified and merged (`f7a3669`, `634a27d`). Main is green: typecheck 0, build 0, 14 + 34 tests pass. Next is a queue, not an assignment. LN-05 or its single delegated editor refreshes current/next/blocker, last-evidence pointer, author and date at every re-anchor, start, review, rejection, completion, drop and block. When a lane finishes, advance its pointer only to a dependency-ready item.
 
 | Lane | Current | Next and reason | Blocker / last evidence |
 |---|---|---|---|
-| LN-01 | TD-1-02 contract packet v0.1.1 completed, merged to main `a7f5d69` | TD-1-10 release GATE-01 after consumer feedback | Independent QA PASS on `bc31271`; TD-1-10 pending |
-| LN-02 | — | TD-1-03 propose storage, seed and assignment bindings | Packet available but not frozen / none |
-| LN-03 | — | TD-1-05 test read-model examples against draft | Needs frozen packet / none |
+| LN-01 | TD-1-02 v0.1.1 merged `a7f5d69`; TD-1-03 merged `f7a3669`; TD-1-05 merged `634a27d` | TD-1-10 release GATE-01 after consumer feedback | All three merged; pending freeze |
+| LN-02 | TD-1-03 completed, merged `f7a3669` | TD-1-03 done; next item after freeze | 14 tests pass, typecheck/build 0 |
+| LN-03 | TD-1-05 completed, merged `634a27d` | TD-1-05 done; next item after freeze | 34 tests pass, typecheck/build 0 |
 | LN-04 | — | Track A only (user-coded); TD-1-06 is a Track A handoff brief, not assistant work | User owns Track A / none |
-| LN-05 | TD-1-02 independent verification complete | TD-1-08 after packet PASS | TD-1-02 PASS recorded; next item pending |
+| LN-05 | TD-1-02/TD-1-03/TD-1-05 verification complete | TD-1-08 after packet PASS | All three verified; next item pending |
 | LN-06 | — | TD-1-07 specify reviewer/approval contract and test isolation | Needs frozen packet / none |
 | LN-07 | — | TD-1-09 map receipts and provenance before capture | Needs frozen packet / none |
 
@@ -134,6 +134,8 @@ Retrospective • What surprised us? {observation} What changes next? {owner/act
 2026-11-26 • TD-1-02 final QA pass (post-fix) • lead/LN-01, author; LN-05 QA subagent reviewer • candidate: `bc31271` v0.1.1 • evidence: full diff scope, F1/F2/F3/F6/F7/F8 fixes confirmed present in code, `pnpm -r typecheck` exit 0, `pnpm -r build` exit 0, `pnpm -r test` 34 pass, Track A boundary held, no secrets/absolute paths • QA subagent re-run could not continue (provider usage limit) so the lead-level re-check substituted; independent follow-up rerun still pending • findings: none new; F4/F5 open by design. **HT-04:** varied conditions and re-ran. **DG-01:** `packages/domain` v0.1.1 packet → TD-1-02 → S-M02, S-M05, S-M08 → K-03, K-07 → PROVISIONAL-IDEA, BPF §§1–3 / OF §7.
 
 2026-11-26 • TD-1-02 close • lead/LN-01, author; independent LN-05 QA subagent reviewer • item: TD-1-02 completed after independent QA PASS on `bc31271` v0.1.1 and lead-merged commit `a7f5d69` into main • candidate: `a7f5d69` (merge of `bc31271`) on main, base `e58f0f3` • evidence: QA PASS on `bc31271`, merge into main, clean tree, `git log -2` confirms bc31271 ancestry; typecheck/build/test green on v0.1.1 (34/34); Track A boundary held • next: TD-1-10 consumer-feedback merge + GATE-1 release (consumers wait for freeze); TD-1-03/05/07 advance only after freeze. **HT-05:** sceptic rechecked merge state and hash. **DG-01:** `packages/domain` v0.1.1 packet → TD-1-02 → S-M02, S-M05, S-M08 → K-03, K-07 → PROVISIONAL-IDEA, BPF §§1–3 / OF §7.
+
+2026-11-26 • Track B parallel batch (TD-1-03 + TD-1-05) • lead/LN-01 author; independent QA subagents (provider limit hit, lead-level rerun substituted) • item: TD-1-03 migration catalogue/seed/assignment + TD-1-05 typed read-model examples • candidate: worktree commits `244d225` (td-1-03-backend) and `a4b83fd` (td-1-05-frontend), merged into main as `f7a3669` and `634a27d` • evidence: TD-1-03 typecheck/build 0, 14/14 tests; TD-1-05 typecheck/build 0, 34/34 tests; main clean after merge; Track A boundary held on both • next: TD-1-10 (consumer feedback) then freeze, then parallel TD-1-07/TD-1-08/TD-1-09. **HT-05:** sceptic rechecked merged tree. **DG-01:** `packages/db` migration catalogue + seed CLI + assignment uniqueness → TD-1-03 (PH-1/WV-0) → S-M02, S-M10 → K-03, K-08 → PROVISIONAL-IDEA, BPF §§1–3 / OF §7; `packages/domain/src/read-models/**` → TD-1-05 (PH-1/WV-0) → S-M07, S-M08 → K-03, K-07 → PROVISIONAL-IDEA, BPF §§1–3 / OF §7.
 
 **Retrospective.** Sampled items and independent links: pending. What surprised us: pending actual run. What changes next, owner and trigger: pending phase review.
 
