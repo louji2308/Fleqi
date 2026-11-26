@@ -1,0 +1,28 @@
+{
+  "contract_version": "0.1.1",
+  "mission_id": "018f4c1e-0000-7000-8000-000000000103",
+  "rng_seed": "fixture-rng-2026-11-26",
+  "assignments": [
+    {
+      "mission_id": "018f4c1e-0000-7000-8000-000000000103",
+      "account_id": "018f4c1e-0000-7000-8000-0000000000211",
+      "arm": "treatment",
+      "holdout": false,
+      "assigned_at": "2026-11-25T09:00:00.000Z"
+    },
+    {
+      "mission_id": "018f4c1e-0000-7000-8000-000000000103",
+      "account_id": "018f4c1e-0000-7000-8000-0000000000212",
+      "arm": "holdout",
+      "holdout": true,
+      "assigned_at": "2026-11-25T09:00:01.000Z"
+    }
+  ],
+  "drafts": [
+    {
+      "draft_id": "018f4c1e-0000-7000-8000-000000000201",
+      "mission_id": "018f4c1e-0000-7000-8000-000000000103",
+      "account_id": "018f4c1e-0000-7000-8000-0000000000211"
+    }
+  ]
+}
