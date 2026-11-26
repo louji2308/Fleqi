@@ -1,0 +1,12 @@
+{
+  "contract_version": "0.1.0",
+  "tool_call_id": "018f4c1e-0000-7000-8000-000000000105",
+  "workspace_id": "018f4c1e-0000-7000-8000-000000000001",
+  "run_id": "018f4c1e-0000-7000-8000-000000000102",
+  "tool": "tool_0001",
+  "input_hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "row_count": 0,
+  "outcome": "ok",
+  "latency_ms": -1,
+  "called_at": "2026-11-25T09:00:03.000Z"
+}

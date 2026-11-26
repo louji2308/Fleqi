@@ -1,0 +1,17 @@
+{
+  "contract_version": "0.1.0",
+  "run_id": "018f4c1e-0000-7000-8000-000000000102",
+  "workspace_id": "018f4c1e-0000-7000-8000-000000000001",
+  "mission_id": "018f4c1e-0000-7000-8000-000000000103",
+  "agent": "conversion_orchestrator",
+  "trigger": {
+    "kind": "schedule",
+    "ref": "of-4:daily"
+  },
+  "status": "closed",
+  "stop_reason": "completed",
+  "jti": "jti_synthetic_01",
+  "build_id": "build_local_wv0",
+  "started_at": "2026-11-25T09:00:00.000Z",
+  "closed_at": "2026-11-25T09:00:05.000Z"
+}

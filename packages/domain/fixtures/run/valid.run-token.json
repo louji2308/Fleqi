@@ -1,0 +1,13 @@
+{
+  "iss": "fleqi-workflow-engine",
+  "sub": "018f4c1e-0000-7000-8000-000000000102",
+  "aud": "tool-gateway",
+  "workspace_id": "018f4c1e-0000-7000-8000-000000000001",
+  "agent": "conversion_orchestrator",
+  "tool_allowlist": ["tool_0001", "tool_0002"],
+  "write_scopes": ["missions_library"],
+  "mission_id": "018f4c1e-0000-7000-8000-000000000103",
+  "exp": 1790000000,
+  "jti": "jti_synthetic_01",
+  "kid": "kid_local_01"
+}

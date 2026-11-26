@@ -1,0 +1,46 @@
+{
+  "contract_version": "0.1.0",
+  "evidence_id": "018f4c1e-0000-7000-8000-000000000107",
+  "exit_id": "EX-01",
+  "item_id": "TD-1-02",
+  "revision": {
+    "build_revision": "e58f0f3",
+    "contract_version": "0.1.0"
+  },
+  "environment": {
+    "contract_version": "0.1.0",
+    "environment_id": "env_local_wv0",
+    "kind": "local",
+    "cloud_account_ref": "aws:****1234",
+    "region": "me-central-1",
+    "build_revision": "e58f0f3",
+    "fixture_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "clock_as_of": "2026-11-26T00:00:00.000Z",
+    "provider_mode": "local_double",
+    "production": false,
+    "reset_approved": true,
+    "reset_approval_ref": "approval:reset-local-wv0"
+  },
+  "fixture": {
+    "fixture_id": "SD-02-kestrel-v1",
+    "sha256": "6123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "mode": "simulated"
+  },
+  "clock_as_of": "2026-11-26T00:00:00.000Z",
+  "run_id": "018f4c1e-0000-7000-8000-000000000102",
+  "expected": "Example only: every valid fixture parses.",
+  "actual": "Not independently rerun.",
+  "outcome": "pass",
+  "redacted_receipt_path": "evidence/example/td-1-02-shape-only.txt",
+  "operator": {
+    "actor_id": "actor:ln-01-builder",
+    "lane": "LN-01"
+  },
+  "verifier": {
+    "actor_id": "actor:ln-01-builder",
+    "lane": "LN-01",
+    "independent": false,
+    "at": "2026-11-26T00:10:00.000Z"
+  },
+  "created_at": "2026-11-26T00:05:00.000Z"
+}

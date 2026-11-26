@@ -1,0 +1,10 @@
+{
+  "contract_version": "0.1.0",
+  "grants": [
+    {
+      "agent": "conversion_orchestrator",
+      "store": "missions_library",
+      "level": "admin"
+    }
+  ]
+}

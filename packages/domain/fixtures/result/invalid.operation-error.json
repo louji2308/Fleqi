@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "contract_version": "0.1.0",
+  "error": {
+    "code": "E_STALE_DATA",
+    "what_failed": "Billing data is past its limit",
+    "retryable": false,
+    "action": "check_connection",
+    "reference_id": "01J0000000000000000000000"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "contract_version": "0.1.0",
+  "reset_id": "018f4c1e-0000-7000-8000-000000000108",
+  "environment": {
+    "contract_version": "0.1.0",
+    "environment_id": "env_local_wv0",
+    "kind": "local",
+    "cloud_account_ref": "aws:****1234",
+    "region": "me-central-1",
+    "build_revision": "e58f0f3",
+    "fixture_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "clock_as_of": "2026-11-26T00:00:00.000Z",
+    "provider_mode": "local_double",
+    "production": false,
+    "reset_approved": false
+  },
+  "workspace_id": "018f4c1e-0000-7000-8000-000000000001",
+  "scope": "fixture_import",
+  "fixture": {
+    "fixture_id": "SD-02-kestrel-v1",
+    "manifest_hash": "7123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "dispatch_check": {
+    "state": "resolved",
+    "unresolved_sends": 0,
+    "unresolved_workflows": 0
+  },
+  "reason": "Attempt a reset on an environment nobody approved.",
+  "requested_by": {
+    "actor_id": "actor:ln-01-builder",
+    "lane": "LN-01"
+  },
+  "approval": {
+    "approval_ref": "approval:reset-local-wv0",
+    "approved_by": "actor:ln-05-qa",
+    "approved_at": "2026-11-26T00:00:00.000Z"
+  },
+  "mode": "test_only"
+}

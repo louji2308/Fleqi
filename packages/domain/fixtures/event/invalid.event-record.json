@@ -1,0 +1,18 @@
+{
+  "contract_version": "0.1.0",
+  "schema_version": "1.0",
+  "event_id": "018f4c1e-0000-7000-8000-000000000104",
+  "type": "product_event",
+  "source": "product",
+  "occurred_at": "2026-11-25T09:00:00.000Z",
+  "subject": {
+    "kind": "account",
+    "id": "acct_synthetic_0001"
+  },
+  "payload": {
+    "step": "activation_completed"
+  },
+  "workspace_id": "018f4c1e-0000-7000-8000-000000000001",
+  "received_at": "2026-11-25T09:00:02.000Z",
+  "ingest_key_id": "ingest_key_synthetic_01"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "fleqi",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Fleqi monorepo. Track B only: contracts, backend, frontend and infra. No AI-agent packages in this tree.",
+  "packageManager": "pnpm@11.24.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

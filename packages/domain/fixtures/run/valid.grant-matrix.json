@@ -1,0 +1,20 @@
+{
+  "contract_version": "0.1.0",
+  "grants": [
+    {
+      "agent": "conversion_orchestrator",
+      "store": "missions_library",
+      "level": "write"
+    },
+    {
+      "agent": "conversion_orchestrator",
+      "store": "brain",
+      "level": "read"
+    },
+    {
+      "agent": "critic",
+      "store": "templates_drafts",
+      "level": "read"
+    }
+  ]
+}
