@@ -84,6 +84,7 @@ Append-only. Retain earlier decisions and record any supersession in a new row. 
 | DL-088 | 2026-11-26 | TD-1-02 / close / merge | TODO.md TD-1-02 close and live-block row update | Merge of verified branch into main | Lead merges author/verified work; QA independent rerun before close | TD-1-02 completed; merged as `a7f5d69` after QA PASS on `bc31271` | Independent verification before closure | hackathon.md; TODO.md | APPLIED |
 | DL-089 | 2026-11-26 | TD-1-03 / build / merge | TODO.md TD-1-03 records + merge `f7a3669` | Migration catalogue, seed CLI boundary, assignment uniqueness | Lead builds Track B; independent QA verifies; lead merges | TD-1-03 completed and merged; 14/14 tests, typecheck/build 0 | Independent verification before closure | hackathon.md; TODO.md | APPLIED |
 | DL-090 | 2026-11-26 | TD-1-05 / build / merge | TODO.md TD-1-05 records + merge `634a27d` | Typed read-model examples for sample and signed-in states | Lead builds Track B; independent QA verifies; lead merges | TD-1-05 completed and merged; 34/34 tests, typecheck/build 0 | Independent verification before closure | hackathon.md; TODO.md | APPLIED |
+| DL-091 | 2026-11-26 | TD-1-10 / start | TODO.md TD-1-10 in-progress + live-block row | Consumer compatibility + GATE-01 started | Lead runs compatibility checks; consumers wait for freeze | TD-1-10 started; available consumers (TD-1-03, TD-1-05) green; blocked on TD-1-06/07/08/09 | GATE-01 only after independent replay on final version | hackathon.md; TODO.md | APPLIED |
 
 ## Independent review and SEAL • 25 November 2026
 
@@ -167,7 +168,7 @@ The official [championship timeline](https://www.dubaichamberdigital.com/en/crea
 | AGENTS.md | `81cdca56ffa13dc6ed9a97f74fdff5d2f5a737669beae7f617db746faba2a0ff` |
 | workflow-and-ui-demo.md | `3c969ac737b5790f06cd12461e37546cfd181a3bd336b6ecf6b1e4b25681b3ab` |
 | implementation-plan.md | `7a47aefab721e5ea442a3161acbf21f7a07047b78c78db05a3a6cb574567f0b9` |
-| TODO.md | `982f986e36fdae0f780a8d9ac5208cef903a68632d82da8ec8ef3a68ecdefda1` |
+| TODO.md | `93a7d9272c45ad15b61f59b291c7cd8309318d54bfb4f02931b6ece8626fcba6` |
 
 **Controlled seal reopen (DL-077).** All six sealed files were moved byte-identically into `docs/`; path changes alone do not alter a fingerprint. Two sealed owners had a necessary content correction: `scope.md` line 26 now resolves MOD 01–12 to `Fleqi_Product_Roadmap.docx` §3 (DL-074), and `TODO.md` gained the reorganisation re-anchor and DG-01 trace line. Their fingerprints above are recomputed on the delivered revision; the other four fingerprints are unchanged. Independent re-verification is recorded in DL-078.
 
@@ -183,6 +184,6 @@ The official [championship timeline](https://www.dubaichamberdigital.com/en/crea
 
 **Controlled seal reopen (DL-088, re-verification pending).** `TODO.md` TD-1-02 final QA pass, fix notes and live-block row update added after the `bc31271` v0.1.1 verification. Fingerprint above recomputed to `5c39bd54f84cd692469303798f539807cccdd92fd3d88f356f44e78da620f09f`; the other five fingerprints are unchanged. Do not rely on this revision for a gate until an independent LN-05 rerun records PASS.
 
-**Controlled seal reopen (DL-089, re-verification pending).** `TODO.md` TD-1-02 close and live-block row update (TD-1-02 completed, merged `a7f5d69`) added. Fingerprint above recomputed to `02634a195194c61ed78441f17a2af28c60e23e98715e33c3144b47b81b73eed6`; the other five fingerprints are unchanged. Do not rely on this revision for a gate until an independent LN-05 rerun records PASS.
+**Controlled seal reopen (DL-091, re-verification pending).** `TODO.md` TD-1-10 in-progress live-block row and verification note added. Fingerprint above recomputed to `93a7d9272c45ad15b61f59b291c7cd8309318d54bfb4f02931b6ece8626fcba6`; the other five fingerprints are unchanged. Do not rely on this revision for a gate until an independent LN-05 rerun records PASS.
 
 **Controlled seal reopen (DL-091, re-verification pending).** `TODO.md` live-block row update (TD-1-03/TD-1-05 completed and merged; main green, 48 tests) added. Fingerprint above recomputed to `982f986e36fdae0f780a8d9ac5208cef903a68632d82da8ec8ef3a68ecdefda1`; the other five fingerprints are unchanged. Do not rely on this revision for a gate until an independent LN-05 rerun records PASS.
