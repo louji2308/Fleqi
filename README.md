@@ -1,6 +1,8 @@
 # Fleqi
 
-Navigation index only. This file adds no authority, criteria, evidence or claims. For rules, read `AGENTS.md`; for status, read `docs/04-delivery/TODO.md`.
+> **Durable rule — two-track build.** Track A = building AI agents (you code; I must tell you BEFORE starting any AI-agent implementation). Track B = entire remaining parts. **I never touch Track A code (DL-085).** Parallel work = one worktree/branch per TD item, lead merges one by one, QA reruns each merge (DL-084). Full record: `TODO.md` top banner + DL-082–085 in `docs/04-delivery/hackathon.md`. This survives new sessions and compaction via TODO RA-01.
+
+Navigation index only. This file adds no authority, criteria, evidence or claims. For rules, read `AGENTS.md`; for status, read `TODO.md`.
 
 ## Tree
 
@@ -8,6 +10,7 @@ Navigation index only. This file adds no authority, criteria, evidence or claims
 Fleqi/
 ├── AGENTS.md                     operating rules, lanes, IDs, prohibitions
 ├── README.md                     this index
+├── TODO.md                       SEALED · execution ledger, TD/VP
 └── docs/
     ├── 00-intent/
     │   └── product-intent.md     PROVISIONAL-IDEA; intent only, not architecture
@@ -26,7 +29,6 @@ Fleqi/
     ├── 04-delivery/
     │   ├── implementation-plan.md SEALED · PH/WV/EX/HP/GATE/BUF/SLIP
     │   ├── workflow-and-ui-demo.md SEALED · UF/SC/DS/SD/FB/VID/HOOK
-    │   ├── TODO.md               SEALED · execution ledger, TD/VP
     │   └── hackathon.md          append-only DL log, seal declarations and fingerprints
     └── 05-retired/
         └── modules-Fleqi.docx    frozen provenance only; MOD IDs resolved in RM §3 (DL-074)
@@ -35,7 +37,7 @@ Fleqi/
 ## Start here
 
 1. Read `AGENTS.md` §Re-anchor digest before any work.
-2. Check `docs/04-delivery/TODO.md` → Now / Next / Blocked and the latest phase.
+2. Check `TODO.md` → Now / Next / Blocked and the latest phase.
 3. Check the item’s trace line and the owner in the ID-identifier table before editing.
 4. For sealed files, verify the fingerprint in `docs/04-delivery/hackathon.md` §“Sealed file fingerprints” before and after any change.
 
