@@ -1,0 +1,27 @@
+{
+  "prompt_id": "followup.reply",
+  "description": "A hand-raise reply handed to the owner with an objection tag (simulated input only).",
+  "context": {
+    "allowedIds": {
+      "reply_ids": [
+        "0e910001-0000-4000-8000-000000000001"
+      ],
+      "objection_keys": [
+        "setup_effort",
+        "price_too_high"
+      ]
+    }
+  },
+  "output": {
+    "reply_id": "0e910001-0000-4000-8000-000000000001",
+    "category": "hand_raise",
+    "disposition": {
+      "kind": "handoff",
+      "owner_task_kind": "hand_raise",
+      "note": "The lead asked to talk to a person about setup; please reply soon."
+    },
+    "objection_keys": [
+      "setup_effort"
+    ]
+  }
+}

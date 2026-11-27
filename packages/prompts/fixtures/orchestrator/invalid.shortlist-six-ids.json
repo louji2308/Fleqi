@@ -1,0 +1,31 @@
+{
+  "prompt_id": "orchestrator.shortlist",
+  "description": "A shortlist of six findings is rejected (at most five).",
+  "expected_error_code": "E_SCHEMA_VIOLATION",
+  "expected_issue": {
+    "path": "shortlisted_finding_ids"
+  },
+  "context": {
+    "allowedIds": {
+      "finding_ids": [
+        "f1d00002-0000-4000-8000-000000000001",
+        "f1d00002-0000-4000-8000-000000000002",
+        "f1d00002-0000-4000-8000-000000000003",
+        "f1d00002-0000-4000-8000-000000000004",
+        "f1d00002-0000-4000-8000-000000000005",
+        "f1d00002-0000-4000-8000-000000000006"
+      ]
+    }
+  },
+  "output": {
+    "shortlisted_finding_ids": [
+      "f1d00002-0000-4000-8000-000000000001",
+      "f1d00002-0000-4000-8000-000000000002",
+      "f1d00002-0000-4000-8000-000000000003",
+      "f1d00002-0000-4000-8000-000000000004",
+      "f1d00002-0000-4000-8000-000000000005",
+      "f1d00002-0000-4000-8000-000000000006"
+    ],
+    "grounds": "All of them."
+  }
+}

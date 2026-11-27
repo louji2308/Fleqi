@@ -1,0 +1,39 @@
+{
+  "prompt_id": "messenger.template",
+  "description": "Fixed template text with a bare digit is rejected.",
+  "expected_error_code": "E_SCHEMA_VIOLATION",
+  "expected_issue": {
+    "path": "blocks.0.text"
+  },
+  "context": {
+    "allowedIds": {
+      "play_ids": [
+        "activation_nudge"
+      ],
+      "step_ids": [
+        "first_touch"
+      ],
+      "slot_ids": [
+        "account_alias"
+      ]
+    }
+  },
+  "output": {
+    "play_id": "activation_nudge",
+    "step_id": "first_touch",
+    "subject": "A quick note on your Kestrel setup",
+    "blocks": [
+      {
+        "kind": "fixed",
+        "text": "Your 14 day trial is open."
+      },
+      {
+        "kind": "free_line"
+      },
+      {
+        "kind": "fixed",
+        "text": "If setup is the snag, reply to this email and our team will help."
+      }
+    ]
+  }
+}

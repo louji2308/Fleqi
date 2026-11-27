@@ -1,0 +1,32 @@
+{
+  "prompt_id": "messenger.free_line",
+  "description": "A free line with a bare digit is rejected.",
+  "expected_error_code": "E_SCHEMA_VIOLATION",
+  "expected_issue": {
+    "path": "free_line"
+  },
+  "context": {
+    "allowedIds": {
+      "query_ids": [
+        "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+      ],
+      "fact_version_ids": [
+        "fac70001-0000-4000-8000-000000000001",
+        "fac70001-0000-4000-8000-000000000002"
+      ]
+    }
+  },
+  "output": {
+    "free_line": "You connected 1 source on Kestrel and stopped before the first dashboard.",
+    "claims": [
+      {
+        "claim_text": "You connected {{n:sources_connected}} source",
+        "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+      },
+      {
+        "claim_text": "the first dashboard",
+        "fact_version_id": "fac70001-0000-4000-8000-000000000001"
+      }
+    ]
+  }
+}

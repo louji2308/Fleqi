@@ -1,0 +1,47 @@
+{
+  "prompt_id": "brain.section_builder",
+  "description": "A fact and a trust fact with a named source document, all cited.",
+  "context": {
+    "allowedIds": {
+      "source_document_ids": [
+        "d0c00001-0000-4000-8000-000000000001"
+      ],
+      "chunk_ids": [
+        "c4000001-0000-4000-8000-000000000001"
+      ]
+    }
+  },
+  "output": {
+    "proposals": [
+      {
+        "section": "facts",
+        "kind": "fact",
+        "statement": "Kestrel is a usage-based billing dashboard for small software teams.",
+        "citations": [
+          {
+            "source_document_id": "d0c00001-0000-4000-8000-000000000001",
+            "chunk_id": "c4000001-0000-4000-8000-000000000001",
+            "quote_start": 0,
+            "quote_end": 74
+          }
+        ],
+        "from_third_party_text": false
+      },
+      {
+        "section": "trust_facts",
+        "kind": "trust_fact",
+        "statement": "Kestrel keeps customer billing data inside the customer's own region.",
+        "citations": [
+          {
+            "source_document_id": "d0c00001-0000-4000-8000-000000000001",
+            "chunk_id": "c4000001-0000-4000-8000-000000000001",
+            "quote_start": 0,
+            "quote_end": 74
+          }
+        ],
+        "trust_source_document_id": "d0c00001-0000-4000-8000-000000000001",
+        "from_third_party_text": false
+      }
+    ]
+  }
+}

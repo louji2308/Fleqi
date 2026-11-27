@@ -1,0 +1,28 @@
+{
+  "prompt_id": "messenger.free_line",
+  "description": "A claim naming neither a fact version nor a query is rejected.",
+  "expected_error_code": "E_SCHEMA_VIOLATION",
+  "expected_issue": {
+    "path": "claims.0.fact_version_id",
+    "message_contains": "exactly one"
+  },
+  "context": {
+    "allowedIds": {
+      "query_ids": [
+        "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+      ],
+      "fact_version_ids": [
+        "fac70001-0000-4000-8000-000000000001",
+        "fac70001-0000-4000-8000-000000000002"
+      ]
+    }
+  },
+  "output": {
+    "free_line": "You connected {{n:sources_connected}} source on Kestrel and stopped before the first dashboard.",
+    "claims": [
+      {
+        "claim_text": "the first dashboard"
+      }
+    ]
+  }
+}

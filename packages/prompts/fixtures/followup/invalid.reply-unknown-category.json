@@ -1,0 +1,28 @@
+{
+  "prompt_id": "followup.reply",
+  "description": "A category outside the nine is rejected.",
+  "expected_error_code": "E_SCHEMA_VIOLATION",
+  "expected_issue": {
+    "path": "category"
+  },
+  "context": {
+    "allowedIds": {
+      "reply_ids": [
+        "0e910001-0000-4000-8000-000000000001"
+      ],
+      "objection_keys": [
+        "setup_effort",
+        "price_too_high"
+      ]
+    }
+  },
+  "output": {
+    "reply_id": "0e910001-0000-4000-8000-000000000001",
+    "category": "interested",
+    "disposition": {
+      "kind": "outcome",
+      "outcome": "paid"
+    },
+    "objection_keys": []
+  }
+}

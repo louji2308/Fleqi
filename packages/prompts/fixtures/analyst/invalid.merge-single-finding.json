@@ -1,0 +1,36 @@
+{
+  "prompt_id": "analyst.merge",
+  "description": "A merge of one finding is rejected (at least two).",
+  "expected_error_code": "E_SCHEMA_VIOLATION",
+  "expected_issue": {
+    "path": "merged_finding_ids"
+  },
+  "context": {
+    "allowedIds": {
+      "finding_ids": [
+        "f1d00001-0000-4000-8000-000000000001",
+        "f1d00001-0000-4000-8000-000000000002"
+      ],
+      "query_ids": [
+        "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+      ]
+    }
+  },
+  "output": {
+    "merged_finding_ids": [
+      "f1d00001-0000-4000-8000-000000000001"
+    ],
+    "explanation": "One finding on its own.",
+    "slots": [
+      {
+        "slot_id": "overlap_share",
+        "source": {
+          "kind": "query_cell",
+          "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+          "row": 0,
+          "column": "overlap_share"
+        }
+      }
+    ]
+  }
+}

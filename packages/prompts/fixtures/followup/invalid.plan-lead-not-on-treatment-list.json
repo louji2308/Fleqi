@@ -1,0 +1,41 @@
+{
+  "prompt_id": "followup.plan",
+  "description": "A lead that is not on the treatment list (for example a holdout account) is rejected.",
+  "expected_error_code": "E_SCHEMA_VIOLATION",
+  "expected_issue": {
+    "path": "plans.0.lead_id"
+  },
+  "context": {
+    "allowedIds": {
+      "lead_ids": [
+        "1ead0001-0000-4000-8000-000000000001",
+        "1ead0001-0000-4000-8000-000000000002"
+      ],
+      "play_ids": [
+        "activation_nudge"
+      ],
+      "step_ids": [
+        "first_touch"
+      ],
+      "stop_rule_ids": [
+        "stop_on_reply",
+        "stop_on_unsubscribe"
+      ]
+    }
+  },
+  "output": {
+    "plans": [
+      {
+        "lead_id": "1ead0001-0000-4000-8000-000000000003",
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "next_step_id": "first_touch",
+        "stop_rule_ids": [
+          "stop_on_reply",
+          "stop_on_unsubscribe"
+        ],
+        "selection_grounds": "Treatment account that signed up recently and has not connected a source."
+      }
+    ]
+  }
+}
