@@ -19,7 +19,7 @@ Last updated **2026-11-27, agent build (Track A, assistant under user direction,
 | LN-01 | TD-1-10 completed; **GATE-01 released 2026-11-27** (DL-115) | Contract v0.2.0 frozen; later changes follow LN-08 | none / main `cd8de91` green, 6 consumer signatures at 0.2.0, 285 tests, Q replay PASS |
 | LN-02 | TD-1-03 completed, merged `f7a3669` | TD-1-03 done; next item after freeze | 14 tests pass, typecheck/build 0 |
 | LN-03 | TD-1-05 completed, merged `634a27d` | TD-1-05 done; next item after freeze | 34 tests pass; leads run-id defect fixed in TD-1-10 |
-| LN-04 | TD-1-06 completed (wave A1: contracts v0.2.0, writer schemas W, critic schemas C, Q PASS ×3) | TD-1-15 platform core (wave A2), then TD-1-13 live preflight | Ceiling US$100 recorded (DL-114), $0 spent / main `cd8de91` |
+| LN-04 | TD-1-06, TD-1-15, TD-1-16 and TD-1-13 completed (waves A1–A2, Q PASS on every branch; DL-116) | Wave A3: Buyer Brain and Conversion Analyst prompts (PH-2 agent work as independent development, DL-110) | Spend US$0.00025 of US$100 / main `98ac301`, live preflight receipts in DL-116 |
 | LN-05 | TD-1-08 built and merged; TD-1-02/03/05 verification complete | TD-1-12 after TD-1-10/11 | 12 tests pass; harness refusals replayable |
 | LN-06 | TD-1-07 built and merged | TD-1-16 Critic code stage (author C) after GATE-01; TD-1-14 needs authorised identity/KMS access | 10 tests pass; no access granted |
 | LN-07 | TD-1-09 built and merged | Capture slots stay unfilled until HOOK-01 screens exist | 9 tests pass; 20 unfilled slots |
