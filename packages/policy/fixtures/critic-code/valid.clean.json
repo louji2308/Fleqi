@@ -1,0 +1,32 @@
+{
+  "draft": {
+    "subject": "A note on your export usage",
+    "body": "Hi Dana,\n\nYour team exported reports {{n:exports_30d}} times last month from the billing dashboard. We do not train models on your data.\n\nIf a scheduled export would help, I can set one up for you.\n\nSam",
+    "footer": "Sam Rivera, Example Co\n1 Sample Street, Testville\nUnsubscribe: https://example.test/u/placeholder",
+    "free_line": "Your team exported reports {{n:exports_30d}} times last month from the billing dashboard."
+  },
+  "claim_ledger": [
+    {
+      "claim_text": "Your team exported reports {{n:exports_30d}} times last month",
+      "source": { "kind": "query", "query_id": "q-exports-30d" }
+    },
+    {
+      "claim_text": "We do not train models on your data.",
+      "source": {
+        "kind": "fact",
+        "fact_version_id": "fv-trust-training",
+        "statement": "We do not train models on your data",
+        "confirmed": true,
+        "is_trust": true
+      }
+    }
+  ],
+  "confirmed_fact_version_ids": ["fv-trust-training"],
+  "active_query_ids": ["q-exports-30d"],
+  "account_tier": "C",
+  "trust_fact_phrases": ["We do not train models on your data"],
+  "billing": null,
+  "sender": { "name": "Sam Rivera", "postal_address": "1 Sample Street, Testville" },
+  "unsubscribe": { "link_present": true, "list_unsubscribe_post": true },
+  "evidence_tokens": ["billing dashboard", "exported reports"]
+}

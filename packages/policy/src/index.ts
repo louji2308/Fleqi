@@ -20,6 +20,28 @@ export {
   type ReviewerBoundPayload
 } from "./review-input.js";
 
+export { findProhibitedKeysDeep, inspectCriticInputDeep } from "./critic-input-deep.js";
+
+export {
+  BANNED_CAPABILITY_PHRASES,
+  CODE_STAGE_RULES,
+  CodeStageInputSchema,
+  inspectCodeStageInput,
+  PRESSURE_PHRASES,
+  PV_BANNED_PHRASES,
+  runCodeStage,
+  SCARCITY_GUILT_PHRASES,
+  type CodeStageCategory,
+  type CodeStageFinding,
+  type CodeStageInput,
+  type CodeStageOutcome,
+  type CodeStageResult,
+  type CodeStageRuleId,
+  type CodeStageSeverity,
+  type CodeStageSpan,
+  type DraftField
+} from "./critic-code-stage.js";
+
 export { buildRefusalReceipt, RefusalReceiptSchema, type RefusalReceipt } from "./refusal.js";
 
 export {

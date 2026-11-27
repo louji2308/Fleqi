@@ -9,6 +9,8 @@ describe a Critic prompt; prompt authoring is Track A.
 | `src/review-input.ts` | Strict reviewer payload; prohibited keys (`writer_reasoning`, `draft_history`, `model_confidence`, …) are rejected with `E_POLICY_BLOCK` | workflow-and-ui-demo DS-07, ARCH §9 |
 | `src/refusal.ts` | Redacted refusal receipt built from any typed `ContractError` | ARCH §13.4 |
 | `src/readiness.ts` | Masked readiness receipt; refuses credentials, ARNs, account numbers, emails and tokens at any depth | implementation-plan HP-20–25/HP-30, ND-11 |
+| `src/critic-input-deep.ts` | `inspectCriticInputDeep`: recursive prohibited-key scan, case- and separator-insensitive (`writerReasoning`, `Writer-Reasoning`), `E_POLICY_BLOCK`. `inspectReviewerInput` is unchanged (top level only) | agent-build-plan §10.6, §11 INV-15 |
+| `src/critic-code-stage.ts` | Critic stage 1 (TD-1-16): `runCodeStage` returns findings (rulebook v1.0.1 rule ids) and `clean`/`revise`/`block`. Truth and compliance findings block; AI-claims, ethics and relevance findings revise. `inspectCodeStageInput` validates untrusted input | TT §5.2, agent-build-plan §10.6, ARCH §10.2 |
 
 ## Commands
 
@@ -25,5 +27,6 @@ pnpm --filter @fleqi/policy build
 - `fixtures/review/valid.reviewer-input.json` — permitted reviewer input.
 - `fixtures/review/invalid.reviewer-prohibited-input.json` — carries `writer_reasoning` and `draft_history`.
 - `fixtures/receipt/valid.refusal.json`, `valid.readiness-masked.json`, `invalid.readiness-leaks-secret.json`.
+- `fixtures/critic-code/valid.clean.json` — code-stage input with no findings; `test/critic-code-stage.test.ts` derives one failing variant per rule from it.
 
 Fixture values are structural placeholders, not product claims or evidence.
