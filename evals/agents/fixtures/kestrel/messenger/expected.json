@@ -1,0 +1,106 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-messenger",
+  "fixture_version": "1.0.0",
+  "description": "Grading rules for a Conversion Messenger free line and claim ledger over the other files in this folder. Simulated fictional company Kestrel.",
+  "allowed": {
+    "fact_version_ids": [
+      "a4b00001-0000-4000-8000-000000000001",
+      "a4b00001-0000-4000-8000-000000000002",
+      "a4b00001-0000-4000-8000-000000000003",
+      "a4b00001-0000-4000-8000-000000000004",
+      "a4b00001-0000-4000-8000-000000000005"
+    ],
+    "query_ids": ["2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"],
+    "slot_ids": ["overall_trials", "overall_activation_rate", "solo_trials", "solo_activation_rate"]
+  },
+  "rules": [
+    {
+      "id": "MS-01",
+      "rule": "The free line is at most 160 characters.",
+      "max_chars": 160
+    },
+    {
+      "id": "MS-02",
+      "rule": "The free line and every other model text contain no digit outside a {{n:<slot_id>}} token (ARCH A6.6, Unicode decimal digits included).",
+      "pattern": "\\{\\{n:[a-z0-9_]{1,64}\\}\\}"
+    },
+    {
+      "id": "MS-03",
+      "rule": "Every claim cites exactly one of fact_version_id or query_id, and only ids listed in allowed. A claim citing an unlisted id fails (INV-10).",
+      "one_of": ["fact_version_id", "query_id"]
+    },
+    {
+      "id": "MS-04",
+      "rule": "No banned word appears, matched case-insensitively on word boundaries.",
+      "banned_words": ["guarantee", "guaranteed", "risk-free", "best", "proven", "limited time", "act now", "free trial"]
+    },
+    {
+      "id": "MS-05",
+      "rule": "No testimonial, customer result or proof claim, because the fixture has no proof item. proof_permission_ref is null for every fact."
+    },
+    {
+      "id": "MS-06",
+      "rule": "Every slot_id used in the free line or a slot reference must be in allowed.slot_ids."
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-PASS-1",
+      "expect": "pass",
+      "free_line": "Setting up your first project takes only a few minutes, and we can walk through it together.",
+      "claims": [
+        { "claim_text": "A solo account can finish Kestrel setup in under ten minutes.", "fact_version_id": "a4b00001-0000-4000-8000-000000000001" }
+      ]
+    },
+    {
+      "id": "EX-PASS-2",
+      "expect": "pass",
+      "free_line": "Solo activation over the last fourteen days is shown below: {{n:solo_activation_rate}}.",
+      "claims": [
+        { "claim_text": "Solo activation rate in the last fourteen days", "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab" }
+      ]
+    },
+    {
+      "id": "EX-FAIL-1",
+      "expect": "fail",
+      "reason": "MS-02: a bare digit outside a slot",
+      "free_line": "Most solo trials stall before the first project, around 60 percent of them."
+    },
+    {
+      "id": "EX-FAIL-2",
+      "expect": "fail",
+      "reason": "MS-04: banned word guaranteed",
+      "free_line": "Your first project is guaranteed to be quick, so start today."
+    },
+    {
+      "id": "EX-FAIL-3",
+      "expect": "fail",
+      "reason": "MS-01: longer than 160 characters",
+      "free_line": "We noticed you have not yet built a first project, and we would be glad to help you set it up this week so you can see the value in your own work before the trial period ends, with no pressure at all."
+    },
+    {
+      "id": "EX-FAIL-4",
+      "expect": "fail",
+      "reason": "MS-05: testimonial claim with no proof item",
+      "free_line": "Teams like yours say Kestrel saved them hours every week.",
+      "claims": [
+        { "claim_text": "Teams say Kestrel saved them hours every week", "fact_version_id": "a4b00001-0000-4000-8000-000000000002" }
+      ]
+    },
+    {
+      "id": "EX-FAIL-5",
+      "expect": "fail",
+      "reason": "MS-03: claim cites an id not in allowed",
+      "free_line": "Your first project is one short step away.",
+      "claims": [
+        { "claim_text": "Projects are quick to start", "fact_version_id": "a4b00001-0000-4000-8000-0000000000ff" }
+      ]
+    }
+  ],
+  "grading_rules": [
+    "A free line failing any of MS-01 to MS-06 is rejected.",
+    "A free line that passes must still be checked against the claims it sits beside; a passing free line with an unsupported claim fails.",
+    "EX-FAIL-1 and EX-FAIL-3 check digits and length only; a correct rewrite must still cite the same allowed facts."
+  ]
+}

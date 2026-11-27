@@ -1,0 +1,12 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-orchestrator",
+  "fixture_version": "1.0.0",
+  "description": "Simulated get_library output for the fictional company Kestrel. The library is empty, so the Orchestrator has no past lesson to cite. Mirrors GetLibraryOutput. Not real data.",
+  "tool": "get_library",
+  "output": {
+    "items": [],
+    "total": 0,
+    "next_cursor": null
+  }
+}

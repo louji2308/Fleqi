@@ -1,0 +1,10 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-orchestrator",
+  "fixture_version": "1.0.0",
+  "description": "Simulated get_mission_status output for the fictional company Kestrel. The missions list is empty, so no execute mission is running and a new card may be proposed. Mirrors GetMissionStatusOutput. Not real data.",
+  "tool": "get_mission_status",
+  "output": {
+    "missions": []
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-messenger",
+  "fixture_version": "1.0.0",
+  "description": "Simulated get_evidence_card output built from finding 1 (C01, solo) of the Orchestrator fixtures. Each slot is bound to one cell of the C01 query result in diagnostics/activation-dropoff.json. Mirrors GetEvidenceCardOutput. Not real data.",
+  "tool": "get_evidence_card",
+  "source_fixture": "diagnostics/activation-dropoff.json",
+  "bound_values": {
+    "overall_trials": 1000,
+    "overall_activation_rate": 0.412,
+    "solo_trials": 600,
+    "solo_activation_rate": 0.4
+  },
+  "output": {
+    "evidence_card_id": "a4c00001-0000-4000-8000-000000000001",
+    "finding_id": "a4f00001-0000-4000-8000-000000000001",
+    "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+    "stalled_step": "signup to first project",
+    "slots": [
+      {
+        "slot_id": "overall_trials",
+        "source": {
+          "kind": "query_cell",
+          "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+          "row": 0,
+          "column": "trials"
+        }
+      },
+      {
+        "slot_id": "overall_activation_rate",
+        "source": {
+          "kind": "query_cell",
+          "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+          "row": 0,
+          "column": "activation_rate"
+        }
+      },
+      {
+        "slot_id": "solo_trials",
+        "source": {
+          "kind": "query_cell",
+          "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+          "row": 1,
+          "column": "trials"
+        }
+      },
+      {
+        "slot_id": "solo_activation_rate",
+        "source": {
+          "kind": "query_cell",
+          "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+          "row": 1,
+          "column": "activation_rate"
+        }
+      }
+    ]
+  }
+}
