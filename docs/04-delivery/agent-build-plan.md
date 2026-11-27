@@ -586,23 +586,41 @@ FLEQI_LLM_SPEND_CEILING_USD=250
 
 Rules: never paste a key into a chat, a prompt, a fixture, a log or a commit; the runtime loads the file by path; `findSecretLeaks` runs over every evidence bundle; the key is rotated or deleted when the build ends.
 
-### 16.5 Spend ceiling — recommended US$250 (estimate)
+### 16.5 Spend ceiling — US$100 hard limit (DL-114)
 
-| Use | Estimate |
-|---|---|
-| TD-1-13 preflight (one tiny call per alias) | < $1 |
-| Prompt development iterations | ~$60 |
-| Critic corpus runs (≈300 cases × 2 aliases × 3 effort levels) | ~$50 |
-| Writer evals (grounding, faithfulness, reply F1, injection) | ~$30 |
-| Orchestrator runs (Opus, up to 60k context) | ~$20 |
-| Chain tests (two clean runs plus retries) | ~$20 |
-| Buffer | ~$70 |
+The user set **US$100** for the received key. A second account with US$100 exists but is **not authorised**; using it, or raising the ceiling, needs a new explicit instruction from the user (ES-01).
 
-Planning estimates from TT §5.1 prices, not measurements. Batch halves eligible costs. Notifications at $100 and $200; the budget guard stops chargeable calls at the ceiling.
+**What costs money and what does not.** Building — code, prompts, schemas, fixtures, reviews and test-data generation by build-time subagents — costs nothing on this key. Only Fleqi's own code calling Claude spends it: the preflight, live evaluation gates, tuning, chain tests and demo recordings.
+
+| Wave | Allocation | Live use |
+|---|---|---|
+| A2 | $1 | TD-1-13 preflight (three minimal calls), adapter smoke |
+| A3 Brain + Analyst | $10 | One live gate run per prompt version on small sets |
+| A4 Orchestrator + Follow-up + Messenger | $15 | Same; Orchestrator contexts stay small on the MVP fixture |
+| A5 Critic | $20 | Corpus gate runs through Batch |
+| A6 Hardening | $24 | Effort sweep on a subset (Critic, Orchestrator only), two chain runs, demo recordings |
+| Reserve | $30 | Unplanned reruns; never spent without a logged reason |
+
+Planning estimates from TT §5.1 prices; actual usage is metered per call and reconciled against the Console.
+
+**Cost rules:**
+1. All development and unit tests run on `FakeLlm` or recorded replays — zero spend.
+2. Every live response is recorded, so re-analysis never pays twice.
+3. Eval suites run through the Batch API (50% off) with cached stable prefixes (rulebook, brand guide, schemas).
+4. Before any live suite, `count_tokens` estimates its cost; the run is refused if the estimate exceeds the wave's remaining allocation.
+5. Eval sets are the smallest that still decide the gate (for example, about 150 seeded Critic violations decide "≥ 98%" to within three misses); sizes are stated with each run.
+6. The effort sweep covers only the Critic and the Orchestrator, on a subset.
+7. Corpus and test-draft generation uses build-time Haiku 5.5 / Sonnet 5.5 subagents, not the key.
+8. No automatic retries of a failed suite; a failed expensive run is analysed from its recording first.
+9. Spend is reported at each wave close.
+
+**Stops.** At $60 cumulative the lead reports to the user before continuing. At $80 only gate-critical runs continue. At $95 all chargeable calls stop. The guard never lets a call start if its estimated cost would cross $100.
 
 ### 16.6 On receipt
 
 The lead checks that the file exists and the variable names are set without printing any value, lists models (no token charge), records route and ceiling in DL-104 and TD-1-13, and runs the A2 preflight once the adapter exists.
+
+**Spend ledger.** Every live call appends one line (time, run, prompt ref, alias, model ID, usage, estimated cost, cumulative total) to `C:\Users\LOUJAN B\.fleqi\spend-ledger.jsonl`. It sits outside the repository so every worktree shares one total. It holds no secret. The budget guard reads it before each call.
 
 ---
 
@@ -643,3 +661,4 @@ The lead checks that the file exists and the variable names are set without prin
 | 1.0 | 2026-11-27 | Plan created and approved | DL-101…DL-108 |
 | 1.0.1 | 2026-11-27 | A0 executed: `TODO.md` reopened, TD-1-15/TD-1-16 added, ledger mapping and the EX-02 phase-entry constraint recorded | DL-109, DL-110 |
 | 1.0.2 | 2026-11-27 | Credential received (Route B, key file path); smaller-model directive for high-volume, low-complexity work | DL-111, DL-112 |
+| 1.0.3 | 2026-11-27 | Spend ceiling US$100 with per-wave allocation, cost rules, stop thresholds and a shared spend ledger | DL-114 |
