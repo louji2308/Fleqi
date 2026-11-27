@@ -1,5 +1,7 @@
 # Track A handoff brief — the six AI agents (user-coded)
 
+> **Superseded in part — 2026-11-27, DL-101.** The user authorised the assistant to build Track A under the user's direction; the user stays owner and approver. The Boundary paragraph, the **Status** line and §5 steps 1–3 no longer apply. The plan of record is `docs/04-delivery/agent-build-plan.md`. §1 (agent table), §2 (frozen interfaces), §3 (Critic wording) and §4 (TD-1-06 acceptance cases) remain binding.
+
 **Status:** handoff only. The assistant has not written, scaffolded, edited or run any AI-agent code, prompt, output schema, run loop or Critic prompt. This file names interfaces the user owns; it does not author them.
 
 **Boundary (DL-085/086):** the user owns `packages/prompts/**`, `apps/worker/src/agents/**`, `packages/prompts/critic/**` and `evals/critic/**`. Before any AI-agent implementation step the assistant must announce it and wait for confirmation. Track B packages built so far import only `@fleqi/domain` and never from Track A.
