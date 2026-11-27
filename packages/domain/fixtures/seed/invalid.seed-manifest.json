@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.1.1",
+  "contract_version": "0.2.0",
   "seed_id": "SD-02-kestrel-v1",
   "rng_seed": "fixture-rng-2026-11-26",
   "reference_time": "2026-11-26T00:00:00.000Z",

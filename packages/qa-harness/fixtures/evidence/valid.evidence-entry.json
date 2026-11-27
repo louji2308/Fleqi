@@ -1,14 +1,14 @@
 {
-  "contract_version": "0.1.1",
+  "contract_version": "0.2.0",
   "evidence_id": "018f4c1e-0000-7000-8000-000000000107",
   "exit_id": "EX-01",
   "item_id": "TD-1-08",
   "revision": {
     "build_revision": "082492b",
-    "contract_version": "0.1.1"
+    "contract_version": "0.2.0"
   },
   "environment": {
-    "contract_version": "0.1.1",
+    "contract_version": "0.2.0",
     "environment_id": "env_local_wv0",
     "kind": "local",
     "cloud_account_ref": "aws:****1234",

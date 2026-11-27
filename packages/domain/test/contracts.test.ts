@@ -2,25 +2,37 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import type { ZodTypeAny } from "zod";
+import { z, type ZodTypeAny } from "zod";
 import {
   AGENT_DB_ROLE,
   AgentNameSchema,
   AgentRunSchema,
+  AliasPreflightInputSchema,
+  AliasPreflightReceiptSchema,
+  BrainSectionSchema,
   CONTRACT_FAMILIES,
   CONTRACT_PACKET,
   CONTRACT_VERSION,
+  ConversionStateSchema,
   EnvironmentIdentitySchema,
   EventRecordSchema,
   EvidenceEntrySchema,
   GrantMatrixSchema,
+  LeadTierSchema,
+  LlmCallSchema,
+  MissionTypeSchema,
   OperationResultSchema,
   ReceiptSchema,
+  ReplyCategorySchema,
   ResetOutcomeSchema,
   ResetRequestSchema,
   RunTokenClaimsSchema,
   SeedManifestSchema,
+  SlotBindingSchema,
+  TOOL_SPECS,
   ToolCallSchema,
+  VerdictRecordSchema,
+  VerdictSubmissionSchema,
   validateContract
 } from "../src/index.js";
 
@@ -39,7 +51,20 @@ interface ValidCase {
 interface RejectedCase extends ValidCase {
   /** The issue path that must appear, proving the fixture is rejected for the intended reason. */
   expectedPath: string;
+  /** Optional text that must appear in the issue at `expectedPath`, to pin the exact reason. */
+  expectedMessage?: string;
 }
+
+/** Test-local carrier so the five agent catalogues travel as one fixture. */
+const AgentEnumsExampleSchema = z
+  .object({
+    reply_category: ReplyCategorySchema,
+    conversion_state: ConversionStateSchema,
+    brain_section: BrainSectionSchema,
+    mission_type: MissionTypeSchema,
+    lead_tier: LeadTierSchema
+  })
+  .strict();
 
 const validCases: ValidCase[] = [
   { family: "event", file: "event/valid.event-record.json", schema: EventRecordSchema },
@@ -56,7 +81,16 @@ const validCases: ValidCase[] = [
   { family: "evidence", file: "evidence/valid.evidence-entry.json", schema: EvidenceEntrySchema },
   { family: "environment", file: "environment/valid.environment-identity.json", schema: EnvironmentIdentitySchema },
   { family: "reset", file: "reset/valid.reset-request.json", schema: ResetRequestSchema },
-  { family: "reset", file: "reset/valid.reset-outcome.json", schema: ResetOutcomeSchema }
+  { family: "reset", file: "reset/valid.reset-outcome.json", schema: ResetOutcomeSchema },
+  { family: "tools", file: "tools/valid.create-mission-card-input.json", schema: TOOL_SPECS.create_mission_card.input },
+  { family: "tools", file: "tools/valid.propose-fact-input.json", schema: TOOL_SPECS.propose_fact.input },
+  { family: "llm", file: "llm/valid.llm-call.json", schema: LlmCallSchema },
+  { family: "llm", file: "llm/valid.alias-preflight-input.json", schema: AliasPreflightInputSchema },
+  { family: "llm", file: "llm/valid.alias-preflight-receipt.json", schema: AliasPreflightReceiptSchema },
+  { family: "verdict", file: "verdict/valid.verdict-revise.json", schema: VerdictSubmissionSchema },
+  { family: "verdict", file: "verdict/valid.verdict-record.json", schema: VerdictRecordSchema },
+  { family: "slots", file: "slots/valid.slot-binding.json", schema: SlotBindingSchema },
+  { family: "agent-enums", file: "agent-enums/valid.agent-enums.json", schema: AgentEnumsExampleSchema }
 ];
 
 const rejectedCases: RejectedCase[] = [
@@ -143,21 +177,77 @@ const rejectedCases: RejectedCase[] = [
     file: "reset/invalid.reset-outcome.json",
     schema: ResetOutcomeSchema,
     expectedPath: "refusal_code"
+  },
+  {
+    family: "tools",
+    file: "tools/invalid.create-mission-card-recipient.json",
+    schema: TOOL_SPECS.create_mission_card.input,
+    expectedPath: "",
+    expectedMessage: "recipient"
+  },
+  {
+    family: "tools",
+    file: "tools/invalid.propose-fact-trust-without-source.json",
+    schema: TOOL_SPECS.propose_fact.input,
+    expectedPath: "trust_source_document_id"
+  },
+  {
+    family: "llm",
+    file: "llm/invalid.llm-call.json",
+    schema: LlmCallSchema,
+    expectedPath: "usage.input_tokens"
+  },
+  {
+    family: "llm",
+    file: "llm/invalid.alias-preflight-input.json",
+    schema: AliasPreflightInputSchema,
+    expectedPath: "spend_ceiling_usd"
+  },
+  {
+    family: "llm",
+    file: "llm/invalid.alias-preflight-receipt.json",
+    schema: AliasPreflightReceiptSchema,
+    expectedPath: "redacted"
+  },
+  {
+    family: "verdict",
+    file: "verdict/invalid.verdict-revise-without-rule.json",
+    schema: VerdictSubmissionSchema,
+    expectedPath: "rule_id"
+  },
+  {
+    family: "verdict",
+    file: "verdict/invalid.verdict-record-reviewer-not-critic.json",
+    schema: VerdictRecordSchema,
+    expectedPath: "reviewer_alias"
+  },
+  {
+    family: "slots",
+    file: "slots/invalid.slot-binding.json",
+    schema: SlotBindingSchema,
+    expectedPath: "slot_id"
+  },
+  {
+    family: "agent-enums",
+    file: "agent-enums/invalid.agent-enums.json",
+    schema: AgentEnumsExampleSchema,
+    expectedPath: "reply_category"
   }
 ];
 
 describe("contract packet version", () => {
   it("exports a semver draft version", () => {
     expect(CONTRACT_VERSION).toMatch(/^\d+\.\d+\.\d+$/);
-    expect(CONTRACT_VERSION).toBe("0.1.1");
+    expect(CONTRACT_VERSION).toBe("0.2.0");
   });
 
-  it("describes all eight contract families", () => {
+  it("describes all thirteen contract families", () => {
     expect(CONTRACT_PACKET.contract_version).toBe(CONTRACT_VERSION);
     expect(CONTRACT_PACKET.item).toBe("TD-1-02");
-    expect(CONTRACT_PACKET.families).toHaveLength(8);
+    expect(CONTRACT_PACKET.families).toHaveLength(13);
     const ids = CONTRACT_PACKET.families.map((family) => family.id);
-    expect(new Set(ids).size).toBe(8);
+    expect(new Set(ids).size).toBe(13);
+    expect(ids.slice(8)).toEqual(["tools", "llm", "verdict", "slots", "agent-enums"]);
   });
 
   it("keeps the fixture packet index in step with the source", () => {
@@ -171,7 +261,7 @@ describe("contract packet version", () => {
     expect(packet.families.map((family) => family.family)).toEqual(
       CONTRACT_FAMILIES.map((family) => family.id)
     );
-    expect(packet.families).toHaveLength(8);
+    expect(packet.families).toHaveLength(13);
 
     for (const family of packet.families) {
       expect(family.valid.length, `${family.family} needs a valid fixture`).toBeGreaterThan(0);
@@ -246,6 +336,12 @@ describe("rejected fixtures", () => {
         expect(result.error.reference_id).toBe(testCase.file);
         const paths = result.error.issues?.map((issue) => issue.path) ?? [];
         expect(paths, JSON.stringify(result.error.issues)).toContain(testCase.expectedPath);
+        if (testCase.expectedMessage !== undefined) {
+          const messages = (result.error.issues ?? [])
+            .filter((issue) => issue.path === testCase.expectedPath)
+            .map((issue) => issue.message);
+          expect(messages.join(" | ")).toContain(testCase.expectedMessage);
+        }
       }
     });
   }

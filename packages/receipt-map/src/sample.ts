@@ -8,7 +8,7 @@ import { ReceiptSchema, type Receipt } from "@fleqi/domain";
  * object is mirrored in `fixtures/receipt/sample-query-receipt.json`.
  */
 export const SAMPLE_QUERY_RECEIPT: Receipt = ReceiptSchema.parse({
-  contract_version: "0.1.1",
+  contract_version: "0.2.0",
   receipt_id: "018f4c1e-0000-7000-8000-000000000301",
   kind: "query",
   workspace_id: "018f4c1e-0000-7000-8000-000000000001",

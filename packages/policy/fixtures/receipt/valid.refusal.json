@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.1.1",
+  "contract_version": "0.2.0",
   "kind": "policy",
   "refusal_code": "E_STALE_DATA",
   "what_failed": "binding hash mismatch for draft draft-0001: an approved field changed after review",

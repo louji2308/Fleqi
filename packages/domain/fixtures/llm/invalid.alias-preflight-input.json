@@ -1,0 +1,31 @@
+{
+  "contract_version": "0.2.0",
+  "spend_ceiling_usd": 0,
+  "synthetic_prompt": "Reply with the single word: ok",
+  "checks": [
+    {
+      "alias": "strong",
+      "expected_model_id": "claude-opus-5-5",
+      "effort": "high",
+      "max_tokens": 16
+    },
+    {
+      "alias": "mid",
+      "expected_model_id": "claude-sonnet-5-5",
+      "effort": "medium",
+      "max_tokens": 16
+    },
+    {
+      "alias": "small",
+      "expected_model_id": "claude-haiku-5-5",
+      "effort": "low",
+      "max_tokens": 16
+    }
+  ],
+  "expected_usage_fields": [
+    "input_tokens",
+    "output_tokens",
+    "cache_read_input_tokens",
+    "cache_creation_input_tokens"
+  ]
+}

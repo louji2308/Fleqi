@@ -1,6 +1,6 @@
 {
   "ok": false,
-  "contract_version": "0.1.1",
+  "contract_version": "0.2.0",
   "error": {
     "code": "E_STALE_DATA",
     "what_failed": "Billing data is past its limit",

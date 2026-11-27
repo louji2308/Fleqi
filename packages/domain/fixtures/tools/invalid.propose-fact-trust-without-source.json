@@ -1,0 +1,15 @@
+{
+  "section": "trust_facts",
+  "kind": "trust_fact",
+  "statement": "Customer data is not used to train models.",
+  "citations": [
+    {
+      "source_document_id": "018f4c1e-0000-7000-8000-000000000710",
+      "chunk_id": "018f4c1e-0000-7000-8000-000000000711",
+      "quote_start": 0,
+      "quote_end": 42
+    }
+  ],
+  "from_third_party_text": false,
+  "simulated": true
+}

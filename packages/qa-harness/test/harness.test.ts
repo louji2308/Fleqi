@@ -204,7 +204,7 @@ describe("evidence index (TD-1-08)", () => {
     if (entry.ok) {
       const revision: EvidenceRevision = {
         build_revision: "082492b",
-        contract_version: "0.1.1"
+        contract_version: "0.2.0"
       };
       const index = buildEvidenceIndex(revision, [entry.value]);
       expect(index.ok).toBe(true);
