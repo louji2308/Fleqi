@@ -1,0 +1,9 @@
+{
+  "slot_id": "Activation Rate",
+  "source": {
+    "kind": "query_cell",
+    "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+    "row": 0,
+    "column": "activation_rate"
+  }
+}

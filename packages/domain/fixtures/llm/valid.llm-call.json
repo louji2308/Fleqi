@@ -1,0 +1,25 @@
+{
+  "contract_version": "0.2.0",
+  "llm_call_id": "018f4c1e-0000-7000-8000-000000000720",
+  "run_id": "018f4c1e-0000-7000-8000-000000000102",
+  "workspace_id": "018f4c1e-0000-7000-8000-000000000001",
+  "agent": "conversion_analyst",
+  "prompt_ref": "analyst.explain@1.0.0",
+  "alias": "mid",
+  "model_id": "claude-sonnet-5-5",
+  "effort": "medium",
+  "mode": "batch",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 1200,
+    "output_tokens": 340,
+    "cache_read_input_tokens": 800,
+    "cache_creation_input_tokens": 0,
+    "thinking_tokens": 64
+  },
+  "request_id": "req_fixture_0001",
+  "evidence_mode": "simulated",
+  "started_at": "2026-11-27T09:00:00.000Z",
+  "ended_at": "2026-11-27T09:00:04.000Z",
+  "cost_usd_estimate": 0.012
+}

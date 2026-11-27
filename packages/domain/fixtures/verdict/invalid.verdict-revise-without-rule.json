@@ -1,0 +1,11 @@
+{
+  "draft_id": "018f4c1e-0000-7000-8000-000000000730",
+  "review_round": 1,
+  "decision": "revise",
+  "rule_id": null,
+  "offending_span": {
+    "start": 4,
+    "end": 19
+  },
+  "reason": "The sentence claims a data use no confirmed trust fact supports."
+}

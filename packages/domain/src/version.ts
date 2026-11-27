@@ -7,13 +7,14 @@ import { z } from "zod";
  * after freeze, per AGENTS.md LN-08. Consumers must record the version they
  * compiled against.
  */
-export const CONTRACT_VERSION = "0.1.1" as const;
+export const CONTRACT_VERSION = "0.2.0" as const;
 
 export const ContractVersionSchema = z.literal(CONTRACT_VERSION);
 export type ContractVersion = z.infer<typeof ContractVersionSchema>;
 
 /**
- * The eight contract families in this draft packet, with the source sections
+ * The contract families in this packet (eight from v0.1.1, five agent-layer
+ * families added in v0.2.0), with the source sections
  * each one follows. This array is the single machine-readable source list;
  * `fixtures/packet.json` and README-CONTRACTS.md reference it instead of
  * copying the sections.
@@ -21,23 +22,23 @@ export type ContractVersion = z.infer<typeof ContractVersionSchema>;
 export const CONTRACT_FAMILIES = [
   {
     id: "event",
-    sources: ["ARCH §12.6", "ARCH §13.2", "TT §8"]
+    sources: ["ARCH Â§12.6", "ARCH Â§13.2", "TT Â§8"]
   },
   {
     id: "run-tool-grant",
-    sources: ["ARCH §6.1", "ARCH §6.3", "ARCH §6.4", "ARCH §8.4", "ARCH §16.6"]
+    sources: ["ARCH Â§6.1", "ARCH Â§6.3", "ARCH Â§6.4", "ARCH Â§8.4", "ARCH Â§16.6"]
   },
   {
     id: "seed",
-    sources: ["ARCH §8.8", "implementation-plan WV-0", "workflow-and-ui-demo SD-02"]
+    sources: ["ARCH Â§8.8", "implementation-plan WV-0", "workflow-and-ui-demo SD-02"]
   },
   {
     id: "result-error",
-    sources: ["ARCH §6.3", "ARCH §7.7", "ARCH §13.4"]
+    sources: ["ARCH Â§6.3", "ARCH Â§7.7", "ARCH Â§13.4"]
   },
   {
     id: "receipt",
-    sources: ["ARCH §8.8", "ARCH §13.9", "workflow-and-ui-demo receipt rules"]
+    sources: ["ARCH Â§8.8", "ARCH Â§13.9", "workflow-and-ui-demo receipt rules"]
   },
   {
     id: "evidence",
@@ -45,11 +46,31 @@ export const CONTRACT_FAMILIES = [
   },
   {
     id: "environment",
-    sources: ["ARCH §5.5", "implementation-plan Infrastructure and profile"]
+    sources: ["ARCH Â§5.5", "implementation-plan Infrastructure and profile"]
   },
   {
     id: "reset",
-    sources: ["ARCH §8.11", "implementation-plan EX-01", "TODO TD-1-08"]
+    sources: ["ARCH Â§8.11", "implementation-plan EX-01", "TODO TD-1-08"]
+  },
+  {
+    id: "tools",
+    sources: ["ARCH A4.3", "ARCH A6.3", "ARCH A6.4", "ARCH A8.4", "ARCH A16.6", "OF A3", "agent-build-plan A7"]
+  },
+  {
+    id: "llm",
+    sources: ["ARCH A6.7", "ARCH A8.7", "agent-build-plan A7", "agent-build-plan A16"]
+  },
+  {
+    id: "verdict",
+    sources: ["ARCH A6.7", "ARCH A8.7", "agent-build-plan A10.6", "INV-15"]
+  },
+  {
+    id: "slots",
+    sources: ["ARCH A6.6", "INV-11", "AD-25"]
+  },
+  {
+    id: "agent-enums",
+    sources: ["OF A7", "OF A4", "agent-build-plan A7"]
   }
 ] as const;
 

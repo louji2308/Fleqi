@@ -1,0 +1,21 @@
+{
+  "type": "execute",
+  "finding_id": "018f4c1e-0000-7000-8000-000000000701",
+  "hypothesis": "Accounts that signed up but have not activated need one clear next step.",
+  "conversion_state": "activated_not_paying",
+  "play_id": "activation_nudge",
+  "offer_id": null,
+  "metric_id": "paid_conversion",
+  "segment_id": "signed_up_not_activated",
+  "forecast_band_id": "band_mid",
+  "plan": {
+    "runs_planned": 2
+  },
+  "skip_reason": null,
+  "grounds": {
+    "judgement": "Largest paid-rate gap among the shortlisted findings.",
+    "receipt_ids": [
+      "018f4c1e-0000-7000-8000-000000000702"
+    ]
+  }
+}

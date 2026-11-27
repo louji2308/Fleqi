@@ -34,9 +34,9 @@ describe("consumer signatures (TD-1-10)", () => {
     }
   });
 
-  it("keeps the packet at eight families and one version", () => {
-    expect(CONTRACT_VERSION).toBe("0.1.1");
-    expect(CONTRACT_FAMILIES).toHaveLength(8);
+  it("keeps the packet at thirteen families and one version", () => {
+    expect(CONTRACT_VERSION).toBe("0.2.0");
+    expect(CONTRACT_FAMILIES).toHaveLength(13);
   });
 
   it("exposes the read-model examples a consumer imports", () => {

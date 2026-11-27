@@ -1,7 +1,7 @@
 # @fleqi/db — Fleqi database-facing derivations (TD-1-03, LN-02)
 
 This package holds the backend-lane derivations that are already derivable
-from the frozen draft contract packet (`@fleqi/domain`, packet v0.1.1 from
+from the frozen draft contract packet (`@fleqi/domain`, packet v0.2.0 from
 TD-1-02) and the architecture store catalogue. It is intentionally minimal and
 does not invent duplicate schemas.
 

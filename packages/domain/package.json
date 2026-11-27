@@ -1,6 +1,6 @@
 {
   "name": "@fleqi/domain",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "Draft typed contract packet for Fleqi (TD-1-02). Zod schemas, inferred types and typed validation failures.",
   "type": "module",

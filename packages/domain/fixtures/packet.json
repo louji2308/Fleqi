@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.1.1",
+  "contract_version": "0.2.0",
   "item": "TD-1-02",
   "status": "draft",
   "sources_of_truth": "packages/domain/src/version.ts#CONTRACT_FAMILIES",
@@ -64,6 +64,45 @@
         "reset/invalid.reset-unapproved-environment.json",
         "reset/invalid.reset-outcome.json"
       ]
+    },
+    {
+      "family": "tools",
+      "valid": ["tools/valid.create-mission-card-input.json", "tools/valid.propose-fact-input.json"],
+      "rejected": [
+        "tools/invalid.create-mission-card-recipient.json",
+        "tools/invalid.propose-fact-trust-without-source.json"
+      ]
+    },
+    {
+      "family": "llm",
+      "valid": [
+        "llm/valid.llm-call.json",
+        "llm/valid.alias-preflight-input.json",
+        "llm/valid.alias-preflight-receipt.json"
+      ],
+      "rejected": [
+        "llm/invalid.llm-call.json",
+        "llm/invalid.alias-preflight-input.json",
+        "llm/invalid.alias-preflight-receipt.json"
+      ]
+    },
+    {
+      "family": "verdict",
+      "valid": ["verdict/valid.verdict-revise.json", "verdict/valid.verdict-record.json"],
+      "rejected": [
+        "verdict/invalid.verdict-revise-without-rule.json",
+        "verdict/invalid.verdict-record-reviewer-not-critic.json"
+      ]
+    },
+    {
+      "family": "slots",
+      "valid": ["slots/valid.slot-binding.json"],
+      "rejected": ["slots/invalid.slot-binding.json"]
+    },
+    {
+      "family": "agent-enums",
+      "valid": ["agent-enums/valid.agent-enums.json"],
+      "rejected": ["agent-enums/invalid.agent-enums.json"]
     }
   ]
 }

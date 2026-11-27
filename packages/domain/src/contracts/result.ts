@@ -29,7 +29,11 @@ export const ErrorCodeSchema = z.enum([
   "E_STATE_CONFLICT",
   "E_ENVIRONMENT_NOT_APPROVED",
   "E_DISPATCH_UNRESOLVED",
-  "E_RESET_REFUSED"
+  "E_RESET_REFUSED",
+  "E_AI_BUDGET_EXHAUSTED",
+  "E_PLAN_ENTITLEMENT",
+  "E_RATE_LIMITED",
+  "E_MATCH_RATE_LOW"
 ]);
 export type ErrorCode = z.infer<typeof ErrorCodeSchema>;
 

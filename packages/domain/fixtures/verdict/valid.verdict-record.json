@@ -1,0 +1,20 @@
+{
+  "contract_version": "0.2.0",
+  "verdict_id": "018f4c1e-0000-7000-8000-000000000731",
+  "draft_id": "018f4c1e-0000-7000-8000-000000000730",
+  "review_round": 1,
+  "decision": "revise",
+  "rule_id": "ai_claims_01",
+  "offending_span": {
+    "start": 4,
+    "end": 19
+  },
+  "reason": "The sentence claims a data use no confirmed trust fact supports.",
+  "writer_alias": "small",
+  "writer_model_id": "claude-haiku-5-5",
+  "reviewer_alias": "critic",
+  "reviewer_model_id": "claude-sonnet-5-5",
+  "independence_level": "tier",
+  "prompt_ref": "critic.review@1.0.0",
+  "decided_at": "2026-11-27T09:10:00.000Z"
+}
