@@ -1,0 +1,12 @@
+{
+  "draft_id": "draft-0001",
+  "mission_id": "mission-0001",
+  "recipient_alias": "treatment-lead-01",
+  "subject": "A shorter path to activation",
+  "body": "Hello, I noticed your team signed up but has not activated yet. Here is one step that usually helps. Edited after approval.",
+  "footer": "You are receiving this because your workspace opted into a test follow-up.",
+  "claim_refs": ["claim-0001"],
+  "evidence_refs": ["evidence-0001"],
+  "policy_ref": "policy-0001",
+  "binding_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+}

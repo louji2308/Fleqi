@@ -1,0 +1,14 @@
+{
+  "contract_version": "0.1.1",
+  "receipt_id": "018f4c1e-0000-7000-8000-000000000201",
+  "environment_id": "env_local_wv0",
+  "kind": "policy",
+  "provider_mode": "local_double",
+  "checks": [
+    { "name": "database", "status": "ready", "masked_ref": "db:****local" },
+    { "name": "queue", "status": "ready", "masked_ref": "queue:****local" },
+    { "name": "storage", "status": "ready", "masked_ref": "storage:****local" }
+  ],
+  "masked": true,
+  "issued_at": "2026-01-01T00:00:00.000Z"
+}
