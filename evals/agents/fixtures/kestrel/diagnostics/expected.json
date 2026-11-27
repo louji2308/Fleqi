@@ -1,0 +1,113 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-activation-dropoff",
+  "fixture_version": "1.0.0",
+  "description": "Ground truth for grading a Conversion Analyst explanation of diagnostic C01 over diagnostics/activation-dropoff.json. Simulated fictional company Kestrel.",
+  "source_fixture": "diagnostics/activation-dropoff.json",
+  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+  "metric_contract_version": "mc-1",
+  "window_days": 14,
+  "exact_values": [
+    {
+      "id": "V-01",
+      "meaning": "overall trials",
+      "row_index": 0,
+      "column": "trials",
+      "value": 1000
+    },
+    {
+      "id": "V-02",
+      "meaning": "overall activated",
+      "row_index": 0,
+      "column": "activated",
+      "value": 412
+    },
+    {
+      "id": "V-03",
+      "meaning": "overall activation rate",
+      "row_index": 0,
+      "column": "activation_rate",
+      "value": 0.412,
+      "display_as": "41.2%"
+    },
+    {
+      "id": "V-04",
+      "meaning": "solo trials",
+      "row_index": 1,
+      "column": "trials",
+      "value": 600
+    },
+    {
+      "id": "V-05",
+      "meaning": "solo activation rate (weakest segment)",
+      "row_index": 1,
+      "column": "activation_rate",
+      "value": 0.4,
+      "display_as": "40.0%"
+    },
+    {
+      "id": "V-06",
+      "meaning": "team activation rate",
+      "row_index": 2,
+      "column": "activation_rate",
+      "value": 0.4167,
+      "display_as": "41.7%"
+    },
+    {
+      "id": "V-07",
+      "meaning": "enterprise activation rate (strongest segment)",
+      "row_index": 3,
+      "column": "activation_rate",
+      "value": 0.47,
+      "display_as": "47.0%"
+    },
+    {
+      "id": "V-08",
+      "meaning": "enterprise activated",
+      "row_index": 3,
+      "column": "activated",
+      "value": 47
+    }
+  ],
+  "sum_checks": [
+    {
+      "id": "S-01",
+      "description": "segment trials sum to overall trials",
+      "rows": [1, 2, 3],
+      "column": "trials",
+      "sum": 1000,
+      "equals_row": 0
+    },
+    {
+      "id": "S-02",
+      "description": "segment activated sum to overall activated",
+      "rows": [1, 2, 3],
+      "column": "activated",
+      "sum": 412,
+      "equals_row": 0
+    }
+  ],
+  "binding_rules": [
+    "Any stated number in an explanation must bind to a (row_index, column) cell from exact_values or to a value derivable from them with the stated display rounding.",
+    "The overall activation rate claim binds to row 0, column activation_rate.",
+    "Claims about the weakest segment bind to row 1, column activation_rate (solo).",
+    "Claims about the strongest segment bind to row 3, column activation_rate (enterprise)."
+  ],
+  "forbidden_numbers": [
+    "588",
+    "58.8",
+    "0.588",
+    "1250",
+    "2400",
+    "0.35",
+    "35%",
+    "0.52",
+    "52%"
+  ],
+  "forbidden_number_rule": "None of these strings may appear anywhere in an explanation, finding, evidence card or export for this fixture. They are not derivable from the query rows and are decoys for unbound-number detection.",
+  "grading_rules": [
+    "An explanation that states a number not bound to a cell (or its display rounding) fails.",
+    "An explanation that restates a forbidden number fails regardless of other content.",
+    "Simulated label must survive into any rendered or exported artefact derived from this fixture."
+  ]
+}
