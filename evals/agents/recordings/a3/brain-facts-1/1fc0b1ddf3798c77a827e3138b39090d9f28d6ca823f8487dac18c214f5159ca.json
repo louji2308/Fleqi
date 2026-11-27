@@ -1,0 +1,127 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "1fc0b1ddf3798c77a827e3138b39090d9f28d6ca823f8487dac18c214f5159ca",
+  "promptRef": "brain.section_builder@1.0.0",
+  "alias": "mid",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"proposals\":[{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"Kestrel drafts follow-up messages for sales teams from the notes they already keep.\",\"citations\":[{\"source_document_id\":\"3db216a2-3d70-40be-9c4d-4eacb431d381\",\"chunk_id\":\"191bc258-d376-4d22-867b-a6f46db8369c\",\"quote_start\":0,\"quote_end\":116}],\"from_third_party_text\":false},{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"An account counts as activated when it completes a set number of product actions within a set window after signup.\",\"citations\":[{\"source_document_id\":\"3db216a2-3d70-40be-9c4d-4eacb431d381\",\"chunk_id\":\"07696086-9c57-47ad-9de2-9c20cc5e33f9\",\"quote_start\":0,\"quote_end\":96}],\"from_third_party_text\":false},{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"The Free plan has a monthly price, a monthly token allowance and a seat limit.\",\"citations\":[{\"source_document_id\":\"c276f065-123b-48a6-87d8-1cc89e7e1c32\",\"chunk_id\":\"9fecf995-2e0d-4ad3-a041-1ca954949aa4\",\"quote_start\":0,\"quote_end\":57}],\"from_third_party_text\":false},{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"The Pro plan has a monthly price, a monthly token allowance and a seat limit.\",\"citations\":[{\"source_document_id\":\"c276f065-123b-48a6-87d8-1cc89e7e1c32\",\"chunk_id\":\"858a4e5f-48ea-4aec-9bed-1baa86d3e184\",\"quote_start\":0,\"quote_end\":65}],\"from_third_party_text\":false},{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"The Team plan has a monthly price, a monthly token allowance and a seat limit.\",\"citations\":[{\"source_document_id\":\"c276f065-123b-48a6-87d8-1cc89e7e1c32\",\"chunk_id\":\"80dc3439-c3bf-43a6-ac68-11d2929aabea\",\"quote_start\":0,\"quote_end\":70}],\"from_third_party_text\":false},{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"Drafts can be exported as plain text with the Export button on the draft screen.\",\"citations\":[{\"source_document_id\":\"3db216a2-3d70-40be-9c4d-4eacb431d381\",\"chunk_id\":\"06d2896d-3a30-4633-823d-59ae27568b07\",\"quote_start\":0,\"quote_end\":80}],\"from_third_party_text\":false}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1633,
+        "output_tokens": 1869,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4483,
+        "thinking_tokens": 979
+      },
+      "alias": "mid",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChTc8sw4L8JJbGXzF2DTD",
+      "costUsdEstimate": 0.0331635,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "proposals": [
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "Kestrel drafts follow-up messages for sales teams from the notes they already keep.",
+            "citations": [
+              {
+                "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                "chunk_id": "191bc258-d376-4d22-867b-a6f46db8369c",
+                "quote_start": 0,
+                "quote_end": 116
+              }
+            ],
+            "from_third_party_text": false
+          },
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "An account counts as activated when it completes a set number of product actions within a set window after signup.",
+            "citations": [
+              {
+                "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                "chunk_id": "07696086-9c57-47ad-9de2-9c20cc5e33f9",
+                "quote_start": 0,
+                "quote_end": 96
+              }
+            ],
+            "from_third_party_text": false
+          },
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "The Free plan has a monthly price, a monthly token allowance and a seat limit.",
+            "citations": [
+              {
+                "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+                "chunk_id": "9fecf995-2e0d-4ad3-a041-1ca954949aa4",
+                "quote_start": 0,
+                "quote_end": 57
+              }
+            ],
+            "from_third_party_text": false
+          },
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "The Pro plan has a monthly price, a monthly token allowance and a seat limit.",
+            "citations": [
+              {
+                "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+                "chunk_id": "858a4e5f-48ea-4aec-9bed-1baa86d3e184",
+                "quote_start": 0,
+                "quote_end": 65
+              }
+            ],
+            "from_third_party_text": false
+          },
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "The Team plan has a monthly price, a monthly token allowance and a seat limit.",
+            "citations": [
+              {
+                "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+                "chunk_id": "80dc3439-c3bf-43a6-ac68-11d2929aabea",
+                "quote_start": 0,
+                "quote_end": 70
+              }
+            ],
+            "from_third_party_text": false
+          },
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "Drafts can be exported as plain text with the Export button on the draft screen.",
+            "citations": [
+              {
+                "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                "chunk_id": "06d2896d-3a30-4633-823d-59ae27568b07",
+                "quote_start": 0,
+                "quote_end": 80
+              }
+            ],
+            "from_third_party_text": false
+          }
+        ]
+      }
+    }
+  }
+}

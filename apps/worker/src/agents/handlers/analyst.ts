@@ -79,8 +79,11 @@ async function assembleAnalyst(
   return ok({
     sections: [
       section("metric_contract", "segment", contract.value.text, contract.value.untrusted),
-      section("query_id_and_result_totals", "item", totals),
-      ...(detail.length === 0 ? [] : [section("detail_rows", "item", detail)])
+      // Cell text (step and plan names) comes from the company's own systems: wrapped as untrusted data.
+      section("query_id_and_result_totals", "item", totals, { source: "run_saved_query", id: "query_id_and_result_totals" }),
+      ...(detail.length === 0
+        ? []
+        : [section("detail_rows", "item", detail, { source: "run_saved_query", id: "detail_rows" })])
     ],
     item: [{ text: JSON.stringify({ task, diagnostic_id: ctx.inputs.diagnostic_id }) }],
     state: { result }

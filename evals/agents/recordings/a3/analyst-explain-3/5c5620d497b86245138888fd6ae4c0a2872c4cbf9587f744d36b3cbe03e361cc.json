@@ -1,0 +1,108 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5c5620d497b86245138888fd6ae4c0a2872c4cbf9587f744d36b3cbe03e361cc",
+  "promptRef": "analyst.explain@1.0.0",
+  "alias": "mid",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"diagnostic_id\":\"C01\",\"explanation\":\"The result shows activation by segment, not accounts at each step, so it does not show where accounts stall or why. Across all segments, {{n:activated}} of {{n:trials}} trial accounts were activated within {{n:window_days}} days, an activation rate of {{n:activation_rate}}.\",\"slots\":[{\"slot_id\":\"activated\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"activated\"}},{\"slot_id\":\"trials\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"trials\"}},{\"slot_id\":\"window_days\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"window_days\"}},{\"slot_id\":\"activation_rate\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"activation_rate\"}}],\"evidence_card\":{\"stalled_step\":\"Not shown by this result\",\"slots\":[{\"slot_id\":\"trials\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"trials\"}},{\"slot_id\":\"activated\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"activated\"}},{\"slot_id\":\"window_days\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"window_days\"}}]}}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 613,
+        "output_tokens": 777,
+        "cache_read_input_tokens": 5696,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "mid",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChTcDdmAEohp2BaLc3XiQ",
+      "costUsdEstimate": 0.0095656,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "diagnostic_id": "C01",
+        "explanation": "The result shows activation by segment, not accounts at each step, so it does not show where accounts stall or why. Across all segments, {{n:activated}} of {{n:trials}} trial accounts were activated within {{n:window_days}} days, an activation rate of {{n:activation_rate}}.",
+        "slots": [
+          {
+            "slot_id": "activated",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "activated"
+            }
+          },
+          {
+            "slot_id": "trials",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "trials"
+            }
+          },
+          {
+            "slot_id": "window_days",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "window_days"
+            }
+          },
+          {
+            "slot_id": "activation_rate",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "activation_rate"
+            }
+          }
+        ],
+        "evidence_card": {
+          "stalled_step": "Not shown by this result",
+          "slots": [
+            {
+              "slot_id": "trials",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "trials"
+              }
+            },
+            {
+              "slot_id": "activated",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "activated"
+              }
+            },
+            {
+              "slot_id": "window_days",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "window_days"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

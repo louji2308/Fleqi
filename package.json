@@ -10,7 +10,8 @@
   "scripts": {
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "test": "turbo run test"
+    "test": "turbo run test",
+    "eval:agents": "node evals/agents/run/run.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

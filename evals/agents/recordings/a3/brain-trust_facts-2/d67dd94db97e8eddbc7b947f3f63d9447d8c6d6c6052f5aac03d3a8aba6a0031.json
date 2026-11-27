@@ -1,0 +1,73 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d67dd94db97e8eddbc7b947f3f63d9447d8c6d6c6052f5aac03d3a8aba6a0031",
+  "promptRef": "brain.section_builder@1.0.0",
+  "alias": "mid",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"proposals\":[{\"section\":\"trust_facts\",\"kind\":\"trust_fact\",\"statement\":\"Customer prompts and outputs are retained for a stated period and then deleted.\",\"citations\":[{\"source_document_id\":\"423313c4-3607-41c2-a6a7-5d460d3a95f3\",\"chunk_id\":\"172ac25d-b38f-4bba-8918-5a7edfbe0287\",\"quote_start\":0,\"quote_end\":71}],\"trust_source_document_id\":\"423313c4-3607-41c2-a6a7-5d460d3a95f3\",\"from_third_party_text\":false},{\"section\":\"trust_facts\",\"kind\":\"trust_fact\",\"statement\":\"Customer data is not used to train Kestrel models.\",\"citations\":[{\"source_document_id\":\"423313c4-3607-41c2-a6a7-5d460d3a95f3\",\"chunk_id\":\"5665c14d-732c-4bc3-8252-e30dbc37799c\",\"quote_start\":0,\"quote_end\":50}],\"trust_source_document_id\":\"423313c4-3607-41c2-a6a7-5d460d3a95f3\",\"from_third_party_text\":false}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1636,
+        "output_tokens": 777,
+        "cache_read_input_tokens": 4483,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 399
+      },
+      "alias": "mid",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChTcBt3qCVaz5jkJdaWK9",
+      "costUsdEstimate": 0.0114903,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "proposals": [
+          {
+            "section": "trust_facts",
+            "kind": "trust_fact",
+            "statement": "Customer prompts and outputs are retained for a stated period and then deleted.",
+            "citations": [
+              {
+                "source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+                "chunk_id": "172ac25d-b38f-4bba-8918-5a7edfbe0287",
+                "quote_start": 0,
+                "quote_end": 71
+              }
+            ],
+            "trust_source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+            "from_third_party_text": false
+          },
+          {
+            "section": "trust_facts",
+            "kind": "trust_fact",
+            "statement": "Customer data is not used to train Kestrel models.",
+            "citations": [
+              {
+                "source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+                "chunk_id": "5665c14d-732c-4bc3-8252-e30dbc37799c",
+                "quote_start": 0,
+                "quote_end": 50
+              }
+            ],
+            "trust_source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+            "from_third_party_text": false
+          }
+        ]
+      }
+    }
+  }
+}
