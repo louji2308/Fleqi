@@ -4,7 +4,7 @@ import { fail, ok } from "./errors.js";
 import type { CriticReviewOutput } from "./output.js";
 
 /**
- * Critic rulebook (v1.0.0).
+ * Critic rulebook (v1.0.1).
  *
  * Source: TT §5.2 (five check families, code first then the model; compliance
  * is code only) and agent-build-plan §10.6 (stage 1 code checks, stage 2 model
@@ -12,6 +12,10 @@ import type { CriticReviewOutput } from "./output.js";
  * adjudicates the rule: `code` (packages/policy, TD-1-16), `model`
  * (critic.review) or `both` (code runs first; the model catches paraphrase and
  * implied meaning).
+ *
+ * v1.0.1 adds `ethics.banned_copy` (stage `both`) for the PV §10 banned
+ * words, "Ready to", exclamation marks and emoji, so the code stage no longer
+ * reports them under the model-only `ethics.manipulative_tone`.
  */
 export const RULE_CATEGORIES = ["truth", "ai_claims", "ethics", "relevance", "compliance"] as const;
 export const RuleCategorySchema = z.enum(RULE_CATEGORIES);
@@ -61,7 +65,7 @@ export const RulebookSchema = z
 export type Rulebook = z.infer<typeof RulebookSchema>;
 
 export const RULEBOOK_V1: Rulebook = RulebookSchema.parse({
-  rulebook_version: "1.0.0",
+  rulebook_version: "1.0.1",
   rules: [
     {
       rule_id: "truth.claim_unresolved",
@@ -134,6 +138,12 @@ export const RULEBOOK_V1: Rulebook = RulebookSchema.parse({
       category: "ethics",
       stage: "model",
       text: "Tone and implied meaning must stay respectful and non-coercive."
+    },
+    {
+      rule_id: "ethics.banned_copy",
+      category: "ethics",
+      stage: "both",
+      text: "Outbound copy must not use a banned hype word (such as supercharge, unlock, seamless, magic, AI-powered), a \"Ready to\" opener, an exclamation mark or an emoji."
     },
     {
       rule_id: "relevance.no_own_evidence_first_line",

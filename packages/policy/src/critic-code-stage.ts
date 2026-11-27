@@ -15,7 +15,7 @@ import { inspectCriticInputDeep } from "./critic-input-deep.js";
  * agent-build-plan §10.6 stage 1 and §11 (INV-10, INV-11, INV-15, INV-22),
  * ARCH §10.2 (mission email body: postal address, unsubscribe, RFC 8058).
  *
- * Rule ids are the code/both-stage ids of the Critic rulebook v1.0.0
+ * Rule ids are the code/both-stage ids of the Critic rulebook v1.0.1
  * (packages/prompts/critic/src/rulebook.ts). They are copied, not imported:
  * policy depends only on @fleqi/domain and zod (ARCH §4.5). A test reads the
  * rulebook source and fails on drift.
@@ -40,9 +40,7 @@ export const CODE_STAGE_RULES = {
   "ethics.false_deadline": { category: "ethics", severity: "revise" },
   "ethics.scarcity_or_guilt": { category: "ethics", severity: "revise" },
   "ethics.pressure_low_tier": { category: "ethics", severity: "revise" },
-  // Rulebook stage is `model`; the code stage applies the PV §10 banned-word,
-  // exclamation and emoji list as a deterministic floor under this rule.
-  "ethics.manipulative_tone": { category: "ethics", severity: "revise" },
+  "ethics.banned_copy": { category: "ethics", severity: "revise" },
   "relevance.no_own_evidence_first_line": { category: "relevance", severity: "revise" },
   "compliance.missing_sender_identity": { category: "compliance", severity: "block" },
   "compliance.missing_postal_address": { category: "compliance", severity: "block" },
@@ -406,14 +404,14 @@ function checkEthics(input: CodeStageInput, out: Findings): void {
       );
     }
     out.addMatches(
-      "ethics.manipulative_tone",
+      "ethics.banned_copy",
       field,
       text,
       [...matchPhrases(text, PV_BANNED_PHRASES), ...matchAll(text, READY_TO)],
       (word) => `banned wording "${word}"`
     );
-    out.addMatches("ethics.manipulative_tone", field, text, matchAll(text, EXCLAMATION), () => "exclamation mark in outbound copy");
-    out.addMatches("ethics.manipulative_tone", field, text, matchAll(text, EMOJI), () => "emoji in outbound copy");
+    out.addMatches("ethics.banned_copy", field, text, matchAll(text, EXCLAMATION), () => "exclamation mark in outbound copy");
+    out.addMatches("ethics.banned_copy", field, text, matchAll(text, EMOJI), () => "emoji in outbound copy");
   }
 }
 

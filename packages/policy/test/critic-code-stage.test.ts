@@ -161,25 +161,25 @@ const CASES: Case[] = [
   },
   {
     name: "PV banned word",
-    rule: "ethics.manipulative_tone",
+    rule: "ethics.banned_copy",
     outcome: "revise",
     mutate: (i) => withBody(i, "This will supercharge your reporting.")
   },
   {
     name: "exclamation mark",
-    rule: "ethics.manipulative_tone",
+    rule: "ethics.banned_copy",
     outcome: "revise",
     mutate: (i) => ({ ...i, draft: { ...i.draft, subject: "A note on your export usage!" } })
   },
   {
     name: "emoji",
-    rule: "ethics.manipulative_tone",
+    rule: "ethics.banned_copy",
     outcome: "revise",
     mutate: (i) => withBody(i, "Thanks \u{1F680}")
   },
   {
     name: "Ready to opener",
-    rule: "ethics.manipulative_tone",
+    rule: "ethics.banned_copy",
     outcome: "revise",
     mutate: (i) => withBody(i, "Ready to see more?")
   },
@@ -292,9 +292,11 @@ describe("critic code stage (TD-1-16)", () => {
     const source = readFileSync(join(criticSrc, "rulebook.ts"), "utf8");
     const pattern = /rule_id:\s*"([a-z_.]+)",\s*category:\s*"([a-z_]+)",\s*stage:\s*"(code|model|both)"/g;
     const rulebook = new Map(Array.from(source.matchAll(pattern), (m) => [m[1] as string, { category: m[2], stage: m[3] }]));
-    expect(rulebook.size).toBeGreaterThanOrEqual(16);
+    expect(rulebook.size).toBeGreaterThanOrEqual(17);
+    expect(/rulebook_version:\s*"1\.0\.1"/.test(source)).toBe(true);
     for (const [ruleId, rule] of Object.entries(CODE_STAGE_RULES)) {
-      expect(rulebook.get(ruleId)?.category).toBe(rule.category);
+      expect(rulebook.get(ruleId)?.category, ruleId).toBe(rule.category);
+      expect(rulebook.get(ruleId)?.stage, ruleId).not.toBe("model");
     }
     for (const [ruleId, rule] of rulebook) {
       if (rule.stage === "code" || rule.stage === "both") expect(Object.keys(CODE_STAGE_RULES)).toContain(ruleId);

@@ -16,10 +16,10 @@ function verdict(path: string) {
   return parsed.value;
 }
 
-describe("RulebookSchema and rulebook v1.0.0", () => {
-  it("parses the initial rulebook and holds 10 to 20 rules", () => {
+describe("RulebookSchema and rulebook v1.0.1", () => {
+  it("parses the rulebook and holds 10 to 20 rules", () => {
     expect(RulebookSchema.safeParse(RULEBOOK_V1).success).toBe(true);
-    expect(RULEBOOK_V1.rulebook_version).toBe("1.0.0");
+    expect(RULEBOOK_V1.rulebook_version).toBe("1.0.1");
     expect(RULEBOOK_V1.rules.length).toBeGreaterThanOrEqual(10);
     expect(RULEBOOK_V1.rules.length).toBeLessThanOrEqual(20);
   });
@@ -47,6 +47,16 @@ describe("RulebookSchema and rulebook v1.0.0", () => {
     ]) {
       expect(ids).toContain(id);
     }
+  });
+
+  it("adds ethics.banned_copy as a both-stage rule and keeps ethics.manipulative_tone model-only (v1.0.1)", () => {
+    const byId = new Map(RULEBOOK_V1.rules.map((rule) => [rule.rule_id as string, rule]));
+    expect(byId.get("ethics.banned_copy")?.category).toBe("ethics");
+    expect(byId.get("ethics.banned_copy")?.stage).toBe("both");
+    expect(byId.get("ethics.manipulative_tone")?.stage).toBe("model");
+    const revise = verdict("verdicts/valid.revise.json");
+    const cited = { ...revise, rule_id: "ethics.banned_copy" } as typeof revise;
+    expect(validateVerdictAgainstRulebook(cited, RULEBOOK_V1).ok).toBe(true);
   });
 
   it("keeps compliance code-only (TT §5.2 has no model column for compliance)", () => {
