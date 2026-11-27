@@ -1,0 +1,60 @@
+{
+  "draft": {
+    "draft_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b",
+    "review_round": 1,
+    "subject": "Where new teams stall at the invite step",
+    "body": "Your own funnel shows {{n:invite_stall_pct}} of new workspaces stop before inviting a teammate. Teams that add a second seat in week one keep using the product.",
+    "footer": "Sample Sender Ltd, Example Street, Sampletown. One-click unsubscribe: {{unsubscribe_url}}",
+    "free_line": "Your own funnel shows {{n:invite_stall_pct}} of new workspaces stop before inviting a teammate."
+  },
+  "claim_ledger": {
+    "entries": [
+      {
+        "claim_text": "Teams that add a second seat in week one keep using the product.",
+        "source": {
+          "kind": "fact",
+          "fact_version_id": "0190a1b2-c3d4-7e5f-8a9b-1a2b3c4d5e6f",
+          "statement": "Workspaces with a second seat in week one retain better than single-seat workspaces."
+        }
+      },
+      {
+        "claim_text": "{{n:invite_stall_pct}} of new workspaces stop before inviting a teammate.",
+        "source": {
+          "kind": "query",
+          "query_id": "3f7a9c2e5b8d1f4a6c9e2b5d8f1a4c7e9b2d5f8a1c4e7b9d2f5a8c1e4b7d9f2a",
+          "slots": [
+            {
+              "slot_id": "invite_stall_pct",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "3f7a9c2e5b8d1f4a6c9e2b5d8f1a4c7e9b2d5f8a1c4e7b9d2f5a8c1e4b7d9f2a",
+                "row": 0,
+                "column": "stall_pct"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "evidence_card": {
+    "evidence_card_id": "0190a1b2-c3d4-7e5f-8a9b-2b3c4d5e6f70",
+    "finding_id": "0190a1b2-c3d4-7e5f-8a9b-3c4d5e6f7081",
+    "query_id": "3f7a9c2e5b8d1f4a6c9e2b5d8f1a4c7e9b2d5f8a1c4e7b9d2f5a8c1e4b7d9f2a",
+    "stalled_step": "invite teammate",
+    "slots": [
+      {
+        "slot_id": "invite_stall_pct",
+        "source": {
+          "kind": "query_cell",
+          "query_id": "3f7a9c2e5b8d1f4a6c9e2b5d8f1a4c7e9b2d5f8a1c4e7b9d2f5a8c1e4b7d9f2a",
+          "row": 0,
+          "column": "stall_pct"
+        }
+      }
+    ]
+  },
+  "rulebook_version": "1.0.0",
+  "review_round": 1,
+  "account_tier": "B"
+}

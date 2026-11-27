@@ -1,0 +1,8 @@
+{
+  "draft_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b",
+  "review_round": 1,
+  "decision": "revise",
+  "rule_id": null,
+  "offending_span": { "start": 0, "end": 20 },
+  "reason": "Tone is too pushy."
+}
