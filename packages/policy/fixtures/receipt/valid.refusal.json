@@ -1,0 +1,13 @@
+{
+  "contract_version": "0.1.1",
+  "kind": "policy",
+  "refusal_code": "E_STALE_DATA",
+  "what_failed": "binding hash mismatch for draft draft-0001: an approved field changed after review",
+  "what_was_protected": "the exact content and recipient the reviewer approved",
+  "retryable": false,
+  "action": "refresh_data",
+  "reference_id": "draft-0001",
+  "binding_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "redacted": true,
+  "refused_at": "2026-01-01T00:00:00.000Z"
+}
