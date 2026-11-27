@@ -1,0 +1,12 @@
+{
+  "analyst.explain@0.1.0": "1da4834e1a3161bdaa9457b915d11ba6f88a3cb0f94457dc193dec494a1d1fba",
+  "analyst.merge@0.1.0": "651a67d256abb81d1eb5f7b70f14aee3e89fc0bd5ada3094cf3a74f1c78167e2",
+  "brain.section_builder@0.1.0": "ca3d049bb54e9adc713ac341d5740cd09b289de2fa0f0f8f6b0fa2112a3388a1",
+  "followup.plan@0.1.0": "1fcf12d303ad80af6703161045c68bfbeb6e89b2be6df4fbd636d0b64f138cd8",
+  "followup.reply@0.1.0": "3a9db45ee5af39b753736623ac2be9b750026e3366b41b8c21843856f430ae74",
+  "messenger.free_line@0.1.0": "bbc9b90070a14b4071478627b996fbff0d7dd78530120412bcd73840478bf3c2",
+  "messenger.template@0.1.0": "66c6f6d5f08ad0f37f330e801247fa9766688514b166cfdc8c44f856d6691332",
+  "orchestrator.decide@0.1.0": "2b85d56dab2adb568e3483a9501d206e032eb75dae8fc9791f472c75931e5d1f",
+  "orchestrator.lesson@0.1.0": "b54d5e7881da635922384aad08f7b6c714e54e3b5dd08ca2c08224110c8c99f0",
+  "orchestrator.shortlist@0.1.0": "64c086f71b13798b96d9084265351d3abbbc18176e527bb09e748591f0c49745"
+}
