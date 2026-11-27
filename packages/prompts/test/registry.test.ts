@@ -79,21 +79,24 @@ describe("registry", () => {
   it("resolves ids to the highest registered version, or an exact one", () => {
     const registry = new PromptRegistry([first, withText(first, "next", "2.0.0")]);
     expect(registry.require(first.id).version).toBe("2.0.0");
-    expect(registry.require(first.id, "1.0.0").version).toBe("1.0.0");
+    expect(registry.require(first.id, first.version).version).toBe(first.version);
     expect(registry.get(first.id, "9.9.9")).toBeUndefined();
     expect(() => registry.require("analyst.merge")).toThrow(/not registered/);
   });
 
   it("resolves the current version by default and a superseded pinned version exactly", () => {
     for (const id of ["brain.section_builder", "analyst.explain", "analyst.merge"] as const) {
-      expect(PROMPTS.require(id).version, id).toBe("1.0.0");
+      expect(PROMPTS.require(id).version, id).toBe("1.1.0");
       expect(PROMPTS.require(id).status, id).toBe("active");
       expect(PROMPTS.require(id, "0.1.0").status, id).toBe("draft");
+      // v1.0.0 is the version of the first live eval: still registered and runnable when pinned.
+      expect(PROMPTS.require(id, "1.0.0").status, id).toBe("active");
+      expect(PROMPTS.require(id, "1.0.0").systemBlocks).not.toEqual(PROMPTS.require(id).systemBlocks);
     }
   });
 
   it("builds a prompt ref that the domain schema accepts", () => {
-    expect(PROMPTS.ref(first)).toBe("brain.section_builder@1.0.0");
+    expect(PROMPTS.ref(first)).toBe("brain.section_builder@1.1.0");
   });
 
   it("rejects a duplicate id@version", () => {
@@ -142,8 +145,8 @@ describe("prompts.lock.json", () => {
   it("is formatted as sorted id@version keys", () => {
     expect(readFileSync(lockPath, "utf8").replace(/\r\n/g, "\n")).toBe(formatLock(committed));
     expect(Object.keys(committed)).toEqual(Object.keys(committed).sort());
-    // Ten current prompts plus the three superseded A2 placeholders.
-    expect(Object.keys(committed)).toHaveLength(13);
+    // Ten current prompts, the three superseded A2 placeholders and the three superseded A3 v1.0.0 prompts.
+    expect(Object.keys(committed)).toHaveLength(16);
   });
 
   it("keys the lock by id@version", () => {
@@ -168,7 +171,7 @@ describe("lock rule: a content change needs a version bump", () => {
 
   it("asks for a lock update after a bump, and then accepts the old entry as history", () => {
     const bumped = new PromptRegistry(
-      WRITER_PROMPT_DEFINITIONS.map((def) => (def.id === first.id ? withText(def, "edited", "1.1.0") : def))
+      WRITER_PROMPT_DEFINITIONS.map((def) => (def.id === first.id ? withText(def, "edited", "9.0.0") : def))
     );
     const afterBump = diffLock(lock, bumped.computeLock());
     expect(afterBump.map((problem) => problem.problem)).toEqual(["not_in_lock"]);

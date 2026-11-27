@@ -1,10 +1,13 @@
 {
   "analyst.explain@0.1.0": "1da4834e1a3161bdaa9457b915d11ba6f88a3cb0f94457dc193dec494a1d1fba",
   "analyst.explain@1.0.0": "5953f74f0568992627233060aa36f1be36ea0aabc7df13f5e83f9b9f9f3ecdff",
+  "analyst.explain@1.1.0": "c42e7df75ee07a621ded50c416b3577510f5317256af08e1c4ff8e6d2d5dbcc2",
   "analyst.merge@0.1.0": "651a67d256abb81d1eb5f7b70f14aee3e89fc0bd5ada3094cf3a74f1c78167e2",
   "analyst.merge@1.0.0": "79bfbad30f53146833adbfd5ccaeeaf27e17d2471dcb135b4c1d996db3eb2a4a",
+  "analyst.merge@1.1.0": "c0ada1b42f444677432e99fbf1da49bee34525492c701d1661be7396939a0aeb",
   "brain.section_builder@0.1.0": "ca3d049bb54e9adc713ac341d5740cd09b289de2fa0f0f8f6b0fa2112a3388a1",
   "brain.section_builder@1.0.0": "97c346bcc7539a9b97c2953ed755a7ddb58518a75b761b7906ea8756fcf6027d",
+  "brain.section_builder@1.1.0": "97ceb6c11722c9aba507660e5af499bbe828c1438dc5cf0285fac84782a6cb77",
   "followup.plan@0.1.0": "1fcf12d303ad80af6703161045c68bfbeb6e89b2be6df4fbd636d0b64f138cd8",
   "followup.reply@0.1.0": "3a9db45ee5af39b753736623ac2be9b750026e3366b41b8c21843856f430ae74",
   "messenger.free_line@0.1.0": "bbc9b90070a14b4071478627b996fbff0d7dd78530120412bcd73840478bf3c2",

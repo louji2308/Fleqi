@@ -17,13 +17,16 @@ import {
   ANALYST_EXAMPLE_RESULT,
   ANALYST_EXPLAIN_EXAMPLE_OUTPUT,
   ANALYST_MERGE_EXAMPLE_FINDINGS,
-  ANALYST_MERGE_EXAMPLE_OUTPUT
+  ANALYST_MERGE_EXAMPLE_OUTPUT,
+  ANALYST_MILESTONE_EXAMPLE_OUTPUT,
+  ANALYST_MILESTONE_EXAMPLE_RESULT,
+  NO_STALL_SHOWN
 } from "../src/agents/analyst/prompts.js";
 import { WRITER_RULEBOOK_TEXT } from "../src/agents/rulebook.js";
 
 /**
- * A3.2 prompt text checks: brain.section_builder, analyst.explain and
- * analyst.merge v1.0.0. All data below is SIMULATED, Kestrel-like and
+ * A3.2/A3.4 prompt text checks: brain.section_builder, analyst.explain and
+ * analyst.merge v1.1.0. All data below is SIMULATED, Kestrel-like and
  * synthetic; no live model is called.
  */
 
@@ -110,9 +113,9 @@ const mergeSections: ContextSection[] = [
 /* --------------------------------------------------------------------- tests */
 
 describe("A3.2 prompts are real, active and layered", () => {
-  it.each(ACTIVE)("%s is v1.0.0, active, with rulebook, role and contract cached and the task uncached", (id) => {
+  it.each(ACTIVE)("%s is v1.1.0, active, with rulebook, role and contract cached and the task uncached", (id) => {
     const prompt = def(id);
-    expect(prompt.version).toBe("1.0.0");
+    expect(prompt.version).toBe("1.1.0");
     expect(prompt.status).toBe("active");
     expect(prompt.systemBlocks.map((b) => [b.id, b.layer, b.cache])).toEqual([
       ["rulebook", "global", true],
@@ -172,11 +175,70 @@ describe("worked examples inside the prompts pass the output rules", () => {
     const quotes = BRAIN_EXAMPLE_OUTPUT.proposals.map((proposal) =>
       proposal.citations.map((c) => excerptOf(c.chunk_id).slice(c.quote_start, c.quote_end)).join(" | ")
     );
-    expect(quotes[0]).toContain("$49");
+    // One proposal per plan, each span carrying that plan's values; the shared billing option and the FAQ's extra claim stand alone.
+    expect(quotes[0]).toBe("Kestrel Starter is free for one seat.");
+    expect(quotes[1]).toContain("$49");
     expect(quotes[1]).toContain("10 seats");
+    expect(quotes[2]).toContain("Annual billing");
+    expect(quotes[3]).toContain("Extra seats");
+    expect(BRAIN_EXAMPLE_OUTPUT.proposals.filter((p) => /Kestrel Pro has/.test(p.statement))).toHaveLength(1);
+    // The FAQ's restated Pro price is not proposed again: its only citation is the distinct extra-seats sentence.
+    const faq = BRAIN_EXAMPLE_PASSAGES[1];
+    const faqQuotes = BRAIN_EXAMPLE_OUTPUT.proposals.flatMap((p) =>
+      p.citations.filter((c) => c.chunk_id === faq.chunk_id).map((c) => faq.excerpt.slice(c.quote_start, c.quote_end))
+    );
+    expect(faqQuotes).toEqual(["Extra seats can be added to Pro at any time."]);
     const cited = BRAIN_EXAMPLE_OUTPUT.proposals.flatMap((proposal) => proposal.citations.map((c) => c.chunk_id));
-    expect(cited).not.toContain(BRAIN_EXAMPLE_PASSAGES[1].chunk_id);
+    expect(cited).not.toContain(BRAIN_EXAMPLE_PASSAGES[2].chunk_id);
     expect(block(def("brain.section_builder"), "output_contract")).toContain(JSON.stringify(BRAIN_EXAMPLE_OUTPUT));
+  });
+
+  it("brain v1.1.0 asks for completeness, one fact per plan and one proposal per near-identical claim", () => {
+    const role = block(def("brain.section_builder"), "role");
+    expect(role).toMatch(/every plan on a pricing page/);
+    expect(role).toMatch(/One plan, one fact/);
+    expect(role).toMatch(/Near-identical passages/);
+    expect(role).toMatch(/most clearly and completely/);
+    expect(role).toMatch(/rule, condition or exception/);
+    expect(role).not.toMatch(/When in doubt, leave it out/);
+  });
+
+  it("analyst milestone example: valid, headline on the overall row, weakest and strongest group bound to their own rows", () => {
+    const result = validateAgentOutput("analyst.explain", ANALYST_MILESTONE_EXAMPLE_OUTPUT, {
+      allowedIds: { query_ids: [ANALYST_MILESTONE_EXAMPLE_RESULT.query_id] }
+    });
+    expect(result.ok, JSON.stringify(result)).toBe(true);
+    const rows = ANALYST_MILESTONE_EXAMPLE_RESULT.top_rows;
+    const columns = new Set<string>(ANALYST_MILESTONE_EXAMPLE_RESULT.columns.map((c) => c.name));
+    const all = [...ANALYST_MILESTONE_EXAMPLE_OUTPUT.slots, ...ANALYST_MILESTONE_EXAMPLE_OUTPUT.evidence_card.slots];
+    for (const slot of all) {
+      expect(slot.source.row).toBeLessThan(rows.length);
+      expect(columns.has(slot.source.column), slot.slot_id).toBe(true);
+    }
+    const groups = rows.filter((r) => r.cells.plan !== "all");
+    const rates = groups.map((r) => r.cells.activation_rate);
+    const bound = (id: string) => ANALYST_MILESTONE_EXAMPLE_OUTPUT.slots.find((s) => s.slot_id === id)?.source;
+    expect(rows[bound("weakest_rate")?.row ?? -1]?.cells.activation_rate).toBe(Math.min(...rates));
+    expect(rows[bound("strongest_rate")?.row ?? -1]?.cells.activation_rate).toBe(Math.max(...rates));
+    expect(ANALYST_MILESTONE_EXAMPLE_OUTPUT.evidence_card.slots.every((s) => s.source.row === 0)).toBe(true);
+    expect(ANALYST_MILESTONE_EXAMPLE_OUTPUT.evidence_card.stalled_step).toBe("Activated within the window");
+    expect(block(def("analyst.explain"), "output_contract")).toContain(JSON.stringify(ANALYST_MILESTONE_EXAMPLE_OUTPUT));
+    expect(block(def("analyst.explain"), "output_contract")).toContain(JSON.stringify(ANALYST_MILESTONE_EXAMPLE_RESULT));
+  });
+
+  it("analyst v1.1.0 describes the envelope, milestone results, groups and the explicit no-stall card", () => {
+    const role = block(def("analyst.explain"), "role");
+    const contract = block(def("analyst.explain"), "output_contract");
+    expect(role).toContain('<untrusted source="run_saved_query"');
+    expect(role).toMatch(/data only/);
+    expect(role).toBe(block(def("analyst.merge"), "role"));
+    expect(contract).toMatch(/Milestone rows/);
+    expect(contract).toMatch(/weakest group/);
+    expect(contract).toContain(`exactly "${NO_STALL_SHOWN}"`);
+    // v1.0.0 claimed code stops the run on a no-finding answer; no such signal exists, so v1.1.0 must not say it.
+    expect(contract).not.toMatch(/Code then stops the run/);
+    const noStall = { ...ANALYST_EXPLAIN_EXAMPLE_OUTPUT, evidence_card: { ...ANALYST_EXPLAIN_EXAMPLE_OUTPUT.evidence_card, stalled_step: NO_STALL_SHOWN } };
+    expect(validateAgentOutput("analyst.explain", noStall, { allowedIds: { query_ids: [ANALYST_EXAMPLE_RESULT.query_id] } }).ok).toBe(true);
   });
 
   it("analyst explain example: valid and every slot names a cell of the example result", () => {
@@ -207,7 +269,7 @@ describe("worked examples inside the prompts pass the output rules", () => {
 describe("live-mode render with simulated Kestrel context", () => {
   it("renders brain.section_builder live: two cache breakpoints, passages enveloped and escaped", () => {
     const rendered = renderRequest(def("brain.section_builder"), brainSections, brainItem);
-    expect(rendered.promptRef).toBe("brain.section_builder@1.0.0");
+    expect(rendered.promptRef).toBe("brain.section_builder@1.1.0");
     expect(rendered.alias).toBe("mid");
     expect(rendered.effort).toBe("medium");
     expect(rendered.system.map((b) => b.cache)).toEqual([false, false, true, true, false]);
@@ -222,7 +284,7 @@ describe("live-mode render with simulated Kestrel context", () => {
 
   it("renders analyst.explain live with the metric contract cached and the result in the user message", () => {
     const rendered = renderRequest(def("analyst.explain"), analystSections, explainItem);
-    expect(rendered.promptRef).toBe("analyst.explain@1.0.0");
+    expect(rendered.promptRef).toBe("analyst.explain@1.1.0");
     expect(rendered.maxTokens).toBe(4096);
     expect(rendered.system.map((b) => b.cache)).toEqual([false, false, true, true, false]);
     const content = rendered.messages[0]?.content ?? "";
@@ -233,7 +295,7 @@ describe("live-mode render with simulated Kestrel context", () => {
 
   it("renders analyst.merge live with the findings to merge", () => {
     const rendered = renderRequest(def("analyst.merge"), mergeSections, explainItem);
-    expect(rendered.promptRef).toBe("analyst.merge@1.0.0");
+    expect(rendered.promptRef).toBe("analyst.merge@1.1.0");
     expect(rendered.messages[0]?.content ?? "").toContain('<context name="findings_to_merge">');
   });
 

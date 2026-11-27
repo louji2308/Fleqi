@@ -208,7 +208,7 @@ describe("ten writer prompt placeholders", () => {
       expect(PromptDefinitionSchema.safeParse(def).success, def.id).toBe(true);
       if (active.includes(def.id)) {
         expect(def.status, def.id).toBe("active");
-        expect(def.version, def.id).toBe("1.0.0");
+        expect(def.version, def.id).toBe("1.1.0");
         expect(def.systemBlocks.some((block) => block.text.includes(PLACEHOLDER_PROMPT_TEXT)), def.id).toBe(false);
       } else {
         expect(def.status, def.id).toBe("draft");
@@ -220,12 +220,22 @@ describe("ten writer prompt placeholders", () => {
   it("keeps each superseded placeholder as a registered draft so pinned refs resolve", () => {
     expect(SUPERSEDED_PROMPT_DEFINITIONS.map((def) => `${def.id}@${def.version}`).sort()).toEqual([
       "analyst.explain@0.1.0",
+      "analyst.explain@1.0.0",
       "analyst.merge@0.1.0",
-      "brain.section_builder@0.1.0"
+      "analyst.merge@1.0.0",
+      "brain.section_builder@0.1.0",
+      "brain.section_builder@1.0.0"
     ]);
-    for (const def of SUPERSEDED_PROMPT_DEFINITIONS) {
+    for (const def of SUPERSEDED_PROMPT_DEFINITIONS.filter((candidate) => candidate.version === "0.1.0")) {
       expect(def.status, def.id).toBe("draft");
       expect(def.systemBlocks.map((block) => block.text), def.id).toEqual([PLACEHOLDER_PROMPT_TEXT]);
+    }
+  });
+
+  it("keeps each superseded v1.0.0 prompt active with real text, so the first live eval can be rerun pinned", () => {
+    for (const def of SUPERSEDED_PROMPT_DEFINITIONS.filter((candidate) => candidate.version === "1.0.0")) {
+      expect(def.status, def.id).toBe("active");
+      expect(def.systemBlocks.some((block) => block.text.includes(PLACEHOLDER_PROMPT_TEXT)), def.id).toBe(false);
     }
   });
 
