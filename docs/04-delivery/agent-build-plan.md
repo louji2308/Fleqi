@@ -504,6 +504,8 @@ Same per-agent package as A3. Orchestrator prompts at Opus 5.5 xhigh (W). Includ
 
 These are the models used to **build** the system, not the product's runtime routing (§9).
 
+**User directive (2026-11-27, DL-112):** work that is high in volume but low in complexity goes to the smallest capable model — Haiku 5.5 first, then Sonnet 5.5. Opus 5.5 is reserved for design-critical and safety-critical work (runtime core, prompts, Critic, final reviews).
+
 | Work | Model · effort |
 |---|---|
 | Lead: architecture, contracts, spikes, merge reviews, final judgement | Claude Opus 5.5 · high |
@@ -559,6 +561,8 @@ Not needed now: Bedrock embeddings, SES, KMS, Temporal or a verified test inbox 
 TT §5.3 reserves a direct key for break-glass, so Route B is a build-phase deviation recorded under DL-104; move to Route A before stage-equivalent runs.
 
 ### 16.4 How credentials reach the build (no secret in chat or repository)
+
+**As received (2026-11-27, DL-111):** Route B. The user saved a first-party Claude API key as the only line of `C:\Users\LOUJAN B\.fleqi\llm-key.txt`. The `LLMPort` loader reads that file by path (configurable through `FLEQI_LLM_KEY_FILE`); route and ceiling are configuration, not file content. The template below remains the general form.
 
 Create `C:\Users\LOUJAN B\.fleqi\llm.env` — outside the repository, so no worktree, commit or evidence bundle can include it.
 
@@ -638,3 +642,4 @@ The lead checks that the file exists and the variable names are set without prin
 |---|---|---|---|
 | 1.0 | 2026-11-27 | Plan created and approved | DL-101…DL-108 |
 | 1.0.1 | 2026-11-27 | A0 executed: `TODO.md` reopened, TD-1-15/TD-1-16 added, ledger mapping and the EX-02 phase-entry constraint recorded | DL-109, DL-110 |
+| 1.0.2 | 2026-11-27 | Credential received (Route B, key file path); smaller-model directive for high-volume, low-complexity work | DL-111, DL-112 |
