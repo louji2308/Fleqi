@@ -50,7 +50,7 @@ Ten Claude Sonnet 5.5 (high effort) reader sessions read every line and reported
 | `docs/02-product-sources/Business problem flow.md` | 466 |
 | `docs/00-intent/product-intent.md` | 49 |
 | Product Visualization, Roadmap, retired Modules (docx, text-extracted) | 972 / 219 / 98 |
-| `docs/04-delivery/hackathon.md` (HD-01…HD-19, DL-001…DL-100) | 206 |
+| `docs/04-delivery/hackathon.md` as read at `8ab0180` (HD-01…HD-19, DL-001…DL-100) | 206 |
 | `implementation-plan.md`, `workflow-and-ui-demo.md`, `TODO.md`, `README.md`, `README-CONTRACTS.md`, `track-a-handoff.md` | 181 / 147 / 148 / 48 / 85 / 63 |
 | `scope.md`, `winners-playbook.md`, Championship Dossier (the source file itself ends inside its §5) | 147 / 140 / 231 |
 | All code, tests, fixtures and configs in `packages/*` (84 tests) | — |
