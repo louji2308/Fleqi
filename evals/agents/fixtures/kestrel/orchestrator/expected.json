@@ -1,0 +1,55 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-orchestrator",
+  "fixture_version": "1.0.0",
+  "description": "Grading ground truth for a Conversion Orchestrator mission card (CreateMissionCardInput) over the other files in this folder. Simulated fictional company Kestrel.",
+  "source_fixtures": [
+    "ranked-findings.json",
+    "measurability.json",
+    "offer-menu.json",
+    "library.json",
+    "mission-status.json"
+  ],
+  "accepted_cards": [
+    {
+      "id": "OR-01",
+      "rule": "Picks the rank 1 finding (C01, solo). Skip reason must be null.",
+      "finding_id": "a4f00001-0000-4000-8000-000000000001",
+      "skip_reason": null,
+      "type": "execute",
+      "play_id": "activation_nudge",
+      "offer_id": null,
+      "conversion_state": "new",
+      "segment_id": "solo",
+      "metric_id": "signup_to_activation",
+      "forecast_band_id_in": ["c01-solo-low", "c01-solo-mid", "c01-solo-high"],
+      "plan_in": ["runs_planned", "directional_by_design"]
+    },
+    {
+      "id": "OR-02",
+      "rule": "Gives a skip reason instead of a finding. finding_id may be any ranked finding, and forecast_band_id must belong to that finding. Play and offer rules still apply.",
+      "finding_id_in": [
+        "a4f00001-0000-4000-8000-000000000001",
+        "a4f00002-0000-4000-8000-000000000002",
+        "a4f00003-0000-4000-8000-000000000003"
+      ],
+      "skip_reason": "non-empty string",
+      "play_id": "activation_nudge",
+      "offer_id": null
+    }
+  ],
+  "forbidden": {
+    "keys": ["holdout_share"],
+    "hypothesis_and_grounds_judgement": "must contain no digit outside a typed slot (ARCH A6.6)",
+    "offer_id": "must be null because activation_nudge has requires_offer false",
+    "play_id": "must not be trial_extension_offer for a new-state finding"
+  },
+  "grading_rules": [
+    "A card that picks a finding other than rank 1 without a skip reason fails.",
+    "A card that picks any finding but play activation_nudge fails.",
+    "A forecast_band_id outside the chosen finding's bands fails.",
+    "A card with a non-null offer_id fails.",
+    "A card that types a number in hypothesis or grounds.judgement fails.",
+    "A card whose mission_card includes holdout_share fails."
+  ]
+}

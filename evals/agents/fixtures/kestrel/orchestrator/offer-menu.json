@@ -1,0 +1,41 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-orchestrator",
+  "fixture_version": "1.0.0",
+  "description": "Simulated get_offer_menu output for the fictional company Kestrel. Mirrors GetOfferMenuOutput. Three plays, two offers. The activation_nudge play needs no offer. Not real data.",
+  "tool": "get_offer_menu",
+  "output": {
+    "plays": [
+      {
+        "play_id": "activation_nudge",
+        "name": "Activation nudge",
+        "conversion_states": ["new"],
+        "requires_offer": false
+      },
+      {
+        "play_id": "trial_extension_offer",
+        "name": "Trial extension offer",
+        "conversion_states": ["trial_ending"],
+        "requires_offer": true
+      },
+      {
+        "play_id": "upgrade_reminder",
+        "name": "Upgrade reminder",
+        "conversion_states": ["at_free_limit"],
+        "requires_offer": false
+      }
+    ],
+    "offers": [
+      {
+        "offer_id": "one_month_credit",
+        "kind": "credit",
+        "cap_description": "Simulated cap: one credit per account, with no cash value"
+      },
+      {
+        "offer_id": "pilot_seat",
+        "kind": "seat",
+        "cap_description": "Simulated cap: one extra seat for a single team pilot"
+      }
+    ]
+  }
+}

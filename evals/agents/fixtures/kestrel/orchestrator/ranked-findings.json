@@ -1,0 +1,40 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-orchestrator",
+  "fixture_version": "1.0.0",
+  "description": "Simulated get_ranked_findings output for the fictional company Kestrel. The output object mirrors GetRankedFindingsOutput in packages/domain/src/contracts/tools.ts. Rank 1 is the C01 activation drop-off from the A3 diagnostic, segment solo. Not real data.",
+  "tool": "get_ranked_findings",
+  "output": {
+    "items": [
+      {
+        "finding_id": "a4f00001-0000-4000-8000-000000000001",
+        "diagnostic_id": "C01",
+        "rank": 1,
+        "title": "Solo trials drop off between signup and activation",
+        "conversion_state": "new",
+        "segment_id": "solo",
+        "simulated": true
+      },
+      {
+        "finding_id": "a4f00002-0000-4000-8000-000000000002",
+        "diagnostic_id": "C04",
+        "rank": 2,
+        "title": "Team trials stall at the free limit",
+        "conversion_state": "at_free_limit",
+        "segment_id": "team",
+        "simulated": true
+      },
+      {
+        "finding_id": "a4f00003-0000-4000-8000-000000000003",
+        "diagnostic_id": "C09",
+        "rank": 3,
+        "title": "Enterprise trials reach their end without a champion",
+        "conversion_state": "trial_ending",
+        "segment_id": "enterprise",
+        "simulated": true
+      }
+    ],
+    "total": 3,
+    "next_cursor": null
+  }
+}

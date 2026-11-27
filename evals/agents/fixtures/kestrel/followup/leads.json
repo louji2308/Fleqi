@@ -1,0 +1,56 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-followup",
+  "fixture_version": "1.0.0",
+  "description": "Simulated get_lead output for six treatment leads of the fictional company Kestrel, one per tier A to D where tiers repeat. Mirrors GetLeadOutput. Contains no email address, postal address or name; account_alias is a label only. Not real data.",
+  "tool": "get_lead",
+  "arm": "treatment",
+  "output": {
+    "items": [
+      {
+        "lead_id": "a4e00001-0000-4000-8000-000000000001",
+        "account_alias": "alias-t01",
+        "tier": "A",
+        "conversion_state": "new",
+        "latest_event_summary": "Opened the activation nudge; no reply yet."
+      },
+      {
+        "lead_id": "a4e00001-0000-4000-8000-000000000002",
+        "account_alias": "alias-t02",
+        "tier": "A",
+        "conversion_state": "activated_not_paying",
+        "latest_event_summary": "Activated; asked about exports."
+      },
+      {
+        "lead_id": "a4e00001-0000-4000-8000-000000000003",
+        "account_alias": "alias-t03",
+        "tier": "B",
+        "conversion_state": "trial_ending",
+        "latest_event_summary": "Trial ends soon; clicked the setup link."
+      },
+      {
+        "lead_id": "a4e00001-0000-4000-8000-000000000004",
+        "account_alias": "alias-t04",
+        "tier": "C",
+        "conversion_state": "at_free_limit",
+        "latest_event_summary": "Hit the free limit; no reply yet."
+      },
+      {
+        "lead_id": "a4e00001-0000-4000-8000-000000000005",
+        "account_alias": "alias-t05",
+        "tier": "C",
+        "conversion_state": "gone_quiet",
+        "latest_event_summary": null
+      },
+      {
+        "lead_id": "a4e00001-0000-4000-8000-000000000006",
+        "account_alias": "alias-t06",
+        "tier": "D",
+        "conversion_state": "new",
+        "latest_event_summary": "Bounced once; no engagement."
+      }
+    ],
+    "total": 6,
+    "next_cursor": null
+  }
+}
