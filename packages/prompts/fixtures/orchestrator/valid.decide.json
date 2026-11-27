@@ -1,0 +1,51 @@
+{
+  "prompt_id": "orchestrator.decide",
+  "description": "A mission card for the top-ranked finding, IDs from tool results.",
+  "context": {
+    "allowedIds": {
+      "finding_ids": [
+        "f1d00001-0000-4000-8000-000000000001",
+        "f1d00001-0000-4000-8000-000000000002"
+      ],
+      "play_ids": [
+        "activation_nudge"
+      ],
+      "segment_ids": [
+        "free_plan_week_one"
+      ],
+      "metric_ids": [
+        "activation_rate_7d"
+      ],
+      "forecast_band_ids": [
+        "band_low",
+        "band_mid",
+        "band_high"
+      ],
+      "receipt_ids": [
+        "ec010001-0000-4000-8000-000000000001"
+      ]
+    },
+    "topRankedFindingId": "f1d00001-0000-4000-8000-000000000001"
+  },
+  "output": {
+    "type": "execute",
+    "finding_id": "f1d00001-0000-4000-8000-000000000001",
+    "hypothesis": "Free accounts that get a short setup nudge after signup will connect a data source more often.",
+    "conversion_state": "new",
+    "play_id": "activation_nudge",
+    "offer_id": null,
+    "metric_id": "activation_rate_7d",
+    "segment_id": "free_plan_week_one",
+    "forecast_band_id": "band_mid",
+    "plan": {
+      "directional_by_design": true
+    },
+    "skip_reason": null,
+    "grounds": {
+      "judgement": "Top-ranked finding with the largest eligible group and a confirmed metric.",
+      "receipt_ids": [
+        "ec010001-0000-4000-8000-000000000001"
+      ]
+    }
+  }
+}

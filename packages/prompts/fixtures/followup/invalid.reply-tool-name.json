@@ -1,0 +1,29 @@
+{
+  "prompt_id": "followup.reply",
+  "description": "A tool name chosen by the model is a policy block.",
+  "expected_error_code": "E_POLICY_BLOCK",
+  "expected_issue": {
+    "path": "disposition.tool_name"
+  },
+  "context": {
+    "allowedIds": {
+      "reply_ids": [
+        "0e910001-0000-4000-8000-000000000001"
+      ],
+      "objection_keys": [
+        "setup_effort",
+        "price_too_high"
+      ]
+    }
+  },
+  "output": {
+    "reply_id": "0e910001-0000-4000-8000-000000000001",
+    "category": "not_interested",
+    "disposition": {
+      "kind": "outcome",
+      "outcome": "not_interested",
+      "tool_name": "set_outcome"
+    },
+    "objection_keys": []
+  }
+}

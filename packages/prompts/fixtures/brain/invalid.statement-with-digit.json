@@ -1,0 +1,36 @@
+{
+  "prompt_id": "brain.section_builder",
+  "description": "A statement with a bare digit is rejected; numbers are copied by code from the cited span.",
+  "expected_error_code": "E_SCHEMA_VIOLATION",
+  "expected_issue": {
+    "path": "proposals.0.statement"
+  },
+  "context": {
+    "allowedIds": {
+      "source_document_ids": [
+        "d0c00001-0000-4000-8000-000000000001"
+      ],
+      "chunk_ids": [
+        "c4000001-0000-4000-8000-000000000001"
+      ]
+    }
+  },
+  "output": {
+    "proposals": [
+      {
+        "section": "facts",
+        "kind": "fact",
+        "statement": "Kestrel supports 3 billing currencies.",
+        "citations": [
+          {
+            "source_document_id": "d0c00001-0000-4000-8000-000000000001",
+            "chunk_id": "c4000001-0000-4000-8000-000000000001",
+            "quote_start": 0,
+            "quote_end": 74
+          }
+        ],
+        "from_third_party_text": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "prompt_id": "orchestrator.shortlist",
+  "description": "Two shortlisted findings from the ranked list.",
+  "context": {
+    "allowedIds": {
+      "finding_ids": [
+        "f1d00001-0000-4000-8000-000000000001",
+        "f1d00001-0000-4000-8000-000000000002",
+        "f1d00001-0000-4000-8000-000000000003"
+      ]
+    }
+  },
+  "output": {
+    "shortlisted_finding_ids": [
+      "f1d00001-0000-4000-8000-000000000001",
+      "f1d00001-0000-4000-8000-000000000002"
+    ],
+    "grounds": "Both findings stall accounts early and can be measured with the confirmed metric; the first has the larger eligible group."
+  }
+}

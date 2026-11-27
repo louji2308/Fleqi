@@ -1,0 +1,23 @@
+{
+  "prompt_id": "orchestrator.lesson",
+  "description": "A digit-free lesson tied to a mission, play and segment.",
+  "context": {
+    "allowedIds": {
+      "mission_ids": [
+        "0e550001-0000-4000-8000-000000000001"
+      ],
+      "play_ids": [
+        "activation_nudge"
+      ],
+      "segment_ids": [
+        "free_plan_week_one"
+      ]
+    }
+  },
+  "output": {
+    "mission_id": "0e550001-0000-4000-8000-000000000001",
+    "lesson": "The setup nudge moved the result in the forecast direction for new free accounts; try it again with the same segment.",
+    "play_id": "activation_nudge",
+    "segment_id": "free_plan_week_one"
+  }
+}

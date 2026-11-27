@@ -1,0 +1,43 @@
+{
+  "prompt_id": "messenger.template",
+  "description": "A template with two free-line blocks is rejected.",
+  "expected_error_code": "E_SCHEMA_VIOLATION",
+  "expected_issue": {
+    "path": "blocks",
+    "message_contains": "exactly one free_line"
+  },
+  "context": {
+    "allowedIds": {
+      "play_ids": [
+        "activation_nudge"
+      ],
+      "step_ids": [
+        "first_touch"
+      ],
+      "slot_ids": [
+        "account_alias"
+      ]
+    }
+  },
+  "output": {
+    "play_id": "activation_nudge",
+    "step_id": "first_touch",
+    "subject": "A quick note on your Kestrel setup",
+    "blocks": [
+      {
+        "kind": "fixed",
+        "text": "Hi there,"
+      },
+      {
+        "kind": "free_line"
+      },
+      {
+        "kind": "fixed",
+        "text": "If setup is the snag, reply to this email and our team will help."
+      },
+      {
+        "kind": "free_line"
+      }
+    ]
+  }
+}

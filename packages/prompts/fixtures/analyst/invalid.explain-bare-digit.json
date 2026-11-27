@@ -1,0 +1,62 @@
+{
+  "prompt_id": "analyst.explain",
+  "description": "An explanation with a bare digit is rejected.",
+  "expected_error_code": "E_SCHEMA_VIOLATION",
+  "expected_issue": {
+    "path": "explanation"
+  },
+  "context": {
+    "allowedIds": {
+      "query_ids": [
+        "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+      ]
+    }
+  },
+  "output": {
+    "diagnostic_id": "C03",
+    "explanation": "Kestrel's free accounts stop at step 3 of setup.",
+    "slots": [
+      {
+        "slot_id": "stalled_rate",
+        "source": {
+          "kind": "query_cell",
+          "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+          "row": 0,
+          "column": "stalled_rate"
+        }
+      },
+      {
+        "slot_id": "window_days",
+        "source": {
+          "kind": "query_cell",
+          "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+          "row": 0,
+          "column": "window_days"
+        }
+      }
+    ],
+    "evidence_card": {
+      "stalled_step": "Connect first data source",
+      "slots": [
+        {
+          "slot_id": "stalled_accounts",
+          "source": {
+            "kind": "query_cell",
+            "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+            "row": 0,
+            "column": "stalled_accounts"
+          }
+        },
+        {
+          "slot_id": "eligible_accounts",
+          "source": {
+            "kind": "query_cell",
+            "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+            "row": 0,
+            "column": "eligible_accounts"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "prompt_id": "analyst.explain",
+  "description": "A slot bound to a query that no tool returned in this run is rejected (INV-10).",
+  "expected_error_code": "E_SCHEMA_VIOLATION",
+  "expected_issue": {
+    "path": "slots.0.source.query_id"
+  },
+  "context": {
+    "allowedIds": {
+      "query_ids": [
+        "0f1e2d3c0f1e2d3c0f1e2d3c0f1e2d3c0f1e2d3c0f1e2d3c0f1e2d3c0f1e2d3c"
+      ]
+    }
+  },
+  "output": {
+    "diagnostic_id": "C03",
+    "explanation": "Of Kestrel's free accounts, {{n:stalled_rate}} stop at the connect-a-source step within {{n:window_days}} days.",
+    "slots": [
+      {
+        "slot_id": "stalled_rate",
+        "source": {
+          "kind": "query_cell",
+          "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+          "row": 0,
+          "column": "stalled_rate"
+        }
+      },
+      {
+        "slot_id": "window_days",
+        "source": {
+          "kind": "query_cell",
+          "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+          "row": 0,
+          "column": "window_days"
+        }
+      }
+    ],
+    "evidence_card": {
+      "stalled_step": "Connect first data source",
+      "slots": [
+        {
+          "slot_id": "stalled_accounts",
+          "source": {
+            "kind": "query_cell",
+            "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+            "row": 0,
+            "column": "stalled_accounts"
+          }
+        },
+        {
+          "slot_id": "eligible_accounts",
+          "source": {
+            "kind": "query_cell",
+            "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+            "row": 0,
+            "column": "eligible_accounts"
+          }
+        }
+      ]
+    }
+  }
+}

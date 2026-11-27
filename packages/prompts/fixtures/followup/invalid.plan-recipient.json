@@ -1,0 +1,42 @@
+{
+  "prompt_id": "followup.plan",
+  "description": "A recipient key anywhere in the output is a policy block, checked before the schema (INV-23).",
+  "expected_error_code": "E_POLICY_BLOCK",
+  "expected_issue": {
+    "path": "plans.0.recipient"
+  },
+  "context": {
+    "allowedIds": {
+      "lead_ids": [
+        "1ead0001-0000-4000-8000-000000000001",
+        "1ead0001-0000-4000-8000-000000000002"
+      ],
+      "play_ids": [
+        "activation_nudge"
+      ],
+      "step_ids": [
+        "first_touch"
+      ],
+      "stop_rule_ids": [
+        "stop_on_reply",
+        "stop_on_unsubscribe"
+      ]
+    }
+  },
+  "output": {
+    "plans": [
+      {
+        "lead_id": "1ead0001-0000-4000-8000-000000000001",
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "next_step_id": "first_touch",
+        "stop_rule_ids": [
+          "stop_on_reply",
+          "stop_on_unsubscribe"
+        ],
+        "selection_grounds": "Treatment account that signed up recently and has not connected a source.",
+        "recipient": "owner@kestrel.example"
+      }
+    ]
+  }
+}

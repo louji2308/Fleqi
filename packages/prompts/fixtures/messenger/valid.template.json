@@ -1,0 +1,35 @@
+{
+  "prompt_id": "messenger.template",
+  "description": "Fixed text and exactly one free-line slot; footer and signature come from code.",
+  "context": {
+    "allowedIds": {
+      "play_ids": [
+        "activation_nudge"
+      ],
+      "step_ids": [
+        "first_touch"
+      ],
+      "slot_ids": [
+        "account_alias"
+      ]
+    }
+  },
+  "output": {
+    "play_id": "activation_nudge",
+    "step_id": "first_touch",
+    "subject": "A quick note on your Kestrel setup",
+    "blocks": [
+      {
+        "kind": "fixed",
+        "text": "Hi there,"
+      },
+      {
+        "kind": "free_line"
+      },
+      {
+        "kind": "fixed",
+        "text": "If setup is the snag, reply to this email and our team will help."
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "prompt_id": "followup.reply",
+  "description": "A reply sorted to a category and closed with an outcome (simulated input only).",
+  "context": {
+    "allowedIds": {
+      "reply_ids": [
+        "0e910001-0000-4000-8000-000000000001"
+      ],
+      "objection_keys": [
+        "setup_effort",
+        "price_too_high"
+      ]
+    }
+  },
+  "output": {
+    "reply_id": "0e910001-0000-4000-8000-000000000001",
+    "category": "not_interested",
+    "disposition": {
+      "kind": "outcome",
+      "outcome": "not_interested"
+    },
+    "objection_keys": []
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "prompt_id": "analyst.explain",
+  "description": "A slot token with no binding in the slot list is rejected.",
+  "expected_error_code": "E_SCHEMA_VIOLATION",
+  "expected_issue": {
+    "path": "explanation",
+    "message_contains": "no binding"
+  },
+  "context": {
+    "allowedIds": {
+      "query_ids": [
+        "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+      ]
+    }
+  },
+  "output": {
+    "diagnostic_id": "C03",
+    "explanation": "Of Kestrel's free accounts, {{n:stalled_rate}} stop within {{n:undeclared_window}} days.",
+    "slots": [
+      {
+        "slot_id": "stalled_rate",
+        "source": {
+          "kind": "query_cell",
+          "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+          "row": 0,
+          "column": "stalled_rate"
+        }
+      },
+      {
+        "slot_id": "window_days",
+        "source": {
+          "kind": "query_cell",
+          "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+          "row": 0,
+          "column": "window_days"
+        }
+      }
+    ],
+    "evidence_card": {
+      "stalled_step": "Connect first data source",
+      "slots": [
+        {
+          "slot_id": "stalled_accounts",
+          "source": {
+            "kind": "query_cell",
+            "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+            "row": 0,
+            "column": "stalled_accounts"
+          }
+        },
+        {
+          "slot_id": "eligible_accounts",
+          "source": {
+            "kind": "query_cell",
+            "query_id": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+            "row": 0,
+            "column": "eligible_accounts"
+          }
+        }
+      ]
+    }
+  }
+}
