@@ -1,0 +1,30 @@
+{
+  "name": "@fleqi/receipt-map",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Receipt field map for BT-0..BT-9 and SC-01..SC-10, mode labels, fixture aliases, offline lookup and one resolved sample provenance entry (TD-1-09, LN-07). No screen or beat is delivered this phase.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fleqi/domain": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
