@@ -23,6 +23,9 @@ importers:
 
   packages/contract-compat:
     dependencies:
+      '@fleqi/critic-prompts':
+        specifier: workspace:*
+        version: link:../prompts/critic
       '@fleqi/db':
         specifier: workspace:*
         version: link:../db
@@ -32,6 +35,9 @@ importers:
       '@fleqi/policy':
         specifier: workspace:*
         version: link:../policy
+      '@fleqi/prompts':
+        specifier: workspace:*
+        version: link:../prompts
       '@fleqi/qa-harness':
         specifier: workspace:*
         version: link:../qa-harness

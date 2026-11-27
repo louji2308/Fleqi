@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { CONTRACT_FAMILIES, CONTRACT_VERSION, sampleMissionReadModel } from "@fleqi/domain";
+import * as critic from "@fleqi/critic-prompts";
+import { CONTRACT_FAMILIES, CONTRACT_VERSION, TOOL_NAMES, sampleMissionReadModel } from "@fleqi/domain";
+import * as writer from "@fleqi/prompts";
 import { CONSUMER_SIGNATURES } from "../src/index.js";
 
 /**
@@ -10,7 +12,7 @@ import { CONSUMER_SIGNATURES } from "../src/index.js";
  * and the gate stays blocked (LN-08, GATE-01).
  */
 
-const EXPECTED_CONSUMERS = ["TD-1-03", "TD-1-05", "TD-1-07", "TD-1-08", "TD-1-09"];
+const EXPECTED_CONSUMERS = ["TD-1-03", "TD-1-05", "TD-1-06", "TD-1-07", "TD-1-08", "TD-1-09"];
 
 describe("consumer signatures (TD-1-10)", () => {
   it("covers every built Track B consumer once", () => {
@@ -37,6 +39,24 @@ describe("consumer signatures (TD-1-10)", () => {
   it("keeps the packet at thirteen families and one version", () => {
     expect(CONTRACT_VERSION).toBe("0.2.0");
     expect(CONTRACT_FAMILIES).toHaveLength(13);
+  });
+
+  it("signs TD-1-06 at 0.2.0 for the writer and Critic packages", () => {
+    const entry = CONSUMER_SIGNATURES.find((item) => item.consumer_id === "TD-1-06");
+    expect(entry?.package_name).toBe("@fleqi/prompts + @fleqi/critic-prompts");
+    expect(entry?.contract_version).toBe("0.2.0");
+    expect(entry?.signed).toBe(true);
+  });
+
+  it("ND-03: no agent may start a run or invoke another agent", () => {
+    for (const name of TOOL_NAMES) {
+      expect(name, name).not.toMatch(/agent|(start|invoke|spawn).*run/);
+    }
+    for (const pkg of [writer, critic]) {
+      for (const name of Object.keys(pkg)) {
+        expect(name, name).not.toMatch(/startRun|invokeAgent|callAgent/);
+      }
+    }
   });
 
   it("exposes the read-model examples a consumer imports", () => {

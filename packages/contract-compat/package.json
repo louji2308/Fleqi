@@ -19,9 +19,11 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fleqi/critic-prompts": "workspace:*",
     "@fleqi/db": "workspace:*",
     "@fleqi/domain": "workspace:*",
     "@fleqi/policy": "workspace:*",
+    "@fleqi/prompts": "workspace:*",
     "@fleqi/qa-harness": "workspace:*",
     "@fleqi/receipt-map": "workspace:*",
     "zod": "^3.24.1"
