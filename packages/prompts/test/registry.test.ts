@@ -13,8 +13,10 @@ import {
   diffLock,
   formatLock,
   lockKey,
+  outputJsonSchema,
   type PromptDefinition,
-  type PromptLock
+  type PromptLock,
+  type WriterPromptId
 } from "../src/index.js";
 
 const lockPath = join(dirname(fileURLToPath(import.meta.url)), "..", "prompts.lock.json");
@@ -49,6 +51,22 @@ describe("contentHash", () => {
     expect(contentHash({ ...first, effort: "high" })).not.toBe(hash);
     expect(contentHash({ ...first, maxTokens: first.maxTokens + 1 })).not.toBe(hash);
     expect(contentHash({ ...first, toolLoop: { allowedReads: ["search_sources"], maxCalls: 1 } })).not.toBe(hash);
+  });
+});
+
+describe("contentHash covers the output schema", () => {
+  it("changes when the exported output schema changes, with the definition untouched", () => {
+    const schema = outputJsonSchema(first.outputSchemaRef as WriterPromptId);
+    const hash = contentHash(first);
+    expect(contentHash(first, schema)).toBe(hash);
+    expect(contentHash(first, { ...schema, additionalProperties: true })).not.toBe(hash);
+    expect(contentHash(first, { ...schema, required: [] })).not.toBe(hash);
+  });
+
+  it("differs between prompts that share identical text but have different output schemas", () => {
+    const a = withText(WRITER_PROMPT_DEFINITIONS.find((d) => d.id === "analyst.explain") as PromptDefinition, "same");
+    const b = { ...a, outputSchemaRef: "analyst.merge" as const };
+    expect(contentHash(a)).not.toBe(contentHash(b));
   });
 });
 

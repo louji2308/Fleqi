@@ -7,8 +7,9 @@ import {
   type AgentDefinition,
   type PromptDefinition
 } from "./definition.js";
+import { outputJsonSchema, type JsonSchema } from "./json-schema.js";
 import { WRITER_OUTPUT_SPECS } from "./output-registry.js";
-import { PROMPT_REGISTRY, type PromptId } from "./prompt-ids.js";
+import { PROMPT_REGISTRY, type PromptId, type WriterPromptId } from "./prompt-ids.js";
 
 /**
  * Prompt registry (agent-build-plan 8.5): `id@semver` entries, content hashes
@@ -34,8 +35,16 @@ export function canonicalJson(value: unknown): string {
   return `{${members.join(",")}}`;
 }
 
-export function contentHash(def: PromptDefinition): string {
-  return createHash("sha256").update(canonicalJson(def), "utf8").digest("hex");
+/**
+ * Hash of the definition and of the JSON schema exported from its output
+ * schema, so an output-schema change needs a version bump too. Refinements are
+ * not part of the exported schema (see json-schema.ts) and are not covered.
+ */
+export function contentHash(
+  def: PromptDefinition,
+  outputSchema: JsonSchema = outputJsonSchema(def.outputSchemaRef as WriterPromptId)
+): string {
+  return createHash("sha256").update(canonicalJson({ definition: def, outputSchema }), "utf8").digest("hex");
 }
 
 export function lockKey(def: Pick<PromptDefinition, "id" | "version">): string {
