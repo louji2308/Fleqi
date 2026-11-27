@@ -1,0 +1,34 @@
+{
+  "name": "@fleqi/contract-compat",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Consumer compatibility cases and signatures for the frozen contract packet (TD-1-10, LN-01). Runs positive and rejected cases for every Track B consumer, inspects catalogue grants and reset denials.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fleqi/db": "workspace:*",
+    "@fleqi/domain": "workspace:*",
+    "@fleqi/policy": "workspace:*",
+    "@fleqi/qa-harness": "workspace:*",
+    "@fleqi/receipt-map": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
