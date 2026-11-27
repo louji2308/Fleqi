@@ -26,7 +26,7 @@ const REPLAY = flag("--replay");
 const CAP_USD = Number(option("--cap", "3"));
 const BRAIN_RUNS = Number(option("--brain-runs", "2"));
 const ANALYST_RUNS = Number(option("--analyst-runs", "3"));
-const WAVE = "a3";
+const WAVE = "a3-v1.1";
 const RECORDINGS = join(EVALS, "recordings", WAVE);
 const RESULTS = join(EVALS, "results", WAVE);
 
@@ -208,7 +208,7 @@ async function main() {
 
 function markdown(summary, records) {
   const L = [];
-  L.push(`# A3 agent eval: ${summary.mode}`);
+  L.push(`# A3 agent eval (prompts v1.1.0): ${summary.mode}`);
   L.push("");
   L.push("All inputs are simulated Kestrel fixtures (fictional company, ND-08). Not a product result, not customer data.");
   L.push("");

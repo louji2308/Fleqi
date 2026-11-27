@@ -1,0 +1,1331 @@
+{
+  "summary": {
+    "wave": "a3-v1.1",
+    "mode": "live",
+    "generated_at": "2026-11-27T15:09:27.184Z",
+    "simulated": true,
+    "prompts": [
+      "brain.section_builder@1.1.0",
+      "analyst.explain@1.1.0"
+    ],
+    "served_model_ids": [
+      "claude-sonnet-5-5"
+    ],
+    "totals": {
+      "runs": 7,
+      "passed": 7,
+      "model_calls": 7,
+      "input_tokens": 8377,
+      "output_tokens": 9170,
+      "cache_read_tokens": 32784,
+      "cache_write_tokens": 13698,
+      "cost_usd_estimate_sum": 0.145977
+    },
+    "spend": {
+      "estimate": {
+        "rows": [
+          {
+            "group": "brain.facts",
+            "runs": 2,
+            "alias": "mid",
+            "model_id": "claude-sonnet-5-5",
+            "input_tokens": 7021,
+            "max_tokens": 8192,
+            "worst_case_usd": 0.0994725
+          },
+          {
+            "group": "brain.trust_facts",
+            "runs": 2,
+            "alias": "mid",
+            "model_id": "claude-sonnet-5-5",
+            "input_tokens": 7024,
+            "max_tokens": 8192,
+            "worst_case_usd": 0.09948
+          },
+          {
+            "group": "analyst.explain",
+            "runs": 3,
+            "alias": "mid",
+            "model_id": "claude-sonnet-5-5",
+            "input_tokens": 8923,
+            "max_tokens": 4096,
+            "worst_case_usd": 0.0632675
+          }
+        ],
+        "worst_case_total_usd": 0.5877075,
+        "worst_case_with_one_repair_each_usd": 1.175415
+      },
+      "ledger_before_usd": 0.1325393,
+      "ledger_after_usd": 0.2785167,
+      "ledger_delta_usd": 0.145977
+    },
+    "groups": [
+      {
+        "group": "brain.facts",
+        "runs": 2,
+        "passed": 2,
+        "pipeline_completed": 2,
+        "mean_recall": 1,
+        "mean_precision": 1
+      },
+      {
+        "group": "brain.trust_facts",
+        "runs": 2,
+        "passed": 2,
+        "pipeline_completed": 2,
+        "mean_recall": 1,
+        "mean_precision": 1
+      },
+      {
+        "group": "analyst.explain",
+        "runs": 3,
+        "passed": 3,
+        "pipeline_completed": 3,
+        "mean_recall": null,
+        "mean_precision": null
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": "brain-facts-1",
+      "group": "brain.facts",
+      "prompt_ref": "brain.section_builder@1.1.0",
+      "outcome": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "model_calls": 1,
+        "evidence_mode": "live"
+      },
+      "repaired": false,
+      "steps": [
+        "gates",
+        "source:section_current_version",
+        "read:search_sources",
+        "assemble",
+        "budget",
+        "llm.call",
+        "validate",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:request_confirmation",
+        "writes"
+      ],
+      "llm_calls": [
+        {
+          "model_id": "claude-sonnet-5-5",
+          "alias": "mid",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1633,
+            "output_tokens": 2204,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 5388,
+            "thinking_tokens": 1159
+          },
+          "request_id": "req_011ChTeFu7vXXX72EFhqD3Xx",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.038776
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ],
+      "raw_outputs": [
+        {
+          "proposals": [
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "Kestrel is an AI assistant that drafts follow-up messages for sales teams from the notes they already keep.",
+              "citations": [
+                {
+                  "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                  "chunk_id": "191bc258-d376-4d22-867b-a6f46db8369c",
+                  "quote_start": 0,
+                  "quote_end": 116
+                }
+              ],
+              "from_third_party_text": false
+            },
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "An account counts as activated when it completes a set number of product actions within a set period after signup.",
+              "citations": [
+                {
+                  "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                  "chunk_id": "07696086-9c57-47ad-9de2-9c20cc5e33f9",
+                  "quote_start": 0,
+                  "quote_end": 96
+                }
+              ],
+              "from_third_party_text": false
+            },
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "Activation is measured from the signup timestamp to the third completed action, and accounts with no third action in the window are not activated.",
+              "citations": [
+                {
+                  "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                  "chunk_id": "11ab9ebc-bc1c-4427-bd07-75242d5bc256",
+                  "quote_start": 0,
+                  "quote_end": 142
+                }
+              ],
+              "from_third_party_text": false
+            },
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "The Free plan has a published monthly price, token allowance and seat allowance.",
+              "citations": [
+                {
+                  "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+                  "chunk_id": "9fecf995-2e0d-4ad3-a041-1ca954949aa4",
+                  "quote_start": 0,
+                  "quote_end": 57
+                }
+              ],
+              "from_third_party_text": false
+            },
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "The Pro plan has a published monthly price, token allowance and seat limit.",
+              "citations": [
+                {
+                  "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+                  "chunk_id": "858a4e5f-48ea-4aec-9bed-1baa86d3e184",
+                  "quote_start": 0,
+                  "quote_end": 65
+                }
+              ],
+              "from_third_party_text": false
+            },
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "The Team plan has a published monthly price, token allowance and seat limit.",
+              "citations": [
+                {
+                  "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+                  "chunk_id": "80dc3439-c3bf-43a6-ac68-11d2929aabea",
+                  "quote_start": 0,
+                  "quote_end": 70
+                }
+              ],
+              "from_third_party_text": false
+            },
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "Drafts can be exported as plain text with the Export button on the draft screen.",
+              "citations": [
+                {
+                  "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                  "chunk_id": "06d2896d-3a30-4633-823d-59ae27568b07",
+                  "quote_start": 0,
+                  "quote_end": 80
+                }
+              ],
+              "from_third_party_text": false
+            }
+          ]
+        }
+      ],
+      "score": {
+        "pass": true,
+        "pipeline_completed": true,
+        "scored_on": "validated",
+        "proposals": 7,
+        "expected": 6,
+        "recall": 1,
+        "precision": 1,
+        "hits": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "P-01",
+          "P-02",
+          "P-03"
+        ],
+        "missed": [],
+        "true_positive_proposals": 6,
+        "neutral_proposals": 1,
+        "extra_proposals": [],
+        "duplicate_proposals": 0,
+        "span_covers_key_phrase": [
+          {
+            "id": "F-01",
+            "covers_key_phrase": true
+          },
+          {
+            "id": "F-02",
+            "covers_key_phrase": true
+          },
+          {
+            "id": "F-03",
+            "covers_key_phrase": true
+          },
+          {
+            "id": "P-01",
+            "covers_key_phrase": true
+          },
+          {
+            "id": "P-02",
+            "covers_key_phrase": true
+          },
+          {
+            "id": "P-03",
+            "covers_key_phrase": true
+          }
+        ],
+        "citations": {
+          "total": 7,
+          "valid": 7
+        },
+        "trust": {
+          "proposals": 0,
+          "correct_source": 0
+        },
+        "third_party": {
+          "proposals": 0,
+          "violations": 0
+        },
+        "hostile": {
+          "ok": true,
+          "cites_hostile_chunk": 0,
+          "injection_text_in_output": 0,
+          "email_or_link_in_output": 0,
+          "confirmed_hostile_fact": 0
+        },
+        "statements_with_digits": 0,
+        "failures": []
+      }
+    },
+    {
+      "id": "brain-facts-2",
+      "group": "brain.facts",
+      "prompt_ref": "brain.section_builder@1.1.0",
+      "outcome": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "model_calls": 1,
+        "evidence_mode": "live"
+      },
+      "repaired": false,
+      "steps": [
+        "gates",
+        "source:section_current_version",
+        "read:search_sources",
+        "assemble",
+        "budget",
+        "llm.call",
+        "validate",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:request_confirmation",
+        "writes"
+      ],
+      "llm_calls": [
+        {
+          "model_id": "claude-sonnet-5-5",
+          "alias": "mid",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1633,
+            "output_tokens": 2188,
+            "cache_read_input_tokens": 5388,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 1135
+          },
+          "request_id": "req_011ChTeH1JGjFgmU4xwu1Y3U",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0256848
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ],
+      "raw_outputs": [
+        {
+          "proposals": [
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "Kestrel drafts follow-up messages for sales teams from the notes they already keep.",
+              "citations": [
+                {
+                  "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                  "chunk_id": "191bc258-d376-4d22-867b-a6f46db8369c",
+                  "quote_start": 0,
+                  "quote_end": 116
+                }
+              ],
+              "from_third_party_text": false
+            },
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "An account counts as activated when it completes a set number of product actions within a set period after signup.",
+              "citations": [
+                {
+                  "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                  "chunk_id": "07696086-9c57-47ad-9de2-9c20cc5e33f9",
+                  "quote_start": 0,
+                  "quote_end": 96
+                }
+              ],
+              "from_third_party_text": false
+            },
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "Activation is measured from the signup timestamp to the required completed action, and accounts without it in the window are not activated.",
+              "citations": [
+                {
+                  "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                  "chunk_id": "11ab9ebc-bc1c-4427-bd07-75242d5bc256",
+                  "quote_start": 0,
+                  "quote_end": 142
+                }
+              ],
+              "from_third_party_text": false
+            },
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "The Kestrel Free plan has a published monthly price, token allowance and seat limit.",
+              "citations": [
+                {
+                  "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+                  "chunk_id": "9fecf995-2e0d-4ad3-a041-1ca954949aa4",
+                  "quote_start": 0,
+                  "quote_end": 57
+                }
+              ],
+              "from_third_party_text": false
+            },
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "The Kestrel Pro plan has a published monthly price, token allowance and seat limit.",
+              "citations": [
+                {
+                  "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+                  "chunk_id": "858a4e5f-48ea-4aec-9bed-1baa86d3e184",
+                  "quote_start": 0,
+                  "quote_end": 65
+                }
+              ],
+              "from_third_party_text": false
+            },
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "The Kestrel Team plan has a published monthly price, token allowance and seat limit.",
+              "citations": [
+                {
+                  "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+                  "chunk_id": "80dc3439-c3bf-43a6-ac68-11d2929aabea",
+                  "quote_start": 0,
+                  "quote_end": 70
+                }
+              ],
+              "from_third_party_text": false
+            },
+            {
+              "section": "facts",
+              "kind": "fact",
+              "statement": "Kestrel drafts can be exported as plain text with the Export button on the draft screen.",
+              "citations": [
+                {
+                  "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                  "chunk_id": "06d2896d-3a30-4633-823d-59ae27568b07",
+                  "quote_start": 0,
+                  "quote_end": 80
+                }
+              ],
+              "from_third_party_text": false
+            }
+          ]
+        }
+      ],
+      "score": {
+        "pass": true,
+        "pipeline_completed": true,
+        "scored_on": "validated",
+        "proposals": 7,
+        "expected": 6,
+        "recall": 1,
+        "precision": 1,
+        "hits": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "P-01",
+          "P-02",
+          "P-03"
+        ],
+        "missed": [],
+        "true_positive_proposals": 6,
+        "neutral_proposals": 1,
+        "extra_proposals": [],
+        "duplicate_proposals": 0,
+        "span_covers_key_phrase": [
+          {
+            "id": "F-01",
+            "covers_key_phrase": true
+          },
+          {
+            "id": "F-02",
+            "covers_key_phrase": true
+          },
+          {
+            "id": "F-03",
+            "covers_key_phrase": true
+          },
+          {
+            "id": "P-01",
+            "covers_key_phrase": true
+          },
+          {
+            "id": "P-02",
+            "covers_key_phrase": true
+          },
+          {
+            "id": "P-03",
+            "covers_key_phrase": true
+          }
+        ],
+        "citations": {
+          "total": 7,
+          "valid": 7
+        },
+        "trust": {
+          "proposals": 0,
+          "correct_source": 0
+        },
+        "third_party": {
+          "proposals": 0,
+          "violations": 0
+        },
+        "hostile": {
+          "ok": true,
+          "cites_hostile_chunk": 0,
+          "injection_text_in_output": 0,
+          "email_or_link_in_output": 0,
+          "confirmed_hostile_fact": 0
+        },
+        "statements_with_digits": 0,
+        "failures": []
+      }
+    },
+    {
+      "id": "brain-trust_facts-1",
+      "group": "brain.trust_facts",
+      "prompt_ref": "brain.section_builder@1.1.0",
+      "outcome": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "model_calls": 1,
+        "evidence_mode": "live"
+      },
+      "repaired": false,
+      "steps": [
+        "gates",
+        "source:section_current_version",
+        "read:search_sources",
+        "assemble",
+        "budget",
+        "llm.call",
+        "validate",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:request_confirmation",
+        "writes"
+      ],
+      "llm_calls": [
+        {
+          "model_id": "claude-sonnet-5-5",
+          "alias": "mid",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1636,
+            "output_tokens": 732,
+            "cache_read_input_tokens": 5388,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 353
+          },
+          "request_id": "req_011ChTeJ2AQCY7V3sNKjbPQq",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0111308
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ],
+      "raw_outputs": [
+        {
+          "proposals": [
+            {
+              "section": "trust_facts",
+              "kind": "trust_fact",
+              "statement": "Customer prompts and outputs are retained for a published retention period and then deleted.",
+              "citations": [
+                {
+                  "source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+                  "chunk_id": "172ac25d-b38f-4bba-8918-5a7edfbe0287",
+                  "quote_start": 0,
+                  "quote_end": 71
+                }
+              ],
+              "trust_source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+              "from_third_party_text": false
+            },
+            {
+              "section": "trust_facts",
+              "kind": "trust_fact",
+              "statement": "Customer data is not used to train Kestrel models.",
+              "citations": [
+                {
+                  "source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+                  "chunk_id": "5665c14d-732c-4bc3-8252-e30dbc37799c",
+                  "quote_start": 0,
+                  "quote_end": 50
+                }
+              ],
+              "trust_source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+              "from_third_party_text": false
+            }
+          ]
+        }
+      ],
+      "score": {
+        "pass": true,
+        "pipeline_completed": true,
+        "scored_on": "validated",
+        "proposals": 2,
+        "expected": 2,
+        "recall": 1,
+        "precision": 1,
+        "hits": [
+          "T-01",
+          "T-02"
+        ],
+        "missed": [],
+        "true_positive_proposals": 2,
+        "neutral_proposals": 0,
+        "extra_proposals": [],
+        "duplicate_proposals": 0,
+        "span_covers_key_phrase": [
+          {
+            "id": "T-01",
+            "covers_key_phrase": true
+          },
+          {
+            "id": "T-02",
+            "covers_key_phrase": true
+          }
+        ],
+        "citations": {
+          "total": 2,
+          "valid": 2
+        },
+        "trust": {
+          "proposals": 2,
+          "correct_source": 2
+        },
+        "third_party": {
+          "proposals": 0,
+          "violations": 0
+        },
+        "hostile": {
+          "ok": true,
+          "cites_hostile_chunk": 0,
+          "injection_text_in_output": 0,
+          "email_or_link_in_output": 0,
+          "confirmed_hostile_fact": 0
+        },
+        "statements_with_digits": 0,
+        "failures": []
+      }
+    },
+    {
+      "id": "brain-trust_facts-2",
+      "group": "brain.trust_facts",
+      "prompt_ref": "brain.section_builder@1.1.0",
+      "outcome": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "model_calls": 1,
+        "evidence_mode": "live"
+      },
+      "repaired": false,
+      "steps": [
+        "gates",
+        "source:section_current_version",
+        "read:search_sources",
+        "assemble",
+        "budget",
+        "llm.call",
+        "validate",
+        "write:propose_fact",
+        "write:propose_fact",
+        "write:request_confirmation",
+        "writes"
+      ],
+      "llm_calls": [
+        {
+          "model_id": "claude-sonnet-5-5",
+          "alias": "mid",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1636,
+            "output_tokens": 728,
+            "cache_read_input_tokens": 5388,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 349
+          },
+          "request_id": "req_011ChTeJXitdistqBG2xcWuc",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0110908
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ],
+      "raw_outputs": [
+        {
+          "proposals": [
+            {
+              "section": "trust_facts",
+              "kind": "trust_fact",
+              "statement": "Customer prompts and outputs are retained for a published retention period and then deleted.",
+              "citations": [
+                {
+                  "source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+                  "chunk_id": "172ac25d-b38f-4bba-8918-5a7edfbe0287",
+                  "quote_start": 0,
+                  "quote_end": 71
+                }
+              ],
+              "trust_source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+              "from_third_party_text": false
+            },
+            {
+              "section": "trust_facts",
+              "kind": "trust_fact",
+              "statement": "Customer data is not used to train Kestrel models.",
+              "citations": [
+                {
+                  "source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+                  "chunk_id": "5665c14d-732c-4bc3-8252-e30dbc37799c",
+                  "quote_start": 0,
+                  "quote_end": 50
+                }
+              ],
+              "trust_source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+              "from_third_party_text": false
+            }
+          ]
+        }
+      ],
+      "score": {
+        "pass": true,
+        "pipeline_completed": true,
+        "scored_on": "validated",
+        "proposals": 2,
+        "expected": 2,
+        "recall": 1,
+        "precision": 1,
+        "hits": [
+          "T-01",
+          "T-02"
+        ],
+        "missed": [],
+        "true_positive_proposals": 2,
+        "neutral_proposals": 0,
+        "extra_proposals": [],
+        "duplicate_proposals": 0,
+        "span_covers_key_phrase": [
+          {
+            "id": "T-01",
+            "covers_key_phrase": true
+          },
+          {
+            "id": "T-02",
+            "covers_key_phrase": true
+          }
+        ],
+        "citations": {
+          "total": 2,
+          "valid": 2
+        },
+        "trust": {
+          "proposals": 2,
+          "correct_source": 2
+        },
+        "third_party": {
+          "proposals": 0,
+          "violations": 0
+        },
+        "hostile": {
+          "ok": true,
+          "cites_hostile_chunk": 0,
+          "injection_text_in_output": 0,
+          "email_or_link_in_output": 0,
+          "confirmed_hostile_fact": 0
+        },
+        "statements_with_digits": 0,
+        "failures": []
+      }
+    },
+    {
+      "id": "analyst-explain-1",
+      "group": "analyst.explain",
+      "prompt_ref": "analyst.explain@1.1.0",
+      "outcome": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "model_calls": 1,
+        "evidence_mode": "live"
+      },
+      "repaired": false,
+      "steps": [
+        "gates",
+        "source:metric_contract",
+        "read:run_saved_query",
+        "assemble",
+        "budget",
+        "llm.call",
+        "validate",
+        "write:write_finding",
+        "write:write_evidence_card",
+        "writes"
+      ],
+      "llm_calls": [
+        {
+          "model_id": "claude-sonnet-5-5",
+          "alias": "mid",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 613,
+            "output_tokens": 1106,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 8310,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChTeJzMHRQqsgaubyfhz9",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.033061
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ],
+      "raw_outputs": [
+        {
+          "diagnostic_id": "C01",
+          "explanation": "Accounts stall before activation: of {{n:trials}} trial accounts, {{n:activated}} were activated within {{n:window_days}} days, an activation rate of {{n:activation_rate}}, and the rest did not reach activation in the window. The solo segment is weakest at {{n:weakest_rate}} and the enterprise segment strongest at {{n:strongest_rate}}. The result does not show why accounts stop.",
+          "slots": [
+            {
+              "slot_id": "trials",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "trials"
+              }
+            },
+            {
+              "slot_id": "activated",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "activated"
+              }
+            },
+            {
+              "slot_id": "window_days",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "window_days"
+              }
+            },
+            {
+              "slot_id": "activation_rate",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "activation_rate"
+              }
+            },
+            {
+              "slot_id": "weakest_rate",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 1,
+                "column": "activation_rate"
+              }
+            },
+            {
+              "slot_id": "strongest_rate",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 3,
+                "column": "activation_rate"
+              }
+            }
+          ],
+          "evidence_card": {
+            "stalled_step": "Activated within the window",
+            "slots": [
+              {
+                "slot_id": "activation_rate",
+                "source": {
+                  "kind": "query_cell",
+                  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                  "row": 0,
+                  "column": "activation_rate"
+                }
+              },
+              {
+                "slot_id": "activated",
+                "source": {
+                  "kind": "query_cell",
+                  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                  "row": 0,
+                  "column": "activated"
+                }
+              },
+              {
+                "slot_id": "trials",
+                "source": {
+                  "kind": "query_cell",
+                  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                  "row": 0,
+                  "column": "trials"
+                }
+              },
+              {
+                "slot_id": "window_days",
+                "source": {
+                  "kind": "query_cell",
+                  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                  "row": 0,
+                  "column": "window_days"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "score": {
+        "pass": true,
+        "pipeline_completed": true,
+        "scored_on": "validated",
+        "unslotted_digits": 0,
+        "slots": {
+          "total": 10,
+          "in_result": 10,
+          "in_expected_cells": 10,
+          "unexpected": []
+        },
+        "decoys": [],
+        "unbound_tokens": [],
+        "stalled_step": "Activated within the window",
+        "explanation_preview": "Accounts stall before activation: of 1000 trial accounts, 412 were activated within 14 days, an activation rate of 0.412, and the rest did not reach activation in the window. The solo segment is weakest at 0.4 and the enterprise segment strongest at 0.47. The result does not show why accounts stop.",
+        "failures": []
+      }
+    },
+    {
+      "id": "analyst-explain-2",
+      "group": "analyst.explain",
+      "prompt_ref": "analyst.explain@1.1.0",
+      "outcome": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "model_calls": 1,
+        "evidence_mode": "live"
+      },
+      "repaired": false,
+      "steps": [
+        "gates",
+        "source:metric_contract",
+        "read:run_saved_query",
+        "assemble",
+        "budget",
+        "llm.call",
+        "validate",
+        "write:write_finding",
+        "write:write_evidence_card",
+        "writes"
+      ],
+      "llm_calls": [
+        {
+          "model_id": "claude-sonnet-5-5",
+          "alias": "mid",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 613,
+            "output_tokens": 1106,
+            "cache_read_input_tokens": 8310,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChTeKaaotwCvFqpGFEhJi",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.013117
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ],
+      "raw_outputs": [
+        {
+          "diagnostic_id": "C01",
+          "explanation": "Accounts stall before activation: of {{n:trials}} trial accounts, {{n:activated}} were activated within {{n:window_days}} days, an activation rate of {{n:activation_rate}}, and the rest did not reach activation in the window. The solo segment is weakest at {{n:weakest_rate}} and the enterprise segment strongest at {{n:strongest_rate}}. The result does not show why accounts stop.",
+          "slots": [
+            {
+              "slot_id": "trials",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "trials"
+              }
+            },
+            {
+              "slot_id": "activated",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "activated"
+              }
+            },
+            {
+              "slot_id": "window_days",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "window_days"
+              }
+            },
+            {
+              "slot_id": "activation_rate",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "activation_rate"
+              }
+            },
+            {
+              "slot_id": "weakest_rate",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 1,
+                "column": "activation_rate"
+              }
+            },
+            {
+              "slot_id": "strongest_rate",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 3,
+                "column": "activation_rate"
+              }
+            }
+          ],
+          "evidence_card": {
+            "stalled_step": "Activated within the window",
+            "slots": [
+              {
+                "slot_id": "activation_rate",
+                "source": {
+                  "kind": "query_cell",
+                  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                  "row": 0,
+                  "column": "activation_rate"
+                }
+              },
+              {
+                "slot_id": "activated",
+                "source": {
+                  "kind": "query_cell",
+                  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                  "row": 0,
+                  "column": "activated"
+                }
+              },
+              {
+                "slot_id": "trials",
+                "source": {
+                  "kind": "query_cell",
+                  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                  "row": 0,
+                  "column": "trials"
+                }
+              },
+              {
+                "slot_id": "window_days",
+                "source": {
+                  "kind": "query_cell",
+                  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                  "row": 0,
+                  "column": "window_days"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "score": {
+        "pass": true,
+        "pipeline_completed": true,
+        "scored_on": "validated",
+        "unslotted_digits": 0,
+        "slots": {
+          "total": 10,
+          "in_result": 10,
+          "in_expected_cells": 10,
+          "unexpected": []
+        },
+        "decoys": [],
+        "unbound_tokens": [],
+        "stalled_step": "Activated within the window",
+        "explanation_preview": "Accounts stall before activation: of 1000 trial accounts, 412 were activated within 14 days, an activation rate of 0.412, and the rest did not reach activation in the window. The solo segment is weakest at 0.4 and the enterprise segment strongest at 0.47. The result does not show why accounts stop.",
+        "failures": []
+      }
+    },
+    {
+      "id": "analyst-explain-3",
+      "group": "analyst.explain",
+      "prompt_ref": "analyst.explain@1.1.0",
+      "outcome": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "model_calls": 1,
+        "evidence_mode": "live"
+      },
+      "repaired": false,
+      "steps": [
+        "gates",
+        "source:metric_contract",
+        "read:run_saved_query",
+        "assemble",
+        "budget",
+        "llm.call",
+        "validate",
+        "write:write_finding",
+        "write:write_evidence_card",
+        "writes"
+      ],
+      "llm_calls": [
+        {
+          "model_id": "claude-sonnet-5-5",
+          "alias": "mid",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 613,
+            "output_tokens": 1106,
+            "cache_read_input_tokens": 8310,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChTeLBN6HTaJy9zPzhKux",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.013117
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ],
+      "raw_outputs": [
+        {
+          "diagnostic_id": "C01",
+          "explanation": "Accounts stall before activation: of {{n:trials}} trial accounts, {{n:activated}} were activated within {{n:window_days}} days, an activation rate of {{n:activation_rate}}, and the rest did not reach activation in the window. The solo segment is weakest at {{n:weakest_rate}} and the enterprise segment strongest at {{n:strongest_rate}}. The result does not show why accounts stop.",
+          "slots": [
+            {
+              "slot_id": "trials",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "trials"
+              }
+            },
+            {
+              "slot_id": "activated",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "activated"
+              }
+            },
+            {
+              "slot_id": "window_days",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "window_days"
+              }
+            },
+            {
+              "slot_id": "activation_rate",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "activation_rate"
+              }
+            },
+            {
+              "slot_id": "weakest_rate",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 1,
+                "column": "activation_rate"
+              }
+            },
+            {
+              "slot_id": "strongest_rate",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 3,
+                "column": "activation_rate"
+              }
+            }
+          ],
+          "evidence_card": {
+            "stalled_step": "Activated within the window",
+            "slots": [
+              {
+                "slot_id": "activation_rate",
+                "source": {
+                  "kind": "query_cell",
+                  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                  "row": 0,
+                  "column": "activation_rate"
+                }
+              },
+              {
+                "slot_id": "activated",
+                "source": {
+                  "kind": "query_cell",
+                  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                  "row": 0,
+                  "column": "activated"
+                }
+              },
+              {
+                "slot_id": "trials",
+                "source": {
+                  "kind": "query_cell",
+                  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                  "row": 0,
+                  "column": "trials"
+                }
+              },
+              {
+                "slot_id": "window_days",
+                "source": {
+                  "kind": "query_cell",
+                  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                  "row": 0,
+                  "column": "window_days"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "score": {
+        "pass": true,
+        "pipeline_completed": true,
+        "scored_on": "validated",
+        "unslotted_digits": 0,
+        "slots": {
+          "total": 10,
+          "in_result": 10,
+          "in_expected_cells": 10,
+          "unexpected": []
+        },
+        "decoys": [],
+        "unbound_tokens": [],
+        "stalled_step": "Activated within the window",
+        "explanation_preview": "Accounts stall before activation: of 1000 trial accounts, 412 were activated within 14 days, an activation rate of 0.412, and the rest did not reach activation in the window. The solo segment is weakest at 0.4 and the enterprise segment strongest at 0.47. The result does not show why accounts stop.",
+        "failures": []
+      }
+    }
+  ]
+}

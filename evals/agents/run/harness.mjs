@@ -49,8 +49,8 @@ export const BRAIN_QUERIES = {
 };
 
 export const CASES = {
-  "brain.section_builder": { agent: "buyer_brain", promptRef: "brain.section_builder@1.0.0" },
-  "analyst.explain": { agent: "conversion_analyst", promptRef: "analyst.explain@1.0.0" }
+  "brain.section_builder": { agent: "buyer_brain", promptRef: "brain.section_builder@1.1.0" },
+  "analyst.explain": { agent: "conversion_analyst", promptRef: "analyst.explain@1.1.0" }
 };
 
 /** search_sources / run_saved_query fixtures in the exact output shapes of the tool contracts. */

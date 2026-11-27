@@ -22,6 +22,20 @@ import type { AgentHandler, AssembleContext, Assembled, ShortCircuit } from "./t
  */
 
 export const MATCH_RATE_FLOOR = 0.8;
+
+/** The analyst.explain answer for a result that cannot show a stall (same text as the prompt's NO_STALL_SHOWN). */
+export const NO_STALL_SHOWN = "No stall shown";
+
+/** Digit-free detail for the data issue: tokens and digits come out of the model's explanation. */
+function noStallDetail(explanation: string): string {
+  const text = explanation
+    .replace(/\{\{n:[a-z_]+\}\}/g, " ")
+    .replace(/\d/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 1000);
+  return text.length > 0 ? text : "The result does not show where accounts stall.";
+}
 const TOP_ROWS_DEFAULT = 10;
 
 export const AnalystExplainInputsSchema = z
@@ -153,6 +167,12 @@ export const analystExplainHandler: AgentHandler<ExplainInputs, State, AnalystEx
     return withIssues(value, issues, "validate:analyst.explain");
   },
   async write(output, ctx) {
+    if (output.evidence_card.stalled_step === NO_STALL_SHOWN) {
+      const detail = noStallDetail(output.explanation);
+      const raised = await ctx.write("raise_data_issue", { kind: "other", detail, query_id: ctx.state.result.query_id });
+      if (!raised.ok) return failed(raised.error);
+      return { kind: "done", ids: { data_issue_id: raised.value.data_issue_id } };
+    }
     const finding = await ctx.write("write_finding", {
       diagnostic_id: ctx.inputs.diagnostic_id,
       query_id: ctx.state.result.query_id,

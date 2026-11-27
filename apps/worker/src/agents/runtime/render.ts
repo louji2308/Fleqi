@@ -3,6 +3,7 @@ import {
   RenderError,
   assertRunnable,
   renderRequest,
+  toStructuredOutputSchema,
   wrapUntrusted,
   type AgentDefinition,
   type ContextSection,
@@ -32,29 +33,7 @@ export function renderForAgent(
     options.outputJsonSchema === undefined
       ? renderRequest(prompt, sections, item, { live: options.live })
       : renderWithSchema(agent, prompt, sections, item, options.live, options.outputJsonSchema);
-  return { ...rendered, outputJsonSchema: forStructuredOutput(rendered.outputJsonSchema) as JsonSchema };
-}
-
-/** Keywords the API's structured-output schema rejects; the full zod schema still runs on the answer (8.1 step 5). */
-const API_UNSUPPORTED = ["minLength", "maxLength", "minimum", "maximum", "multipleOf", "maxItems"] as const;
-
-/**
- * The schema sent to the model, reduced to what `output_config.format` accepts
- * (live: `maxItems` is a 400). Bounds are enforced by code after the answer.
- */
-export function forStructuredOutput(node: unknown): unknown {
-  if (Array.isArray(node)) return node.map(forStructuredOutput);
-  if (typeof node !== "object" || node === null) return node;
-  const out: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(node)) {
-    if ((API_UNSUPPORTED as readonly string[]).includes(key) && typeof value === "number") continue;
-    if (key === "minItems" && typeof value === "number") {
-      if (value > 0) out[key] = 1;
-      continue;
-    }
-    out[key] = forStructuredOutput(value);
-  }
-  return out;
+  return { ...rendered, outputJsonSchema: toStructuredOutputSchema(rendered.outputJsonSchema) };
 }
 
 function part(p: RenderPart, label: string, untrustedAllowed: boolean): string {

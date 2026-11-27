@@ -1,0 +1,135 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4b1a544ba4c55d170e86c98550367afcb87bbce5f8206074a8e2438d8eb2f6db",
+  "promptRef": "analyst.explain@1.1.0",
+  "alias": "mid",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"diagnostic_id\":\"C01\",\"explanation\":\"Accounts stall before activation: of {{n:trials}} trial accounts, {{n:activated}} were activated within {{n:window_days}} days, an activation rate of {{n:activation_rate}}, and the rest did not reach activation in the window. The solo segment is weakest at {{n:weakest_rate}} and the enterprise segment strongest at {{n:strongest_rate}}. The result does not show why accounts stop.\",\"slots\":[{\"slot_id\":\"trials\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"trials\"}},{\"slot_id\":\"activated\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"activated\"}},{\"slot_id\":\"window_days\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"window_days\"}},{\"slot_id\":\"activation_rate\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"activation_rate\"}},{\"slot_id\":\"weakest_rate\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":1,\"column\":\"activation_rate\"}},{\"slot_id\":\"strongest_rate\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":3,\"column\":\"activation_rate\"}}],\"evidence_card\":{\"stalled_step\":\"Activated within the window\",\"slots\":[{\"slot_id\":\"activation_rate\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"activation_rate\"}},{\"slot_id\":\"activated\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"activated\"}},{\"slot_id\":\"trials\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"trials\"}},{\"slot_id\":\"window_days\",\"source\":{\"kind\":\"query_cell\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\",\"row\":0,\"column\":\"window_days\"}}]}}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 613,
+        "output_tokens": 1106,
+        "cache_read_input_tokens": 8310,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "mid",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChTeKaaotwCvFqpGFEhJi",
+      "costUsdEstimate": 0.013117,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "diagnostic_id": "C01",
+        "explanation": "Accounts stall before activation: of {{n:trials}} trial accounts, {{n:activated}} were activated within {{n:window_days}} days, an activation rate of {{n:activation_rate}}, and the rest did not reach activation in the window. The solo segment is weakest at {{n:weakest_rate}} and the enterprise segment strongest at {{n:strongest_rate}}. The result does not show why accounts stop.",
+        "slots": [
+          {
+            "slot_id": "trials",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "trials"
+            }
+          },
+          {
+            "slot_id": "activated",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "activated"
+            }
+          },
+          {
+            "slot_id": "window_days",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "window_days"
+            }
+          },
+          {
+            "slot_id": "activation_rate",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "activation_rate"
+            }
+          },
+          {
+            "slot_id": "weakest_rate",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 1,
+              "column": "activation_rate"
+            }
+          },
+          {
+            "slot_id": "strongest_rate",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 3,
+              "column": "activation_rate"
+            }
+          }
+        ],
+        "evidence_card": {
+          "stalled_step": "Activated within the window",
+          "slots": [
+            {
+              "slot_id": "activation_rate",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "activation_rate"
+              }
+            },
+            {
+              "slot_id": "activated",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "activated"
+              }
+            },
+            {
+              "slot_id": "trials",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "trials"
+              }
+            },
+            {
+              "slot_id": "window_days",
+              "source": {
+                "kind": "query_cell",
+                "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+                "row": 0,
+                "column": "window_days"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
