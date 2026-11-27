@@ -1,0 +1,8 @@
+{
+  "draft_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b",
+  "review_round": 2,
+  "decision": "block",
+  "rule_id": "ethics.false_deadline",
+  "offending_span": { "start": 10, "end": 48 },
+  "reason": "The draft implies the offer ends this week; no billing deadline supports it."
+}

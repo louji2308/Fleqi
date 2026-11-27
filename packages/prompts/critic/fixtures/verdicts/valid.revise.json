@@ -1,0 +1,8 @@
+{
+  "draft_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b",
+  "review_round": 1,
+  "decision": "revise",
+  "rule_id": "truth.claim_misstates_fact",
+  "offending_span": { "start": 98, "end": 163 },
+  "reason": "The fact says second-seat workspaces retain better; the draft says they keep using the product, which overstates the fact."
+}
