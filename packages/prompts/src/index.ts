@@ -2,6 +2,7 @@ export const PACKAGE_NAME = "@fleqi/prompts" as const;
 
 export * from "./rules.js";
 export * from "./reuse.js";
+export * from "./context-schemas.js";
 export * from "./prompt-ids.js";
 export * from "./output-registry.js";
 export * from "./validators.js";

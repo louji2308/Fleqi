@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import { AGENT_TOOL_GRANTS, ReplyCategorySchema } from "@fleqi/domain";
 import {
   AGENT_DEFINITIONS,
+  CONTEXT_SCHEMAS,
+  ConfirmedCardContextSchema,
   PROMPTS,
+  RevisionRequestContextSchema,
+  SlotCatalogueContextSchema,
   RenderError,
   WRITER_PROMPT_DEFINITIONS,
   outputJsonSchema,
@@ -64,6 +68,8 @@ const A4 = [
 type A4Id = (typeof A4)[number];
 
 const def = (id: A4Id): PromptDefinition => PROMPTS.require(id);
+/** A4.2b changed the Messenger text (revision span words, slot catalogue): 1.0.1. */
+const version = (id: A4Id): string => (id.startsWith("messenger.") ? "1.0.1" : "1.0.0");
 const roughTokens = (text: string) => Math.floor(text.length / 4);
 
 const block = (prompt: PromptDefinition, id: string): string => {
@@ -90,7 +96,7 @@ const bannedIn = (text: string) => MESSENGER_BANNED_PHRASES.filter((phrase) => t
 describe("A4.2 prompts are real, active and layered", () => {
   it.each(A4)("%s is v1.0.0, active, rulebook/role/contract cached and the task uncached", (id) => {
     const prompt = def(id);
-    expect(prompt.version).toBe("1.0.0");
+    expect(prompt.version).toBe(version(id));
     expect(prompt.status).toBe("active");
     expect(prompt.systemBlocks.map((b) => [b.id, b.layer, b.cache])).toEqual([
       ["rulebook", "global", true],
@@ -376,7 +382,8 @@ describe("Messenger worked examples pass the output rules", () => {
   });
 
   it("revision example drops the offending span", () => {
-    expect(MESSENGER_REVISION_EXAMPLE_OUTPUT.free_line).not.toContain(MESSENGER_EXAMPLE_REVISION.offending_span);
+    expect(MESSENGER_REVISION_EXAMPLE_OUTPUT.free_line).not.toContain(MESSENGER_EXAMPLE_REVISION.offending_text);
+    expect(RevisionRequestContextSchema.safeParse(MESSENGER_EXAMPLE_REVISION).success).toBe(true);
     expect(block(def("messenger.free_line"), "output_contract")).toContain(JSON.stringify(MESSENGER_EXAMPLE_REVISION));
   });
 });
@@ -477,7 +484,7 @@ describe("live-mode render with simulated context", () => {
   it.each(cases)("renders $id live with the pinned ref, cache breakpoints and output schema", ({ id, sections, item, cache }) => {
     const prompt = def(id);
     const rendered = renderRequest(prompt, sections, item);
-    expect(rendered.promptRef).toBe(`${id}@1.0.0`);
+    expect(rendered.promptRef).toBe(`${id}@${version(id)}`);
     expect(rendered.alias).toBe(prompt.alias);
     expect(rendered.effort).toBe(prompt.effort);
     expect(rendered.maxTokens).toBe(prompt.maxTokens);
@@ -511,5 +518,65 @@ describe("live-mode render with simulated context", () => {
     expect(() => renderRequest(def("orchestrator.decide"), orchestratorCore.slice(1), [{ text: "x" }])).toThrow(/offer_menu/);
     expect(() => renderRequest(def("messenger.free_line"), messengerCore, [{ text: "x" }])).toThrow(/template/);
     expect(() => renderRequest(def("followup.reply"), [leadRow], [{ text: "x" }])).toThrow(/latest_reply/);
+  });
+});
+
+/* ------------------------------------------------ A4.2b context specs */
+
+describe("code-built context sections declare their schema (A4.2b)", () => {
+  const section = (agent: "lead_followup" | "conversion_messenger", name: string) =>
+    AGENT_DEFINITIONS[agent].contextSpec.sections.find((s) => s.name === name);
+
+  it("references each schema from the context spec, as an assembler section that code may trim last", () => {
+    expect(section("lead_followup", "confirmed_card")).toMatchObject({ source: "assembler", schemaRef: "ConfirmedCardContextSchema", layer: "segment", required: false });
+    expect(section("conversion_messenger", "slot_catalogue")).toMatchObject({ source: "assembler", schemaRef: "SlotCatalogueContextSchema", layer: "item", required: false });
+    expect(section("conversion_messenger", "revision_request")).toMatchObject({ source: "assembler", schemaRef: "RevisionRequestContextSchema", layer: "item", required: false });
+    for (const agent of Object.values(AGENT_DEFINITIONS)) {
+      for (const s of agent.contextSpec.sections) {
+        if (s.schemaRef !== undefined) expect(Object.keys(CONTEXT_SCHEMAS), s.name).toContain(s.schemaRef);
+      }
+    }
+  });
+
+  it("ConfirmedCardContextSchema accepts the worked-example card and rejects an unlisted field or a missing stop rule", () => {
+    expect(ConfirmedCardContextSchema.safeParse(FOLLOWUP_EXAMPLE_CARD).success).toBe(true);
+    expect(ConfirmedCardContextSchema.safeParse({ ...FOLLOWUP_EXAMPLE_CARD, recipient: "a@b.test" }).success).toBe(false);
+    expect(ConfirmedCardContextSchema.safeParse({ ...FOLLOWUP_EXAMPLE_CARD, stop_rule_ids: [] }).success).toBe(false);
+    expect(ConfirmedCardContextSchema.safeParse({ ...FOLLOWUP_EXAMPLE_CARD, offer_id: "extra_credits" }).success).toBe(true);
+  });
+
+  it("RevisionRequestContextSchema takes rule and span only, with the words optional, and rejects a backwards span", () => {
+    expect(RevisionRequestContextSchema.safeParse({ rule_id: "r", offending_span: { start: 1, end: 4 } }).success).toBe(true);
+    expect(RevisionRequestContextSchema.safeParse({ rule_id: "r", offending_span: { start: 4, end: 1 } }).success).toBe(false);
+    expect(RevisionRequestContextSchema.safeParse({ rule_id: "r", offending_span: { start: 1, end: 4 }, earlier_draft: "x" }).success).toBe(false);
+  });
+
+  it("SlotCatalogueContextSchema equals the evidence card's slot ids", () => {
+    const catalogue = { slots: MESSENGER_EXAMPLE_EVIDENCE_CARD.slots.map((slot) => ({ slot_id: slot.slot_id })) };
+    expect(SlotCatalogueContextSchema.safeParse(catalogue).success).toBe(true);
+    expect(SlotCatalogueContextSchema.safeParse({ slots: [{ slot_id: "Bad Id" }] }).success).toBe(false);
+  });
+
+  it("renders the optional sections when supplied, in the item layer of the user message", () => {
+    const content =
+      renderRequest(def("messenger.free_line"), [
+        { name: "template", layer: "item", text: json(MESSENGER_EXAMPLE_TEMPLATE) },
+        ...messengerCore,
+        { name: "revision_request", layer: "item", text: json(MESSENGER_EXAMPLE_REVISION) }
+      ], [{ text: "x" }]).messages[0]?.content ?? "";
+    expect(content).toContain('<context name="revision_request">');
+    expect(content).not.toContain("earlier draft text");
+  });
+
+  const slotBlock = { ...MESSENGER_TEMPLATE_EXAMPLE_OUTPUT, blocks: [...MESSENGER_TEMPLATE_EXAMPLE_OUTPUT.blocks, { kind: "slot" as const, slot_id: "stalled_rate" }] };
+  const base = { play_ids: ["activation_nudge"], step_ids: ["first_touch"] };
+
+  it("template slot ids are checked against the catalogue when supplied, and fail closed when it is not", () => {
+    expect(validateAgentOutput("messenger.template", slotBlock, { allowedIds: { ...base, slot_ids: ["stalled_rate"] } }).ok).toBe(true);
+    expect(validateAgentOutput("messenger.template", slotBlock, { allowedIds: { ...base, slot_ids: ["window_days"] } }).ok).toBe(false);
+    expect(validateAgentOutput("messenger.template", slotBlock, { allowedIds: { ...base, slot_ids: [] } }).ok).toBe(false);
+    expect(validateAgentOutput("messenger.template", slotBlock, { allowedIds: base }).ok).toBe(false);
+    // A template with no slot block needs no catalogue.
+    expect(validateAgentOutput("messenger.template", MESSENGER_TEMPLATE_EXAMPLE_OUTPUT, { allowedIds: base }).ok).toBe(true);
   });
 });

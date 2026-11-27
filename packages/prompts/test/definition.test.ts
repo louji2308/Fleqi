@@ -105,10 +105,10 @@ describe("six agent definitions (ARCH 6.1)", () => {
         cutFirst: ["older_lessons", "lower_ranked_findings"],
         splitBy: "shortlist round, then decision round"
       },
-      lead_followup: { neverCut: ["lead_row", "latest_reply"], cutFirst: ["older_events", "older_replies"], splitBy: null },
+      lead_followup: { neverCut: ["lead_row", "latest_reply"], cutFirst: ["older_events", "older_replies", "confirmed_card"], splitBy: null },
       conversion_messenger: {
         neverCut: ["template", "evidence_card", "cited_facts"],
-        cutFirst: ["uncited_facts_and_proof"],
+        cutFirst: ["uncited_facts_and_proof", "slot_catalogue", "revision_request"],
         splitBy: null
       },
       critic: {
@@ -207,7 +207,7 @@ describe("ten writer prompts", () => {
       expect(def.outputSchemaRef, def.id).toBe(def.id);
       expect(PromptDefinitionSchema.safeParse(def).success, def.id).toBe(true);
       expect(def.status, def.id).toBe("active");
-      expect(def.version, def.id).toBe(a3.includes(def.id) ? "1.1.0" : "1.0.0");
+      expect(def.version, def.id).toBe(a3.includes(def.id) ? "1.1.0" : def.id.startsWith("messenger.") ? "1.0.1" : "1.0.0");
       expect(def.systemBlocks.some((block) => block.text.includes(PLACEHOLDER_PROMPT_TEXT)), def.id).toBe(false);
     }
   });

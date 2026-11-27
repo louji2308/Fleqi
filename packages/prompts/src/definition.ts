@@ -8,6 +8,7 @@ import {
   ModelAliasSchema,
   TOOL_SPECS
 } from "@fleqi/domain";
+import { CONTEXT_SCHEMA_REFS } from "./context-schemas.js";
 import { PROMPT_REGISTRY, type PromptId } from "./prompt-ids.js";
 
 /**
@@ -109,7 +110,9 @@ export const ContextSectionSpecSchema = z
     required: z.boolean(),
     /** 1 is cut first; null means never cut. */
     cutOrder: z.number().int().positive().nullable(),
-    source: ContextSourceSchema
+    source: ContextSourceSchema,
+    /** Exported schema (context-schemas.ts) the assembled section must satisfy, for code-built sections. */
+    schemaRef: z.enum(CONTEXT_SCHEMA_REFS as [string, ...string[]]).optional()
   })
   .strict();
 export type ContextSectionSpec = z.infer<typeof ContextSectionSpecSchema>;
