@@ -16,3 +16,4 @@ export * from "./contracts/environment.js";
 export * from "./contracts/evidence.js";
 export * from "./contracts/reset.js";
 export * from "./parse.js";
+export * from "./read-models/index.js";

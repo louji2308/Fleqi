@@ -21,6 +21,37 @@ importers:
         specifier: ^3.0.0
         version: 3.2.7(@types/node@22.20.5)
 
+  packages/contract-compat:
+    dependencies:
+      '@fleqi/db':
+        specifier: workspace:*
+        version: link:../db
+      '@fleqi/domain':
+        specifier: workspace:*
+        version: link:../domain
+      '@fleqi/policy':
+        specifier: workspace:*
+        version: link:../policy
+      '@fleqi/qa-harness':
+        specifier: workspace:*
+        version: link:../qa-harness
+      '@fleqi/receipt-map':
+        specifier: workspace:*
+        version: link:../receipt-map
+      zod:
+        specifier: ^3.24.1
+        version: 3.25.76
+    devDependencies:
+      '@types/node':
+        specifier: ^22.10.0
+        version: 22.20.5
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.0
+        version: 3.2.7(@types/node@22.20.5)
+
   packages/db:
     dependencies:
       '@fleqi/domain':

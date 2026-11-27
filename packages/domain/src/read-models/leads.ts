@@ -36,7 +36,7 @@ export type LeadReadModel = {
 };
 
 const missionId: MissionId = MissionIdSchema.parse("018f4c1e-0000-7000-8000-000000000103");
-const runId: RunId = RunIdSchema.parse("018f4c1e0000-7000-8000-000000000102");
+const runId: RunId = RunIdSchema.parse("018f4c1e-0000-7000-8000-000000000102");
 
 /**
  * Sample-state Leads read model (SC-06) for the TD-1-02 sample fixture: the
