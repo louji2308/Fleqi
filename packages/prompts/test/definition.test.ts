@@ -14,6 +14,7 @@ import {
   PROMPT_REGISTRY,
   PromptDefinitionSchema,
   PromptNotRunnableError,
+  SUPERSEDED_PROMPT_DEFINITIONS,
   WRITER_PROMPT_DEFINITIONS,
   WRITER_PROMPT_IDS,
   aliasCandidates,
@@ -200,12 +201,31 @@ describe("ten writer prompt placeholders", () => {
     expect(WRITER_PROMPT_DEFINITIONS).toHaveLength(10);
   });
 
-  it("are drafts with the placeholder text and no real prompt", () => {
+  it("are drafts with the placeholder text until their real text is written (A3: Brain and Analyst are active)", () => {
+    const active = ["brain.section_builder", "analyst.explain", "analyst.merge"];
     for (const def of WRITER_PROMPT_DEFINITIONS) {
-      expect(def.status, def.id).toBe("draft");
-      expect(def.systemBlocks.map((block) => block.text), def.id).toEqual([PLACEHOLDER_PROMPT_TEXT]);
       expect(def.outputSchemaRef, def.id).toBe(def.id);
       expect(PromptDefinitionSchema.safeParse(def).success, def.id).toBe(true);
+      if (active.includes(def.id)) {
+        expect(def.status, def.id).toBe("active");
+        expect(def.version, def.id).toBe("1.0.0");
+        expect(def.systemBlocks.some((block) => block.text.includes(PLACEHOLDER_PROMPT_TEXT)), def.id).toBe(false);
+      } else {
+        expect(def.status, def.id).toBe("draft");
+        expect(def.systemBlocks.map((block) => block.text), def.id).toEqual([PLACEHOLDER_PROMPT_TEXT]);
+      }
+    }
+  });
+
+  it("keeps each superseded placeholder as a registered draft so pinned refs resolve", () => {
+    expect(SUPERSEDED_PROMPT_DEFINITIONS.map((def) => `${def.id}@${def.version}`).sort()).toEqual([
+      "analyst.explain@0.1.0",
+      "analyst.merge@0.1.0",
+      "brain.section_builder@0.1.0"
+    ]);
+    for (const def of SUPERSEDED_PROMPT_DEFINITIONS) {
+      expect(def.status, def.id).toBe("draft");
+      expect(def.systemBlocks.map((block) => block.text), def.id).toEqual([PLACEHOLDER_PROMPT_TEXT]);
     }
   });
 
@@ -270,7 +290,7 @@ describe("PromptDefinitionSchema", () => {
 });
 
 describe("draft prompts are refused in live mode", () => {
-  const draft = WRITER_PROMPT_DEFINITIONS[0] as PromptDefinition;
+  const draft = WRITER_PROMPT_DEFINITIONS.find((def) => def.status === "draft") as PromptDefinition;
 
   it("throws for draft and retired in live mode, allows draft when explicitly not live", () => {
     expect(() => assertRunnable(draft, { live: true })).toThrow(PromptNotRunnableError);
