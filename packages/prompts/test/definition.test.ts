@@ -195,25 +195,20 @@ describe("AgentDefinitionSchema rejects inconsistent tuples", () => {
   it("an unknown extra key", () => reject({ ...clone(), model: "claude-x" }, "Unrecognized key"));
 });
 
-describe("ten writer prompt placeholders", () => {
+describe("ten writer prompts", () => {
   it("cover exactly the writer prompts that have an output schema", () => {
     expect(WRITER_PROMPT_DEFINITIONS.map((def) => def.id).sort()).toEqual([...WRITER_PROMPT_IDS].sort());
     expect(WRITER_PROMPT_DEFINITIONS).toHaveLength(10);
   });
 
-  it("are drafts with the placeholder text until their real text is written (A3: Brain and Analyst are active)", () => {
-    const active = ["brain.section_builder", "analyst.explain", "analyst.merge"];
+  it("are all active with real text (A3: Brain and Analyst v1.1.0; A4: Orchestrator, Follow-up, Messenger v1.0.0)", () => {
+    const a3 = ["brain.section_builder", "analyst.explain", "analyst.merge"];
     for (const def of WRITER_PROMPT_DEFINITIONS) {
       expect(def.outputSchemaRef, def.id).toBe(def.id);
       expect(PromptDefinitionSchema.safeParse(def).success, def.id).toBe(true);
-      if (active.includes(def.id)) {
-        expect(def.status, def.id).toBe("active");
-        expect(def.version, def.id).toBe("1.1.0");
-        expect(def.systemBlocks.some((block) => block.text.includes(PLACEHOLDER_PROMPT_TEXT)), def.id).toBe(false);
-      } else {
-        expect(def.status, def.id).toBe("draft");
-        expect(def.systemBlocks.map((block) => block.text), def.id).toEqual([PLACEHOLDER_PROMPT_TEXT]);
-      }
+      expect(def.status, def.id).toBe("active");
+      expect(def.version, def.id).toBe(a3.includes(def.id) ? "1.1.0" : "1.0.0");
+      expect(def.systemBlocks.some((block) => block.text.includes(PLACEHOLDER_PROMPT_TEXT)), def.id).toBe(false);
     }
   });
 
@@ -224,7 +219,14 @@ describe("ten writer prompt placeholders", () => {
       "analyst.merge@0.1.0",
       "analyst.merge@1.0.0",
       "brain.section_builder@0.1.0",
-      "brain.section_builder@1.0.0"
+      "brain.section_builder@1.0.0",
+      "followup.plan@0.1.0",
+      "followup.reply@0.1.0",
+      "messenger.free_line@0.1.0",
+      "messenger.template@0.1.0",
+      "orchestrator.decide@0.1.0",
+      "orchestrator.lesson@0.1.0",
+      "orchestrator.shortlist@0.1.0"
     ]);
     for (const def of SUPERSEDED_PROMPT_DEFINITIONS.filter((candidate) => candidate.version === "0.1.0")) {
       expect(def.status, def.id).toBe("draft");
@@ -300,7 +302,7 @@ describe("PromptDefinitionSchema", () => {
 });
 
 describe("draft prompts are refused in live mode", () => {
-  const draft = WRITER_PROMPT_DEFINITIONS.find((def) => def.status === "draft") as PromptDefinition;
+  const draft = SUPERSEDED_PROMPT_DEFINITIONS.find((def) => def.status === "draft") as PromptDefinition;
 
   it("throws for draft and retired in live mode, allows draft when explicitly not live", () => {
     expect(() => assertRunnable(draft, { live: true })).toThrow(PromptNotRunnableError);
