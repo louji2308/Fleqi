@@ -2,7 +2,7 @@
 
 ## Re-anchor
 
-**PROVISIONAL-IDEA.** The Fleqi intent file is missing. Use BPF §§1–3 and OF §7 pending owner confirmation. This is a build contract for the Best Business AI Agent entry. Evidence described here is required work, not a claim of implementation.
+**PROVISIONAL-IDEA.** The intent file is present at `docs/00-intent/product-intent.md` (DL-075), but the entrant has not confirmed the final IDEA text, so this remains a provisional pointer. Use BPF §§1–3 and OF §7 pending owner confirmation. This is a build contract for the Best Business AI Agent entry. Evidence described here is required work, not a claim of implementation.
 
 | Beat | Canonical path |
 |---|---|
