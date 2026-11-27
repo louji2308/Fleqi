@@ -1,15 +1,27 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   ASSIGNMENT_APPEND_ONLY,
   ASSIGNMENT_WRITER_ROLE,
   MIGRATION_CATALOGUE_SNAPSHOT,
   checkSingleWriter
 } from "@fleqi/db";
-import { computeBindingHash, inspectReviewerInput, verifyBindingHash } from "@fleqi/policy";
+import {
+  CRITIC_PROHIBITED_INPUT_KEYS,
+  inspectCriticInputShape,
+  parseCriticOutput
+} from "@fleqi/critic-prompts";
+import { computeBindingHash, inspectReviewerInput, PROHIBITED_REVIEW_KEYS, verifyBindingHash } from "@fleqi/policy";
+import { validateAgentOutput, type ValidationContext, type WriterPromptId } from "@fleqi/prompts";
 import { executeReset } from "@fleqi/qa-harness";
 import { resolveProvenance, SAMPLE_QUERY_RECEIPT } from "@fleqi/receipt-map";
 import {
+  AGENT_TOOL_GRANTS,
+  AliasPreflightInputSchema,
   CONTRACT_VERSION,
   ReceiptSchema,
+  TOOL_NAMES,
   sampleFindingReadModel,
   type ContractError
 } from "@fleqi/domain";
@@ -21,8 +33,7 @@ import {
  * with a positive case and a rejected case. A rejected case must fail for the
  * named reason, not merely be malformed.
  *
- * Track A (TD-1-06) is user-coded and is not represented here; its signature
- * stays open until the user delivers it.
+ * Track A (TD-1-06) is represented by the writer and Critic prompt packages.
  */
 
 export interface CaseResult {
@@ -180,6 +191,106 @@ function policySignature(): ConsumerSignature {
   return signature("TD-1-07", "@fleqi/policy", positive, rejected);
 }
 
+const COMPAT_DIR = dirname(fileURLToPath(import.meta.url));
+const REPO_PACKAGES = join(COMPAT_DIR, "..", "..");
+const WRITER_FIXTURES = join(REPO_PACKAGES, "prompts", "fixtures");
+const CRITIC_FIXTURES = join(REPO_PACKAGES, "prompts", "critic", "fixtures");
+const DOMAIN_FIXTURES = join(REPO_PACKAGES, "domain", "fixtures");
+const WRITER_AGENT_DIRS = ["brain", "analyst", "orchestrator", "followup", "messenger"] as const;
+
+interface WriterFixture {
+  prompt_id: WriterPromptId;
+  expected_error_code?: string;
+  context: ValidationContext;
+  output: unknown;
+}
+
+function readJson(path: string): unknown {
+  return JSON.parse(readFileSync(path, "utf8")) as unknown;
+}
+
+function jsonFiles(dir: string, prefix: string): { name: string; body: unknown }[] {
+  return readdirSync(dir)
+    .filter((name) => name.startsWith(prefix) && name.endsWith(".json"))
+    .map((name) => ({ name, body: readJson(join(dir, name)) }));
+}
+
+function writerFixtures(prefix: string): { name: string; body: WriterFixture }[] {
+  return WRITER_AGENT_DIRS.flatMap((agent) =>
+    jsonFiles(join(WRITER_FIXTURES, agent), prefix).map((file) => ({
+      name: `${agent}/${file.name}`,
+      body: file.body as WriterFixture
+    }))
+  );
+}
+
+function sameSet(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && new Set(a).size === a.length && a.every((item) => b.includes(item));
+}
+
+/** TD-1-06 Track A consumer: writer prompts, Critic prompt, alias preflight and tool catalogue. */
+function promptsSignature(): ConsumerSignature {
+  const validWriters = writerFixtures("valid.");
+  const writerFailures = validWriters.filter(
+    (fixture) => !validateAgentOutput(fixture.body.prompt_id, fixture.body.output, fixture.body.context).ok
+  );
+  const validVerdicts = jsonFiles(join(CRITIC_FIXTURES, "verdicts"), "valid.");
+  const verdictFailures = validVerdicts.filter((file) => !parseCriticOutput(file.body).ok);
+  const reviewerOk = inspectReviewerInput(REVIEW_PAYLOAD).ok;
+  const alias = AliasPreflightInputSchema.safeParse(
+    readJson(join(DOMAIN_FIXTURES, "llm", "valid.alias-preflight-input.json"))
+  );
+  const keysEqual = sameSet(CRITIC_PROHIBITED_INPUT_KEYS, PROHIBITED_REVIEW_KEYS);
+  const grantTotal = Object.values(AGENT_TOOL_GRANTS).reduce(
+    (sum, grant) => sum + grant.reads.length + grant.writes.length,
+    0
+  );
+  const positive = result(
+    "writer and critic fixtures validate; reviewer keys, alias preflight and tool catalogue agree",
+    validWriters.length > 0 &&
+      validVerdicts.length > 0 &&
+      writerFailures.length === 0 &&
+      verdictFailures.length === 0 &&
+      reviewerOk &&
+      alias.success &&
+      keysEqual &&
+      TOOL_NAMES.length === 44 &&
+      grantTotal === 46,
+    `writer_valid=${validWriters.length}; critic_valid=${validVerdicts.length}; tools=${TOOL_NAMES.length}; grants=${grantTotal}; prohibited_keys_equal=${String(keysEqual)}`
+  );
+
+  const invalidWriters = writerFixtures("invalid.");
+  const mismatches: string[] = [];
+  for (const fixture of invalidWriters) {
+    const outcome = validateAgentOutput(fixture.body.prompt_id, fixture.body.output, fixture.body.context);
+    const actual = outcome.ok ? "<accepted>" : outcome.error.code;
+    if (actual !== fixture.body.expected_error_code) mismatches.push(`${fixture.name}:${actual}`);
+  }
+  const reviewerBlocked = inspectReviewerInput({ ...REVIEW_PAYLOAD, writer_reasoning: "hidden" });
+  const reviewerCode = reviewerBlocked.ok ? "<none>" : reviewerBlocked.error.code;
+  const criticValid = jsonFiles(join(CRITIC_FIXTURES, "review-input"), "valid.");
+  const nestedBase = criticValid[0]?.body as Record<string, unknown> | undefined;
+  const criticBlocked = inspectCriticInputShape({
+    ...nestedBase,
+    claim_ledger: { entries: [{ nested: { draft_history: [] } }] }
+  });
+  const criticCode = criticBlocked.ok ? "<none>" : criticBlocked.error.code;
+  const revise = jsonFiles(join(CRITIC_FIXTURES, "verdicts"), "invalid.revise-without-rule")[0];
+  const reviseOutcome = revise === undefined ? undefined : parseCriticOutput(revise.body);
+  const reviseRejected = reviseOutcome !== undefined && !reviseOutcome.ok;
+  const rejected = result(
+    "invalid writer output, writer reasoning, nested draft history and rule-less revise are refused",
+    invalidWriters.length > 0 &&
+      mismatches.length === 0 &&
+      reviewerCode === "E_POLICY_BLOCK" &&
+      criticCode === "E_POLICY_BLOCK" &&
+      reviseRejected,
+    `writer_invalid=${invalidWriters.length}; mismatches=${mismatches.join(",") || "none"}; reviewer=${reviewerCode}; critic=${criticCode}; revise_without_rule=${reviseOutcome === undefined ? "<missing>" : reviseOutcome.ok ? "accepted" : reviseOutcome.error.code}`,
+    reviewerCode
+  );
+
+  return signature("TD-1-06", "@fleqi/prompts + @fleqi/critic-prompts", positive, rejected);
+}
 /** TD-1-08 QA consumer: a clean reset and an unapproved environment. */
 function harnessSignature(): ConsumerSignature {
   const completed = executeReset(RESET_REQUEST, RESET_PORT, COMPLETED_AT);
@@ -248,6 +359,7 @@ function signature(
 export const CONSUMER_SIGNATURES: readonly ConsumerSignature[] = [
   dbSignature(),
   readModelSignature(),
+  promptsSignature(),
   policySignature(),
   harnessSignature(),
   receiptMapSignature()

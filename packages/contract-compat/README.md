@@ -9,14 +9,12 @@ sign.
 |---|---|---|---|
 | `@fleqi/db` | TD-1-03 | Migration catalogue keeps one writer per table; assignment is append-only | A second writer on `results.assignment` is refused `E_ROLE_FORBIDDEN` |
 | `@fleqi/domain` read models | TD-1-05 | Finding read model carries a valid redacted receipt | A receipt without `redacted` fails validation on that path |
+| `@fleqi/prompts` + `@fleqi/critic-prompts` | TD-1-06 | Every writer and Critic valid fixture validates; reviewer keys equal across packages; alias preflight parses; 44 tools, 46 grants | Each invalid writer fixture fails with its named code; `writer_reasoning` and nested `draft_history` are `E_POLICY_BLOCK`; a `revise` without `rule_id` is refused |
 | `@fleqi/policy` | TD-1-07 | Reviewer payload accepted and its binding hash verifies | `writer_reasoning` is refused `E_POLICY_BLOCK` |
 | `@fleqi/qa-harness` | TD-1-08 | Clean reset completes and preserves audit records | Unapproved environment is refused `E_ENVIRONMENT_NOT_APPROVED` |
 | `@fleqi/receipt-map` | TD-1-09 | Sample provenance resolves 25/100 | A typed `0.5` against 25/100 is refused `E_STALE_DATA` |
 
-**Not represented:** TD-1-06 (Track A: the six agents, prompts, output schemas
-and Critic prompts). It is user-coded and its signature stays open, so
-**GATE-01 remains blocked** until the user delivers it and signs the same two
-cases.
+All six consumers, including TD-1-06, are signed at contract version 0.2.0, so\nGATE-01's compatibility condition is met. ND-03 is also checked statically: no\ntool name matches an agent or start-run pattern and neither prompt package\nexports a run-starting function.
 
 ## Commands
 
