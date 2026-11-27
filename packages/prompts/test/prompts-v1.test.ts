@@ -154,10 +154,11 @@ describe("A3.2 prompts are real, active and layered", () => {
     expect(missing).toEqual([]);
   });
 
-  it("keeps every other writer prompt a draft that live mode refuses", () => {
-    for (const prompt of WRITER_PROMPT_DEFINITIONS.filter((candidate) => !(ACTIVE as readonly string[]).includes(candidate.id))) {
-      expect(prompt.status, prompt.id).toBe("draft");
-      expect(() => renderRequest(prompt, [], [{ text: "x" }]), prompt.id).toThrow(PromptNotRunnableError);
+  it("keeps every superseded A2 placeholder a draft that live mode refuses", () => {
+    for (const current of WRITER_PROMPT_DEFINITIONS) {
+      const placeholder = PROMPTS.require(current.id as WriterPromptId, "0.1.0");
+      expect(placeholder.status, current.id).toBe("draft");
+      expect(() => renderRequest(placeholder, [], [{ text: "x" }]), current.id).toThrow(PromptNotRunnableError);
     }
   });
 });

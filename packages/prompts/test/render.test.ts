@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   AGENT_DEFINITIONS,
+  PROMPTS,
   PromptNotRunnableError,
   RenderError,
   WRITER_PROMPT_DEFINITIONS,
@@ -24,7 +25,8 @@ const withBlocks = (def: PromptDefinition, blocks: PromptDefinition["systemBlock
   systemBlocks: blocks
 });
 
-const messenger = byId("messenger.free_line");
+// The A2 placeholder: a draft, so the live-mode refusal can be shown on a real registered definition.
+const messenger = PROMPTS.require("messenger.free_line", "0.1.0");
 const required: ContextSection[] = [
   { name: "template", layer: "item", text: "template text" },
   { name: "evidence_card", layer: "item", text: "card text" },

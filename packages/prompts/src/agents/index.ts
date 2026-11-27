@@ -6,11 +6,11 @@ import { BRAIN_AGENT } from "./brain/definition.js";
 import { BRAIN_PROMPT_HISTORY, BRAIN_PROMPTS } from "./brain/prompts.js";
 import { CRITIC_AGENT } from "./critic/definition.js";
 import { FOLLOWUP_AGENT } from "./followup/definition.js";
-import { FOLLOWUP_PROMPTS } from "./followup/prompts.js";
+import { FOLLOWUP_PROMPT_HISTORY, FOLLOWUP_PROMPTS } from "./followup/prompts.js";
 import { MESSENGER_AGENT } from "./messenger/definition.js";
-import { MESSENGER_PROMPTS } from "./messenger/prompts.js";
+import { MESSENGER_PROMPT_HISTORY, MESSENGER_PROMPTS } from "./messenger/prompts.js";
 import { ORCHESTRATOR_AGENT } from "./orchestrator/definition.js";
-import { ORCHESTRATOR_PROMPTS } from "./orchestrator/prompts.js";
+import { ORCHESTRATOR_PROMPT_HISTORY, ORCHESTRATOR_PROMPTS } from "./orchestrator/prompts.js";
 
 export { ANALYST_AGENT, BRAIN_AGENT, CRITIC_AGENT, FOLLOWUP_AGENT, MESSENGER_AGENT, ORCHESTRATOR_AGENT };
 
@@ -37,7 +37,13 @@ export const WRITER_PROMPT_DEFINITIONS: readonly PromptDefinition[] = [
 ];
 
 /** Superseded writer prompt versions, still registered so pinned `id@version` refs resolve (INV-33). */
-export const SUPERSEDED_PROMPT_DEFINITIONS: readonly PromptDefinition[] = [...BRAIN_PROMPT_HISTORY, ...ANALYST_PROMPT_HISTORY];
+export const SUPERSEDED_PROMPT_DEFINITIONS: readonly PromptDefinition[] = [
+  ...BRAIN_PROMPT_HISTORY,
+  ...ANALYST_PROMPT_HISTORY,
+  ...ORCHESTRATOR_PROMPT_HISTORY,
+  ...FOLLOWUP_PROMPT_HISTORY,
+  ...MESSENGER_PROMPT_HISTORY
+];
 
 /** Every registered writer prompt version: current and superseded. */
 export const REGISTERED_PROMPT_DEFINITIONS: readonly PromptDefinition[] = [
