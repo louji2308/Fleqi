@@ -1,9 +1,9 @@
 import type { AgentName } from "@fleqi/domain";
 import type { AgentDefinition, PromptDefinition } from "../definition.js";
 import { ANALYST_AGENT } from "./analyst/definition.js";
-import { ANALYST_PROMPTS } from "./analyst/prompts.js";
+import { ANALYST_PROMPT_HISTORY, ANALYST_PROMPTS } from "./analyst/prompts.js";
 import { BRAIN_AGENT } from "./brain/definition.js";
-import { BRAIN_PROMPTS } from "./brain/prompts.js";
+import { BRAIN_PROMPT_HISTORY, BRAIN_PROMPTS } from "./brain/prompts.js";
 import { CRITIC_AGENT } from "./critic/definition.js";
 import { FOLLOWUP_AGENT } from "./followup/definition.js";
 import { FOLLOWUP_PROMPTS } from "./followup/prompts.js";
@@ -27,11 +27,20 @@ export function agentDefinition(agent: AgentName): AgentDefinition {
   return AGENT_DEFINITIONS[agent];
 }
 
-/** The ten writer prompt definitions. `critic.review` is not here: its text is authored elsewhere. */
+/** The current version of each of the ten writer prompts. `critic.review` is not here: its text is authored elsewhere. */
 export const WRITER_PROMPT_DEFINITIONS: readonly PromptDefinition[] = [
   ...BRAIN_PROMPTS,
   ...ANALYST_PROMPTS,
   ...ORCHESTRATOR_PROMPTS,
   ...FOLLOWUP_PROMPTS,
   ...MESSENGER_PROMPTS
+];
+
+/** Superseded writer prompt versions, still registered so pinned `id@version` refs resolve (INV-33). */
+export const SUPERSEDED_PROMPT_DEFINITIONS: readonly PromptDefinition[] = [...BRAIN_PROMPT_HISTORY, ...ANALYST_PROMPT_HISTORY];
+
+/** Every registered writer prompt version: current and superseded. */
+export const REGISTERED_PROMPT_DEFINITIONS: readonly PromptDefinition[] = [
+  ...WRITER_PROMPT_DEFINITIONS,
+  ...SUPERSEDED_PROMPT_DEFINITIONS
 ];

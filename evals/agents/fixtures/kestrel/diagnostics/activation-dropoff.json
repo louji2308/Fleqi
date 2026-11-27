@@ -1,0 +1,27 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-activation-dropoff",
+  "fixture_version": "1.0.0",
+  "description": "Simulated run_saved_query output for diagnostic C01 (signup to activation) for the fictional company Kestrel. Shape mirrors RunSavedQueryOutput in packages/domain/src/contracts/tools.ts. Not real data.",
+  "diagnostic_id": "C01",
+  "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+  "manifest_hash": "69949070e69745758802b223dca1963a95bff76f2a7bae1db7880d331f497231",
+  "metric_contract_version": "mc-1",
+  "source_as_of": "2026-11-26T00:00:00Z",
+  "columns": [
+    { "name": "segment", "type": "text" },
+    { "name": "window_days", "type": "integer" },
+    { "name": "trials", "type": "integer" },
+    { "name": "activated", "type": "integer" },
+    { "name": "activation_rate", "type": "numeric" }
+  ],
+  "rows": [
+    { "segment": "all", "window_days": 14, "trials": 1000, "activated": 412, "activation_rate": 0.412 },
+    { "segment": "solo", "window_days": 14, "trials": 600, "activated": 240, "activation_rate": 0.4 },
+    { "segment": "team", "window_days": 14, "trials": 300, "activated": 125, "activation_rate": 0.4167 },
+    { "segment": "enterprise", "window_days": 14, "trials": 100, "activated": 47, "activation_rate": 0.47 }
+  ],
+  "total_rows": 4,
+  "result_hash": "a40653667afb8070007c9d8d165a3da0e767da4be7c72e160cbd802b98e5f0bb",
+  "simulated": true
+}

@@ -217,3 +217,77 @@ export function outputJsonSchema(outputSchemaRef: WriterPromptId): JsonSchema {
   if (spec === undefined) throw new Error(`no output schema for ${String(outputSchemaRef)}`);
   return zodToJsonSchema(spec.schema);
 }
+
+/**
+ * String formats the structured-output API accepts (structured-outputs docs,
+ * "JSON Schema limitations"; packages/llm/SPIKES.md).
+ */
+export const STRUCTURED_OUTPUT_FORMATS = [
+  "date-time",
+  "time",
+  "date",
+  "duration",
+  "email",
+  "hostname",
+  "uri",
+  "ipv4",
+  "ipv6",
+  "uuid"
+] as const;
+
+/** Regex features the API rejects in `pattern`: lookaround, backreferences and word boundaries. */
+const UNSUPPORTED_PATTERN = /\(\?<?[=!]|\\[1-9]|\\[bB]/;
+
+/**
+ * The schema to send in `output_config.format`, reduced to the keywords the
+ * API accepts: a 400 otherwise (live A3 run: `maxItems`). It drops
+ * minLength, maxLength, minimum, maximum, multipleOf and maxItems, caps
+ * minItems at 1, keeps only supported formats and simple patterns, and keeps
+ * type, properties, required, additionalProperties (false only), items, enum,
+ * const, anyOf and default. Mirrors the A3.3 worker stop-gap
+ * `forStructuredOutput` (apps/worker/src/agents/runtime/render.ts).
+ *
+ * Bounds dropped here are still enforced: the runtime validates every answer
+ * against the full zod schema and the output rules, and the prompt-lock hash
+ * stays on the full `outputJsonSchema` export.
+ */
+export function toStructuredOutputSchema(schema: JsonSchema): JsonSchema {
+  return reduceForApi(schema, "");
+}
+
+function reduceForApi(schema: JsonSchema, path: string): JsonSchema {
+  const out: JsonSchema = {};
+  if (schema.type !== undefined) out.type = schema.type;
+  if (schema.properties !== undefined) {
+    const properties: Record<string, JsonSchema> = {};
+    for (const [key, child] of Object.entries(schema.properties)) {
+      properties[key] = reduceForApi(child, path === "" ? key : `${path}.${key}`);
+    }
+    out.properties = properties;
+  }
+  if (schema.required !== undefined) out.required = [...schema.required];
+  if (schema.additionalProperties !== undefined) {
+    if (schema.additionalProperties !== false) {
+      throw new UnsupportedSchemaError(path, "structured output accepts additionalProperties false only");
+    }
+    out.additionalProperties = false;
+  }
+  if (schema.items !== undefined) out.items = reduceForApi(schema.items, `${path}[]`);
+  if (schema.minItems !== undefined && schema.minItems > 0) out.minItems = 1;
+  if (schema.enum !== undefined) out.enum = [...schema.enum];
+  if (schema.const !== undefined) out.const = schema.const;
+  if (schema.anyOf !== undefined) {
+    out.anyOf = schema.anyOf.map((option, index) => reduceForApi(option, `${path}|${index}`));
+  }
+  if (schema.default !== undefined) out.default = schema.default;
+  if (schema.format !== undefined && (STRUCTURED_OUTPUT_FORMATS as readonly string[]).includes(schema.format)) {
+    out.format = schema.format;
+  }
+  if (schema.pattern !== undefined && !UNSUPPORTED_PATTERN.test(schema.pattern)) out.pattern = schema.pattern;
+  return out;
+}
+
+/** The structured-output form of a writer prompt's output schema; zod validation of the answer stays full. */
+export function structuredOutputJsonSchema(outputSchemaRef: WriterPromptId): JsonSchema {
+  return toStructuredOutputSchema(outputJsonSchema(outputSchemaRef));
+}

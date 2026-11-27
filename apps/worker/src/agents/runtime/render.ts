@@ -3,6 +3,7 @@ import {
   RenderError,
   assertRunnable,
   renderRequest,
+  toStructuredOutputSchema,
   wrapUntrusted,
   type AgentDefinition,
   type ContextSection,
@@ -28,10 +29,11 @@ export function renderForAgent(
   item: readonly RenderPart[],
   options: { live: boolean; outputJsonSchema?: JsonSchema }
 ): RenderedRequest {
-  if (options.outputJsonSchema === undefined) {
-    return renderRequest(prompt, sections, item, { live: options.live });
-  }
-  return renderWithSchema(agent, prompt, sections, item, options.live, options.outputJsonSchema);
+  const rendered =
+    options.outputJsonSchema === undefined
+      ? renderRequest(prompt, sections, item, { live: options.live })
+      : renderWithSchema(agent, prompt, sections, item, options.live, options.outputJsonSchema);
+  return { ...rendered, outputJsonSchema: toStructuredOutputSchema(rendered.outputJsonSchema) };
 }
 
 function part(p: RenderPart, label: string, untrustedAllowed: boolean): string {

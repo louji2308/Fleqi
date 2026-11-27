@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { PromptRefSchema, type PromptRef } from "@fleqi/domain";
-import { AGENT_DEFINITIONS, WRITER_PROMPT_DEFINITIONS } from "./agents/index.js";
+import { AGENT_DEFINITIONS, REGISTERED_PROMPT_DEFINITIONS } from "./agents/index.js";
 import {
   PromptDefinitionSchema,
   aliasCandidates,
@@ -137,8 +137,8 @@ export class PromptRegistry {
   }
 }
 
-/** Every writer prompt definition of this package. `critic.review` lives in its own package. */
-export const PROMPTS = new PromptRegistry(WRITER_PROMPT_DEFINITIONS);
+/** Every writer prompt version of this package, current and superseded. `critic.review` lives in its own package. */
+export const PROMPTS = new PromptRegistry(REGISTERED_PROMPT_DEFINITIONS);
 
 /** The lock the registered prompts produce right now; `prompts.lock.json` must equal it. */
 export function computeLock(registry: PromptRegistry = PROMPTS): PromptLock {

@@ -4,11 +4,16 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
+  STRUCTURED_OUTPUT_FORMATS,
   UnsupportedSchemaError,
   WRITER_OUTPUT_SPECS,
   WRITER_PROMPT_IDS,
   outputJsonSchema,
+  structuredOutputJsonSchema,
+  toStructuredOutputSchema,
+  validateAgentOutput,
   zodToJsonSchema,
+  type JsonSchema,
   type WriterPromptId
 } from "../src/index.js";
 import { validateJsonSchema } from "./helpers/validate-json-schema.js";
@@ -129,5 +134,126 @@ describe("exported schemas accept the valid fixtures", () => {
         e.includes("additional property")
       )
     ).toBe(true);
+  });
+});
+/** Every schema object in an exported schema, with its path (property names are not keywords). */
+function schemaNodes(schema: JsonSchema, path = "$", out: Array<[string, JsonSchema]> = []): Array<[string, JsonSchema]> {
+  out.push([path, schema]);
+  for (const [key, child] of Object.entries(schema.properties ?? {})) schemaNodes(child, `${path}.${key}`, out);
+  if (schema.items !== undefined) schemaNodes(schema.items, `${path}[]`, out);
+  if (typeof schema.additionalProperties === "object") schemaNodes(schema.additionalProperties, `${path}{}`, out);
+  (schema.anyOf ?? []).forEach((option, index) => schemaNodes(option, `${path}|${index}`, out));
+  return out;
+}
+
+/** Keywords the API's structured-output schema accepts (docs "JSON Schema limitations"; same list as the worker stop-gap). */
+const API_KEYWORDS = new Set([
+  "type",
+  "properties",
+  "required",
+  "additionalProperties",
+  "items",
+  "minItems",
+  "enum",
+  "const",
+  "anyOf",
+  "default",
+  "format",
+  "pattern"
+]);
+
+describe("toStructuredOutputSchema: keywords the structured-output API accepts", () => {
+  it("drops length, numeric and maxItems bounds, caps minItems at one and keeps the shape", () => {
+    const schema = z
+      .object({
+        name: z.string().min(2).max(9).regex(/^[a-z]+$/),
+        count: z.number().int().min(0).max(5).multipleOf(1),
+        tags: z.array(z.string().uuid()).min(2).max(4),
+        maybe: z.array(z.string()).max(3).optional(),
+        mode: z.enum(["a", "b"]).nullable()
+      })
+      .strict();
+    expect(toStructuredOutputSchema(zodToJsonSchema(schema))).toEqual({
+      type: "object",
+      properties: {
+        name: { type: "string", pattern: "^[a-z]+$" },
+        count: { type: "integer" },
+        tags: { type: "array", items: { type: "string", format: "uuid" }, minItems: 1 },
+        maybe: { type: "array", items: { type: "string" } },
+        mode: { anyOf: [{ type: "string", enum: ["a", "b"] }, { type: "null" }] }
+      },
+      required: ["name", "count", "tags", "mode"],
+      additionalProperties: false
+    });
+  });
+
+  it("keeps a property whose name is a dropped keyword, and does not mutate its input", () => {
+    const full = zodToJsonSchema(z.object({ maxItems: z.number().max(3), minimum: z.string().max(2) }).strict());
+    const before = JSON.stringify(full);
+    expect(toStructuredOutputSchema(full).properties).toEqual({ maxItems: { type: "number" }, minimum: { type: "string" } });
+    expect(JSON.stringify(full)).toBe(before);
+  });
+
+  it("drops an unsupported format and a pattern with lookaround, backreference or word boundary", () => {
+    expect(toStructuredOutputSchema({ type: "string", format: "regex" })).toEqual({ type: "string" });
+    for (const pattern of ["^(?=a)a$", "^(?!a).$", "^(a)\\1$", "\\bword\\b"]) {
+      expect(toStructuredOutputSchema({ type: "string", pattern }), pattern).toEqual({ type: "string" });
+    }
+    expect(toStructuredOutputSchema({ type: "string", pattern: "^[0-9a-f]{64}$" })).toEqual({
+      type: "string",
+      pattern: "^[0-9a-f]{64}$"
+    });
+  });
+
+  it("refuses additionalProperties other than false (a record cannot be expressed)", () => {
+    expect(() => toStructuredOutputSchema(zodToJsonSchema(z.record(z.string(), z.number())))).toThrow(UnsupportedSchemaError);
+  });
+
+  it.each(WRITER_PROMPT_IDS.map((id) => [id] as const))("%s: only accepted keywords, minItems 0 or 1, objects closed", (id) => {
+    const nodes = schemaNodes(structuredOutputJsonSchema(id));
+    for (const [path, node] of nodes) {
+      expect(Object.keys(node).filter((key) => !API_KEYWORDS.has(key)), path).toEqual([]);
+      if (node.minItems !== undefined) expect([0, 1], path).toContain(node.minItems);
+      if (node.type === "object") expect(node.additionalProperties, path).toBe(false);
+      if (node.format !== undefined) expect(STRUCTURED_OUTPUT_FORMATS as readonly string[], path).toContain(node.format);
+      if (node.anyOf !== undefined) expect(node.type, path).toBeUndefined();
+    }
+    expect(structuredOutputJsonSchema(id)).toEqual(toStructuredOutputSchema(outputJsonSchema(id)));
+  });
+
+  it("is idempotent", () => {
+    for (const id of WRITER_PROMPT_IDS) {
+      const once = structuredOutputJsonSchema(id);
+      expect(toStructuredOutputSchema(once), id).toEqual(once);
+    }
+  });
+});
+
+describe("structured-output schema is looser; zod validation stays full", () => {
+  const fixtureRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures");
+  const load = (path: string) =>
+    JSON.parse(readFileSync(join(fixtureRoot, path), "utf8")) as {
+      prompt_id: WriterPromptId;
+      context: Parameters<typeof validateAgentOutput>[2];
+      output: { proposals: unknown[] };
+    };
+
+  it("accepts every valid fixture", () => {
+    for (const agent of ["brain", "analyst", "orchestrator", "followup", "messenger"]) {
+      for (const name of readdirSync(join(fixtureRoot, agent)).filter((n) => n.startsWith("valid.") && n.endsWith(".json"))) {
+        const body = load(join(agent, name));
+        expect(validateJsonSchema(structuredOutputJsonSchema(body.prompt_id), body.output), `${agent}/${name}`).toEqual([]);
+      }
+    }
+  });
+
+  it("a bound only zod holds (fifty-one proposals) passes the API schema but fails validateAgentOutput", () => {
+    const body = load("brain/valid.facts-and-trust-fact.json");
+    const first = body.output.proposals[0];
+    const tooMany = { proposals: Array.from({ length: 51 }, () => first) };
+    expect(validateJsonSchema(structuredOutputJsonSchema("brain.section_builder"), tooMany)).toEqual([]);
+    expect(validateJsonSchema(outputJsonSchema("brain.section_builder"), tooMany)).not.toEqual([]);
+    expect(validateAgentOutput("brain.section_builder", tooMany, body.context).ok).toBe(false);
+    expect(validateAgentOutput("brain.section_builder", body.output, body.context).ok).toBe(true);
   });
 });

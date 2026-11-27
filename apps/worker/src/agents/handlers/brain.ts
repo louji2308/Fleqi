@@ -5,13 +5,14 @@ import {
   Sha256Schema,
   type BrainVersionId,
   type ContractResult,
-  type FactVersionId
+  type FactVersionId,
+  type ValidationIssue
 } from "@fleqi/domain";
 import type { BrainSectionBuilderOutput } from "@fleqi/prompts";
 import type { ToolGatewayPort, RunToken } from "../ports/index.js";
 import { section } from "../runtime/context.js";
 import { err, fail, ok } from "../runtime/errors.js";
-import { failed, missing, validateWriter } from "./common.js";
+import { failed, missing, validateWriter, withIssues } from "./common.js";
 import type { AgentHandler } from "./types.js";
 
 /**
@@ -35,6 +36,51 @@ export const PASSAGES_UNDER_REVIEW = 5;
 
 interface State {
   simulatedChunks: Record<string, boolean>;
+  /** Passages the model was shown, by chunk id, for the citation span check. */
+  passages: Record<string, { source_document_id: string; excerpt: string; is_third_party: boolean }>;
+}
+
+/**
+ * Code checks the model cannot be trusted with: every proposal is for the run's
+ * section, and every citation slices a non-empty span out of the excerpt of the
+ * chunk it names (the founder is shown exactly that span).
+ */
+export function proposalIssues(output: BrainSectionBuilderOutput, section: string, state: State): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  output.proposals.forEach((proposal, index) => {
+    const base = `proposals.${index}`;
+    if (proposal.section !== section) {
+      issues.push({ path: `${base}.section`, message: `section must be the run's section ${section}` });
+    }
+    let citesThirdParty = false;
+    proposal.citations.forEach((citation, c) => {
+      const path = `${base}.citations.${c}`;
+      const passage = state.passages[citation.chunk_id];
+      if (passage === undefined) {
+        issues.push({ path: `${path}.chunk_id`, message: "chunk was not among the passages in this request" });
+        return;
+      }
+      if (passage.is_third_party) {
+        citesThirdParty = true;
+        if (proposal.kind === "trust_fact") {
+          issues.push({ path: `${path}.chunk_id`, message: "a trust fact must not cite a third-party passage (is_third_party true)" });
+        }
+      }
+      if (passage.source_document_id !== citation.source_document_id) {
+        issues.push({ path: `${path}.source_document_id`, message: "source document does not own the cited chunk" });
+      }
+      const length = passage.excerpt.length;
+      if (citation.quote_end > length) {
+        issues.push({ path: `${path}.quote_end`, message: `offset is past the end of the excerpt (length ${length})` });
+      } else if (passage.excerpt.slice(citation.quote_start, citation.quote_end).trim().length === 0) {
+        issues.push({ path: `${path}.quote_start`, message: "offsets select no text from the excerpt" });
+      }
+    });
+    if (citesThirdParty && !proposal.from_third_party_text) {
+      issues.push({ path: `${base}.from_third_party_text`, message: "a proposal citing a third-party passage must set from_third_party_text to true" });
+    }
+  });
+  return issues;
 }
 
 export const brainSectionBuilderHandler: AgentHandler<Inputs, State, BrainSectionBuilderOutput> = {
@@ -64,10 +110,17 @@ export const brainSectionBuilderHandler: AgentHandler<Inputs, State, BrainSectio
     return ok({
       sections,
       item: [{ text: JSON.stringify({ task: "propose facts for one Brain section", section: ctx.inputs.section }) }],
-      state: { simulatedChunks: Object.fromEntries(items.map((i) => [i.chunk_id, i.simulated])) }
+      state: {
+        simulatedChunks: Object.fromEntries(items.map((i) => [i.chunk_id, i.simulated])),
+        passages: Object.fromEntries(items.map((i) => [i.chunk_id, { source_document_id: i.source_document_id, excerpt: i.excerpt, is_third_party: i.is_third_party }]))
+      }
     });
   },
-  validate: (raw, ctx) => validateWriter("brain.section_builder", raw, ctx),
+  validate(raw, ctx) {
+    const value = validateWriter("brain.section_builder", raw, ctx);
+    if (!value.ok) return value;
+    return withIssues(value, proposalIssues(value.value, ctx.inputs.section, ctx.state), "validate:brain.section_builder");
+  },
   async write(output, ctx) {
     const plain: FactVersionId[] = [];
     const trust: FactVersionId[] = [];
