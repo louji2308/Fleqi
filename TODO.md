@@ -16,10 +16,10 @@ Last updated **2026-11-27, agent build (Track A, assistant under user direction,
 
 | Lane | Current | Next and reason | Blocker / last evidence |
 |---|---|---|---|
-| LN-01 | TD-1-10 compatibility gate built and merged | TD-1-10 close on independent replay; release GATE-01 only after TD-1-06 | TD-1-06 (Track A/user) / main green, 5 consumer signatures, 84 tests |
+| LN-01 | TD-1-10 completed; **GATE-01 released 2026-11-27** (DL-115) | Contract v0.2.0 frozen; later changes follow LN-08 | none / main `cd8de91` green, 6 consumer signatures at 0.2.0, 285 tests, Q replay PASS |
 | LN-02 | TD-1-03 completed, merged `f7a3669` | TD-1-03 done; next item after freeze | 14 tests pass, typecheck/build 0 |
 | LN-03 | TD-1-05 completed, merged `634a27d` | TD-1-05 done; next item after freeze | 34 tests pass; leads run-id defect fixed in TD-1-10 |
-| LN-04 | Agent build wave A0 recorded: plan of record `docs/04-delivery/agent-build-plan.md`, DL-101–DL-110 | TD-1-06 = wave A1: `@fleqi/domain` v0.2.0 agent contracts and one valid + one rejected fixture per agent (author W); then TD-1-15 platform core after GATE-01 | TD-1-13 waits for credentials and ceiling (DL-104, needed by end of A2) / no agent code yet |
+| LN-04 | TD-1-06 completed (wave A1: contracts v0.2.0, writer schemas W, critic schemas C, Q PASS ×3) | TD-1-15 platform core (wave A2), then TD-1-13 live preflight | Ceiling US$100 recorded (DL-114), $0 spent / main `cd8de91` |
 | LN-05 | TD-1-08 built and merged; TD-1-02/03/05 verification complete | TD-1-12 after TD-1-10/11 | 12 tests pass; harness refusals replayable |
 | LN-06 | TD-1-07 built and merged | TD-1-16 Critic code stage (author C) after GATE-01; TD-1-14 needs authorised identity/KMS access | 10 tests pass; no access granted |
 | LN-07 | TD-1-09 built and merged | Capture slots stay unfilled until HOOK-01 screens exist | 9 tests pass; 20 unfilled slots |
@@ -128,7 +128,8 @@ Retrospective • What surprised us? {observation} What changes next? {owner/act
 
 **Verification carry-forward.** At the next phase opening, derive each item’s criteria from its scope row, then follow BT → DS/SC → phase EX → VP-02–04; index claims under AC-11. Use the plan’s Evaluation and regression section to assign the actual phase tests. This seed proves only compatibility, safety contracts, probes and demo trace mapping. Product beat, UI, real critic evaluation, dispatch, measurement and formal entrant evidence each wait for the owning phase.
 
-- [ ] EX-01 • reviewer/time: pending • fingerprint/sign-offs, run and gate evidence: none.
+- [x] EX-01 — PASS 2026-11-27 (DL-115): Q (LN-05, Sonnet 5.5, session `ses_de3bb4c9effeel7TfxcNaiUGnM`); fingerprint version.ts SHA-256 `6b13cd6f…8206`, tree `853491da…cd53` at `5c63139`; sign-offs TD-1-03/05/06/07/08/09 at 0.2.0; clean forced typecheck/build/test 24/24; mutation honesty check. Seed line follows:
+- EX-01 • reviewer/time: pending • fingerprint/sign-offs, run and gate evidence: none.
 - [ ] EX-02 • reviewer/time: pending • environment, masked dependency receipts, budget and health evidence: none.
 
 2026-11-26 • independent verification (VP-03/05, DOD-07/08) • LN-05 QA subagent, distinct actor and lane from the LN-01 author • item: DL-082–085 durable-rule documentation commission; no product TD item • candidate: TODO.md SHA-256 `77cb882dc0a3f63965aec6ab8b6f69ef8445434120ca39bd965949873c6e4f42` • replay: `hashlib` on all six sealed files, `git status --short`, `git diff`, DL column count • expected: only three intended files changed, seals match, banners carry the rules and DG-01 line • observed: **PASS on seal integrity**, all six fingerprints MATCH, DL-082–085 well-formed APPLIED, diff additive • findings: **F-01** stale DL-082 reopen paragraph asserted a superseded fingerprint "above" — corrected by marking it superseded; **F-02** README pointed status at non-existent `docs/04-delivery/TODO.md` — corrected to root `TODO.md` in body, tree and Start-here • both fixed by LN-01 before any gate reliance. **HT-04:** varied one condition (recompute hash) and confirmed table equals file.
