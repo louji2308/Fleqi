@@ -1,0 +1,46 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f8de4fa978ec84694b4f80b2cd9a595d9cecb94df26914a4956c78597a29f32c",
+  "promptRef": "followup.reply@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000007\",\"category\":\"objection\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"Says the price feels high for a solo account at this stage. No request to stop contact and no buying intent stated.\"},\"objection_keys\":[\"price_too_high\"]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 452,
+        "output_tokens": 114,
+        "cache_read_input_tokens": 4076,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcR6HeweXGcJCwxk12C",
+      "costUsdEstimate": 0.00014296,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000007",
+        "category": "objection",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "Says the price feels high for a solo account at this stage. No request to stop contact and no buying intent stated."
+        },
+        "objection_keys": [
+          "price_too_high"
+        ]
+      }
+    }
+  }
+}

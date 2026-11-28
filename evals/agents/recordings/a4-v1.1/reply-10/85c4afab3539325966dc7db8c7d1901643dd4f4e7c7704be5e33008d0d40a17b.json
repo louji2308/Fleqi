@@ -1,0 +1,51 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "85c4afab3539325966dc7db8c7d1901643dd4f4e7c7704be5e33008d0d40a17b",
+  "promptRef": "followup.reply@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSrAcKEAgUGAI4AUIIdGhpbmtpbmcSDMNijJ8sAGgKwYzaTBoMRysChkfjXWW98QYbIjD4RNzVITUvKck+UaHRb/GfDoyT0rACJvxHHqYRw2tnt1b++X0W/dJxJT7fnSOWyoQqyQYM0Xg/JmeErOMW6rQgguMGMvGBI4qmGB3sP/w/Wno2nsgobt+4cc3WGdwB+gLdGlwpZeruf/Mxt2ZI++u77dOjnU9zg6+oem2rkWFlzHmXYu0Yd1sVxGRGEC6BRTWesf17JIf3y/TXfBeqRkPsWzKT+Vse5LupTszHdDCtxOEaDhjvUHZLXVaqx95pXzoZso8ynX3w2vWrWbLNVtjeGmKmZHdJeJwHB7Xcx56deNq46JkSyUQyM+dMrUvzsZfm/gtgB30qZKZ0U8GyjdWbJB2Tnvajef7JVYcqKjDXke9E+i6EnUM7shlpxhnc79jgkIdpZ1rJUOSqGWtiBzWmSyExxZzZOzV3N8Ja2ZgrRRENFj8MXzr3rSOGeuSHAM9/kZ9T1M4qedcW5t1Zf4ldMB7KcqeAcwRm5snLKd2uLcnKt1XYWJaeDhbIgEljuteDoTbAXc+DP5Cu6viaLiw9hIt4UkeTCkL7RetkmXOxP+8gG6TfG+dFtnK8RJOllwagUInGCXvU9fkHxe8VUd2Ivq7C/zeaZc9ZQ3fmBjuPRCYFo4yppy2Jpu7BrKMD4Vy81zsd/sucEsiUhgrdzhwP0t7JJ0bqei7SIhEiL/X8Q4GNb15zxRnT0SBwZR6QYQP9zRxuMWqqdBVUypSHfNYboYah2YCH7S+1GrKhK1Ia5S+KpFFjH8Nwg+60XjJzKpgPHaWrCWC1wjoP2adgyABRZ8HMI69ETK0dZqab52FoZZINrQZgQBgD78iMJj5Y7fXMv+c7KOS0YaB/IoaQyNpdtq7j2HQJjeVcer+8aB5+6tPxuOJrRruPswNDOZ1taiWp5+WRL01kzsu4P8L0Op3/uwpT8h3AafgpCY2+bvgRepttCz+qo8KMLxQhTJzCmBonuOeY9yRlmxm8Tb8zbWIBzu4jcWfnLSLFXpMDYRVoS+WvaggMbgsU8cTOKTwkQFc/+fdr0X0wkexb/fY9aT7LP+OE063O5opjkIQFM8P80TDAWEspWCq05KffJGTqtenWNIoZyR+YcrcAhXIMkQkayBUFDiTxOTWX+v954W9Psm2nbufMkqrnvRt0Rzie0gIJ1cMikQ0/HxfLXaBtgMe+c4c9N+PGkS/5IduoGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000010\",\"category\":\"not_now\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"Says they are busy with a launch this month and asks to be contacted again later. No objection to the product is stated.\"},\"objection_keys\":[\"timing_not_right\"]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 459,
+        "output_tokens": 231,
+        "cache_read_input_tokens": 4537,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 115
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUebtiBRoyUQW7Ge3zh8",
+      "costUsdEstimate": 0.00020677,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000010",
+        "category": "not_now",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "Says they are busy with a launch this month and asks to be contacted again later. No objection to the product is stated."
+        },
+        "objection_keys": [
+          "timing_not_right"
+        ]
+      }
+    }
+  }
+}

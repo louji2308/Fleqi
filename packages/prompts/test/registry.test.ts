@@ -145,8 +145,8 @@ describe("prompts.lock.json", () => {
   it("is formatted as sorted id@version keys", () => {
     expect(readFileSync(lockPath, "utf8").replace(/\r\n/g, "\n")).toBe(formatLock(committed));
     expect(Object.keys(committed)).toEqual(Object.keys(committed).sort());
-    // Ten current prompts, the three superseded A2 placeholders and the three superseded A3 v1.0.0 prompts.
-    expect(Object.keys(committed)).toHaveLength(16);
+    // Ten current prompts, the ten superseded A2 placeholders, the three superseded A3 v1.0.0 prompts the two Messenger v1.0.0 texts replaced by v1.0.1 (history only), and the four A4.4 v1.1.0 prompts (Orchestrator x3, followup.reply).
+    expect(Object.keys(committed)).toHaveLength(29);
   });
 
   it("keys the lock by id@version", () => {

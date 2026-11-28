@@ -1,0 +1,46 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "2bdd8ddb46b6724dc86d147df630ea73eaaae6fc14a2c77d3a7f70ecb02a2bb5",
+  "promptRef": "followup.reply@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000008\",\"category\":\"objection\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"Says they already use another tool for this and are unsure they need a second one. Reply gives a reason the product may not fit, without closing the door.\"},\"objection_keys\":[\"already_have_tool\"]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 450,
+        "output_tokens": 124,
+        "cache_read_input_tokens": 4537,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUebSbYdj1ifWxEwqdxS",
+      "costUsdEstimate": 0.00015237,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000008",
+        "category": "objection",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "Says they already use another tool for this and are unsure they need a second one. Reply gives a reason the product may not fit, without closing the door."
+        },
+        "objection_keys": [
+          "already_have_tool"
+        ]
+      }
+    }
+  }
+}

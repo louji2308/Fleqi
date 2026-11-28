@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "fb9f4fe5ecb62bf6aa1d84226136901a26c50ca9a844858520c4e3cf027e0d38",
+  "promptRef": "followup.plan@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"plans\":[{\"lead_id\":\"a4e00001-0000-4000-8000-000000000002\",\"play_id\":\"activation_nudge\",\"offer_id\":null,\"next_step_id\":\"s1\",\"stop_rule_ids\":[\"stop_on_reply\",\"stop_on_unsubscribe\",\"stop_on_activation\"],\"selection_grounds\":\"Account is activated but not yet paying and has asked about exports, so the single setup step of this play fits; its latest reply reports a broken link and is left for reply sorting.\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 360,
+        "output_tokens": 169,
+        "cache_read_input_tokens": 3347,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcVRWAVUuK8TZd6SbhU",
+      "costUsdEstimate": 0.00015397,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "plans": [
+          {
+            "lead_id": "a4e00001-0000-4000-8000-000000000002",
+            "play_id": "activation_nudge",
+            "offer_id": null,
+            "next_step_id": "s1",
+            "stop_rule_ids": [
+              "stop_on_reply",
+              "stop_on_unsubscribe",
+              "stop_on_activation"
+            ],
+            "selection_grounds": "Account is activated but not yet paying and has asked about exports, so the single setup step of this play fits; its latest reply reports a broken link and is left for reply sorting."
+          }
+        ]
+      }
+    }
+  }
+}

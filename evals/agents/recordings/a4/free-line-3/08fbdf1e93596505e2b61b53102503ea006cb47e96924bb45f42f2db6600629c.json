@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "08fbdf1e93596505e2b61b53102503ea006cb47e96924bb45f42f2db6600629c",
+  "promptRef": "messenger.free_line@1.0.1",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"free_line\":\"Your setup paused at the signup to first project step, and a first-project template is waiting for you in your workspace.\",\"claims\":[{\"claim_text\":\"Your setup paused at the signup to first project step\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\"},{\"claim_text\":\"a first-project template is waiting for you in your workspace\",\"fact_version_id\":\"a4b00001-0000-4000-8000-000000000002\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 804,
+        "output_tokens": 178,
+        "cache_read_input_tokens": 4636,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcXQu1c3WXt9c4hRfRP",
+      "costUsdEstimate": 0.00021576,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "free_line": "Your setup paused at the signup to first project step, and a first-project template is waiting for you in your workspace.",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the signup to first project step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "a first-project template is waiting for you in your workspace",
+            "fact_version_id": "a4b00001-0000-4000-8000-000000000002"
+          }
+        ]
+      }
+    }
+  }
+}

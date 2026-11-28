@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "0c1a626217ccf9c4791c9147d9087481510f793e55974a7e3df2df8c3e7d29b4",
+  "promptRef": "orchestrator.shortlist@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSqwYKEAgUGAI4AUIIdGhpbmtpbmcSDO43JVm20WOy5mxPCRoMLa41JsqwA3wQbuZaIjA8ukgug10WsoCUpicScDgDWxGclukD3VqkC8aMPVxoxT3aSmOQAhAOHNeNZQyuzbEqyAXhtl3Xjf4vyKEoJxrqB8zvjSbN1DdHRpJu3b1WVz9LJYs+XMXcpXpiRzIOMTM0G4vTY7YKUASx54iixqObjGNZmd7saYhQg1lZufUZGnpL5pQfI9qfWQ7C+00ktnwjtxXCZuSSw7H9bD5VHG+s8NqZk199MweJSsGRSxblL0TAqDeJw084FGxNQ3qj5LinZU2JggXE8yw20ZkTBWJKtDyuzxBmjp3nEYMFfWLljBhxG4x1/q0Pma6ImSM3c6pelMCwgRdyPJqagXOszMmHvY2Q3CaS4wal0If17+N+Tmpbx4tC0L2sZmPP4i9aSxikDvsixJ2G/6F5mqiGB0w2BCD4Si4djYmt2HXxj4P+VhEfakOIbHzRKFx2DRW8MIg6pSS5otUJ82Vmvhu5LgkEbc0WNPpHFAdm4vVbZxHcROzKxRmxITnY/YX0xoM3zXk9rlJ/zuNbZZxdITcyaZ8rPRpjIdnWdQwOTMWY8DfOtV9Bfh/Z9pDI/PgJcGjO2pn9oOEUEdd5/nVvb5sdpbiUkLgwJ/lu+pFJD3CbgJqrIgaKjoeqmHw9WvVrkWxrFEcqhp+baLqKmvi2NzrBq+EGhJ7BtCYyUXJXnZxzFH0w5DHGkPv+b/wIlcQofq5abfkO/qOPUaixkvI7qdeZ+IN3MWXQ3LBKLVZ4CFRECBtfxPSCVijFujQtt4KWpnrF8XP8TzwOlUJalodU3djLi1aKdC2+AKmhPt7VXN+t9kgfg03pKTvTFlSFxcwVVtrxNyLHkXv9v1AN3rRwS5122vPLsH5wCOOQK3xIpcfZmK8S3vT8/VGx9j03c4z2CfeXfIPE5R+jHykuwrmx1d/2DpmKMZcqXB+V5kqMwSsxRFrdhBxWll6csbv+qE6BAIV/5JHU1c/tRRrfD8sA6vtZW0k+BXAG4fqU6G9MHzcWs/JMMmqF/XbcPr2PFmWNGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"shortlisted_finding_ids\":[\"a4f00001-0000-4000-8000-000000000001\"],\"grounds\":\"The solo signup finding is new accounts dropping off before activation, which the Activation nudge serves without an offer, and the play has no earlier lessons for this segment. The team free-limit finding is left out because this build runs only the Activation nudge, which does not serve that state. The enterprise trial-ending finding is left out because only an offer play serves it and this build runs no offers.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2413,
+        "output_tokens": 219,
+        "cache_read_input_tokens": 5781,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 57
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUeWdZTue37jKYZH3wMf",
+      "costUsdEstimate": 0.0151882,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "shortlisted_finding_ids": [
+          "a4f00001-0000-4000-8000-000000000001"
+        ],
+        "grounds": "The solo signup finding is new accounts dropping off before activation, which the Activation nudge serves without an offer, and the play has no earlier lessons for this segment. The team free-limit finding is left out because this build runs only the Activation nudge, which does not serve that state. The enterprise trial-ending finding is left out because only an offer play serves it and this build runs no offers."
+      }
+    }
+  }
+}

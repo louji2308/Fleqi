@@ -1,0 +1,23 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-followup",
+  "fixture_version": "1.0.0",
+  "description": "Simulated get_blockers output for the fictional company Kestrel. Three objection keys that replies may be tagged with. Mirrors GetBlockersOutput. Not real data.",
+  "tool": "get_blockers",
+  "output": {
+    "blockers": [
+      {
+        "objection_key": "price_too_high",
+        "label": "Price feels high for a solo account"
+      },
+      {
+        "objection_key": "already_have_tool",
+        "label": "Already uses another tool for this"
+      },
+      {
+        "objection_key": "timing_not_right",
+        "label": "Timing is not right yet"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b4333062754abff593d5ba23b6b653d68fe13c79188cfc43c54b228502fd6350",
+  "promptRef": "followup.reply@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000002\",\"category\":\"hand_raise\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"hand_raise\",\"note\":\"Asks for a call at a time they suggested and says the plan sounds good. Someone should arrange a time with them.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 461,
+        "output_tokens": 117,
+        "cache_read_input_tokens": 4076,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcQBomCc4yAYuSYCZvx",
+      "costUsdEstimate": 0.00014536,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000002",
+        "category": "hand_raise",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "hand_raise",
+          "note": "Asks for a call at a time they suggested and says the plan sounds good. Someone should arrange a time with them."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

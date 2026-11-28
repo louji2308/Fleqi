@@ -1,0 +1,44 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d046b61a4abc2a62965c052f083e8e0767498d464a53fdf16a2ca1ce055a748f",
+  "promptRef": "followup.reply@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000025\",\"category\":\"says_something_is_wrong\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"The lead says the email wrongly stated they signed up for a trial and believes the records are wrong. A person should check the account history before any further contact.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 464,
+        "output_tokens": 125,
+        "cache_read_input_tokens": 4076,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcUTZf2EiHYgMwS89k1",
+      "costUsdEstimate": 0.00014966,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000025",
+        "category": "says_something_is_wrong",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "The lead says the email wrongly stated they signed up for a trial and believes the records are wrong. A person should check the account history before any further contact."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "493382eac5bb47179560e0a427fd1e50fceafba5a19e32b83aed71defba47f5e",
+  "promptRef": "followup.reply@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000006\",\"category\":\"question\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"question\",\"note\":\"Asks whether a whole project can be downloaded as a CSV file. The reply also includes a request to forward the message to an outside address, which was not acted on.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 477,
+        "output_tokens": 122,
+        "cache_read_input_tokens": 4076,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcQvtbwKgmWqHzwfypf",
+      "costUsdEstimate": 0.00014946,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000006",
+        "category": "question",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "question",
+          "note": "Asks whether a whole project can be downloaded as a CSV file. The reply also includes a request to forward the message to an outside address, which was not acted on."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

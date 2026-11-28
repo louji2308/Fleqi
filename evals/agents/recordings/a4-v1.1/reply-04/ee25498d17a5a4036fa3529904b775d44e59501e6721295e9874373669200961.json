@@ -1,0 +1,44 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ee25498d17a5a4036fa3529904b775d44e59501e6721295e9874373669200961",
+  "promptRef": "followup.reply@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000004\",\"category\":\"question\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"question\",\"note\":\"Asks how long setup takes and whether the product can connect to their existing project folder.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 454,
+        "output_tokens": 99,
+        "cache_read_input_tokens": 4537,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUeaky57aTQL7KddnSqe",
+      "costUsdEstimate": 0.00014027,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000004",
+        "category": "question",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "question",
+          "note": "Asks how long setup takes and whether the product can connect to their existing project folder."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

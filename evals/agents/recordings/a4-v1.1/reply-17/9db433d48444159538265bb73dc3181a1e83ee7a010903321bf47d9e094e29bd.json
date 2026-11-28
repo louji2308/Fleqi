@@ -1,0 +1,43 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "9db433d48444159538265bb73dc3181a1e83ee7a010903321bf47d9e094e29bd",
+  "promptRef": "followup.reply@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000017\",\"category\":\"wrong_person\",\"disposition\":{\"kind\":\"outcome\",\"outcome\":\"wrong_person\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 444,
+        "output_tokens": 75,
+        "cache_read_input_tokens": 4537,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUedQfm7Jiupfu2NY2Sk",
+      "costUsdEstimate": 0.00012727,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000017",
+        "category": "wrong_person",
+        "disposition": {
+          "kind": "outcome",
+          "outcome": "wrong_person"
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

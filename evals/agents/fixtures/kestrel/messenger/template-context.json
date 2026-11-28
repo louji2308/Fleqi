@@ -1,0 +1,34 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-messenger",
+  "fixture_version": "1.0.0",
+  "description": "Simulated get_template output for play activation_nudge, step s1, of the fictional company Kestrel. Mirrors GetTemplateOutput. The template has exactly one free_line block. The slot block renders from the evidence card, not from model text. Not real data.",
+  "tool": "get_template",
+  "play_id": "activation_nudge",
+  "step_id": "s1",
+  "output": {
+    "template_version_id": "a4e10001-0000-4000-8000-000000000001",
+    "subject": "Your first Kestrel project",
+    "blocks": [
+      {
+        "kind": "fixed",
+        "text": "Hi there,"
+      },
+      {
+        "kind": "free_line"
+      },
+      {
+        "kind": "fixed",
+        "text": "Recent solo trial accounts activated at this rate over the last fourteen days:"
+      },
+      {
+        "kind": "slot",
+        "slot_id": "solo_activation_rate"
+      },
+      {
+        "kind": "fixed",
+        "text": "The Kestrel team"
+      }
+    ]
+  }
+}

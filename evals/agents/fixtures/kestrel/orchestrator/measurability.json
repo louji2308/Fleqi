@@ -1,0 +1,90 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-orchestrator",
+  "fixture_version": "1.0.0",
+  "description": "Simulated get_measurability outputs, one per ranked finding, for the fictional company Kestrel. Each object mirrors GetMeasurabilityOutput. Finding 1 eligible accounts equal the solo trials minus solo activations in the C01 fixture (600 minus 240). Findings 2 and 3 are distractors with no backing query fixture. Not real data.",
+  "tool": "get_measurability",
+  "outputs": [
+    {
+      "finding_id": "a4f00001-0000-4000-8000-000000000001",
+      "eligible_accounts": 360,
+      "baseline_p0": 0.4,
+      "provable_lift_points": 3,
+      "runs_needed": 2,
+      "forecast_bands": [
+        {
+          "forecast_band_id": "c01-solo-low",
+          "low_points": 0.5,
+          "high_points": 1.5,
+          "basis": "Low band: the first run shows modest movement from the solo baseline"
+        },
+        {
+          "forecast_band_id": "c01-solo-mid",
+          "low_points": 1,
+          "high_points": 3,
+          "basis": "Mid band: the provable lift is reached within the planned runs"
+        },
+        {
+          "forecast_band_id": "c01-solo-high",
+          "low_points": 2,
+          "high_points": 4.5,
+          "basis": "High band: the strongest segment response repeats in solo accounts"
+        }
+      ]
+    },
+    {
+      "finding_id": "a4f00002-0000-4000-8000-000000000002",
+      "eligible_accounts": 175,
+      "baseline_p0": 0.4167,
+      "provable_lift_points": 2.5,
+      "runs_needed": 2,
+      "forecast_bands": [
+        {
+          "forecast_band_id": "c04-team-low",
+          "low_points": 0,
+          "high_points": 1.5,
+          "basis": "Low band: little movement at the free limit"
+        },
+        {
+          "forecast_band_id": "c04-team-mid",
+          "low_points": 0.5,
+          "high_points": 2.5,
+          "basis": "Mid band: the provable lift is reached within the planned runs"
+        },
+        {
+          "forecast_band_id": "c04-team-high",
+          "low_points": 1.5,
+          "high_points": 3.5,
+          "basis": "High band: team accounts respond as strongly as solo accounts"
+        }
+      ]
+    },
+    {
+      "finding_id": "a4f00003-0000-4000-8000-000000000003",
+      "eligible_accounts": 53,
+      "baseline_p0": 0.47,
+      "provable_lift_points": 4,
+      "runs_needed": 3,
+      "forecast_bands": [
+        {
+          "forecast_band_id": "c09-enterprise-low",
+          "low_points": 0,
+          "high_points": 2,
+          "basis": "Low band: few eligible accounts leave room for movement"
+        },
+        {
+          "forecast_band_id": "c09-enterprise-mid",
+          "low_points": 1,
+          "high_points": 4,
+          "basis": "Mid band: the provable lift needs all planned runs"
+        },
+        {
+          "forecast_band_id": "c09-enterprise-high",
+          "low_points": 2.5,
+          "high_points": 6,
+          "basis": "High band: a champion outreach response repeats across the segment"
+        }
+      ]
+    }
+  ]
+}

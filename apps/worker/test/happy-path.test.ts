@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { TOOL_SPECS } from "@fleqi/domain";
-import { INPUTS, PROMPT_KEYS, VALID, harness, stepNames } from "./helpers.js";
+import { INPUTS, PROMPT_KEYS, VALID, decideStep, harness, stepFor, stepNames } from "./helpers.js";
 
 /** One happy path per built prompt: 10 writer prompts plus the Critic model stage, FakeLlm only. */
 describe("runAgent happy path per prompt", () => {
   for (const key of PROMPT_KEYS) {
     it(`${key}: gates, assembles, calls once, validates, writes, closes completed`, async () => {
-      const h = harness({ steps: [{ json: VALID[key] }] });
+      const h = harness({ steps: [stepFor(key)] });
       const spec = INPUTS[key];
       const outcome = await h.run({ promptId: key, agent: spec.agent, inputs: spec.inputs });
 
@@ -57,7 +57,7 @@ describe("runAgent happy path per prompt", () => {
       "critic.review": ["submit_verdict"]
     };
     for (const key of PROMPT_KEYS) {
-      const h = harness({ steps: [{ json: VALID[key] }] });
+      const h = harness({ steps: [stepFor(key)] });
       const spec = INPUTS[key];
       await h.run({ promptId: key, agent: spec.agent, inputs: spec.inputs });
       expect(h.gateway.writes.map((w) => w.tool), key).toEqual(expectations[key]);
@@ -101,7 +101,7 @@ describe("runAgent happy path per prompt", () => {
   });
 
   it("runs one Batch call with no tool loop and deletes the batch", async () => {
-    const h = harness({ steps: [{ json: VALID["orchestrator.decide"] }] });
+    const h = harness({ steps: [decideStep()] });
     const outcome = await h.run({
       promptId: "orchestrator.decide",
       agent: "conversion_orchestrator",
@@ -115,7 +115,7 @@ describe("runAgent happy path per prompt", () => {
   });
 
   it("offers the Orchestrator's eight read tools in real time", async () => {
-    const h = harness({ steps: [{ json: VALID["orchestrator.decide"] }] });
+    const h = harness({ steps: [decideStep()] });
     await h.run({ promptId: "orchestrator.decide", agent: "conversion_orchestrator", inputs: INPUTS["orchestrator.decide"].inputs });
     expect(h.llm.calls[0]?.tools?.map((t) => t.name)).toHaveLength(8);
   });

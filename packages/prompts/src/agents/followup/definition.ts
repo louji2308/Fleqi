@@ -25,10 +25,18 @@ export const FOLLOWUP_AGENT: AgentDefinition = AgentDefinitionSchema.parse({
       { name: "lead_row", layer: "item", required: true, cutOrder: null, source: "get_lead" },
       { name: "latest_reply", layer: "item", required: true, cutOrder: null, source: "read_reply" },
       { name: "older_events", layer: "item", required: false, cutOrder: 1, source: "get_lead" },
-      { name: "older_replies", layer: "item", required: false, cutOrder: 2, source: "read_reply" }
+      { name: "older_replies", layer: "item", required: false, cutOrder: 2, source: "read_reply" },
+      {
+        name: "confirmed_card",
+        layer: "segment",
+        required: false,
+        cutOrder: 3,
+        source: "assembler",
+        schemaRef: "ConfirmedCardContextSchema"
+      }
     ],
     neverCut: ["lead_row", "latest_reply"],
-    cutFirst: ["older_events", "older_replies"],
+    cutFirst: ["older_events", "older_replies", "confirmed_card"],
     splitBy: null,
     elseAction: "lead handed to its owner",
     untrustedAllowed: true

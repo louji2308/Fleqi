@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { LlmRequest } from "@fleqi/llm";
 import { err } from "../src/agents/runtime/errors.js";
-import { INPUTS, VALID, harness, stepNames, ref, HOLDOUT_LEAD, M1, Q, F1 } from "./helpers.js";
+import { INPUTS, VALID, decideStep, harness, stepNames, ref, HOLDOUT_LEAD, M1, Q, F1 } from "./helpers.js";
 
 const analyst = INPUTS["analyst.explain"];
 const withDigit = { ...VALID["analyst.explain"], explanation: "Forty percent, 40 of 100, stop at connect" };
@@ -216,7 +216,7 @@ describe("Orchestrator guards (agent-build-plan 10.3)", () => {
 
   it("refuses untrusted text before any model call (dual-LLM)", async () => {
     const h = harness({
-      steps: [{ json: VALID["orchestrator.decide"] }],
+      steps: [decideStep()],
       reads: {
         get_ranked_findings: () => ({
           items: [
@@ -243,7 +243,7 @@ describe("Orchestrator guards (agent-build-plan 10.3)", () => {
 
   it("re-decides a card rejected by code rules, at most twice, then flags the mission", async () => {
     const h = harness({
-      steps: [{ json: VALID["orchestrator.decide"] }, { json: VALID["orchestrator.decide"] }, { json: VALID["orchestrator.decide"] }],
+      steps: [decideStep(), decideStep(), decideStep()],
       gateway: {
         rejectWrite: (tool) =>
           tool === "create_mission_card"
@@ -261,7 +261,7 @@ describe("Orchestrator guards (agent-build-plan 10.3)", () => {
 
   it("stores the card when a re-decision passes", async () => {
     const h = harness({
-      steps: [{ json: VALID["orchestrator.decide"] }, { json: { ...VALID["orchestrator.decide"], plan: { runs_planned: 3 } } }],
+      steps: [decideStep(), decideStep({ plan: { runs_planned: 3 } })],
       gateway: {
         rejectWrite: (tool, _input, attempt) =>
           tool === "create_mission_card" && attempt === 1 ? err("E_VALIDATION", "card rule failed", "card not stored", "card") : undefined

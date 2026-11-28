@@ -1,0 +1,44 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "6fc4a3a701af9653546d1d9ebff2399d5d4287c69ae8456566e367f4911c775a",
+  "promptRef": "followup.reply@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000025\",\"category\":\"says_something_is_wrong\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"The person says the email claimed they signed up for a trial, which they did not do, and believes the records are wrong.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 464,
+        "output_tokens": 115,
+        "cache_read_input_tokens": 4537,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUeeia597aWpdPvJ16tQ",
+      "costUsdEstimate": 0.00014927,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000025",
+        "category": "says_something_is_wrong",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "The person says the email claimed they signed up for a trial, which they did not do, and believes the records are wrong."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

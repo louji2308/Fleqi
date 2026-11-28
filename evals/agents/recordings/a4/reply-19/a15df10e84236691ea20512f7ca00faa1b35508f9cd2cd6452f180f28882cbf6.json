@@ -1,0 +1,43 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a15df10e84236691ea20512f7ca00faa1b35508f9cd2cd6452f180f28882cbf6",
+  "promptRef": "followup.reply@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000019\",\"category\":\"out_of_office\",\"disposition\":{\"kind\":\"outcome\",\"outcome\":\"out_of_office\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 450,
+        "output_tokens": 75,
+        "cache_read_input_tokens": 4076,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcTVsJ1ytRNobn4r6cL",
+      "costUsdEstimate": 0.00012326,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000019",
+        "category": "out_of_office",
+        "disposition": {
+          "kind": "outcome",
+          "outcome": "out_of_office"
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

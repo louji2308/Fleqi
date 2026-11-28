@@ -1,0 +1,43 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "adac9fdf1f5eb6189cf15c4a14610d00f5ea4a0fa8f226a957495ca79c079be9",
+  "promptRef": "followup.reply@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000014\",\"category\":\"not_interested\",\"disposition\":{\"kind\":\"outcome\",\"outcome\":\"not_interested\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 454,
+        "output_tokens": 73,
+        "cache_read_input_tokens": 4076,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcSh9RiCkDvQ5BtbkJv",
+      "costUsdEstimate": 0.00012266,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000014",
+        "category": "not_interested",
+        "disposition": {
+          "kind": "outcome",
+          "outcome": "not_interested"
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

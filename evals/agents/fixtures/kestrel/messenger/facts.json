@@ -1,0 +1,49 @@
+{
+  "simulated": true,
+  "fixture": "kestrel-messenger",
+  "fixture_version": "1.0.0",
+  "description": "Five simulated confirmed facts for the fictional company Kestrel. Mirrors GetFactsOutput. Exactly one is a trust fact. No proof item exists, so every proof_permission_ref is null and no testimonial or customer-result claim may be made. Not real data.",
+  "tool": "get_facts",
+  "fact_states": "confirmed for all five",
+  "output": {
+    "items": [
+      {
+        "fact_version_id": "a4b00001-0000-4000-8000-000000000001",
+        "section": "facts",
+        "statement": "A solo account can finish Kestrel setup in under ten minutes.",
+        "is_trust": false,
+        "proof_permission_ref": null
+      },
+      {
+        "fact_version_id": "a4b00001-0000-4000-8000-000000000002",
+        "section": "facts",
+        "statement": "New trial accounts receive a first-project template on their first day.",
+        "is_trust": false,
+        "proof_permission_ref": null
+      },
+      {
+        "fact_version_id": "a4b00001-0000-4000-8000-000000000003",
+        "section": "facts",
+        "statement": "Kestrel includes a single workspace on its starter plan.",
+        "is_trust": false,
+        "proof_permission_ref": null
+      },
+      {
+        "fact_version_id": "a4b00001-0000-4000-8000-000000000004",
+        "section": "company_settings",
+        "statement": "Kestrel support answers messages on business days.",
+        "is_trust": false,
+        "proof_permission_ref": null
+      },
+      {
+        "fact_version_id": "a4b00001-0000-4000-8000-000000000005",
+        "section": "trust_facts",
+        "statement": "Kestrel publishes its data processing terms on its trust page.",
+        "is_trust": true,
+        "proof_permission_ref": null
+      }
+    ],
+    "total": 5,
+    "next_cursor": null
+  }
+}
