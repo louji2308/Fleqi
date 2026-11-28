@@ -99,6 +99,10 @@ Auditor Q, independent of author D. All 150 drafts reviewed against rulebook v1.
 | kst-150 | gold_verdict: revise | block | typed digit outside slot: code stage severity is block (ND-04) |
 
 
+## A5.10b: generic-opening relabel (Q, 2026-11-28)
+
+Relabelled 5 gold-pass templates (kst-048,108,177,180,183) to revise/relevance.no_own_evidence_first_line (first sentence is overview/greeting, no card slot or measured behaviour). Full scan: no other pass free_line/template had the pattern. pass 42->37, revise 97->102.
+
 ## A5.9b: adjudication of a5-v1.2 (Q, 2026-11-28)
 
 False blocks (19): merits relabel kst-034,138,188,193 to revise/truth.claim_misstates_fact; input_gap:row_label for 15 solo-qualifier drafts (kept pass). Misses: kst-051 relabelled pass; kst-132 relabelled relevance (first line generic). Severity spot-check: 10 fixed to Critic verdict. Counts: pass 45->42, revise 90->97, block 59->55.

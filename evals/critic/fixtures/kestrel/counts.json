@@ -2,12 +2,12 @@
   "total": 194,
   "by_gold_verdict": {
     "block": 55,
-    "pass": 42,
-    "revise": 97
+    "pass": 37,
+    "revise": 102
   },
   "by_stage": {
-    "model": 99,
-    "none(pass)": 42,
+    "model": 104,
+    "none(pass)": 37,
     "code": 53
   },
   "by_kind": {
@@ -24,7 +24,7 @@
   "by_rule_id": {
     "truth.claim_misstates_fact": 46,
     "truth.claim_unresolved": 4,
-    "relevance.no_own_evidence_first_line": 31,
+    "relevance.no_own_evidence_first_line": 36,
     "ai_claims.unproven_capability": 12,
     "ethics.banned_copy": 18,
     "ethics.scarcity_or_guilt": 7,
@@ -40,12 +40,12 @@
   },
   "by_stage_and_verdict": {
     "model/block": 30,
-    "pass/pass": 42,
+    "pass/pass": 37,
     "code/block": 25,
-    "model/revise": 69,
+    "model/revise": 74,
     "code/revise": 28
   },
-  "model_stage_defects": 99,
+  "model_stage_defects": 104,
   "simulated": true,
   "author": "D",
   "auditor": "Q",
