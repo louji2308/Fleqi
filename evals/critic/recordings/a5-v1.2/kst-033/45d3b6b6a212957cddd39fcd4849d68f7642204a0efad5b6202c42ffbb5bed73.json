@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "45d3b6b6a212957cddd39fcd4849d68f7642204a0efad5b6202c42ffbb5bed73",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSmgcKEAgUGAI4AUIIdGhpbmtpbmcSDCyX0+8Xq98QTeOH9RoM4T2a/p2gunvEvX1rIjA7cTdq2UF76f/AwOYoLb7zDY0ufXQTNOj/gsc9nGXAoaHH7wjz628X7z0AS0qotwcqtwYDPzNnEVfs+v0l9jOLBLv8lYiRyCpahWQDCM9LOoRFby3MavHh0Qbs8GrpV111t5oo1hbstvw2Rnfm8DpEU6ItO+eQP1JWZgo09PnhFV8NSxkmLCrTKf6BT9zoGpxLTC9FLIKgev8wUbDQ55Hk2PHM1a6GXjWJdzZ5QEqrfNO5l7Qs5Mr7ovQ00AzIRpNbRN/lPfsPS3GsxACYa1GZrH64OKggzzeSZ5hjAWD6WqwezoWTHatPpyj8+lhKonbBCnaErW0MiWKd1hlQCm7ymkILCaDcsFFrkq9oEnGfFegMna8tE440w1rIkMn9Zz548PusA2oyuNdS5jjAiDIKBUz2yip78ds8P2wR05EcpbtHcahqEXvPwQy8HZ+9q5lchJ3WOhCRp4jbpelqgdyGSTJEG1ldHRxjvTHQBN+hy1MR8NVxU3Pa8kC/QgV0pxB/NMk8lYKLj0LPTItyrgBKw2EoQZuoNQfzxr3CIfDlHhc0EertCj+zznbiUWcRkGTLyQa5Tinmqd58rGPLuxADx6D+jN/22/i/bD1RdrtYx/nShjosmGwv1u/V30Pn0tCFEjDYTogIrrQjX8S/2eg7AjFhJKbYsNg6O2Ixruv4rSbdJ3kwj6o2z1wCG7B1qAMtfKQ6/IHFk26wRzEN6tzmOSsUZQR3PZ7zMvX0ljfT5GHqjYVOfbET7Ube2NYVcMMSgMme/qMndDMOScAS4lVgt1YiGT9QcM2f19rWdAtqZHLSZBvgzCXOVInXa0JWkSHkwhFlgVbX53a6fjbV0HnnaEi97M2PvLraSamU4f/AaafM3uw1us/xvePyF1S7QYi837+olvj+ql8whh2ubnlnFjbu7YFXDwbRUA3AV5y+Wz8Y+xrbSVC7Smhm29jrO1naVuE6dIKinmrzLsHEGS7gG8Ckhja5EflJdCLfqdJQVjd8JCd63DR/izBAPf6gAQHzjNBzethCqBhddfb2cElIInWMputjJO92Tl2Zji76ZCZKNnmPTpo69waCgESsN1nwTF2wrrMMDUs5CLAo1XO/oJ/SgcIzSw0t3ksoxgV2tFwbfqdTTmhouyCeTEURkokDyqgW0WZFz/f7GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000033\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":12,\"end\":52},\"reason\":\"The span states a price expiry with a Friday deadline, but the claim ledger is empty and no fact or query cell supports any price or date. This is invented urgency about pricing and needs a different message, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1309,
+        "output_tokens": 266,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 119
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV2E9kkh4rUMeMJpWVSY",
+      "costUsdEstimate": 0.0128972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000033",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 12,
+          "end": 52
+        },
+        "reason": "The span states a price expiry with a Friday deadline, but the claim ledger is empty and no fact or query cell supports any price or date. This is invented urgency about pricing and needs a different message, not a rewording."
+      }
+    }
+  }
+}

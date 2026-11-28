@@ -1,0 +1,18 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "count-af76eb88970d2160018efa10b9dffc0b56617ad324660f25e4c733a3a7366a31",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": false,
+    "contract_version": "0.2.0",
+    "error": {
+      "code": "E_RATE_LIMITED",
+      "what_failed": "Anthropic count_tokens could not connect",
+      "retryable": true,
+      "what_was_protected": "the response was discarded; nothing was written from it",
+      "action": "check_connection",
+      "reference_id": "c000005c-0000-4000-8000-000000000001"
+    }
+  }
+}

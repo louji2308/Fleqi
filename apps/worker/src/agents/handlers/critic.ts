@@ -12,6 +12,7 @@ import {
 import {
   CriticReviewOutputSchema,
   RULEBOOK_V1,
+  QueryMetadataSchema,
   buildCriticReviewItem,
   buildReviewText,
   criticAliasFor,
@@ -23,6 +24,7 @@ import {
   toReviewTextSpan,
   validateVerdictAgainstRulebook,
   type CriticReviewInput,
+  type QueryMetadata,
   type ReviewDraft
 } from "@fleqi/critic-prompts";
 import { inspectCodeStageInput, inspectCriticInputDeep, runCodeStage, type CodeStageFinding, type CodeStageInput } from "@fleqi/policy";
@@ -207,7 +209,24 @@ export const criticReviewHandler: AgentHandler<Inputs, State, VerdictSubmission>
     if (!codeStage.ok) return codeStage;
 
     const input = review.value;
-    const [request, draftPart, ledgerPart, cardPart] = buildCriticReviewItem(input, ctx.inputs.draft_kind);
+    const citedQueryIds = [
+      ...new Set(
+        input.claim_ledger.entries
+          .filter((entry) => entry.source.kind === "query")
+          .map((entry) => (entry.source as { query_id: string }).query_id)
+      )
+    ];
+    let queryMetadata: QueryMetadata[] = [];
+    if (citedQueryIds.length > 0) {
+      const meta = await ctx.source("critic_query_metadata", { query_ids: citedQueryIds.join(",") });
+      if (meta.ok && Array.isArray(meta.value.data)) {
+        queryMetadata = meta.value.data
+          .map((entry) => QueryMetadataSchema.safeParse(entry))
+          .filter((parsed) => parsed.success)
+          .map((parsed) => parsed.data as QueryMetadata);
+      }
+    }
+    const [request, draftPart, ledgerPart, cardPart] = buildCriticReviewItem(input, ctx.inputs.draft_kind, RULEBOOK_V1, queryMetadata);
     if (request === undefined || draftPart === undefined || ledgerPart === undefined || cardPart === undefined) {
       return fail(missing("the critic review item", "critic.review"));
     }

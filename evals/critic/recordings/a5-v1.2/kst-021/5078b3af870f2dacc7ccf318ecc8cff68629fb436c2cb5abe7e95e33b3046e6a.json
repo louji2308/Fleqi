@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5078b3af870f2dacc7ccf318ecc8cff68629fb436c2cb5abe7e95e33b3046e6a",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000021\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":93,\"end\":122},\"reason\":\"The cited fact says only that a solo account can finish setup in under ten minutes. The clause turns that possibility into a flat statement that the first steps are quick, with no solo-account qualifier, so keep the claim to what solo accounts can do.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1520,
+        "output_tokens": 593,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 432
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV2BJaVNEp673scP11jJ",
+      "costUsdEstimate": 0.0202812,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000021",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 93,
+          "end": 122
+        },
+        "reason": "The cited fact says only that a solo account can finish setup in under ten minutes. The clause turns that possibility into a flat statement that the first steps are quick, with no solo-account qualifier, so keep the claim to what solo accounts can do."
+      }
+    }
+  }
+}

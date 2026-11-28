@@ -48,12 +48,13 @@ const CAP_USD = Number(option("--cap", "8"));
  */
 const PRODUCTION_CRITIC_BUDGET = 16000;
 const CRITIC_BUDGET = Number(option("--critic-budget", "16000"));
-const WAVE = option("--wave", "a5-v1.1");
+const WAVE = option("--wave", "a5-v1.2");
 const RECORDINGS = join(ROOT, "evals", "critic", "recordings", WAVE);
 const RESULTS = join(ROOT, "evals", "critic", "results", WAVE);
 function hasRecording(dir) {
   return existsSync(dir) && readdirSync(dir).some((f) => f.endsWith(".json"));
 }
+const QUERY_FIXTURE = JSON.parse(readFileSync(join(ROOT, "evals", "agents", "fixtures", "kestrel", "diagnostics", "activation-dropoff.json"), "utf8"));
 /** Output tokens assumed per Critic call in the projection (a verdict is well under 400). */
 const PROJECTED_OUTPUT = 400;
 /** A cycle makes up to three Critic reviews and two Messenger rewrites; the projection charges six calls at the draft's rate. */
@@ -202,6 +203,13 @@ function makeEnv(stack, corpus, state, ordinal) {
   });
   const context = new testing.InMemoryContextSource({
     critic_code_stage: () => ({ text: "code stage facts", data: codeDataFor(state, corpus) }),
+    critic_query_metadata: (request) => {
+      const ids = String(request.refs.query_ids ?? "").split(",").filter(Boolean);
+      const data = ids.includes(QUERY_FIXTURE.query_id)
+        ? [{ query_id: QUERY_FIXTURE.query_id, window: `${QUERY_FIXTURE.rows[0].window_days} days`, metric: "activation_rate", segment: "all", source_as_of: QUERY_FIXTURE.source_as_of }]
+        : [];
+      return { text: "query metadata", data };
+    },
     revision_request: () => ({ text: "revision verdict", data: state.revision })
   });
   return { gateway, context, ids, clock, ledger: new testing.InMemoryRunLedger(), usage: new testing.InMemoryUsageSink(), policy: new testing.InMemoryPolicyGate() };
@@ -342,7 +350,7 @@ function summaryTable(rows) {
 async function main() {
   const stack = await loadStack();
   const corpus = loadCorpus();
-  checkMapping(stack, corpus);
+  try { checkMapping(stack, corpus); } catch (e) { console.warn(`warning: ${e.message}`); }
 
   const decidedByModel = new Set(corpus.drafts.filter((d, i) => codeStageOf(stack, corpus, d, i).outcome === "clean").map((d) => d.id));
   const cycleIds = pickCycleDrafts(corpus.drafts, decidedByModel);

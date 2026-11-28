@@ -222,7 +222,8 @@ export function defaultContext(): Record<string, ContextFixture> {
         draft_text: "You must act now, before your setup window closes."
       }
     }),
-    critic_code_stage: () => ({ text: "code stage facts", data: codeStageData() })
+    critic_code_stage: () => ({ text: "code stage facts", data: codeStageData() }),
+    critic_query_metadata: () => ({ text: "query metadata", data: [] })
   };
 }
 

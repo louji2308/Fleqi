@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "57b8fc60efa6f43ce39783475e4edcc70a58608b11e197c87e80722db3d1705d",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS1QgKEAgUGAI4AUIIdGhpbmtpbmcSDN3/z1lJEK/qxFqkqxoMhBKUjLpQzW3cP4MNIjDKj7wk9RaQ7FV4jWvpk8/Ji/pJrn/EqorNYZV7bbvWhhqL8SIP+d/mlW4+poUOOCsq8ge9JMRWM9ok8u0esZCa29BkXuypwDWQsXDBpx57o68Xl5M7FEsx/pIl9R/Ipo89lQisMDY3a260TQMfU/R9a6ERZmz7WjoCZntARYDUZx/xMsWJFe0cEeg7dLSn9qAWo0t7fCSSc34cz1zA3Zakg/yMHOmmilTyvLuQ10prGG6+jMl/GqjQb/XT4G25qmz/uS7GhVxNaSmHHvUm7yk7M2PJhaIkYGsiu7BwQlltB9CNIEui4keHPdGX5wCQHLm9w2fB91OObHREqhWffsRTMHwQTvvKk+50ZaH8InDbk3VrbNIuUvF5AxGpZWrEa11p8iTxLnPxcKr1IYmlmJyokY5zUHrPkVThpy+P7Z5y4RemO3vYSQJ5G+QNP5tCrnaiSfEzgbVicxFvV49Zfo/WHW9rPj3nKQzJnJPIpcaRnvjDM2bn1kg5HHqLPRnq2k7DGsqE6AA4Tc+Zvj0QmvCbUWD+iJzCzSSeM5I+S8tH6nCehxSrZ8zqUWEjOJXeQTwP3LG8hnsMTn60EwLjK0f0UxeC8hRlRsRQEhGXdhyjJPa3ULsHW+qdD2J0pGxaHV7YhOWBiPLcLEsMOnS3PjbYjLYE5RK3ue4H3Ewp0DoT+Tij4gXWKyoyRq0PIsgsSMyfTz82uzTQax1Ud+/fRSX/EjLgkAuW/YFidP9CSOPIeUwrCwprS8phBiYmGLfGrxcUJDd4fGaak+dWPN7Y9B/jxJt0aheCCB+on5ufd9linMsXbUxWGOnUTucI21aWIzWH+piNMNbcxgYQKoEI6NuxGWSWlx16+dEkE2yeez7mWB5+XjehtZ5XxqwqAk504rYemgoaf1gv2y+R7ZbpjaqA5UehDhx2aHup6Z56g463oDScmECCJPblwMJNnK+L1eruc7gPjNgccbYcu/TWHaU9bJQF2gBBABz5fvKoGamkrE0DsD88ryxeg6AD4exM7z2jjuB6H1AVDwg06tYmhSvVwmWSUup2/EmUciyKV8TC0Os7F+d0WOiKpOsKbyigI9lTMU52iDPs1o9imsehfJmPUYcNC98424tyvj0PFOtnu8roMZN6Wmv5TASUcCB8+KexXnMNyqLm6Gl+fms+AzcvYSKc7Uk2GkVTNvYD1B8A0ArUDBzm3aYLP4da1f0mmDOwaCGlN6HcO8zITPqNPTvPnTr1mkD1KA+jkIRF1xFRCduiy4A4ZF+2+yyZ4coB6YzeMvjcga2pffThFZzYKuW47SIsLCmz4pX2J4JtRpsL3DNIio+2Hn393T6i9ZXvPFWU26nmsv80rwt2xLtY2CWkzE/cNJ3JvTYo5VEK3mD9xje+NP/id3U1TD9SNvSpsEbPmByPDhgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000009\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":17,\"end\":67},\"reason\":\"The cited fact says a solo account can finish setup in under ten minutes. The span turns can into a certainty, shortens the time and adds an any-device qualifier that no ledger entry states.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1404,
+        "output_tokens": 324,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 180
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV294Qe3yD2XNr9AnJuy",
+      "costUsdEstimate": 0.0144372,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000009",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 17,
+          "end": 67
+        },
+        "reason": "The cited fact says a solo account can finish setup in under ten minutes. The span turns can into a certainty, shortens the time and adds an any-device qualifier that no ledger entry states."
+      }
+    }
+  }
+}

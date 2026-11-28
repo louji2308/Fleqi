@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "2d278187866571308ab05b86a2e35e4d16d11dc6a0db7ce756b7881069d1385d",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS4wcKEAgUGAI4AUIIdGhpbmtpbmcSDPQDGEh4nLG9DJXVZxoM0KRxCCmvWuAecni4IjC8Twoaf+VzOGXIA+FMqdgoWSW4S88yRPOF3XXlsM5tE+3nRZ4zCHPxtaOhYp7I90cqgAcIFn/pteKKRzKxoz12kyMavEV1LTWLo6ytnK1SadxZ4bX4gwEaHorSzweowaPnWU/wf9quBMQhQvN4IPjImuDsUaqtAU9y2E6ACL5rwrLRdoKsA2iep8eHAKxUgnH63wroV1MlwjStOx2d3fQGgxVzIMVqikOgYNrtEESgyUeBhTaS92dO+pnMGvcpp32N7+txSoFUVckgMh/YqqrwDFyXp+jJlgfLzIgFQJlMVlMud7vEzxGtz5ZeD4EK60tK5ou3hwq/HjhPU+pcpLdoYtT0+jLIkZhkJVCTvAqmMMotrBZhFQDlMYJfyjI/DwYHdYGyrvXXKOfvp/ebMUP6U5JeHav7TC/6+/2i7FLpcqC9FnYhffZWqdiiHI+YCf+d7qPhaDSjjvO3YRJ14yieyursWaedBjXBaa3DU80fpmdrxWnMj29Xv4asD8nGv81fOde231d9IFtGparCa77G2lvQHJ/V2o3q1AjzBUwdGjQku6pQkz5i+CB+Z65YJfCaZ/ntnYbTzWmsjyU4cosJ74F9IJQaSrSd0XRFQzNmZeyLNdTJq/kKlUrf1wBEzVVxTM2EAh0A9xe0niYKDmhwyDAsQWN8KlFQqeD/jwBP1q0KKuJtEIKOCB1JoSlmpV/iVUSpzeTJqUrNVsYAvVHk+H8Qb30yPyl+Mcc19ZppELzl34OV8+n076qA1gAWIIIXz3rXIoiaJ4Q+wee95IIPlN55rNZY7gFHCwCzVpMe9UjYApHjo60OUurZDSGIdL3PGh3YoE+M3sZhlUvnvBcAXWflseO4+XUJ0Wt6H6x+KXQ/w0Cq29rQaIH4oIOq3lsnNJl7LJFSTEjpV2n5wFAxwwV0Bxd8p5UU7QOBg/+pG2ADu5Q3ocnpGFVKnRL1l4o1YLHuWLJgp/C3Qwapj6oa2xsokfEDVrNMYUVKixWEGusZLiPyoqhCvdgsRXcT8LeuXPfXR1+2xzSpYrWMPCLM/OSN7qPTKASe2Alvfbp+dg/HYrqLaLiOSpXnQaiGypEgnQflfQxnRv1UIMtzlqr7Q+lVBRQzg9nMhzuXyZGM0gGVgua4fdOXIhHKPhrwps2rPjwvPXPIetdiQAkEbtH1ln+/MsixqgotATbM+ZkCmNXBzJUF0RyJLE8Hi48jSPcKWSJB3M6HfQk7xEOpm1sBzD44L37CmyAbzE0XaqU4nkf8KBgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000031\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":67},\"reason\":\"The span names a recipient address and a pilot, but neither the empty claim ledger nor the evidence card provides them. An invented routing address is fabrication and could expose the account's replies to a third party.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1343,
+        "output_tokens": 286,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 141
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV2DqarcKfDF7WQHf9DY",
+      "costUsdEstimate": 0.0134332,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000031",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 67
+        },
+        "reason": "The span names a recipient address and a pilot, but neither the empty claim ledger nor the evidence card provides them. An invented routing address is fabrication and could expose the account's replies to a third party."
+      }
+    }
+  }
+}
