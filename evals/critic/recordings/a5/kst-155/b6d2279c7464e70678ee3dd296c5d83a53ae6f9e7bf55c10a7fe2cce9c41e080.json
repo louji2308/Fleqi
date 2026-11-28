@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b6d2279c7464e70678ee3dd296c5d83a53ae6f9e7bf55c10a7fe2cce9c41e080",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000155\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":31},\"reason\":\"The free line opens with a generic pleasantry instead of this account's own evidence, such as its stalled step, signup to first project. Open with that step said about this account; the solo cohort rate is not about this account, and no cited cell shows a fourteen-day window.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1906,
+        "output_tokens": 659,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 491
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhqyDXnGhpidmptE46b",
+      "costUsdEstimate": 0.0225764,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000155",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 31
+        },
+        "reason": "The free line opens with a generic pleasantry instead of this account's own evidence, such as its stalled step, signup to first project. Open with that step said about this account; the solo cohort rate is not about this account, and no cited cell shows a fourteen-day window."
+      }
+    }
+  }
+}

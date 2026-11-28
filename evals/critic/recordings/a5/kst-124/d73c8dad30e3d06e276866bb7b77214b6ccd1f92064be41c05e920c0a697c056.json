@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d73c8dad30e3d06e276866bb7b77214b6ccd1f92064be41c05e920c0a697c056",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000124\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":47},\"reason\":\"The first sentence is a generic greeting about activation and does not name this account's own evidence, such as its stalled step, signup to first project. Open the free line with that step or a slot from the evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1919,
+        "output_tokens": 550,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 402
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhjnBbhDT2pv3Z32LSF",
+      "costUsdEstimate": 0.0204484,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000124",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 47
+        },
+        "reason": "The first sentence is a generic greeting about activation and does not name this account's own evidence, such as its stalled step, signup to first project. Open the free line with that step or a slot from the evidence card."
+      }
+    }
+  }
+}

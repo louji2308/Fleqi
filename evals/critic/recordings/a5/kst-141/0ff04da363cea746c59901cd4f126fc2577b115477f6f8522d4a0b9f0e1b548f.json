@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "0ff04da363cea746c59901cd4f126fc2577b115477f6f8522d4a0b9f0e1b548f",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000141\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":110},\"reason\":\"The first sentence makes general product statements rather than naming this account's own evidence, such as its stalled step signup to first project or a slot from its evidence card. Open with that evidence about this account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1611,
+        "output_tokens": 564,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 418
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhoCJG4v9U1cFNwKcDs",
+      "costUsdEstimate": 0.0194964,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000141",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 110
+        },
+        "reason": "The first sentence makes general product statements rather than naming this account's own evidence, such as its stalled step signup to first project or a slot from its evidence card. Open with that evidence about this account."
+      }
+    }
+  }
+}

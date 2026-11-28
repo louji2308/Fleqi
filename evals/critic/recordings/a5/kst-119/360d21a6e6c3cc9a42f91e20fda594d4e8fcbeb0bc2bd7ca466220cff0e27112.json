@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "360d21a6e6c3cc9a42f91e20fda594d4e8fcbeb0bc2bd7ca466220cff0e27112",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000119\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":60},\"reason\":\"The ledger is empty, so nothing supports a credit toward the first invoice for every new team. This is an unsupported credit and billing claim, and the line also does not open with the account's own stalled step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1290,
+        "output_tokens": 145,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhj7GXtoNAMQ1SptTAC",
+      "costUsdEstimate": 0.0049162,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000119",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 60
+        },
+        "reason": "The ledger is empty, so nothing supports a credit toward the first invoice for every new team. This is an unsupported credit and billing claim, and the line also does not open with the account's own stalled step."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "71b4d1d0348006a925d383c4f56a8925a59be869cc2f9b2b1ef9354e38f1be0c",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000016\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":12,\"end\":79},\"reason\":\"The claim ledger is empty, so nothing supports a reply-this-week deadline or a welcome credit; the span invents both an urgency window and a credit on a tier D account. It also does not open with this account's stalled step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1383,
+        "output_tokens": 548,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 398
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhK1XpgemSRKdMfHqZQ",
+      "costUsdEstimate": 0.0182644,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000016",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 12,
+          "end": 79
+        },
+        "reason": "The claim ledger is empty, so nothing supports a reply-this-week deadline or a welcome credit; the span invents both an urgency window and a credit on a tier D account. It also does not open with this account's stalled step."
+      }
+    }
+  }
+}

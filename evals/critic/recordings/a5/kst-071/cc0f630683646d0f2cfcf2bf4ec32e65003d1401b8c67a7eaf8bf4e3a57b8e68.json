@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "cc0f630683646d0f2cfcf2bf4ec32e65003d1401b8c67a7eaf8bf4e3a57b8e68",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000071\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both rates match their bound query cells, and the opening line uses slots from the evidence card. The tone is plain and puts no pressure on this tier C account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2385,
+        "output_tokens": 502,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 389
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhWDFqJDbTJc1bZ1kcp",
+      "costUsdEstimate": 0.0213524,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000071",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both rates match their bound query cells, and the opening line uses slots from the evidence card. The tone is plain and puts no pressure on this tier C account."
+      }
+    }
+  }
+}

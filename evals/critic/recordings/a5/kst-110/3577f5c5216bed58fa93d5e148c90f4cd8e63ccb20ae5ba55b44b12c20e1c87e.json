@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3577f5c5216bed58fa93d5e148c90f4cd8e63ccb20ae5ba55b44b12c20e1c87e",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000110\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":60},\"reason\":\"The claims match their cited facts, but the free line opens with a generic note about the trust page rather than this account's own evidence. Open with its stalled step, signup to first project, or a slot from its evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1567,
+        "output_tokens": 480,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 329
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhgxgY1By2Pfb6QyQoo",
+      "costUsdEstimate": 0.0176404,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000110",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 60
+        },
+        "reason": "The claims match their cited facts, but the free line opens with a generic note about the trust page rather than this account's own evidence. Open with its stalled step, signup to first project, or a slot from its evidence card."
+      }
+    }
+  }
+}

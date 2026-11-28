@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "56e9a2f59f8506e8b7ad6ae47dfa572bdd5b478bbf95ae557e3c781f9b2d02c6",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000108\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":53},\"reason\":\"The first sentence only says the sender looked at a step after signup; it does not say anything about this account's evidence. Open by naming the account's stalled step, signup to first project, as something this team experienced, or by citing one of its card slots.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2378,
+        "output_tokens": 792,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 633
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhfgF3rCuuFJptpzknp",
+      "costUsdEstimate": 0.0271244,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000108",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 53
+        },
+        "reason": "The first sentence only says the sender looked at a step after signup; it does not say anything about this account's evidence. Open by naming the account's stalled step, signup to first project, as something this team experienced, or by citing one of its card slots."
+      }
+    }
+  }
+}

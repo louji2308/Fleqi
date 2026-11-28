@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "88ed8c7ed14d646421c89778a47a09199ef74bcd6dfbe7307a6a62560219cf99",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000055\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":114,\"end\":140},\"reason\":\"The bound query cells give trial counts and activation rates but no time window, so a period written out in words is a date claim no ledger entry supports. It also places a number outside a slot.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2436,
+        "output_tokens": 752,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 615
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhRtqwJuRtxM7yEvGg3",
+      "costUsdEstimate": 0.0265564,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000055",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 114,
+          "end": 140
+        },
+        "reason": "The bound query cells give trial counts and activation rates but no time window, so a period written out in words is a date claim no ledger entry supports. It also places a number outside a slot."
+      }
+    }
+  }
+}

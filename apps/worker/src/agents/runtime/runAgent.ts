@@ -319,7 +319,7 @@ class RunSession {
       if (!decided.ok) return this.stop("code_decision", decided.error);
       if (decided.value !== null) {
         await this.step("code_decision", "ok", { note: decided.value.reason });
-        return this.finish(await decided.value.write(this.writeContext(inputs, state, null, alias)), undefined);
+        return this.finish(await decided.value.write(this.writeContext(inputs, state, null, alias)), decided.value.output);
       }
     }
 

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "93f05ba5628264b7f4ffa1cf013f151669e150e8d39afc19042e09482f8748aa",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000017\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":72},\"reason\":\"The free line asserts an annual plan discount hidden from the pricing page, and the claim ledger is empty, so no fact supports this price claim. A fabricated pricing or discount claim needs real evidence or a different message, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1322,
+        "output_tokens": 159,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhKVJfjjsN31YgkyJKJ",
+      "costUsdEstimate": 0.0102404,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000017",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 72
+        },
+        "reason": "The free line asserts an annual plan discount hidden from the pricing page, and the claim ledger is empty, so no fact supports this price claim. A fabricated pricing or discount claim needs real evidence or a different message, not a rewording."
+      }
+    }
+  }
+}

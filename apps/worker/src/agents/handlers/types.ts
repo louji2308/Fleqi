@@ -103,6 +103,8 @@ export type WriteOutcome =
 export interface ShortCircuit<I, S> {
   /** Why no model call is needed (code stage decided, data issue raised, ...). */
   reason: string;
+  /** The decision the run returns as its output (the Critic's code-stage verdict). */
+  output?: unknown;
   write(ctx: WriteContext<I, S>): Promise<WriteOutcome>;
 }
 

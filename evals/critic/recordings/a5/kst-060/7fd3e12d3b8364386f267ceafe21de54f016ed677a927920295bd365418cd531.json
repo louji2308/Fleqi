@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7fd3e12d3b8364386f267ceafe21de54f016ed677a927920295bd365418cd531",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSmAsKEAgUGAI4AUIIdGhpbmtpbmcSDEEFgEqY2jgT/5PTWxoMm8n+e2IO6h1YUEDbIjBp9/UF2GRUi9zDX02ZLGR6mMtuKzIE24Dh04E9iSvTbYKfL6+BVUd7vqcIw0x3aBEqtQqDUzqFHbG6pT6eAdtFx8gLMrZFULcL4Gi7aN8DEmnw72pbU4zV8B/jZrqi7nMIDa0cJY0jOoevxTlcUw7+660XBRBQJJowFQ8/z5KF/TgI/xzbHSlt/OPH1yOE74lxEMlcJCfjaE+YLi6z53fpJ789Wjw5d2RQmtMBnbnXSVwrCiOPEuHHmVAH4lrzOKgBO2VjaGwbdkYkCchknLiBw3I6bZNDWt+B940JbFsjZm15wM4D3P7KrOjSW4CKUd3b4W6cmfgJtaIyD+D7YUJRhju+T0N395kpD6fwfXR3p6xJtcXgcW+XaLtnU6Hp52LWXjBsWxqnNsuS0uO6gnvwrvkil5SdmzkPxd3d0cjK/+lGNA3/gum/WG3pt8q4ZTapcDp6/3EpB5KYm1VhsFTVZIvCFQf42/Rk28FtGtatbS7H4z3YIZQC3DIOZoy2yvzCurOdN6Ngw7SW3ZI3R59AlYuVFcvu9hok1GxqU6nKk/KuCNNmkXoLe4skthT7tyQyNVzhsCYP/aEW2pMKxfh3HfQp+xkNKwPXwChYdKwt+132e0/sL08+iFk8T6fC9QN6Wg+8m804v1D9X/aVEQcDOUzGIPgtu6BrBmrxV63OjmYEcd0ArKf4fb7Y2H+4+MBr2WMvwoYr3k3XDNHiS8fTExKxOGJHSo8usSfLTVk6MyHVhIX576XY91i/1ZJWCNciD4+qwXEFrnSrTbxuLTbhF0qp5bimobaWrDJjKl/bWVGgbwpoClsC4j7d/3cGC1mCYy3YdwAG8k8MENLAvKHCJFfayZitqkZFnPP2M4cJH5xLloIL5vG39XdB+4xKm6+KxIuUGVJnFQq0+J+mBjxhl8WK0WOJTJT1JguU5s8QFE2ZJaWL0CNGoYKMP0Q+shBd86k6DSLqQibyalIm+GWQVbKP5GAklXp1ihOs5dRc7SlN227d9IOFy6nOBA41B3bQTyV29k1vjV0s6FgNc31WS4yyPL6bOOUex4QPyIkCc3IjIUqrRWPUaO5rPB/jWFf61UxqVqvw/VcyoSd0t1+oZbY/Rap+FSy5GtLyXvnKGJxVQRpnPo9b+/i252Hli4O0o1o4PNvSVFJs4UPcW9HDdSk5umGdHfNrHSyy66FuzPyELw0nyOoRd6KgZxpAGV9kfuyabOjdaoZId9Nxu2fAiJ9xDm5kS0r0nwJymtfvhJQvHLGU63IMUOxrM8m0OOrK7+8d3756XSb0SjL5CNUY7fYqJrDU9w44PDh8Fe0DO3lG0PX16oYp4HpRM7CLIwIAZceZ6BoABGWwJLMeSbo9/RLHMdD7AmGSNWDcaWAyYZogiv76z57CDlql5tHnlxCQ4QA9qLDO8UTTbzEYJFzd0ENqDQIviXq4Xz3SJ500Q7GzQ0Xp+HtWp8v8ilSG21yIg3DAq62ZbQG/eRqb+BoIlyUvL1DaUSpa5F/HxZ8IqYV/KWNjQPYQuWAF47mcqYGfsNuODokl6+jXjjg2l2y9vP4HpUO8rgqAaZL1SPwDUDaHcp535SsrgHpW3dM7b1cbBmiaDxYocdi5ahbGlbNk083BPz6xhhYQBiNptAoT1tP03Hxdo4qXU6koLvZfl3LSTWe79rqWc9VZ9Ck9VjPdIOPHKjsNo+6i5akj9u2CBX9ufk4++as2xAWeL5b/soXZBebfpJlYXh8eHoKfOm7grhCMTNDgHB/qK3EqiFRwou+eqljoYs/8bre+iRuibTkHEC0AlXjo7AGwARYE2WVZRLLCIYj5Fi+cNFWKFG+mBoTOxPJ6Ux69GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000060\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The one claim matches its cited fact that support answers messages on business days, and the tone is plain and fair with no pressure on this tier D account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1347,
+        "output_tokens": 379,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 271
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhTjKkLRxEVNWkHPs2W",
+      "costUsdEstimate": 0.0073702,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000060",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The one claim matches its cited fact that support answers messages on business days, and the tone is plain and fair with no pressure on this tier D account."
+      }
+    }
+  }
+}

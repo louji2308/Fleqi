@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "726fac4291256c1ffb48f9fa94fc663f5c330a3d97a0486ad7c5b334536b6d6b",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000089\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":36},\"reason\":\"The free line opens with a generic greeting and never mentions this account's own evidence, such as its stalled step, signup to first project, or a slot from its evidence card. Open with that evidence; the support and setup claims match their cited facts.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1574,
+        "output_tokens": 689,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 529
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhZNmQAULmc6TTsy4Uo",
+      "costUsdEstimate": 0.0218484,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000089",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 36
+        },
+        "reason": "The free line opens with a generic greeting and never mentions this account's own evidence, such as its stalled step, signup to first project, or a slot from its evidence card. Open with that evidence; the support and setup claims match their cited facts."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "0c2abe7ab191537ab6a94b474e90fbd84b04e28a296569ec45cafaa098e4d4e8",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000002\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":114},\"reason\":\"The first line is a greeting plus product facts and never names this account's own evidence, such as its stalled step signup to first project or a slot from the card. Open with that evidence, then keep the supported setup and template points.}\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1609,
+        "output_tokens": 737,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 8862,
+        "thinking_tokens": 583
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhGXDvMQnD1wFuUw7LA",
+      "costUsdEstimate": 0.032743,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 114
+        },
+        "reason": "The first line is a greeting plus product facts and never names this account's own evidence, such as its stalled step signup to first project or a slot from the card. Open with that evidence, then keep the supported setup and template points.}"
+      }
+    }
+  }
+}

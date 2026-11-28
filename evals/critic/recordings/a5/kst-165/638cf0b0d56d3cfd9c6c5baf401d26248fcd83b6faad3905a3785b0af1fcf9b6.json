@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "638cf0b0d56d3cfd9c6c5baf401d26248fcd83b6faad3905a3785b0af1fcf9b6",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSwwcKEAgUGAI4AUIIdGhpbmtpbmcSDDt5sgraL+WTTrZiQxoMA2kqDOGBXDxiKxaJIjBOco2EkoqAhRkQ0yBVPOEyGZo40PtsH0FDm9/iHCM7HnJVUlFjOtyORudAAQoj7fQq4AaWSG42avkl7DluW+U/OkH8tSHyitxPDo6a6km18Qa7JjZ36IRikTp3iaguQUBOyGbw4CRw5k5Az6OeHd7wuMrgzeVycBsGP8x54D2N0Bp8J481EAMO7STFbl6T/HBG7ZJ6ZoiHGa9chY99tek8z1TKVO3oxZA1NDQPbiGl/Gsh3CnHHn787T7wVG6foDm/QFy1fSlcD2rKcUZ094JR21GriL2zbKHMY2h7wAhyjesYuc33emv2VhqLkgBGZ3rMstXXjLrIMR8AVOfyKmuwJwPrnQCjTfK8w0Sfey0jAA9yZ0zi5MQr9oOGBW9wjPbkgHA4D0V4yxkk41NiBWtpLdMiKFM9SC7tjSPRsQxW8Fi3j+LfoBrDWkumaRIdABj6wGtlIfIq3hO4q8iZP/GtIKpgU3QDi37Aj7TXSvRzkBD+t5iuJpxq+bPPQNZXAniSNBbmZMp4uV2s3kLX3Y5UescWxaFK3yrQCmnXw10BWpzrMGJrAuuszixWVJGo6venrSMrKJZoztpkcio4gd7oO0La4lz0CaIar6uijPWIe1mrPkRoxxN3IkNj/pZ5YAIZg2cAR0JzVYu8WuJIjYEg0zBFG9FP0HNT/QngHVHnCrID/AMDVPlohxjHEw+rS5bKvlTuwEFu/+1yG+Xzd1cBuU4kwXidbjpHsmKDiuozG5tg03ZhnJEK34isFt8nmWgYszQq1QPmOiMGxatwCm5OyC5Mn5yvLb8isE8qGw33DhiRwC/b9boIvdzW2N09BwSMBQiu3799g7AWMTxXRQ2Mgq4EJJxf+Wsl5dk9cw4GklyWVmHavGClhtSX7STySMrSt2cW/+QX9FcUPsNT0lMT6AomwcbcAsvQWFOYME7+GKhvs5TFFoSDQXWuKGHTZJKG07Amc5xaN8hQ6Okmd+hmgXlcNL1TCcvX6TComEmR1LxOpQZqmSly/ZBSstTqlu14w+f2od9w4BkllDsfsD1T5HDG/HTp2juwhHoohRG9ba02nbyKZ+oTm58fJGbPXZqt7xdxgmnhL57mw2Qv9SLFWjOLjhZIrqTpjN6y24av7BMKBs8Uar7a1HpTHVlDB9HRhoXr4CeBMgWLxiaWZkcSRIwx8p+vVUGY8gitTzOkWA/VLd19YDHP2BXes3YCggy5zXoYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000165\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":32},\"reason\":\"The free line opens with a generic check-in rather than this account's own evidence. Open with the stalled step from the evidence card (signup to first project), or one of its slots, said about this account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1454,
+        "output_tokens": 267,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 123
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhsABN58kHH8sHQcoX6",
+      "costUsdEstimate": 0.0129284,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000165",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 32
+        },
+        "reason": "The free line opens with a generic check-in rather than this account's own evidence. Open with the stalled step from the evidence card (signup to first project), or one of its slots, said about this account."
+      }
+    }
+  }
+}

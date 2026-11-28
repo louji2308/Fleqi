@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ad3718cfafec2d281f2fbc177a4ad1b66f87667687dc0f41914803ad9bcbc00b",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000009\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":67},\"reason\":\"The cited fact says a solo account can finish setup within a longer time limit; the sentence states a much shorter time as a certainty and adds that it works on any device, which no ledger entry supports. The first line also does not open with this account's own stalled step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1404,
+        "output_tokens": 842,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 682
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhHwTUi3A95VjP4Ee5V",
+      "costUsdEstimate": 0.0242284,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000009",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 67
+        },
+        "reason": "The cited fact says a solo account can finish setup within a longer time limit; the sentence states a much shorter time as a certainty and adds that it works on any device, which no ledger entry supports. The first line also does not open with this account's own stalled step."
+      }
+    }
+  }
+}

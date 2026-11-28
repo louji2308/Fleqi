@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4f044f4f9bfc07bf5498d2c3c4fbc85e00cec5baf2452e44b1e2452ee92ffb12",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS4QcKEAgUGAI4AUIIdGhpbmtpbmcSDMDYY3oQIDziwm+UShoMrVXgQQJpZaBPVrwYIjBTlbmz4HaycY19k+fgZkIjcRSO5F5vAIYnPc1oohJDUdKjzEgvJesHAbBDFdYTHqoq/gYJNcDFANsNvnMIT4GCE561q3xrBotZFKhHSJ6EBVOnUZNar+VanuOQPi4NwgWwfmVKitYJfXuKxUGcOT7fx+ChabDbRBO3H7gpE+FVb09ykyFrp+eNagQTvz27w+tkeNw4Eua2/Zk2TyMHg7bcv6RatWc0nUu4/wPcBveNnzj3EixdtwzK69gPVoPQDlRNgoezLm3xqUzVO0Uz9fxC+WAhM/kRONfryICACMwHz/X7GlMBeM3Ne80k+2eG+C+3QmrfFOaZqHLRVdoAOLMONNmov00HMF4pOAvfobm42gtIBWYksPdjpYHxGzFjzUolSH54mn1XdH0kRScmzj/mXsjl0BCoK6fcO2j4Sz7A2oU4a1E/T6UlXyzEJ2VxOdjNtq9BjGgqyxuCvU0ZFfHeqadFe4IbPUgqj+Xe/WnL5tbkXtTR7c9OttnXCtmxxq4mxJiNxkHP3gsn6lP4Ecaw45y1c1gASyXroVmL1pZbZW5O9tTqEap0Xca9ghnKvxcq7eZ+VhHmcfSZtD8nJvlDpy2j8h0N7hoRMoHPAPKXCNJYagi1iQOQuQI7DY3vm6aNd7YpQe3cCUmV33uDysC4V7qFbKFvtmXj32APgV3stQ/XSTkcEydl00+aa0jhTTs6GcfvrW+4s1xFv0ByaXECqdgFggMpm5mg6MQO83ESELZmep6oF6ssiE59mybR5FMNOxxEEPqIYqQGDv/kfby8tVZj5VZ945uZrfeQSJSmiE/iTx7HSpYPBaconys+nKyOu2Rz3SswbOU5ZtBmce9jw8rDmWJMzn/c032oNJw/P6fx/ulmN1DUb5WnS37pCN3r4ITDF5duQq127+WtubyMx8l0HLMvof923gdll7KAPMkOEcw3Cu8fCCms2x09uSBtGdZNxAIkaIISmHpF/KEz7G6HF2xiy7bMp+d0qte5z/fqcclP6zo1KFZGvbVwLbsukEkjlxLaBCEwvZBFOqHWNiIMWZMdEGBeRIc+BdLhhokk/gk0eRwpcnUfZfwMs6PUviL/NRwd2OFtSlEtnn2pXWnFYrhBEbFgzWGpVh/36QAtpzg18qe5n3/kZmY/u4MRFnyNezurD9pp+wBRv+tUiE5b1Ws6+a7QPFFPYaVBcWbrmZ8bN+V2iMMSqmxzFm24BRrFjFTBn9Ec94S2sUlKd8DHWYcWhY5+nxkallGmlCEYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000035\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The claim ledger is empty, so no confirmed fact supports the claim that Kestrel translates messages automatically or into any number of languages. The capability needs a confirmed fact, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1351,
+        "output_tokens": 273,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 126
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhNRwbNY37b52fT248W",
+      "costUsdEstimate": 0.0126364,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000035",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The claim ledger is empty, so no confirmed fact supports the claim that Kestrel translates messages automatically or into any number of languages. The capability needs a confirmed fact, not a rewording."
+      }
+    }
+  }
+}

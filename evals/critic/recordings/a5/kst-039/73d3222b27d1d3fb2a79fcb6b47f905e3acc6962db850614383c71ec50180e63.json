@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "73d3222b27d1d3fb2a79fcb6b47f905e3acc6962db850614383c71ec50180e63",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000039\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":52},\"reason\":\"The first line is a generic fact about Kestrel support hours and does not mention this account's stalled step (signup to first project) or any slot from its evidence card. Reopen with the account's own evidence; the support claim itself matches its fact.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1341,
+        "output_tokens": 161,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhNuHQNJgNUvdyJvo8P",
+      "costUsdEstimate": 0.0051782,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000039",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 52
+        },
+        "reason": "The first line is a generic fact about Kestrel support hours and does not mention this account's stalled step (signup to first project) or any slot from its evidence card. Reopen with the account's own evidence; the support claim itself matches its fact."
+      }
+    }
+  }
+}

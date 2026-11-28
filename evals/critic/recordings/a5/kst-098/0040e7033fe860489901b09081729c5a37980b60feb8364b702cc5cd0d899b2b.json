@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "0040e7033fe860489901b09081729c5a37980b60feb8364b702cc5cd0d899b2b",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000098\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":107},\"reason\":\"The first sentence describes solo trial accounts in general rather than this account's own evidence, such as its stalled signup to first project step. Open with this account's evidence; the bound activation cell also states no time window, so drop the recent fourteen days framing.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1892,
+        "output_tokens": 981,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 816
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhcPk2U92skcjZxdkE6",
+      "costUsdEstimate": 0.0289604,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000098",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 107
+        },
+        "reason": "The first sentence describes solo trial accounts in general rather than this account's own evidence, such as its stalled signup to first project step. Open with this account's evidence; the bound activation cell also states no time window, so drop the recent fourteen days framing."
+      }
+    }
+  }
+}

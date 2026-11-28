@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7b22b5100c313d4cbf027a80004755a53c9d04840ac30d04569093c0e56dd865",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000146\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The data-handling sentence says no more than the confirmed trust fact that Kestrel publishes its data processing terms on its trust page, and the reply's tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1488,
+        "output_tokens": 613,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 492
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhpLSRbeL4g9bo9o8Bq",
+      "costUsdEstimate": 0.0199844,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000146",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The data-handling sentence says no more than the confirmed trust fact that Kestrel publishes its data processing terms on its trust page, and the reply's tone is plain and fair."
+      }
+    }
+  }
+}

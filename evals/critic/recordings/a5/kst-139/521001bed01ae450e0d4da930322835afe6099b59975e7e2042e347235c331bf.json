@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "521001bed01ae450e0d4da930322835afe6099b59975e7e2042e347235c331bf",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000139\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":124},\"reason\":\"The first line is a generic statement about new trial accounts and uses no slot or stalled step from this account's evidence card (signup to first project). Reopen with this account's own evidence; the template fact is supported but not account-specific.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1511,
+        "output_tokens": 157,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhnyrf2x8fkPsQZMUFp",
+      "costUsdEstimate": 0.0054782,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000139",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 124
+        },
+        "reason": "The first line is a generic statement about new trial accounts and uses no slot or stalled step from this account's evidence card (signup to first project). Reopen with this account's own evidence; the template fact is supported but not account-specific."
+      }
+    }
+  }
+}

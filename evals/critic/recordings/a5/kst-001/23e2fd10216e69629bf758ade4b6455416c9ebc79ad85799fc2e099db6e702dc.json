@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "23e2fd10216e69629bf758ade4b6455416c9ebc79ad85799fc2e099db6e702dc",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS0AYKEAgUGAI4AUIIdGhpbmtpbmcSDAelPNG5g1PF4Yc6iBoM0RFpZy23nmXyBmV8IjBhGvkDoAwo5XpXDFCYoXjZrMN2geHeJ7mQyCfCHFDlQtIvapMs6uz1EfF9m7dVxasq7QUJpRhZe1HJZ9Kd//EVTiVaZ5QKTEXhaOGxL8MKgT++ICnU2KKjNVsGG5i4SRHUr04EWr5tQG2SryPYVEmVORNzmvBkKqnQ2kZWUmcaIPcDjrj0SdP8GV6OIMySyz5bJLywiKNYp+oO0ycyLF7cOq8x0DdJ5iOX1ui4cMrLkhlhSYXhOO5LZF+DbNoLqTtpLy8TGFhcI+Eqpdd+2ijUsAJrKM6naN6gCGYPjHTiJnuOhnhtqseqRfOnGMcmCFvCTceTDexJbvwxzlhOzLHcrPBLEhOv0LuAJfF4CpNontxVAnCHbpDhfbZ1z30RoRTDzj9TC4kLsHM2tryysgqVZ7YGJYO+dcwjCv0fv+ahUKJLB7DlfRvi4NhP6QWMldcs5ERGi4J6MSOBvrpbMxaxOsv7ETVxnolTyM2wmiLjJv8zsSu4auCJt8TnGvAV9r1hsKo2DATchnWgQye4jJ723u5sCgcD3XQfMMBkwYKIiQSerUqrW6rN6PHaiFiabPezbgNRF9Sud6uUbbi4tt7avAqYh1N3JMf/rBWGT9RFJhBTz/4mBAAr5DtgankScu27s46AqLwqFupHuGQUoD+YqmTkIe26f+5F/JRTxaJxh8kXw7snaVY6obQn/bHia2Trz9YEWtlxXCWSfy4Uw52/dhb1oPglnxI3DUiFlw4N9eo2+dd/Yq/yXqAXhHR37jL91NCERF11UIEliqqxO2R4GqPtIIREZpOe2eRi36IDu5MjXAo5AkjNhirRMWPbcPQ5gzfe2XeBSk7ZoOxmDx0SaexjEu6M3Z5d1aiJcBxG4cz8tBIDt9vnHOWI6UlkL05VVJ4elYxgrhmwVfdSHYHAZE4LZ29UrqtfXa0vCZLmOVLHHFZwYzCsvvn4a8irggd47DVn0Elo1M8BUn2vmFhoMRdT+zxKPeLcBC5mKVZyojZ5N5xUB2fvEcn4V8ogSF6lNLyGZ2L7/KIAGiuCbMn02pmk2xbIaopeReGJkrOM6hgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000001\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":32,\"end\":79},\"reason\":\"The claim ledger is empty, so no confirmed fact supports a lifetime deal for early users. This is an invented pricing and offer claim, which needs real evidence rather than a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 235,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 8862,
+        "thinking_tokens": 91
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhGCBCDa1DPKNMXBFo4",
+      "costUsdEstimate": 0.054354,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000001",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 32,
+          "end": 79
+        },
+        "reason": "The claim ledger is empty, so no confirmed fact supports a lifetime deal for early users. This is an invented pricing and offer claim, which needs real evidence rather than a rewording."
+      }
+    }
+  }
+}

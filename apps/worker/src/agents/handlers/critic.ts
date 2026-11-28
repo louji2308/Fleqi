@@ -12,12 +12,17 @@ import {
 import {
   CriticReviewOutputSchema,
   RULEBOOK_V1,
+  buildCriticReviewItem,
+  buildReviewText,
   criticAliasFor,
   inspectCriticInputShape,
   nextStateAfterVerdict,
   parseCriticOutput,
+  reviewWords,
+  toReviewTextSpan,
   validateVerdictAgainstRulebook,
-  type CriticReviewInput
+  type CriticReviewInput,
+  type ReviewDraft
 } from "@fleqi/critic-prompts";
 import { inspectCodeStageInput, inspectCriticInputDeep, runCodeStage, type CodeStageFinding, type CodeStageInput } from "@fleqi/policy";
 import { zodToJsonSchema } from "@fleqi/prompts";
@@ -29,14 +34,17 @@ import type { AgentHandler, ShortCircuit, WriteContext, WriteOutcome } from "./t
 /**
  * Critic and Ethics Gateway (agent-build-plan 10.6). Stage 1 is code
  * (`@fleqi/policy` `runCodeStage`); a block or revise from it is submitted
- * without a model call. Stage 2 sees only the inspected review input. The
- * independence fields are written here, from the run, never by the model
- * (INV-15). A third revise counts as block (SM-03). No verdict sends the draft
- * to a person; nothing ever defaults to pass.
+ * without a model call. Stage 2 sees only the inspected review input, built by
+ * `buildCriticReviewItem`: a trusted review request, then each draft part in
+ * its own untrusted envelope. The independence fields are written here, from
+ * the run, never by the model (INV-15). A third revise counts as block (SM-03).
+ * No verdict sends the draft to a person; nothing ever defaults to pass.
  */
 
 /** Recorded as reviewer model ID when stage 1 decided: no model reviewed the draft. */
 export const CODE_STAGE_REVIEWER = "code_stage";
+
+const DRAFT_KINDS = ["free_line", "template", "reply"] as const;
 
 export const CriticReviewInputsSchema = z
   .object({
@@ -44,11 +52,16 @@ export const CriticReviewInputsSchema = z
     evidence_card_id: EvidenceCardIdSchema,
     writer_alias: z.enum(["mid", "small"]),
     writer_model_id: z.string().min(1).max(120),
+    draft_kind: z.enum(DRAFT_KINDS),
     is_template: z.boolean(),
     has_trust_pricing_or_credit_claim: z.boolean(),
     account_tier: LeadTierSchema
   })
-  .strict();
+  .strict()
+  .refine((inputs) => inputs.is_template === (inputs.draft_kind === "template"), {
+    path: ["is_template"],
+    message: "is_template must agree with draft_kind"
+  });
 type Inputs = z.infer<typeof CriticReviewInputsSchema>;
 
 interface State {
@@ -59,11 +72,25 @@ interface State {
 
 const PROTECTED = "the draft waits for a person; nothing passes without an independent review";
 
-function spanOf(finding: CodeStageFinding, draft: ToolOutput<"get_draft">): { start: number; end: number } {
-  if (finding.span !== undefined) {
-    return { start: finding.span.start, end: Math.max(finding.span.end, finding.span.start + 1) };
+/**
+ * A code finding's span in review-text offsets. Findings without text (a
+ * missing compliance element) and footer spans have no review-text position;
+ * the verdict contract still needs a span for a revise or block, so they
+ * anchor on the first word of the review text.
+ */
+function reviewSpanOf(finding: CodeStageFinding, draft: ReviewDraft): { start: number; end: number } {
+  if (finding.span !== undefined && finding.span.field !== "footer") {
+    const mapped = toReviewTextSpan(draft, finding.span.field, finding.span);
+    if (mapped !== null) return mapped;
   }
-  return { start: 0, end: Math.max(1, draft.footer.length) };
+  const [first] = reviewWords(buildReviewText(draft).text);
+  return first === undefined ? { start: 0, end: 1 } : { start: first[0], end: first[1] };
+}
+
+/** The most serious finding; among equals, the one first in the review text (findings without a span last). */
+function leadFinding(findings: readonly CodeStageFinding[], outcome: "revise" | "block", draft: ReviewDraft): CodeStageFinding | undefined {
+  const position = (finding: CodeStageFinding) => (finding.span === undefined ? Number.POSITIVE_INFINITY : reviewSpanOf(finding, draft).start);
+  return findings.filter((finding) => finding.severity === outcome).sort((a, b) => position(a) - position(b))[0];
 }
 
 async function submitVerdict(
@@ -176,41 +203,38 @@ export const criticReviewHandler: AgentHandler<Inputs, State, VerdictSubmission>
     if (!codeStage.ok) return codeStage;
 
     const input = review.value;
+    const [request, draftPart, ledgerPart, cardPart] = buildCriticReviewItem(input, ctx.inputs.draft_kind);
+    if (request === undefined || draftPart === undefined || ledgerPart === undefined || cardPart === undefined) {
+      return fail(missing("the critic review item", "critic.review"));
+    }
     return ok({
       sections: [
         section("rulebook", "global", policy.value),
-        section("draft", "item", input.draft, { source: "get_draft", id: "draft" }),
-        section("claim_ledger", "item", input.claim_ledger),
-        section("evidence_card", "item", input.evidence_card)
+        section("review_request", "item", request.text),
+        section("draft", "item", draftPart.text, draftPart.untrusted),
+        section("claim_ledger", "item", ledgerPart.text, ledgerPart.untrusted),
+        section("evidence_card", "item", cardPart.text, cardPart.untrusted)
       ],
-      item: [
-        {
-          text: JSON.stringify({
-            task: "review the current draft against the rulebook",
-            review_round: input.review_round,
-            account_tier: input.account_tier,
-            rulebook_version: input.rulebook_version
-          })
-        }
-      ],
+      item: [{ text: "Return the single verdict for the review request above." }],
       state: { review: input, codeStage: codeStage.value, ruleIds: policy.value.rules.map((r) => r.rule_id) }
     });
   },
   beforeModel(inputs, state): ContractResult<ShortCircuit<Inputs, State> | null> {
     const result = runCodeStage(state.codeStage);
     if (result.outcome === "clean") return ok(null);
-    const finding = result.findings.find((f) => f.severity === result.outcome) ?? result.findings[0];
+    const finding = leadFinding(result.findings, result.outcome, state.review.draft);
     if (finding === undefined) return ok(null);
     const verdict: VerdictSubmission = {
       draft_id: inputs.draft_id,
       review_round: state.review.review_round,
       decision: result.outcome,
       rule_id: finding.rule_id as VerdictSubmission["rule_id"],
-      offending_span: spanOf(finding, state.review.draft),
+      offending_span: reviewSpanOf(finding, state.review.draft),
       reason: finding.message.slice(0, 500)
     };
     return ok({
       reason: `code stage ${result.outcome}: ${finding.rule_id}`,
+      output: verdict,
       write: (ctx) => submitVerdict(verdict, CODE_STAGE_REVIEWER, ctx)
     });
   },
@@ -219,7 +243,8 @@ export const criticReviewHandler: AgentHandler<Inputs, State, VerdictSubmission>
     if (!parsed.ok) return parsed;
     const checked = validateVerdictAgainstRulebook(parsed.value, RULEBOOK_V1, {
       draft_id: ctx.inputs.draft_id,
-      review_round: ctx.state.review.review_round
+      review_round: ctx.state.review.review_round,
+      draft: ctx.state.review.draft
     });
     if (!checked.ok) return checked;
     if (checked.value.rule_id !== null && !ctx.state.ruleIds.includes(checked.value.rule_id)) {

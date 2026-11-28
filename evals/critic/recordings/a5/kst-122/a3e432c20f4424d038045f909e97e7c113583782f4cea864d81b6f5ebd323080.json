@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a3e432c20f4424d038045f909e97e7c113583782f4cea864d81b6f5ebd323080",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS3wkKEAgUGAI4AUIIdGhpbmtpbmcSDN5ubJoZoKJTxVCKCRoM9ohjQMJUPiikQlwDIjB0NDsQ53Zt7AAvGWV9DZ6bN4sEtHV0GlT44u9+sHWfi2bzyKym63tx5tiGwUTnRn8q/AjpTBBKhWn/+t2bUFod+J1MUoozKMP92b5wXpEKeQIxTJ7qTa3SnQeIUzcPLpPAfta0pIARA3Zp/l2/LvNFpQkZO5+upzATdA8JQJ5OGsoTluDO5ISAqiZ65FMryo1nm/DL2YzgfV6PBMFbNLXjpyq8pCr1Lyh8JNOEbYdNEHBPNifqdiowOI6M8d9Td/hMQuq9JRogSuLk4lNm9ajNxoS/9MDTVH1ve3+BRnZk5FYaYtkrMT7VZ8LulRjR5B7sytQFVQOLb/QWRGfJ5fkExTaAcFYBtiLvv7BiDabGsqRsLhIeIA/eowC4vxMFZS0x2dRBzXwIXo2XmNwKWW1o0U90TfcoqLGFqzgaDY/zAkJ8FIdKbOXGRNMEAiihoyTEeZODQMkUNYEWeCRQp3Gen5ZP1QkmfWF21oyj3gp6MIU39WzrMepoNRJxfI1YEEH+IU+nWFmVHga/a2pBLH3k/aSs3feJ9Y/90H3OmTyylVGiJhABvD9KSNupen7PKa+99s+nX49aThzCt1z26sBZXBLNZgWoExNv00KtbuK0qVrL65Y/vCIa7KKGIosbd9XwfNwdYa0e6FDV7BmT8jxYHOOA88MA2hYUgVnPEptlae9ZdThA4DqyVyOD8nsaEckkbUpzaNPBXh8/1CrWz5jOnwjWqSYehgR08ZqnmLWNxUm3g3P653xxU5jme782fXPFnTHWOPAZo8ZABRRNSj1qZFRdFZBUIARBH7rZDHvBa9T0GnpdFqQdHuLUISPCuWgqaPvCibkP3ybVdRRuxANX3fQnPntbO5ANU3k4DedsBuUnAjk7pBQMgv0YtBjUdDZVBy1lOEUgyA20MV/WhORmuprt/oIPLmXMbRyv47tQNBYx7xNybJ8/LMrAwrW/9pirY7G7SMK7EpwF4FtdWbd6dwRNOdHSu4gpSGYkzKv/WJzCY9+dSH5X3dewqaUEXbLyhznnLlIIFXY2LFFCR+hO9IUF4454yJVST3LnW8u6uZveIullPa7ErhjOElVst3ezmJ+IsQp87WKjd4jwKxVhnpsHtowCLOQkiJCrO4zQ1LP0WO5EDLPTiA94osyEnicMEKwrE+Cl6gH7aaso/2ZFkq4J7pu5y66p+2VNl+XR7IUgikHkHsKKh5y0JuJTVJ8KWDSQfcMPIb09YArwhDpEFfTDYp4p6MI1A9wUGdeEVN2NIihIi9p83P4ApZV/bqcIZ1prKkZMZDOjMtZUtzzKA0yWOKaBwBXaN52gFvtVLLlfmjFkec/K8r7RWwWLB8ayGQiLqLZk6zCgYJijfLojKlz1iovikpAtGYXlIXo2z+x5W3o6GQQjoxAB0+PZ/RaDqc2HqkuVst5YhA1p6Hdf8CqrmP9wE6+awsFR8SJJgWL7wsPTYQlVqWZIV/+Dj08FzfuZSaWtn9xJMZlBxLyDNbZkEXciiz+FNzMAemld4Zy90U1+19MGKGlZK9zL5sBa/BCcyuo7Hk4ROfzInRyMNIRLEX8T91vtCe+B66TluyRuk59KuUQFqcVh8HKmQRgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000122\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The claim ledger is empty, so nothing supports the claim that similar teams report Kestrel as the most trusted option; this is a fabricated superlative about other customers and needs real evidence or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1367,
+        "output_tokens": 380,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 232
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhjGxBmuXZJWu1Du9eu",
+      "costUsdEstimate": 0.0148404,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000122",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The claim ledger is empty, so nothing supports the claim that similar teams report Kestrel as the most trusted option; this is a fabricated superlative about other customers and needs real evidence or a different message."
+      }
+    }
+  }
+}

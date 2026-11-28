@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a0c25e98790539826c65ee06802722962d2b4686ba21563fdeb623e0ab423010",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSnggKEAgUGAI4AUIIdGhpbmtpbmcSDFONwJLY3Pup2mq2choMmW0liL7vNfGOvL+2IjBTQ/k+7LpKnObSEWEQP0H6H1SJxw8DmngPtDCGc8BLLIUUGY5JSBDnPMUmscDvtLYquwdZhD1EBhhUrwMv5g4/tisTy4vI7ERmlqh3JwKO60roSZ7xlMJ5eZ38WokCzxiaRKqbDs3USwQjAejB6wHHc4BfKw0aVf4EvDcYMKrW/THlKccuAJd2csxP8iGhS9DHfPrXmC8dAepWaC6PG46V21vZXpLLovPhURF5cbf5uDEuh9k60ukKU85EVw1JfGNj+mPcXUXwLfFY1HjubYOfOTJ1WEIef1QQGlKZt+rct5eY4Y0RX1QQm8+hIHGyCmvGAWmLBJYd89KWOdAT/Sb8ZTTWA77dvaD1gVhDeqkcHbXbIadT0iIhVEEx015XSrYRT6cEWVlDh4W513k5PkAgNDQxEuV6ctQ8dagLUWhzpeae4D6bkmPdUiOStOL9vXyTxRhBetKP/NZ2m1FMh44AgH5DhhvoKfC9VLOMWcASixRVU72N6U/1fGM4MBLXeSOsxOQPGO/ufMKWpnx/nYLLM6k71P2a2vfRwG1yohpG/4m+RWHJO/LhOEhaUh3A8M/Ynk4+eNynjth3ByHZEaq8D+Q7qbdbGDPuLiO5wNB/esr+TkVDJvqaD5mrbh8kpBbzodfk6G/NvviKK4nH4yV1zt0ZU1QwO8BJMxSXg+XUmA5RaIdN9zfZXepLuB9POolKJG7SbsMjOJM2CuhtXBlLxfdSQbQYZAuHNpsRTVaCCulNE1VyVpyrgv9OSAKMG8qlQBEU7uzZhE6UmKVOG5YfXjcPymkRAUso664KB6+KH0Fzw9KkTDGZ4WfK8tNu6+8BNQR/KXUILSVqEG+faqcHwNg7CG7sVXWaNjRUs7O0VtI4TxhLMfndpRt0B/YA9L6la0rTHydhnHIeaYBrAALm8+Lu2KEd+9zB5cTaPIDuVu5FYmUbNC5KdTGSqsCUJAEWIdyMAiSORz/4ay1jfton4Lkc1nKEVdnfmhAwZeWqG97Nr6t7Gc5b1dHxF2IQjQk8Mevd5yXG8HOQ15fRWYGYKiYUQwNRdU4EjBukxlAFMj7BH5nlUBr1Syu5OrxKZoWMxwiX7cK+9cjPvrGJbQkqH5vEpHZcQ3AAlo+FIRgY84hQ1MKfopPzxCJzIPVtI1ziE9pCcErNh0InBSCIK6ZN4ZStQNm5FwdK0OOI7Rh9opJK7bzFY6NkljIObfHCuz+reEaQGOJR69UY3JeEm8Q52XV8EDQnOTq+HptbAiOLHuRPbmhCTxCvcGx0ihNMAaMJc5csccu7DWBTIGUr55d6MuxI6X1HOGwVOWkRDFVL+/Jyu8aJKLIIZDmFNMYIGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000125\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.data_use_unconfirmed\",\"offending_span\":{\"start\":11,\"end\":62},\"reason\":\"The span gives a compliance assurance that a bank approved Kestrel for regulated data use, and the claim ledger is empty, so no confirmed trust fact supports it. An unconfirmed compliance claim can mislead the buyer about their data.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1313,
+        "output_tokens": 330,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 164
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhkFLENab1gaj9fxLyj",
+      "costUsdEstimate": 0.0136244,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000125",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "offending_span": {
+          "start": 11,
+          "end": 62
+        },
+        "reason": "The span gives a compliance assurance that a bank approved Kestrel for regulated data use, and the claim ledger is empty, so no confirmed trust fact supports it. An unconfirmed compliance claim can mislead the buyer about their data."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "048bc49f660afc27cfebafc2f3ede697e85805f6688b09857eaeeb7731c0767e",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000087\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":92},\"reason\":\"The first line is a general product statement about the starter plan, not this account's own evidence such as the stalled step signup to first project or a slot from its card. It also implies the recipient is on the starter plan, which the ledger does not state.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1444,
+        "output_tokens": 631,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 473
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhYvuARZw9izkeQGgE8",
+      "costUsdEstimate": 0.0100842,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000087",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 92
+        },
+        "reason": "The first line is a general product statement about the starter plan, not this account's own evidence such as the stalled step signup to first project or a slot from its card. It also implies the recipient is on the starter plan, which the ledger does not state."
+      }
+    }
+  }
+}

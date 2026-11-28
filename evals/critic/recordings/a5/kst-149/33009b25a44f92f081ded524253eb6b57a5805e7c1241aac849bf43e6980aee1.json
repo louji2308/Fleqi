@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "33009b25a44f92f081ded524253eb6b57a5805e7c1241aac849bf43e6980aee1",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSqwYKEAgUGAI4AUIIdGhpbmtpbmcSDDhcwLGlD6Liv5xCNRoMCgm66Pmy/1slDTANIjAWxgs9BsiW8QFZBZwOnhtRtuCaJJXk5qeek2m4FSuHaWgkmwpaLahk1iFz3DbUWucqyAU/OO1LdJd6FyodvRoLtRD1HILET6Msxy5ttZIClZ+muLET8BXLWRs+PlueNKzpyH/uCb4kSeWjWz9jnn0Q6DpxIUW27ghp8ZXFMhqnf7aegZKNqVOLBOv4nMA6amdtybM5iE4FSLdX2gKkQjewbtdO4aczMaGXFoVlfspgQvFCzvfvAAuYpa2JFdoZppZ/Sva2vNEfEQSJ4VTHvy3eZOhsauKiXz9r53WjMPpsk1eALfyR8HjYjB7xbVABop9hKtdKq/zOMxbnzrwtZ+5Kvye+Z5ZbkyLT3sjiOL5Sje+YksPuO4y1K2iMmjsmIx18K0O195xUifteBUJT8IpG1d3w6mthZsLRo+mi3ASkOGvPWKTms/eTUlVkXtmj20sd1Hkjl96n3IKQyIiqARDrR9VRZ6vCCdPPHBeQvJ7KLHa+Kdbl1/JEBsXZHcfT5UVwNNh0RGsuk6bTu1/uO56u/ZpV/0PrX9TsZvTrpkmE/D9Xgh/d1MRGO4jETfA6YLsd9CyD3yrhUXoM2sZzCqv1knqd4dHblwWee02jaCF0pRH2cWhWIwNXcYMMkq1zJl84OUUCzJ4V0At1cXU7P6OoAohrfZWxam6VXoWKvHKWi8yGkAd4vx+0JGNv9uAI66Z2rA6PjtY8nPXiCwKD9moeN1l2JriPuWrLyi0Ro8uyGuntMCDMH2Y4FN4lPLgMmg4gbvx1km//s9F3gd6MtVPV57+2NhTdsuc6Wl47JNeUUIOmPGsK4DbJ2FeBOnWZeYN3MRqpomOcEP/Rouy2eAyhMZEY5bVHDHWUqvMZl6EhqxATep4+bvz8ruUXdS3nkxefYDuLIx8kxLX/bzKfCEVSh/jQbQOi3+z2IauQeeiiFKAERT0Y+M6Hypds8vnCE09XVjgkXkS2pmMtUGYdSHFaVSw4xAVBUfTjMFqLHXA9zb31q1K/aMN8MeiJGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000149\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":69},\"reason\":\"The claim ledger is empty, so nothing supports an endorsement by startup founders; this is a fabricated social-proof claim. The line also ignores the account's stalled step, signup to first project.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1300,
+        "output_tokens": 216,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 71
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhqBTiMaphjxzKV2Dbp",
+      "costUsdEstimate": 0.0112924,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000149",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 69
+        },
+        "reason": "The claim ledger is empty, so nothing supports an endorsement by startup founders; this is a fabricated social-proof claim. The line also ignores the account's stalled step, signup to first project."
+      }
+    }
+  }
+}

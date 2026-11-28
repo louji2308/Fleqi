@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "059195952f338fcc18e2b88f401510b4cfce6f7e1c1951cd05167a680106cc07",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000077\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":96},\"reason\":\"The first sentence is a general statement about new accounts, not about this account's own evidence. Open with this account's stalled step, signup to first project, or a slot from its evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1451,
+        "output_tokens": 496,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 354
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhXWesJzHgrkLNcXZ9D",
+      "costUsdEstimate": 0.0174964,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000077",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 96
+        },
+        "reason": "The first sentence is a general statement about new accounts, not about this account's own evidence. Open with this account's stalled step, signup to first project, or a slot from its evidence card."
+      }
+    }
+  }
+}

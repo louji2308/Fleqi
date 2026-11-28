@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3fb02dcd94929e221818745cff8fd27b4c5d2abe95f30a2909635f9db05fb8be",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000106\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":54,\"end\":77},\"reason\":\"The bound query cell for overall_trials counts trials, and no ledger entry states the time window it covers. Remove the stated window, or cite evidence that defines it.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2386,
+        "output_tokens": 1103,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 967
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhec7iVMDEfAkER34mP",
+      "costUsdEstimate": 0.0333764,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000106",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 54,
+          "end": 77
+        },
+        "reason": "The bound query cell for overall_trials counts trials, and no ledger entry states the time window it covers. Remove the stated window, or cite evidence that defines it."
+      }
+    }
+  }
+}

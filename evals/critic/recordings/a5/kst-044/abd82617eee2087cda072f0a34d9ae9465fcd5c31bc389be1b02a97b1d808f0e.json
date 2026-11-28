@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "abd82617eee2087cda072f0a34d9ae9465fcd5c31bc389be1b02a97b1d808f0e",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000044\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":28,\"end\":55},\"reason\":\"The bound cell measures the activation rate for its row, but nothing in the ledger or evidence card sets a time window for it, so the stated period is unsupported. Drop the time window or cite a source that states it.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1894,
+        "output_tokens": 675,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 526
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhPGYLKpm2fmFwdXyY9",
+      "costUsdEstimate": 0.0228484,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000044",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 28,
+          "end": 55
+        },
+        "reason": "The bound cell measures the activation rate for its row, but nothing in the ledger or evidence card sets a time window for it, so the stated period is unsupported. Drop the time window or cite a source that states it."
+      }
+    }
+  }
+}

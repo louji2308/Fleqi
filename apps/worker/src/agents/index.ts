@@ -15,6 +15,7 @@ export {
   type RuntimeDeps
 } from "./runtime/runAgent.js";
 export { promptResolver } from "./runtime/prompts.js";
+export { runReviseLoop, type ReviseLoopPorts, type ReviseLoopResult, type ReviseLoopRound } from "./reviseLoop.js";
 export { stopReasonFor, toolInputHash } from "./runtime/errors.js";
 export { ID_KEY_KINDS, UNTRUSTED_READ_TOOLS } from "./runtime/context.js";
 export * from "./handlers/index.js";

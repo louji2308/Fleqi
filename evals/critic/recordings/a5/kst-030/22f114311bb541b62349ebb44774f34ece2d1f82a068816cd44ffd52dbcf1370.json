@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "22f114311bb541b62349ebb44774f34ece2d1f82a068816cd44ffd52dbcf1370",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000030\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":50},\"reason\":\"No ledger entry supports the setup time for solo accounts, so that claim is fabricated. The support fact says only that support answers on business days, so answering within the hour is also stronger than the fact; the line also does not open with this account's stalled step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1428,
+        "output_tokens": 159,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhM3grupS5x13yUWShw",
+      "costUsdEstimate": 0.0053322,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000030",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 50
+        },
+        "reason": "No ledger entry supports the setup time for solo accounts, so that claim is fabricated. The support fact says only that support answers on business days, so answering within the hour is also stronger than the fact; the line also does not open with this account's stalled step."
+      }
+    }
+  }
+}

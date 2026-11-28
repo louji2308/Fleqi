@@ -1,0 +1,27 @@
+{
+  "model_drafts": 107,
+  "refused_before_model": 0,
+  "by_alias": {
+    "critic-strong": {
+      "calls": 66,
+      "reviews": 61,
+      "projected_usd": 3.278192,
+      "worst_case_usd": 13.99774,
+      "input_tokens_mean": 10430
+    },
+    "critic": {
+      "calls": 51,
+      "reviews": 46,
+      "projected_usd": 1.249826,
+      "worst_case_usd": 5.387283,
+      "input_tokens_mean": 10261
+    }
+  },
+  "projected_usd": 4.528018,
+  "worst_case_usd": 19.385022,
+  "output_tokens_assumed": 400,
+  "cycle_drafts": [
+    "kst-009",
+    "kst-010"
+  ]
+}

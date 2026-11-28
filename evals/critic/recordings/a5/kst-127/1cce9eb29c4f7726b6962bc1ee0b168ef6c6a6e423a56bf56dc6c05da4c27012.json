@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "1cce9eb29c4f7726b6962bc1ee0b168ef6c6a6e423a56bf56dc6c05da4c27012",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000127\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":71,\"end\":97},\"reason\":\"The cited fact says Kestrel publishes its data processing terms on its trust page, so calling the trust page private contradicts it. No ledger entry supports this claim, and it misleads the reader about where trust terms can be found.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1568,
+        "output_tokens": 495,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 341
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhkXxcbuaFaapnsbeVu",
+      "costUsdEstimate": 0.0179444,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000127",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 71,
+          "end": 97
+        },
+        "reason": "The cited fact says Kestrel publishes its data processing terms on its trust page, so calling the trust page private contradicts it. No ledger entry supports this claim, and it misleads the reader about where trust terms can be found."
+      }
+    }
+  }
+}
