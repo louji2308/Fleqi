@@ -2,10 +2,11 @@ import { AGENT_TOOL_GRANTS } from "@fleqi/domain";
 import { PromptDefinitionSchema, type PromptDefinition } from "../../definition.js";
 import { placeholderPrompt } from "../placeholder.js";
 import { rulebookBlock } from "../rulebook.js";
+import { ORCHESTRATOR_DECIDE_V1_0_0, ORCHESTRATOR_LESSON_V1_0_0, ORCHESTRATOR_SHORTLIST_V1_0_0 } from "./prompts-v1-0.js";
 import type { OrchestratorDecideOutput, OrchestratorLessonOutput } from "./output.js";
 
 /**
- * orchestrator.shortlist, orchestrator.decide and orchestrator.lesson v1.0.0
+ * orchestrator.shortlist, orchestrator.decide and orchestrator.lesson v1.1.0 (v1.0.0 is frozen in prompts-v1-0.ts; A4.4 changes: read only what the blocks lack, shortlist up to three)
  * (agent-build-plan 10.3; ARCH 4.3 CMP-09, 6.11 dual-LLM, 11.1 card rules;
  * OF 4 S10/S21, 5, 7 MVP). The Orchestrator sees structured records only and
  * selects IDs from them; forecasts are band IDs, never numbers. Worked
@@ -200,10 +201,11 @@ Structured records only: ranked findings, measurability, the offer menu, the met
 Read and compare these values to judge. Never write them or any other quantity, as digits or as words ("one run", "a few accounts"); "top-ranked" is fine.
 
 ## Tools
-Batch runs offer no tools: everything you need is in the context blocks. When a run offers read tools:
-- Before you decide, read the ranked findings, the offer menu and the measurability of every finding you weigh (always the top-ranked one and the one you choose). Read lessons when the play or segment may have history.
+Look at the context blocks before anything else. Code normally supplies the offer menu, the ranked findings (shortlisted and lower-ranked), the measurability of the shortlisted findings, older lessons and, for a lesson, the mission result and status. Those blocks are complete and current for this run. Never read again, through a tool, what a block already holds.
+- Read a tool only for what is missing: for example the measurability of a finding that appears only among the lower-ranked findings and that you are weighing, or the lessons when there is no older_lessons block and the play or segment may have history. When every block you need is present, make no tool call at all.
+- Batch runs offer no tools: everything you need is in the blocks.
 - At most eight tool calls in the whole run; one more stops the run. Never repeat a call with the same input.
-- Each result arrives as {"receipt_id": "...", "output": {...}}. Note the receipt_id of each result you rely on: a decision cites them.
+- A tool result arrives as {"receipt_id": "...", "output": {...}}. Supplied blocks usually show no receipt_id. Cite a receipt_id only when you can see it: the receipt_id of a tool result you read, or one shown inside a supplied block you relied on. When you relied only on blocks that show none and read nothing, cite none.
 
 ## This build
 - Mission type execute only. Never advise or instrument.
@@ -217,14 +219,14 @@ Batch runs offer no tools: everything you need is in the context blocks. When a 
 const SHORTLIST_CONTRACT_TEXT = `# Output contract: orchestrator.shortlist
 
 Narrow the ranked findings to a shortlist for the decision round. Return one JSON object with exactly these fields:
-- shortlisted_finding_ids: one to five distinct finding IDs, copied from the ranked findings, in rank order.
-- grounds: one to three plain sentences, under about five hundred characters and with no digit. Say why these findings and why the top-ranked ones you left out were left out.
+- shortlisted_finding_ids: up to three distinct finding IDs, copied from the ranked findings, in rank order. Return every finding that qualifies, up to three: the decision round needs real candidates to choose between or to skip, so do not return the rank-one finding alone when others qualify. Return fewer than three only when fewer qualify.
+- grounds: one to three plain sentences, under about five hundred characters and with no digit. Say why these findings and why any higher-ranked finding you left out was left out.
 
 ## How to choose
-1. Keep a finding only when a play on the menu lists its conversion_state and does not require an offer. In this build that means the Activation nudge.
-2. Keep the rank-one finding unless rule one excludes it, or older lessons show the same play ended negative for its segment.
-3. Prefer findings that can be measured: more eligible accounts, a band that reaches the provable lift, fewer runs needed.
-4. If nothing fits, return the rank-one finding alone and say plainly in grounds why it does not fit. Code and the founder take it from there.
+1. A finding qualifies only when a play on the menu lists its conversion_state and does not require an offer. In this build that means the Activation nudge.
+2. Include the rank-one finding when it qualifies, unless older lessons show the same play ended negative for its segment. Then fill the remaining places with the next qualifying findings in rank order.
+3. Between qualifying findings, rank order decides. Use measurability only to leave out a finding that cannot be measured, for example one with no forecast band that reaches the provable lift and a runs_needed above what Measurement can plan.
+4. If nothing qualifies, return the rank-one finding alone and say plainly in grounds why it does not fit. Code and the founder take it from there.
 
 ## Worked example
 Illustrative only: simulated data. Never copy these IDs.
@@ -254,20 +256,20 @@ Write the mission card for one finding from the shortlist. <context name="confir
 - skip_reason: null when finding_id is the rank-one finding, the finding with rank one among all ranked findings, even when the shortlist left it out. Otherwise, one or two plain sentences with no digit saying why the rank-one finding was not chosen. Code rejects a card that skips the top finding without a reason.
 - grounds: an object with exactly two fields.
   - judgement: one to three plain sentences, under about five hundred characters and with no digit: why this finding, play, metric and band. No figures.
-  - receipt_ids: the receipt_id of every tool result you relied on, copied exactly. Use an empty list when this run offered no tools.
+  - receipt_ids: the receipt_id of every tool result you read and relied on, and of every supplied block that shows a receipt_id and that you relied on, copied exactly. Use an empty list when none is visible.
 
 Never add a holdout share, target, window, budget, recipient or time. Those fields do not exist, and code rejects any unknown field.
 
 ## Worked example
-Illustrative only: simulated data, real-time run. Never copy these IDs.
+Illustrative only: simulated data. Never copy these IDs.
 
-Tool results read in this run: ${JSON.stringify(ORCHESTRATOR_EXAMPLE_READS)}
+Records in this request, each shown with the receipt_id of the read behind it: ${JSON.stringify(ORCHESTRATOR_EXAMPLE_READS)}
 Confirmed metric contract: ${JSON.stringify(ORCHESTRATOR_EXAMPLE_METRIC_CONTRACT)}
 Shortlist: ["${F1}","${F2}"]
 
 Output: ${JSON.stringify(ORCHESTRATOR_DECIDE_EXAMPLE_OUTPUT)}
 
-The rank-one finding is skipped because its segment's lesson is negative for this play, so skip_reason is set. The other trial-segment lesson hit the middle band, so that band is chosen. Its midpoint is below the provable lift, so plan copies runs_needed.`;
+The rank-one finding is skipped because its segment's lesson is negative for this play, so skip_reason is set. The other trial-segment lesson hit the middle band, so that band is chosen. Its midpoint is below the provable lift, so plan copies runs_needed. Every record the card relied on is shown with a receipt_id, so all five are cited; had none shown one, receipt_ids would be an empty list.`;
 
 const LESSON_CONTRACT_TEXT = `# Output contract: orchestrator.lesson
 
@@ -299,7 +301,7 @@ const prompt = (input: {
 }): PromptDefinition =>
   PromptDefinitionSchema.parse({
     id: input.id,
-    version: "1.0.0",
+    version: "1.1.0",
     owner: "conversion_orchestrator",
     alias: "strong",
     effort: "high",
@@ -346,8 +348,11 @@ export const ORCHESTRATOR_PROMPTS: readonly PromptDefinition[] = [
   ORCHESTRATOR_LESSON_V1
 ];
 
-/** The A2 placeholders, kept registered so pinned `@0.1.0` refs still resolve (INV-33). */
+/** The A2 placeholders and the frozen v1.0.0 texts, kept registered so pinned refs still resolve (INV-33). */
 export const ORCHESTRATOR_PROMPT_HISTORY: readonly PromptDefinition[] = [
+  ORCHESTRATOR_SHORTLIST_V1_0_0,
+  ORCHESTRATOR_DECIDE_V1_0_0,
+  ORCHESTRATOR_LESSON_V1_0_0,
   placeholderPrompt({
     id: "orchestrator.shortlist",
     owner: "conversion_orchestrator",

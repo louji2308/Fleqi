@@ -207,7 +207,13 @@ describe("ten writer prompts", () => {
       expect(def.outputSchemaRef, def.id).toBe(def.id);
       expect(PromptDefinitionSchema.safeParse(def).success, def.id).toBe(true);
       expect(def.status, def.id).toBe("active");
-      expect(def.version, def.id).toBe(a3.includes(def.id) ? "1.1.0" : def.id.startsWith("messenger.") ? "1.0.1" : "1.0.0");
+      expect(def.version, def.id).toBe(
+        a3.includes(def.id) || def.id.startsWith("orchestrator.") || def.id === "followup.reply"
+          ? "1.1.0"
+          : def.id.startsWith("messenger.")
+            ? "1.0.1"
+            : "1.0.0"
+      );
       expect(def.systemBlocks.some((block) => block.text.includes(PLACEHOLDER_PROMPT_TEXT)), def.id).toBe(false);
     }
   });
@@ -222,11 +228,15 @@ describe("ten writer prompts", () => {
       "brain.section_builder@1.0.0",
       "followup.plan@0.1.0",
       "followup.reply@0.1.0",
+      "followup.reply@1.0.0",
       "messenger.free_line@0.1.0",
       "messenger.template@0.1.0",
       "orchestrator.decide@0.1.0",
+      "orchestrator.decide@1.0.0",
       "orchestrator.lesson@0.1.0",
-      "orchestrator.shortlist@0.1.0"
+      "orchestrator.lesson@1.0.0",
+      "orchestrator.shortlist@0.1.0",
+      "orchestrator.shortlist@1.0.0"
     ]);
     for (const def of SUPERSEDED_PROMPT_DEFINITIONS.filter((candidate) => candidate.version === "0.1.0")) {
       expect(def.status, def.id).toBe("draft");
