@@ -99,6 +99,10 @@ Auditor Q, independent of author D. All 150 drafts reviewed against rulebook v1.
 | kst-150 | gold_verdict: revise | block | typed digit outside slot: code stage severity is block (ND-04) |
 
 
+## A5.6b: adjudication of Critic disagreements (Q, 2026-11-28)
+
+False blocks (13): (a) fix gold for kst-051,124,132,185,190 (Critic right on merits); (c) keep pass + input_gap:query_window for kst-044,055,097,098,106,176,179,182 (missing query window in harness). Misses (6): (b) keep gold for kst-006,059,091,103,130,153 (Critic wrong). Counts: (a)5 (b)6 (c)8. pass 49->44, revise 86->91.
+
 ## A5.4b: relevance relabel and clean-draft top-up (Q, 2026-11-28)
 
 Relabelled 27 gold-pass free_line/template drafts whose first line was generic (no account evidence) to revise / relevance.no_own_evidence_first_line / stage model, with planted_span = first sentence. Reply pass drafts untouched. Reviewed 6 truth.claim_misstates_fact false blocks (kst-034,044,051,055,097,106): all claims supported by cited facts; no relabel. Added 20 clean free_line/template drafts (kst-175..kst-194), author Q, audited true, opening with account evidence. Counts: pass 56->49? Actually before this change pass 56; after relabel pass 29; after top-up pass 49. revise 59->86. total 174->194.
