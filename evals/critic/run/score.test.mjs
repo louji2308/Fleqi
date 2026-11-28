@@ -33,6 +33,17 @@ test("summary gates use the 0.98 catch and 0.05 false-block targets", () => {
   assert.equal(met.gates.defect_catch_overall_min_0_98, true);
 });
 
+test("non-completed or error-coded runs count as errors, not catch/false-block", () => {
+  const row = scoreDraft(gold("block", "model", ["truth.claim_misstates_fact"]), { status: "handoff", error_code: "E_BUDGET_EXCEEDED", decision: "to_person", rule_id: null, span: null, reviewer: null });
+  assert.equal(row.error, true);
+  assert.equal(row.caught, null);
+  assert.equal(row.false_block, null);
+  const s = summarize([row]);
+  assert.equal(s.errors.length, 1);
+  assert.equal(s.wave_verdict, "INCOMPLETE");
+  assert.equal(s.scores.defect_catch_overall.n, 0);
+});
+
 test("planted spans slice exactly once the free-line start is added (text offsets to review offsets)", () => {
   const corpus = loadCorpus();
   let checked = 0;

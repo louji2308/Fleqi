@@ -211,11 +211,18 @@ export const criticReviewHandler: AgentHandler<Inputs, State, VerdictSubmission>
     const input = review.value;
     const citedEntries = input.claim_ledger.entries.filter((entry) => entry.source.kind === "query");
     const citedQueryIds = [...new Set(citedEntries.map((entry) => (entry.source as { query_id: string }).query_id))];
-    const citedCells = citedEntries.flatMap((entry) =>
+    const cellList = citedEntries.flatMap((entry) =>
       ((entry.source as { slots?: Array<{ source: { kind: string; query_id: string; row: number; column: string } }> }).slots ?? [])
         .filter((slot) => slot.source.kind === "query_cell")
         .map((slot) => ({ query_id: slot.source.query_id, row: slot.source.row, column: slot.source.column }))
     );
+    const seenCells = new Set<string>();
+    const citedCells = cellList.filter((cell) => {
+      const key = `${cell.query_id}:${cell.row}:${cell.column}`;
+      if (seenCells.has(key)) return false;
+      seenCells.add(key);
+      return true;
+    });
     let queryMetadata: QueryMetadata[] = [];
     if (citedQueryIds.length > 0) {
       const meta = await ctx.source("critic_query_metadata", {

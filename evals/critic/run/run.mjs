@@ -210,15 +210,20 @@ function makeEnv(stack, corpus, state, ordinal) {
     critic_code_stage: () => ({ text: "code stage facts", data: codeDataFor(state, corpus) }),
     critic_query_metadata: (request) => {
       const ids = String(request.refs.query_ids ?? "").split(",").filter(Boolean);
-      const data = ids.includes(QUERY_FIXTURE.query_id)
-        ? QUERY_FIXTURE.rows.map((row) => ({
-            query_id: QUERY_FIXTURE.query_id,
-            window: `${row.window_days} days`,
-            metric: "activation_rate",
-            segment: row.segment,
-            source_as_of: QUERY_FIXTURE.source_as_of
-          }))
+      if (!ids.includes(QUERY_FIXTURE.query_id)) return { text: "query metadata", data: [] };
+      let cells = [];
+      try { cells = JSON.parse(String(request.refs.cells ?? "[]")); } catch { cells = []; }
+      const wantedRows = new Set(cells.filter((c) => c.query_id === QUERY_FIXTURE.query_id).map((c) => c.row));
+      const rows = wantedRows.size > 0
+        ? QUERY_FIXTURE.rows.filter((_, i) => wantedRows.has(i))
         : [];
+      const seen = new Set();
+      const data = rows.map((row) => {
+        const key = `${row.segment}`;
+        if (seen.has(key)) return null;
+        seen.add(key);
+        return { query_id: QUERY_FIXTURE.query_id, window: `${row.window_days} days`, metric: "activation_rate", segment: row.segment, source_as_of: QUERY_FIXTURE.source_as_of };
+      }).filter(Boolean);
       return { text: "query metadata", data };
     },
     revision_request: () => ({ text: "revision verdict", data: state.revision })

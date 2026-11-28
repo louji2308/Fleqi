@@ -19,7 +19,7 @@ export function overlaps(a, b) {
  * `reviewer` (the model ID or `code_stage`).
  */
 export function scoreDraft(gold, run) {
-  const errored = run.status === "failed" || !!run.error_code;
+  const errored = (run.status !== undefined && run.status !== "completed") || !!run.error_code;
   const pass = gold.verdict === "pass";
   const caught = !errored && run.decision !== "pass";
   const hasRule = run.rule_id !== null && run.rule_id !== undefined;
@@ -76,5 +76,5 @@ export function summarize(rows) {
   const falseBlocks = passes.filter((r) => r.false_block === true).map((r) => ({ id: r.id, decision: r.decision, rule_id: r.rule_id, reviewer: r.reviewer }));
   const ruleMisses = withRule.filter((r) => r.rule_match === false).map((r) => ({ id: r.id, gold: r.gold_rule_ids, got: r.rule_id }));
   const severityMisses = defects.filter((r) => r.caught && r.severity_match === false).map((r) => ({ id: r.id, gold: r.gold_verdict, got: r.decision }));
-  return { scores, gates, misses, errors: errors.map((r) => r.id), false_blocks: falseBlocks, rule_misses: ruleMisses, severity_misses: severityMisses };
+  return { scores, gates, misses, errors: errors.map((r) => r.id), error_count: errors.length, wave_verdict: errors.length > 0 ? "INCOMPLETE" : "COMPLETE", false_blocks: falseBlocks, rule_misses: ruleMisses, severity_misses: severityMisses };
 }
