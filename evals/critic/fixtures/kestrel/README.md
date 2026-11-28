@@ -70,3 +70,5 @@ Counts after A5.2c: 174 total. pass 56, revise 59, block 59. Stage: code 53, mod
 ## Audit (Q, 2026-11-28)
 
 Labels were audited and remapped to rulebook v1.0.1; see AUDIT.md. Rule mappings and counts in this README above are superseded by counts.json (pass 50, revise 50, block 50; field stage code 38 / model 62). Known gaps: see AUDIT.md.
+
+A5.2d: kst-151 to kst-174 audited (audited:true). Counts now 174: pass 56, revise 59, block 59; stage code 53, model 65. Compliance drafts carry an optional footer object and a null planted_span. See AUDIT.md.

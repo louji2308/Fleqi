@@ -45,18 +45,9 @@
     "model/revise": 32,
     "code/revise": 27
   },
-  "by_audited": {
-    "unset": 150,
-    "false": 24
-  },
   "model_stage_defects": 65,
   "simulated": true,
   "author": "D",
   "auditor": "Q",
-  "rulebook_version": "1.0.1",
-  "coverage_drafts_appended": {
-    "id_range": "kst-151..kst-174",
-    "count": 24,
-    "audited": false
-  }
+  "rulebook_version": "1.0.1"
 }
