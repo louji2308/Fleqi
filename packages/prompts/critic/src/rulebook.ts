@@ -2,6 +2,7 @@ import { z } from "zod";
 import { RuleIdSchema, type ContractResult, type ToolOutput } from "@fleqi/domain";
 import { fail, ok } from "./errors.js";
 import type { CriticReviewOutput } from "./output.js";
+import { validateVerdictAgainstDraft, type ReviewDraft } from "./review-text.js";
 
 /**
  * Critic rulebook (v1.0.1).
@@ -183,6 +184,8 @@ export function rulebookPolicyView(book: Rulebook): ToolOutput<"get_policy"> {
 export interface VerdictReviewContext {
   draft_id?: string;
   review_round?: number;
+  /** When given, the span must slice this draft's review text and the reason carries no digit (critic.review v1.0.0). */
+  draft?: ReviewDraft;
 }
 
 const PROTECTED = "a verdict counts only when it names a rule the model stage may apply, for the draft and round under review";
@@ -208,6 +211,10 @@ export function validateVerdictAgainstRulebook(
     return fail("E_SCHEMA_VIOLATION", "verdict names a different review round", PROTECTED, ref, [
       { path: "review_round", message: "must equal the current review round" }
     ]);
+  }
+  if (context.draft !== undefined) {
+    const spanned = validateVerdictAgainstDraft(verdict, context.draft);
+    if (!spanned.ok) return spanned;
   }
   if (verdict.rule_id === null) return ok(verdict);
 
