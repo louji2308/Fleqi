@@ -99,6 +99,10 @@ Auditor Q, independent of author D. All 150 drafts reviewed against rulebook v1.
 | kst-150 | gold_verdict: revise | block | typed digit outside slot: code stage severity is block (ND-04) |
 
 
+## A5.9b: adjudication of a5-v1.2 (Q, 2026-11-28)
+
+False blocks (19): merits relabel kst-034,138,188,193 to revise/truth.claim_misstates_fact; input_gap:row_label for 15 solo-qualifier drafts (kept pass). Misses: kst-051 relabelled pass; kst-132 relabelled relevance (first line generic). Severity spot-check: 10 fixed to Critic verdict. Counts: pass 45->42, revise 90->97, block 59->55.
+
 ## A5.6d: span fix (Q, 2026-11-28)
 
 kst-051 planted span corrected to slice exactly (8-111); kst-185 and kst-190 planted spans corrected to the offending clause. Full scan of 194 drafts: no other non-exact spans.
