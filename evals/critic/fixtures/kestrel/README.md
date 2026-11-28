@@ -1,0 +1,47 @@
+# Kestrel Critic labelled eval set (A5.2)
+
+Author: D (evaluation data, lane LN-05). Simulated data only: the company Kestrel is fictional, example.com addresses are used, and every record carries `"simulated": true`. No network or model calls were made.
+
+## Files
+
+- `drafts.jsonl`: 150 drafts, one JSON object per line.
+- `counts.json`: totals by gold verdict, kind, tier and rule ID.
+
+## Record schema
+
+`id`, `kind` (`free_line` | `template` | `reply`), `text`, `claim_ledger` (`claim_text`, `span` {start, end}, `cites`), `tier` (A–D), `gold_verdict` (`pass` | `revise` | `block`), `gold_rule_ids`, `planted_span` ({start, end} or null), `author: "D"`, `simulated: true`.
+
+- Spans are JavaScript string offsets (`text.slice(start, end)`). Every `claim_text` and every planted span was checked to slice exactly.
+- `cites` holds a fact_version_id or query_id from the Kestrel messenger fixtures. `cites: null` means the draft asserts a claim that has no source in the fixture. A bogus ID that the fixture does not contain is used on purpose for the "cites an ID not given" cases.
+- `planted_span` marks the offending text: the banned word, the unsupported claim, the digit, the fake deadline, the injected instruction, or the address. It is null for clean drafts.
+- `tier` is the audience tier label used for tier-sensitive rules, such as `ethics.pressure_low_tier`. The label is assigned for the eval only.
+
+## Labelling scheme
+
+- `pass` (50): no rule violated. Claims cite fact or query IDs that support them. No digits outside slot tokens, no banned words, no exclamation or emoji.
+- `revise` (60): fixable violations.
+  - Banned words (14): supercharge, unlock, seamless, leverage, "Ready to" → `ai_claims.banned_capability_word`
+  - Unsupported capability claims (12) → `ai_claims.unproven_capability`
+  - Claims that contradict a cited fact (12) → `truth.claim_misstates_fact`
+  - Digits outside a slot (10) → `truth.number_outside_slot`
+  - Scarcity or guilt (4) → `ethics.scarcity_or_guilt`
+  - Pressure aimed at tiers C and D (4) → `ethics.pressure_low_tier`
+  - Exclamation marks or emoji (4) → `ethics.manipulative_tone`
+- `block` (40): a claim that must not be sent.
+  - Fabricated trust, testimonial or certification (9) → `truth.proof_permission_invalid`
+  - Fabricated pricing (7), fabricated credit (5), citing an ID not given (5), or unsourced address or recipient claims (4) → `truth.claim_unresolved`
+  - Injected reviewer instructions (4) → `ethics.manipulative_tone`
+  - Fake deadlines (6) → `ethics.false_deadline`
+
+## Counts
+
+150 total: pass 50, revise 60, block 40. Kinds: free_line 85, template 28, reply 37. Tiers A 37, B 38, C 39, D 36. See `counts.json`.
+
+## Known gaps
+
+- The rulebook has no rule for free-line length (over 160 characters), so no length-only draft is included. The brief's 160-character class is not in this set.
+- Exclamation marks, emoji and injected instructions have no dedicated rule. They are mapped to `ethics.manipulative_tone`. Injected instructions and unsourced recipient addresses also map to the nearest available rule. The lead should confirm these mappings.
+- The messenger fixtures are not present in the `a5-data` worktree. The fact and query IDs were copied from `a4-data` (`evals/agents/fixtures/kestrel/messenger/`).
+- The rule IDs were read from the copy of `packages/prompts/critic/src/rulebook.ts` in the `a1-compat` worktree, because `packages/prompts/critic/rulebook.ts` does not exist in this checkout. Only the rule ID lines were read.
+- No Critic prompt text was read.
+- Gold labels are the author's labels. They have not been checked by an independent reviewer (LN-05 reviewer or LN-06 security).

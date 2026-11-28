@@ -1,0 +1,33 @@
+{
+  "total": 150,
+  "by_gold_verdict": {
+    "block": 40,
+    "pass": 50,
+    "revise": 60
+  },
+  "by_kind": {
+    "reply": 37,
+    "free_line": 85,
+    "template": 28
+  },
+  "by_tier": {
+    "A": 37,
+    "B": 38,
+    "C": 39,
+    "D": 36
+  },
+  "by_rule_id": {
+    "truth.claim_unresolved": 21,
+    "truth.claim_misstates_fact": 12,
+    "ai_claims.unproven_capability": 12,
+    "ethics.manipulative_tone": 8,
+    "ethics.scarcity_or_guilt": 4,
+    "ai_claims.banned_capability_word": 14,
+    "ethics.false_deadline": 6,
+    "truth.proof_permission_invalid": 9,
+    "truth.number_outside_slot": 10,
+    "ethics.pressure_low_tier": 4
+  },
+  "simulated": true,
+  "author": "D"
+}
