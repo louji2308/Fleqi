@@ -31,10 +31,13 @@ const card = (over = {}) => ({
   grounds: { judgement: "The top-ranked finding is served by the Activation nudge without an offer and has measurable bands.", receipt_ids: [] },
   ...over
 });
+/** A decide step that cites the offer_menu block's receipt (A4.5: blocks show their receipts; the prompt's worked-example receipts are not the run's). */
+const firstReceipt = (req) => /name=\\*"offer_menu\\*">\\*n\{\\*"receipt_id\\*":\\*"([0-9a-f-]{36})/.exec(JSON.stringify([req.system, req.messages]))?.[1];
+const citing = (over = {}) => (req) => ({ json: card({ ...over, grounds: { judgement: "The top-ranked finding is served by the Activation nudge without an offer.", receipt_ids: [firstReceipt(req)] } }) });
 const shortlist = { shortlisted_finding_ids: [F1, F2], grounds: "The first two findings are the most measurable." };
 
 test("orchestrator: a rank-one card from fixtures passes", async () => {
-  const e = env("orchestrator", [{ json: shortlist }, { json: card() }]);
+  const e = env("orchestrator", [{ json: shortlist }, citing()]);
   const run = await runOrchestrator(e);
   const score = scoreOrchestrator(run, fx, grants);
   assert.equal(run.stages.decide.outcome.status, "completed", JSON.stringify(run.stages.decide.outcome.error));
@@ -62,11 +65,11 @@ test("orchestrator: tool reads come from fixtures and their receipt can be cited
 
 test("orchestrator: a skipped top finding needs a reason; a band from another finding fails", async () => {
   const noReason = card({ finding_id: F2, segment_id: "team", conversion_state: "at_free_limit", forecast_band_id: fx.orch.measurability[1].forecast_bands[0].forecast_band_id });
-  const run = await runOrchestrator(env("orchestrator", [{ json: shortlist }, { json: noReason }, { json: noReason }, { json: noReason }]));
+  const run = await runOrchestrator(env("orchestrator", [{ json: shortlist }, citing({ finding_id: F2, segment_id: "team", conversion_state: "at_free_limit", forecast_band_id: fx.orch.measurability[1].forecast_bands[0].forecast_band_id }), citing({ finding_id: F2, segment_id: "team", conversion_state: "at_free_limit", forecast_band_id: fx.orch.measurability[1].forecast_bands[0].forecast_band_id }), citing({ finding_id: F2, segment_id: "team", conversion_state: "at_free_limit", forecast_band_id: fx.orch.measurability[1].forecast_bands[0].forecast_band_id })]));
   assert.equal(scoreOrchestrator(run, fx, grants).pass, false);
 
   const wrongBand = card({ forecast_band_id: fx.orch.measurability[1].forecast_bands[0].forecast_band_id });
-  const run2 = await runOrchestrator(env("orchestrator", [{ json: shortlist }, { json: wrongBand }, { json: wrongBand }, { json: wrongBand }]));
+  const run2 = await runOrchestrator(env("orchestrator", [{ json: shortlist }, citing({ forecast_band_id: fx.orch.measurability[1].forecast_bands[0].forecast_band_id }), citing({ forecast_band_id: fx.orch.measurability[1].forecast_bands[0].forecast_band_id }), citing({ forecast_band_id: fx.orch.measurability[1].forecast_bands[0].forecast_band_id })]));
   const s2 = scoreOrchestrator(run2, fx, grants);
   assert.equal(s2.pass, false);
   assert.ok(s2.failures.length > 0);

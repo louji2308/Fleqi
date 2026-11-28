@@ -59,12 +59,14 @@ async function assembleCore(
   ctx: AssembleContext<unknown>,
   options: { shortlist?: readonly string[]; size: number; measurability: boolean }
 ): Promise<ContractResult<Core>> {
-  const menu = await ctx.read("get_offer_menu", {});
-  if (!menu.ok) return menu;
-  if (menu.value === null) return fail(missing("get_offer_menu", "orchestrator"));
-  const ranked = await ctx.read("get_ranked_findings", { limit: 50 });
-  if (!ranked.ok) return ranked;
-  if (ranked.value === null) return fail(missing("get_ranked_findings", "orchestrator"));
+  const menuRead = await ctx.readReceipted("get_offer_menu", {});
+  if (!menuRead.ok) return menuRead;
+  if (menuRead.value === null) return fail(missing("get_offer_menu", "orchestrator"));
+  const menu = { value: menuRead.value.value };
+  const rankedRead = await ctx.readReceipted("get_ranked_findings", { limit: 50 });
+  if (!rankedRead.ok) return rankedRead;
+  if (rankedRead.value === null) return fail(missing("get_ranked_findings", "orchestrator"));
+  const ranked = { value: rankedRead.value.value };
   const items = [...ranked.value.items].sort((a, b) => a.rank - b.rank);
   let shortlisted: RankedItem[];
   if (options.shortlist !== undefined) {
@@ -77,15 +79,26 @@ async function assembleCore(
     shortlisted = items.slice(0, options.size);
   }
   const chosen = new Set(shortlisted.map((i) => i.finding_id));
-  const withMeasurability: Array<{ finding: RankedItem; measurability: ToolOutput<"get_measurability"> | null }> = [];
+  // Each block shows the receipt of the read behind it, so a decision can cite what it relied on without reading again.
+  const withMeasurability: Array<{
+    finding: RankedItem;
+    measurability: ToolOutput<"get_measurability"> | null;
+    ranked_receipt_id: string;
+    measurability_receipt_id: string | null;
+  }> = [];
   for (const finding of shortlisted) {
     if (!options.measurability) {
-      withMeasurability.push({ finding, measurability: null });
+      withMeasurability.push({ finding, measurability: null, ranked_receipt_id: rankedRead.value.receipt_id, measurability_receipt_id: null });
       continue;
     }
-    const m = await ctx.read("get_measurability", { finding_id: finding.finding_id });
+    const m = await ctx.readReceipted("get_measurability", { finding_id: finding.finding_id });
     if (!m.ok) return m;
-    withMeasurability.push({ finding, measurability: m.value });
+    withMeasurability.push({
+      finding,
+      measurability: m.value?.value ?? null,
+      ranked_receipt_id: rankedRead.value.receipt_id,
+      measurability_receipt_id: m.value?.receipt_id ?? null
+    });
   }
   const findings: State["findings"] = {};
   for (const { finding, measurability } of withMeasurability) {
@@ -100,14 +113,15 @@ async function assembleCore(
   for (const play of menu.value.plays) {
     plays[play.play_id] = { conversion_states: [...play.conversion_states], requires_offer: play.requires_offer };
   }
-  const lessons = await ctx.read("get_library", { limit: 10 });
-  if (!lessons.ok) return lessons;
+  const lessonsRead = await ctx.readReceipted("get_library", { limit: 10 });
+  if (!lessonsRead.ok) return lessonsRead;
+  const lessons = { value: lessonsRead.value?.value ?? null };
   const lower = items.filter((i) => !chosen.has(i.finding_id));
   const sections: ContextSection[] = [
-    section("offer_menu", "workspace", menu.value),
+    section("offer_menu", "workspace", { receipt_id: menuRead.value.receipt_id, output: menu.value }),
     section("shortlisted_findings_with_measurability", "item", withMeasurability),
-    ...(lessons.value === null || lessons.value.items.length === 0 ? [] : [section("older_lessons", "segment", lessons.value.items)]),
-    ...(lower.length === 0 ? [] : [section("lower_ranked_findings", "item", lower)])
+    ...(lessons.value === null || lessons.value.items.length === 0 ? [] : [section("older_lessons", "segment", { receipt_id: lessonsRead.value?.receipt_id, output: lessons.value.items })]),
+    ...(lower.length === 0 ? [] : [section("lower_ranked_findings", "item", { receipt_id: rankedRead.value.receipt_id, output: lower })])
   ];
   const top = items[0]?.finding_id;
   return ok({ sections, shortlisted, state: { findings, plays }, ...(top === undefined ? {} : { top }) });
@@ -165,6 +179,10 @@ export const orchestratorDecideHandler: AgentHandler<DecideInputs, State, Orches
     if (!value.ok) return value;
     const card = value.value;
     const issues: ValidationIssue[] = [];
+    // receipt_ids ⊆ receipts of context blocks or reads of this run is checked with the allow-lists; an empty list is never valid (the blocks show receipts).
+    if (card.grounds.receipt_ids.length === 0) {
+      issues.push({ path: "grounds.receipt_ids", message: "cite the receipt_id of at least one block or tool result you relied on" });
+    }
     if (!ctx.state.shortlisted.includes(card.finding_id)) {
       issues.push({ path: "finding_id", message: "the card must use a shortlisted finding" });
     }
@@ -224,9 +242,9 @@ export const orchestratorLessonHandler: AgentHandler<LessonInputs, State, Orches
   async assemble(ctx) {
     const core = await assembleCore(ctx, { size: DEFAULT_SHORTLIST, measurability: false });
     if (!core.ok) return core;
-    const result = await ctx.read("get_mission_result", { mission_id: ctx.inputs.mission_id });
+    const result = await ctx.readReceipted("get_mission_result", { mission_id: ctx.inputs.mission_id });
     if (!result.ok) return result;
-    const status = await ctx.read("get_mission_status", { mission_id: ctx.inputs.mission_id });
+    const status = await ctx.readReceipted("get_mission_status", { mission_id: ctx.inputs.mission_id });
     if (!status.ok) return status;
     const card = await ctx.source("mission_card", { mission_id: ctx.inputs.mission_id });
     if (!card.ok) return card;
@@ -236,8 +254,8 @@ export const orchestratorLessonHandler: AgentHandler<LessonInputs, State, Orches
         core.value,
         [
           section("mission_card", "segment", card.value.text, card.value.untrusted),
-          section("mission_result", "item", result.value ?? "none"),
-          section("mission_status", "item", status.value ?? "none")
+          section("mission_result", "item", result.value === null ? "none" : { receipt_id: result.value.receipt_id, output: result.value.value }),
+          section("mission_status", "item", status.value === null ? "none" : { receipt_id: status.value.receipt_id, output: status.value.value })
         ],
         { task: "write the lesson of one measured mission", mission_id: ctx.inputs.mission_id }
       )

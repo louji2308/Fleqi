@@ -37,6 +37,12 @@ export interface AssembleContext<I> {
   readonly simulated: boolean;
   readonly mode: LlmMode;
   read<N extends GrantedToolName>(tool: N, input: ToolInput<N>, options?: ReadOptions): Promise<ContractResult<ToolOutput<N> | null>>;
+  /** Like `read`, with the gateway receipt of the read, so a context block can show it to the model. */
+  readReceipted<N extends GrantedToolName>(
+    tool: N,
+    input: ToolInput<N>,
+    options?: ReadOptions
+  ): Promise<ContractResult<{ value: ToolOutput<N>; receipt_id: string } | null>>;
   source(name: string, refs?: Readonly<Record<string, string>>): Promise<ContractResult<ContextSourceResult>>;
   allow(kind: IdKind, ids: readonly string[]): void;
   /** Replace a kind's allow-list (narrow to the run's single item). */

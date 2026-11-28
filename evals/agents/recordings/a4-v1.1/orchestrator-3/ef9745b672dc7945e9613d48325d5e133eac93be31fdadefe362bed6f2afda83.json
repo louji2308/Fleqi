@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ef9745b672dc7945e9613d48325d5e133eac93be31fdadefe362bed6f2afda83",
+  "promptRef": "orchestrator.shortlist@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQStQYKEAgUGAI4AUIIdGhpbmtpbmcSDPoOdwpRgMiz/2lSpRoM86Io9ppo24KfA4EnIjAtklkTPvbvouzJNiqXorfa+2oz3z2uR8jbRwaByEmcxzZlLZLMhSxkWQCDk+g2gb4q0gUKQ8Sx4QaBKaIY5ZiuUGmUqvsAN3Tqu0Xfw0G1OcNb4qHvWX4PKJ9CtnMJjkcUreiuzC9l0/8EegskT0afDEwpjWMX8qEzGyFiDnH0y8zpR93W3QcFR5LDhZEk18ViJO5uxkfNZOZ3iYqBDM+QTL144vPBk955JUEgyJAc9uTiJuBVz8AAcMW15/FJ4adGvl9Zd8GIh8gjUt0Sj+T9ExBzrRj1ejlcdhwl/ags77Gfrj+a8xdZ7Uo/j/b5QOgxSoA1xjBqY/Y8Qjs6+eP9+5mDFcfHajd5nzOSYm+piCRCKT65VxYqat8Nf+VeBN4pLzjVg/p3wZX3rLtnRMYTIUUu0SqDibfrDjwOAM602HgWvtHeAl1muv/JRw6BbYSqxjiF9i0cSfXTVm7lq47ixQLNlP0OSbpJZHO+sHT/Ku8qXC3621mWeosNU/avIuBvR1N8cIl8x4SPym5ZBYlQGIBoMN4D+wHT2XVoFynT0yxVc3BPQ0SjewK6ukLh1Yziv+oHxybsMkmrRm5TfYeQ7nuyi4e2mIFXPw/D4s5dmnLqjlbJ1xNnGKLh7zcKb34FOvNEw1CNJsUnjMCUBmVgDFQZowDVm5GjD20CP23ygKUhDfW1zsOl48k0za0p2iWveJ8Mg/mozks7yLGTLX0NrpCUMcuCiO1nznI5/dnDzIQbuwtPD6Y6FQi6HUNC9Lfj/koVgc5eGPOaTZhWhRlv023IsGkoVUFfk+BbSuvzuNRXVC1igMbtjATjBfsBVsV5nBh5vvLT9DhLjXm68nuCYaUGtHWkfQGtNwcNL1WCZUkbHmco9/s1xtrpVNHiPXrNcRR4h1zIxQDc0b/RWL9SVeHG+yAp06WFOEH2mHMA4xQZ8lwuY3SiHDD6rqkQ2IrWTKTorxtACJcrw2sLgQ5Rp+DevKvqaK2O1pK+OJvU5jSF8DQYVUY1fe2zei9RqGf3F/E61BgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"shortlisted_finding_ids\":[\"a4f00001-0000-4000-8000-000000000001\"],\"grounds\":\"The top-ranked finding covers new solo accounts that stall before activation, which the Activation nudge serves without an offer, and no lessons record a negative result for that play in this segment. The free-limit team finding is left out because this build runs only the Activation nudge, and the enterprise trial-ending finding is left out because only an offer play serves it. No other ranked findings remain.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2275,
+        "output_tokens": 226,
+        "cache_read_input_tokens": 5781,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 64
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUeZL8ZPf9rPbAXpN5Ks",
+      "costUsdEstimate": 0.0147762,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "shortlisted_finding_ids": [
+          "a4f00001-0000-4000-8000-000000000001"
+        ],
+        "grounds": "The top-ranked finding covers new solo accounts that stall before activation, which the Activation nudge serves without an offer, and no lessons record a negative result for that play in this segment. The free-limit team finding is left out because this build runs only the Activation nudge, and the enterprise trial-ending finding is left out because only an offer play serves it. No other ranked findings remain."
+      }
+    }
+  }
+}

@@ -681,6 +681,22 @@ class RunSession {
         if (options.collect !== false) this.collector.collect(result.value);
         return ok<ToolOutput<N> | null>(result.value);
       },
+      readReceipted: async <N extends GrantedToolName>(tool: N, input: ToolInput<N>, options: ReadOptions = {}) => {
+        if (!(definition.grants.reads as readonly string[]).includes(tool) || TOOL_SPECS[tool].kind !== "read") {
+          return fail<{ value: ToolOutput<N>; receipt_id: string } | null>(
+            err("E_TOOL_NOT_GRANTED", `context read ${tool} is not a read granted to ${definition.agent}`, PROTECT_NOTHING_WRITTEN, this.runId)
+          );
+        }
+        const { result, receipt } = await this.gatewayRead(tool, input, "read");
+        if (!result.ok) {
+          if (options.allowMissing === true && result.error.code === "E_STATE_CONFLICT") {
+            return ok<{ value: ToolOutput<N>; receipt_id: string } | null>(null);
+          }
+          return fail<{ value: ToolOutput<N>; receipt_id: string } | null>(result.error);
+        }
+        if (options.collect !== false) this.collector.collect(result.value);
+        return ok<{ value: ToolOutput<N>; receipt_id: string } | null>({ value: result.value, receipt_id: receipt });
+      },
       source: async (name: string, refs: Readonly<Record<string, string>> = {}) => {
         const result = await this.deps.context.read(this.args.token, { name, refs });
         await this.step(`source:${name}`, result.ok ? "ok" : "skipped", result.ok ? {} : { error_code: result.error.code });

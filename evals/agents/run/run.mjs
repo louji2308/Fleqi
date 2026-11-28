@@ -268,11 +268,11 @@ function markdown(summary, records) {
 
 const WAVE_ARG = option("--wave", "a3-v1.1");
 const run =
-  WAVE_ARG === "a4"
-    ? import("./run-a4.mjs").then((m) => m.main(args))
+  WAVE_ARG === "a4" || WAVE_ARG === "a4-v1.1"
+    ? import("./run-a4.mjs").then((m) => m.main(args, WAVE_ARG))
     : WAVE_ARG === "a3-v1.1"
       ? main()
-      : Promise.reject(new Error(`unknown --wave ${WAVE_ARG} (a3-v1.1 or a4)`));
+      : Promise.reject(new Error(`unknown --wave ${WAVE_ARG} (a3-v1.1, a4 or a4-v1.1)`));
 run.catch((error) => {
   console.error(error instanceof Error ? error.message : error);
   process.exit(1);

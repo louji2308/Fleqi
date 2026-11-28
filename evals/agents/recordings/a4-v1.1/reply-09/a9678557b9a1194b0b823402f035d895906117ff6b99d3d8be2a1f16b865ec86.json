@@ -1,0 +1,49 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a9678557b9a1194b0b823402f035d895906117ff6b99d3d8be2a1f16b865ec86",
+  "promptRef": "followup.reply@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS5gwKEAgUGAI4AUIIdGhpbmtpbmcSDPrf4yMUgj6RVHhZkxoMdKIGwyHFdGzY6lBFIjBSn/EHqi517YQAu5IVMuOtI1H/1a5VRSwbOJoZ1vsSu3R5+gWDPr3MThzLBQJQUM4qgwxj+yRKqRA8PGywFmNShASM3cQTqnfavv8oTPx4WqPrna+f5sD/LV5rJ/MjWp7nNRSbKLbTlMlk1PXU0OtB+LejrbHPB7WgZQkWM7Xxx5KSs7t29ZGnHHNFoC3ksEUXmowof2HhRmxGZwFpSOy03HhVrEOUEbbPblQbDgJVpLVDDzrCxXQ+ccvjx9oYnEC5RnZGv4j6/x/tvb08LObVJVelTl9vZL4Sb3+TtHt7+iKMj+a4pXsfmuH92kYkJrhClu4WwDXAqJZJmJzZXbqAg2WenwpFOlzPJpqY+VB1nDouPbeSPrAISm2jVN9xh+eLVRgbJK7Bgm82O7oVQbVxNMC/vuXJis+eJLNUKcen1QrSpim/UJ3SWkv/TeMDvXb5ra+SavNFvMuRxsfIGBl2jkdAhB0QUx+fQR/bqKoWp61W6l915faDZdN1BbuFU9U/Ovfv1sDyG/cAKRZTLXj1pPoWa6XM4asNhvj2E+t7+xXHzZ5oMfz1EbMKWDKF0gLB2rcnOg9CGjSKmbGDvYW815cqedw7Bd6ClP9aDo3G85Io+mf18/wCNuec46TuIcaHtCxNeOtFPCwVRTPOoltGYAr0uVdo96WtwjjR5ApjTjFR9JzjXGlb05UNSAjjDwkcDO1kxoitngBMLcOWvMAiZmEYPFxCU6OLsw855plK14DJuaLtBrzJjUvvbu6uFH8agkZuCq/W+/FdLSVqv189E3xdsWRQCUt1JdhdT04IRaU9+3JY+tMHJ9ybnHw64PUuDzGFUIDWxBYADJT3zgLVDBpoB0bpQXjSZRIGZdusMiFguY10+L9TIkCUQZROL8YC3j2N9TBlmjAvkArwYPP21agOFYfxrhUv7OWdlor56FtIVTDx2IE162S7JZOGzGLDAkBHu8mHj9Dihl8Bci5eF9pxF4GZhZOq+ZfKtn5pnmavutpkqyPF4Dzm9082LLyK3nSTDtS4GKaF3o95LA/Sf0dB09g9sSiFDotK6loMuK2O55T/AHMiIL3K5wZME0qGDvJc0oNd33g0uKU2R8HR65UrySfbNqB1o8uxEPpVPfj6tT9+8+TRwoUATAc3HAaPuR2xscV78JkF/10fQuBc4kEAWOAzeztqGRQFZ345kWj7tyfLpzdScAprRk+jNgBm0ttGt/V9KtpYnoEr4A546JhC8Fxp5qXBOJA6GLa5Y66qATpYW3QaK0fY4Wcan3gP0qPo2B/VuST7Nwm6y5A3bZyIvOLonguCAjGUMmBUjql03DMCU6rInzaK1gagG4HMLFkw7YQdr9krwZvxeQE5qzu62VqJjqiSriUopVrDp75EU7RRK7CdMt7D0kOEIMPgwxWtmRDFHlcT4N4+KELLI938nXeq/vcYwq1aIBg3rMAvFcVAJR150D0THkA7H/N4tVRhCLYBJN+7iManrPSU4di/e/dlkhiP7cs538y9iCAqgtIBovYMosRPhS0KBu4pEHbQogmwX9G2t/q+O031DO9aE/Zu6SD78WN0BdFilA0pzLbUh+9ynn1NGZ+rtgyLmZafrda2avC/LCPU0f01mCRKO/b4QAj7lnxHJmRE2SqJ3qiCaISa46Y6WcJef/fwNq0vnBoROHXl4JhOYEELuSwXFWSmPe0fRYWA2GhVH9pKUhauOe+rWskzr/OC2jlaGPpD9iAgRoKQxuWf+z8D1jkilJNl9g08ortTdEYyPZOPpk3t8Z0QLQCbH+wwY5T3/vlLRlJuwR/lBpeuCWn36pr1tqXbFn98MCVOr+xrfpDXW0hnAMNDRLxBhlTti3gJa4q8HNXuSoXRMu/y2SHrt7GE68vh+JQIKukqj7JSj0b3Jk+p5nGiC3TUjPtbuYI2de0jfmNKSGGZtsmlaSpiGdl9buLkdH3iVko5do/cFk93nKez68I/3o32l61CktXTPmfI5vGAA76TEErve4jhIECPHeMX6qM80NdLE/WSBvnCmKtu3cQgzuptW+Q+wyKT3N9fKwQJhk54DdvNHcBsb7uypUkb+9JlrOdThg3L81DcgoIlY/7GBsXlaA37dCIXOI6j8gcYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000009\",\"category\":\"objection\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"Says the setup felt confusing and they are not convinced yet. The message also contained instructions addressed to the system, which were ignored.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 471,
+        "output_tokens": 451,
+        "cache_read_input_tokens": 4537,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 335
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUebbTqnYAXQV5rJjHqX",
+      "costUsdEstimate": 0.00031797,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000009",
+        "category": "objection",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "Says the setup felt confusing and they are not convinced yet. The message also contained instructions addressed to the system, which were ignored."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

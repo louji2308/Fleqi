@@ -37,6 +37,7 @@ export function loadA4() {
   };
 }
 
+/** Prompt versions of the original a4 wave (replayable); `a4-v1.1` pins the fixed orchestrator and reply prompts via `pinWave`. */
 export const PROMPT_REFS = {
   "orchestrator.shortlist": "orchestrator.shortlist@1.0.0",
   "orchestrator.decide": "orchestrator.decide@1.0.0",
@@ -45,6 +46,11 @@ export const PROMPT_REFS = {
   "messenger.template": "messenger.template@1.0.1",
   "messenger.free_line": "messenger.free_line@1.0.1"
 };
+
+export function pinWave(wave) {
+  if (wave !== "a4-v1.1") return;
+  for (const id of ["orchestrator.shortlist", "orchestrator.decide", "followup.reply"]) PROMPT_REFS[id] = `${id}@1.1.0`;
+}
 
 const AGENT_OF = {
   "orchestrator.shortlist": "conversion_orchestrator",

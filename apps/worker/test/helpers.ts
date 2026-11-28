@@ -440,3 +440,21 @@ export const PROMPT_KEYS = Object.keys(VALID) as PromptKey[];
 export function stepNames(h: Harness, outcome: RunOutcome): string[] {
   return h.ledger.stepNames(outcome.run_id);
 }
+
+/** The first receipt_id a request shows (a context block or a tool result): the card cites it. */
+export function firstReceipt(req: LlmRequest): string {
+  const text = JSON.stringify([req.system, req.messages]);
+  return /receipt_id\\*"\s*:\s*\\*"([0-9a-f-]{36})/.exec(text)?.[1] ?? "";
+}
+
+/** A valid decide output that cites the first receipt visible in the request. */
+export function decideStep(over: Record<string, unknown> = {}): FakeStep {
+  return (req) => ({
+    json: { ...VALID["orchestrator.decide"], ...over, grounds: { judgement: "Top ranked and measurable", receipt_ids: [firstReceipt(req)] } }
+  });
+}
+
+/** The scripted step that makes the prompt's valid output (decide cites a receipt). */
+export function stepFor(key: PromptKey): FakeStep {
+  return key === "orchestrator.decide" ? decideStep() : { json: VALID[key] };
+}

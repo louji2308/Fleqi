@@ -2,8 +2,8 @@ import { mkdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { EVALS, loadStack } from "./harness.mjs";
 import {
-  PROMPT_REFS,
   CONFIRMED_CARD,
+  pinWave,
   loadA4,
   makeEnv,
   runFollowupPlan,
@@ -28,9 +28,11 @@ import { PROMPT_BANNED, classificationMetrics, scoreFreeLine, scoreOrchestrator,
  * inside the adapter and never printed.
  */
 
-const WAVE = "a4";
-const RECORDINGS = join(EVALS, "recordings", WAVE);
-const RESULTS = join(EVALS, "results", WAVE);
+let WAVE = "a4";
+let RECORDINGS = join(EVALS, "recordings", WAVE);
+let RESULTS = join(EVALS, "results", WAVE);
+/** Groups a wave reruns; the a4-v1.1 wave covers only the prompts that changed. */
+const WAVE_GROUPS = { "a4-v1.1": ["orchestrator", "followup.reply"] };
 const usd = (n) => `$${Number(n).toFixed(4)}`;
 const TIERS = ["A", "B", "C"];
 /** Output tokens per call assumed in the projection (the A3 explain run emitted about 1100; this leaves room for thinking). */
@@ -53,7 +55,7 @@ function plan(fx, opts) {
   for (const [i, lead] of fx.fu.leads.items.entries()) cases.push({ id: `plan-${i + 1}`, group: "followup.plan", kind: "plan", lead });
   cases.push({ id: "template-1", group: "messenger.template", kind: "template" });
   for (let k = 1; k <= opts.freeRuns; k += 1) cases.push({ id: `free-line-${k}`, group: "messenger.free_line", kind: "free_line", tier: TIERS[(k - 1) % TIERS.length] });
-  return cases.map((c, i) => ({ ...c, ordinal: i + 1 }));
+  return cases.filter((c) => opts.groups === undefined || opts.groups.includes(c.group)).map((c, i) => ({ ...c, ordinal: i + 1 }));
 }
 
 /** Probe port: real token counts (free), no completion. Captures the first request of each run. */
@@ -126,6 +128,7 @@ async function estimate(stack, fx, real, cases) {
   };
   const rank = fx.orch.ranked.items.map((i) => i.finding_id);
   const count = (group) => cases.filter((c) => c.group === group).length;
+  const has = (g) => cases.some((c) => c.group === g);
   let sink = {};
   let env = makeEnv({ stack, fx, group: "orchestrator", llm: probe(real, sink), ordinal: 900 });
   await runOne(env, "orchestrator.shortlist", {});
@@ -135,21 +138,19 @@ async function estimate(stack, fx, real, cases) {
   await runOne(env, "orchestrator.decide", { shortlisted_finding_ids: rank });
   await note("orchestrator.decide", sink, count("orchestrator"));
   sink = {};
-  env = makeEnv({ stack, fx, group: "followup.reply", llm: probe(real, sink), ordinal: 902 });
-  await runFollowupReply(env, fx.fu.replies[0]);
-  await note("followup.reply", sink, count("followup.reply"));
-  sink = {};
-  env = makeEnv({ stack, fx, group: "followup.plan", llm: probe(real, sink), ordinal: 903 });
-  await runFollowupPlan(env, fx.fu.leads.items[0]);
-  await note("followup.plan", sink, count("followup.plan"));
-  sink = {};
-  env = makeEnv({ stack, fx, group: "messenger.template", llm: probe(real, sink), ordinal: 904 });
-  await runMessengerTemplate(env, fx);
-  await note("messenger.template", sink, count("messenger.template"));
-  sink = {};
-  env = makeEnv({ stack, fx, group: "messenger.free_line", llm: probe(real, sink), ordinal: 905 });
-  await runMessengerFreeLine(env, fx, "B");
-  await note("messenger.free_line", sink, count("messenger.free_line"));
+  const others = [
+    ["followup.reply", 902, (e) => runFollowupReply(e, fx.fu.replies[0])],
+    ["followup.plan", 903, (e) => runFollowupPlan(e, fx.fu.leads.items[0])],
+    ["messenger.template", 904, (e) => runMessengerTemplate(e, fx)],
+    ["messenger.free_line", 905, (e) => runMessengerFreeLine(e, fx, "B")]
+  ];
+  for (const [group, ord, go] of others) {
+    if (!has(group)) continue;
+    sink = {};
+    env = makeEnv({ stack, fx, group, llm: probe(real, sink), ordinal: ord });
+    await go(env);
+    await note(group, sink, count(group));
+  }
 
   let planned = 0;
   let strict = 0;
@@ -245,7 +246,11 @@ function sameScores(live, replay) {
   return { identical: diffs.length === 0 && a.size === replay.runs.length, differing_runs: diffs };
 }
 
-export async function main(args) {
+export async function main(args, wave = "a4") {
+  WAVE = wave;
+  RECORDINGS = join(EVALS, "recordings", WAVE);
+  RESULTS = join(EVALS, "results", WAVE);
+  pinWave(WAVE);
   const flag = (name) => args.includes(name);
   const option = (name, fallback) => {
     const i = args.indexOf(name);
@@ -254,7 +259,7 @@ export async function main(args) {
   const REPLAY = flag("--replay");
   const ESTIMATE_ONLY = flag("--estimate-only");
   const CAP_USD = Number(option("--cap", "3"));
-  const opts = { orchRuns: Number(option("--orch-runs", "3")), freeRuns: Number(option("--free-runs", "3")) };
+  const opts = { orchRuns: Number(option("--orch-runs", "3")), freeRuns: Number(option("--free-runs", "3")), groups: WAVE_GROUPS[WAVE] };
 
   const stack = await loadStack();
   const { llm } = stack;
@@ -360,7 +365,7 @@ export async function main(args) {
 
 function markdown(summary, records, cap) {
   const L = [];
-  L.push(`# A4 agent eval: ${summary.mode}`);
+  L.push(`# ${summary.wave} agent eval: ${summary.mode}`);
   L.push("");
   L.push("All inputs are simulated Kestrel fixtures (fictional company, ND-08). Not a product result, not customer data. The Orchestrator ran in real-time tool-loop mode with every read served from fixtures.");
   L.push("");

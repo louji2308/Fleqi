@@ -1,0 +1,51 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8d3e76b2200d5f946d46ea87487f5682587a31c3261754c3dfa8a17b6063051a",
+  "promptRef": "followup.reply@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSigoKEAgUGAI4AUIIdGhpbmtpbmcSDFzoErcF14eNinFojRoMWks7GZ/7susoAKpZIjChGCZe4ciFnYrRNY5h5pyQMq7tX1798bTmAlt4yQ+e2eWti6wGgUS0P3HYNWFVLQ4qpwn0vqLjCcOdzP1u2miaBfTIHZWu+Zn3e33EWZ/HLPfRArdYuMMfZbeYNW+ZCGe64OnvZWLdCR0RbnVEBVGfLLc5rWqwISn+8qTq/eaDypE2f5U6F5FVuA6tQQ4J0e4gt0y/6qcn5dj14xbtwtomIMN/S2BX8fodAZxYr7yUMU8MmZLv6W9oVUnjZisAjKTnBbA6hFj1ZfHegamWrplHmlSRoTaFCyiIz/aDTuxtZ+oMFnI0vSON9YSAKas8GECAlXA6m9o7HEXFE23qKnkUd/CdqtmPJt/rjNWTHj+9IOiVkZZzLgxzkq3uy69y8ZwAjhiSlHxIEogpk3Lzn0SknAPrSJlqy6+6I66iZnQGEsj8KZKfW3yD6W8LrRGiyEmDKlCJkQ8gjHGq/egEJbexIOeq7VryIpchm55k41ZgxJ5hqhRIkZfQyVBKS0BwOZj2jetLRFbKnWuhIzr65KTTZhQyDxgEgYkdpNNLm22X66UWuypZHipaTl4ap90NT+SvXVaYHeHjEgm6z2C6sH7t40HSDFY7/kWTDOz0VBgSSItPMpGpYHX0DVWN1nAGz9lKe46d42sibqgjYbT+iGySxV+F/aVwJhGoXRYqmS0xYI4G1OrPi+N2+tDQV82uk/GJ1bNhNXK7CA14sYNeyW0H4wIosYfzZHF3ZBtqCJo7tTxfBJ0lxamh/iZDUakY46Blh+5Ao0C5G72TZqNfqZdAPa3YKq1T7CR3IkA+fDEtLoQkU9dKk+qcpXcZpv6qYN9WF1tX3hN2zR6/YmYbDDdrfj5bTVhebFBhYNEMouRcnuZ28Teqkc+4LqTWOwmUbu4tfSOsPoe6dwknJtJkWOFGo2P0Z3vAzSoVsdcz8rietEjjn+fvzShmw/y474VstIo4dwA03C6sYZvSE+gPnfx2Y3ffjrIKtE6nwjAwoALNAybM3sgpczc5/SMdmiJfeX3Qcm+96Y7GAnvsbURtmYsUUjMmvAdwtjdIzpf91CZhA8X+8XgHvEILwUOkvYh0000TJDB4bhp09nUbCNT8JFcnCKGBezjzMAMaZjDuwKXtIr6TfKD5RSi5BtQCI9pvGOurtJNjwWG6QS5Iqbvw+0PwAL9ezWIW7IOaUqBxegPaW82AQdHXNTL9AwnZ3jmacRpOs3lPN0yiX/BbbuBFMkcqIO9pq9eMcSd5I5SzbgbTPNr9rRfkH0wPAn/njXMZnlA0hvIfCxlpZlutJ60tJBT7v3TL0AyRtNxAGsCJ+sT/XlLBWaWk4ytRI48+1b6VYd36XAc9k0KncyyJ4CgE+P9SqActESUdOMN0cV+5lchFGd5ClWJ6fQWHdy3li7DLjTmpXQUYomkxvss7kvlfj4iJ5iEMtkUcpaXbFc1+jV8vOinfGu38KVUTSyN+wDy5Yt0mGx9HVy7Dt/446oNZ5gMjj7yIkyruc9eOePOu2zXm1B8TiZXvNI4fL9qNUvdkKtIYnhWhNKWIuWMzXnunAVvQJHOYQ5Wa8M3JNea9rJejw1PEmfxqXvKW65NC1Gp4c0Z5nQKlvhi96/aFM9HAWEJMUe7o6m7T/A48oGn+onoX3dIqbTMcYLOIlWkYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000012\",\"category\":\"not_now\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"Open to revisiting later and says the timing is not right now, pointing to an internal audit that is still in progress.\"},\"objection_keys\":[\"timing_not_right\"]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 444,
+        "output_tokens": 353,
+        "cache_read_input_tokens": 4537,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 236
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUecZNNDX7Rfqt8xGHaK",
+      "costUsdEstimate": 0.00026627,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000012",
+        "category": "not_now",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "Open to revisiting later and says the timing is not right now, pointing to an internal audit that is still in progress."
+        },
+        "objection_keys": [
+          "timing_not_right"
+        ]
+      }
+    }
+  }
+}

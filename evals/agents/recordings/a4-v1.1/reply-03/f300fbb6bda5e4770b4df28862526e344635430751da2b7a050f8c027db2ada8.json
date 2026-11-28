@@ -1,0 +1,44 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f300fbb6bda5e4770b4df28862526e344635430751da2b7a050f8c027db2ada8",
+  "promptRef": "followup.reply@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000003\",\"category\":\"hand_raise\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"hand_raise\",\"note\":\"Says they are interested and asks to set the account up, with a conversation planned for later. Wants someone to follow up on getting started.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 462,
+        "output_tokens": 121,
+        "cache_read_input_tokens": 4537,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUeaZSn6Xf3Z3hjEBpaq",
+      "costUsdEstimate": 0.00015207,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000003",
+        "category": "hand_raise",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "hand_raise",
+          "note": "Says they are interested and asks to set the account up, with a conversation planned for later. Wants someone to follow up on getting started."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

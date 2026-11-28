@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CONFIRMED_CARD, D1, EC1, F1, F2, INPUTS, LEAD1, Q, VALID, defaultReads, harness, stepNames } from "./helpers.js";
+import { CONFIRMED_CARD, D1, EC1, F1, F2, INPUTS, LEAD1, Q, VALID, decideStep, defaultReads, harness, stepNames } from "./helpers.js";
 
 /** A4 runtime context wiring: confirmed card, slot catalogue, revision request, CF-16 and card cross-checks. FakeLlm only. */
 
@@ -280,17 +280,16 @@ describe("orchestrator.decide: card fields belong to the chosen finding", () => 
       forecast_bands: [{ forecast_band_id: input.finding_id === F1 ? "band-f1" : "band-f2", low_points: 1, high_points: 3, basis: "code band" }]
     })
   });
-  const decide = (over: Record<string, unknown>) => ({ ...VALID["orchestrator.decide"], forecast_band_id: "band-f1", ...over });
+  const decide = (over: Record<string, unknown>) => decideStep({ forecast_band_id: "band-f1", ...over });
 
   it("accepts the chosen finding's own band", async () => {
-    const h = harness({ steps: [{ json: decide({}) }], reads: bandsPerFinding() });
+    const h = harness({ steps: [decide({})], reads: bandsPerFinding() });
     const outcome = await h.run({ promptId: "orchestrator.decide", agent: spec.agent, inputs: spec.inputs });
     expect(outcome.status).toBe("completed");
   });
 
   it("rejects another shortlisted finding's band (the allow-list holds both)", async () => {
-    const bad = decide({ forecast_band_id: "band-f2" });
-    const h = harness({ steps: [{ json: bad }, { json: bad }], reads: bandsPerFinding() });
+    const h = harness({ steps: [decide({ forecast_band_id: "band-f2" }), decide({ forecast_band_id: "band-f2" })], reads: bandsPerFinding() });
     const outcome = await h.run({ promptId: "orchestrator.decide", agent: spec.agent, inputs: spec.inputs });
     expect(outcome.error?.code).toBe("E_SCHEMA_VIOLATION");
     expect(outcome.error?.issues?.some((i) => i.path === "forecast_band_id")).toBe(true);
@@ -299,12 +298,12 @@ describe("orchestrator.decide: card fields belong to the chosen finding", () => 
 
   it("rejects a segment or state that is not the chosen finding's, and a play that needs an offer", async () => {
     const segment = decide({ segment_id: "seg-other" });
-    const h = harness({ steps: [{ json: segment }, { json: segment }], reads: bandsPerFinding(), context: { confirmed_metric_contract: () => ({ text: "m", ids: { metric_ids: ["activation-rate"], segment_ids: ["seg-other"] } }) } });
+    const h = harness({ steps: [decide({ segment_id: "seg-other" }), decide({ segment_id: "seg-other" })], reads: bandsPerFinding(), context: { confirmed_metric_contract: () => ({ text: "m", ids: { metric_ids: ["activation-rate"], segment_ids: ["seg-other"] } }) } });
     const outcome = await h.run({ promptId: "orchestrator.decide", agent: spec.agent, inputs: spec.inputs });
     expect(outcome.error?.issues?.some((i) => i.path === "segment_id")).toBe(true);
 
     const needsOffer = harness({
-      steps: [{ json: decide({}) }, { json: decide({}) }],
+      steps: [decide({}), decide({})],
       reads: {
         ...bandsPerFinding(),
         get_offer_menu: () => ({
@@ -344,7 +343,7 @@ describe("orchestrator.decide: card fields belong to the chosen finding", () => 
 
 describe("real-time tool definitions", () => {
   it("send strict tools without min/max bounds (the provider rejects them); inputs are still checked against the full contract", async () => {
-    const h = harness({ steps: [{ json: VALID["orchestrator.decide"] }] });
+    const h = harness({ steps: [decideStep()] });
     await h.run({ promptId: "orchestrator.decide", agent: "conversion_orchestrator", inputs: INPUTS["orchestrator.decide"].inputs });
     const tools = h.llm.calls[0]?.tools ?? [];
     expect(tools).toHaveLength(8);
@@ -354,10 +353,58 @@ describe("real-time tool definitions", () => {
     const bad = harness({
       steps: [
         { kind: "tool_use", content: [{ type: "tool_use", id: "tu1", name: "get_ranked_findings", input: { limit: 500 } }] },
-        { json: VALID["orchestrator.decide"] }
+        decideStep()
       ]
     });
     const outcome = await bad.run({ promptId: "orchestrator.decide", agent: "conversion_orchestrator", inputs: INPUTS["orchestrator.decide"].inputs });
     expect(stepNames(bad, outcome)).toContain("tool_loop.input_rejected:get_ranked_findings");
+  });
+});
+describe("orchestrator context blocks carry gateway receipts", () => {
+  const spec = INPUTS["orchestrator.decide"];
+  const receiptsIn = (text: string) => [...text.matchAll(/receipt_id":"([0-9a-f-]{36})"/g)].map((m) => m[1] as string);
+
+  it("shows the receipt of every pre-fetched read inside its block, and each equals a read performed in the run", async () => {
+    const h = harness({ steps: [decideStep()] });
+    const outcome = await h.run({ promptId: "orchestrator.decide", agent: spec.agent, inputs: spec.inputs });
+    expect(outcome.status).toBe("completed");
+    const text = JSON.stringify(h.llm.calls[0]?.system) .replaceAll('\\"', '"') + userText(h);
+    const shown = new Set(receiptsIn(text));
+    const performed = new Set(h.ledger.steps.get(outcome.run_id)?.flatMap((s) => (s.detail?.receipt_id === undefined ? [] : [s.detail.receipt_id])));
+    expect(shown.size).toBeGreaterThanOrEqual(4);
+    for (const id of shown) expect(performed.has(id)).toBe(true);
+    expect(text).toContain('<context name="offer_menu">\\n{"receipt_id"');
+    expect(text).toContain('"measurability_receipt_id"');
+    expect(h.gateway.writesFor("create_mission_card")[0]?.input).toMatchObject({ grounds: { receipt_ids: [expect.stringMatching(/^[0-9a-f-]{36}$/)] } });
+  });
+
+  it("rejects an empty receipt list after one re-decision", async () => {
+    const empty = decideStep({}) as (req: never) => { json: Record<string, unknown> };
+    const none: typeof empty = (req) => {
+      const r = empty(req);
+      return { json: { ...r.json, grounds: { judgement: "Top ranked and measurable", receipt_ids: [] } } };
+    };
+    const h = harness({ steps: [none as never, none as never, none as never, none as never] });
+    const outcome = await h.run({ promptId: "orchestrator.decide", agent: spec.agent, inputs: spec.inputs });
+    expect(outcome.status).toBe("failed");
+    expect(outcome.error?.issues?.some((i) => i.path === "grounds.receipt_ids")).toBe(true);
+    expect(h.gateway.writes).toHaveLength(0);
+  });
+
+  it("accepts a receipt from a tool read in the loop and rejects one that was never issued", async () => {
+    const h = harness({ steps: [{ kind: "tool_use", content: [{ type: "tool_use", id: "tu1", name: "get_library", input: {} }] }, decideStep()] });
+    // decideStep cites the first receipt visible, which is a context block's: still a read of this run.
+    expect((await h.run({ promptId: "orchestrator.decide", agent: spec.agent, inputs: spec.inputs })).status).toBe("completed");
+    const invented = { ...VALID["orchestrator.decide"], grounds: { judgement: "x", receipt_ids: ["aaaaaaaa-0000-4000-8000-0000000000ff"] } };
+    const bad = harness({ steps: [{ json: invented }, { json: invented }] });
+    expect((await bad.run({ promptId: "orchestrator.decide", agent: spec.agent, inputs: spec.inputs })).error?.code).toBe("E_SCHEMA_VIOLATION");
+  });
+
+  it("the lesson run shows receipts for the mission result and status blocks", async () => {
+    const h = harness({ steps: [{ json: VALID["orchestrator.lesson"] }] });
+    await h.run({ promptId: "orchestrator.lesson", agent: "conversion_orchestrator", inputs: INPUTS["orchestrator.lesson"].inputs });
+    const text = userText(h);
+    expect(text).toMatch(/<context name="mission_result">\n\{"receipt_id":"[0-9a-f-]{36}"/);
+    expect(text).toMatch(/<context name="mission_status">\n\{"receipt_id":"[0-9a-f-]{36}"/);
   });
 });
