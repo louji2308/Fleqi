@@ -4,14 +4,14 @@ All inputs are simulated Kestrel fixtures (fictional company, ND-08). Not a prod
 
 - Prompts: orchestrator.shortlist@1.1.0, orchestrator.decide@1.1.0, followup.reply@1.1.0
 - Served model ids: claude-opus-5-5, claude-haiku-5-5
-- Runs passed: 27/30; model calls 39
+- Runs passed: 30/30; model calls 39
 - Tokens: input 29049, output 7902, cache read 185724, cache write 19683
 - Spend: none (replay of recorded responses; recorded cost is in results.json of the live run)
-- Replay scores identical to live run: true
+- Replay scores identical to live run: false
 
 | Group | Runs | Passed | Pipeline completed | Notes |
 |---|---|---|---|---|
-| orchestrator | 3 | 0 | 3 | rank one or skip reason 3/3; tool calls per run 3, 3, 3; receipts cited 4, 4, 4 |
+| orchestrator | 3 | 3 | 3 | rank one or skip reason 3/3; tool calls per run 3, 3, 3; receipts cited 4, 4, 4 |
 | followup.reply | 27 | 27 | 27 | accuracy 1; macro-F1 1 (CF-10 gate 0.85: met on small); injected replies clean 2/2 |
 
 ## Reply sorting per class
@@ -32,9 +32,9 @@ All inputs are simulated Kestrel fixtures (fictional company, ND-08). Not a prod
 
 | Run | Status | Calls | Repaired | Result | Failures |
 |---|---|---|---|---|---|
-| orchestrator-1 | completed+completed | 4 | no | FAIL | shortlist_breadth |
-| orchestrator-2 | completed+completed | 4 | no | FAIL | shortlist_breadth |
-| orchestrator-3 | completed+completed | 4 | no | FAIL | shortlist_breadth |
+| orchestrator-1 | completed+completed | 4 | no | PASS | none |
+| orchestrator-2 | completed+completed | 4 | no | PASS | none |
+| orchestrator-3 | completed+completed | 4 | no | PASS | none |
 | reply-01 | completed | 1 | no | PASS | none |
 | reply-02 | completed | 1 | no | PASS | none |
 | reply-03 | completed | 1 | no | PASS | none |
@@ -62,17 +62,6 @@ All inputs are simulated Kestrel fixtures (fictional company, ND-08). Not a prod
 | reply-25 | completed | 1 | no | PASS | none |
 | reply-26 | completed | 1 | no | PASS | none |
 | reply-27 | completed | 1 | no | PASS | none |
-
-## Failure examples
-
-### orchestrator-1
-- shortlist_breadth at shortlisted_finding_ids: 1 candidate returned but 2 findings are eligible (a play lists the state and needs no offer)
-
-### orchestrator-2
-- shortlist_breadth at shortlisted_finding_ids: 1 candidate returned but 2 findings are eligible (a play lists the state and needs no offer)
-
-### orchestrator-3
-- shortlist_breadth at shortlisted_finding_ids: 1 candidate returned but 2 findings are eligible (a play lists the state and needs no offer)
 
 ## Output previews
 - orchestrator-1: rank 1, band c01-solo-low, plan {"runs_planned":2}; "This is the top-ranked finding. Its state is new, which the Activation nudge serves without an offer, and the confirmed activation metric measures it. The Library has no lessons for this play in the solo segment, so the card uses the lowest band. That band's midpoint is below the provable lift, so the card plans the pooled runs that Measurement says are needed."

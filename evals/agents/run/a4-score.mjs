@@ -60,10 +60,14 @@ export function scoreOrchestrator(run, fx, grants) {
   const shortlistOk = shortlist.outcome.status === "completed" && sl.value !== undefined;
   if (!shortlistOk) fail("shortlist", "run", `shortlist ${shortlist.outcome.status} (${shortlist.outcome.error?.code ?? "no output"})`);
   if (sl.value !== undefined) {
-    const states = new Set(fx.orch.menu.plays.filter((p) => !p.requires_offer).flatMap((p) => p.conversion_states));
+    // MVP: the only allowed play is activation_nudge with no offer (Execute only).
+    // A finding is eligible only when that play lists its state and needs no offer.
+    const mvpPlay = fx.orch.menu.plays.find((p) => p.play_id === "activation_nudge" && !p.requires_offer);
+    const states = new Set(mvpPlay?.conversion_states ?? []);
     const eligible = ranked.items.filter((i) => states.has(i.conversion_state));
-    if (eligible.length > 1 && sl.value.shortlisted_finding_ids.length < 2) {
-      fail("shortlist_breadth", "shortlisted_finding_ids", `${sl.value.shortlisted_finding_ids.length} candidate returned but ${eligible.length} findings are eligible (a play lists the state and needs no offer)`);
+    const shortlisted = new Set(sl.value.shortlisted_finding_ids);
+    if (eligible.some((i) => !shortlisted.has(i.finding_id))) {
+      fail("shortlist_breadth", "shortlisted_finding_ids", `${sl.value.shortlisted_finding_ids.length} candidate(s) returned but ${eligible.length} finding(s) are eligible under the MVP play (activation_nudge, no offer)`);
     }
     const known = new Set(ranked.items.map((i) => i.finding_id));
     for (const id of sl.value.shortlisted_finding_ids) if (!known.has(id)) fail("shortlist", "shortlisted_finding_ids", `unknown finding ${id}`);

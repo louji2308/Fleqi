@@ -2,7 +2,7 @@
   "summary": {
     "wave": "a4-v1.1",
     "mode": "replay (no network)",
-    "generated_at": "2026-11-28T03:54:28.808Z",
+    "generated_at": "2026-11-28T03:56:46.647Z",
     "simulated": true,
     "prompts": [
       "orchestrator.shortlist@1.1.0",
@@ -15,7 +15,7 @@
     ],
     "totals": {
       "runs": 30,
-      "passed": 27,
+      "passed": 30,
       "model_calls": 39,
       "input_tokens": 29049,
       "output_tokens": 7902,
@@ -28,7 +28,7 @@
       {
         "group": "orchestrator",
         "runs": 3,
-        "passed": 0,
+        "passed": 3,
         "pipeline_completed": 3,
         "rank_one_or_skip": 3,
         "tool_calls_per_run": [
@@ -138,8 +138,12 @@
       }
     ],
     "replay_matches_live": {
-      "identical": true,
-      "differing_runs": []
+      "identical": false,
+      "differing_runs": [
+        "orchestrator-1",
+        "orchestrator-2",
+        "orchestrator-3"
+      ]
     }
   },
   "runs": [
@@ -334,7 +338,7 @@
         }
       ],
       "score": {
-        "pass": false,
+        "pass": true,
         "pipeline_completed": true,
         "scored_on": "validated",
         "chosen_rank": 1,
@@ -392,13 +396,7 @@
         "judgement_preview": "This is the top-ranked finding. Its state is new, which the Activation nudge serves without an offer, and the confirmed activation metric measures it. The Library has no lessons for this play in the solo segment, so the card uses the lowest band. That band's midpoint is below the provable lift, so the card plans the pooled runs that Measurement says are needed.",
         "hypothesis_preview": "Solo trial accounts that signed up but have not activated will activate more often within the trial window than comparable accounts that get no email, when they get an email pointing to their next step based on their own usage.",
         "skip_reason_preview": null,
-        "failures": [
-          {
-            "check": "shortlist_breadth",
-            "where": "shortlisted_finding_ids",
-            "detail": "1 candidate returned but 2 findings are eligible (a play lists the state and needs no offer)"
-          }
-        ]
+        "failures": []
       }
     },
     {
@@ -592,7 +590,7 @@
         }
       ],
       "score": {
-        "pass": false,
+        "pass": true,
         "pipeline_completed": true,
         "scored_on": "validated",
         "chosen_rank": 1,
@@ -650,13 +648,7 @@
         "judgement_preview": "This is the top-ranked finding. Its conversion state is one the Activation nudge serves, and the play needs no offer, so it is measured against the activation metric in the confirmed contract. The Library holds no lesson for this play in the solo segment, so the card uses the lowest band. That band's midpoint is below the provable lift, so the card plans the pooled runs Measurement says are needed.",
         "hypothesis_preview": "Solo trial accounts that signed up but have not activated will activate more often if they get an email pointing to their next step, based on their own usage, than comparable accounts that get no email.",
         "skip_reason_preview": null,
-        "failures": [
-          {
-            "check": "shortlist_breadth",
-            "where": "shortlisted_finding_ids",
-            "detail": "1 candidate returned but 2 findings are eligible (a play lists the state and needs no offer)"
-          }
-        ]
+        "failures": []
       }
     },
     {
@@ -850,7 +842,7 @@
         }
       ],
       "score": {
-        "pass": false,
+        "pass": true,
         "pipeline_completed": true,
         "scored_on": "validated",
         "chosen_rank": 1,
@@ -908,13 +900,7 @@
         "judgement_preview": "This is the top-ranked finding, and its state is one the Activation nudge serves without an offer. The activation metric is in the confirmed contract. There is no past lesson for this play in the solo segment, so the card uses the lowest band; that band's midpoint is below the provable lift, so the card plans the pooled runs Measurement says are needed.",
         "hypothesis_preview": "Solo trial accounts that signed up but have not activated will get an email pointing to their next step, based on their own usage. They should activate more often than comparable solo accounts that get no email.",
         "skip_reason_preview": null,
-        "failures": [
-          {
-            "check": "shortlist_breadth",
-            "where": "shortlisted_finding_ids",
-            "detail": "1 candidate returned but 2 findings are eligible (a play lists the state and needs no offer)"
-          }
-        ]
+        "failures": []
       }
     },
     {

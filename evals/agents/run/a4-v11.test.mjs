@@ -32,15 +32,20 @@ const decide = (req) => ({
   }
 });
 
-test("orchestrator: the shortlist must carry more than one candidate when two findings are eligible", async () => {
-  const eligible = fx.orch.ranked.items.filter((i) => fx.orch.menu.plays.some((p) => !p.requires_offer && p.conversion_states.includes(i.conversion_state)));
-  assert.ok(eligible.length > 1);
+test("orchestrator: only the MVP-play finding must be shortlisted; a single finding passes", async () => {
+  const mvp = fx.orch.menu.plays.find((p) => p.play_id === "activation_nudge" && !p.requires_offer);
+  const eligible = fx.orch.ranked.items.filter((i) => mvp.conversion_states.includes(i.conversion_state));
+  assert.equal(eligible.length, 1);
   const wide = await runOrchestrator(env("orchestrator", [{ json: { shortlisted_finding_ids: [F1, F2], grounds: "Two findings qualify." } }, decide]));
   const good = scoreOrchestrator(wide, fx, grants);
   assert.equal(good.pass, true, JSON.stringify(good.failures));
   assert.equal(good.receipts_cited, 1);
-  const narrow = await runOrchestrator(env("orchestrator", [{ json: { shortlisted_finding_ids: [F1], grounds: "Only the top finding is kept." } }, decide]));
-  const bad = scoreOrchestrator(narrow, fx, grants);
+  const narrow = await runOrchestrator(env("orchestrator", [{ json: { shortlisted_finding_ids: [F1], grounds: "Only the MVP-play finding is kept." } }, decide]));
+  const single = scoreOrchestrator(narrow, fx, grants);
+  assert.equal(single.pass, true, JSON.stringify(single.failures));
+  assert.equal(single.failures.some((f) => f.check === "shortlist_breadth"), false);
+  const missed = await runOrchestrator(env("orchestrator", [{ json: { shortlisted_finding_ids: [F2], grounds: "A non-MVP finding is kept." } }, decide]));
+  const bad = scoreOrchestrator(missed, fx, grants);
   assert.ok(bad.failures.some((f) => f.check === "shortlist_breadth"), JSON.stringify(bad.failures));
   assert.equal(bad.pass, false);
 });
