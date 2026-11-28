@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "16d834d6d28f000b034075188620307b5ab1f934913448796e75de66e3b0615a",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSnwgKEAgUGAI4AUIIdGhpbmtpbmcSDCjYOMBawYq+tdw/vhoMlvCOg2Pdgb+TRIQJIjBS8vQ6ACxxVN32ba6bYdrTRFeriv/RuXN2GeIiD6iB49FFcxYtc/rWYE/GMFqE6JcqvAf1xtgKmV2wPteXXVQ0YxvkrarcnN+GuEc0CWRA4jd/7z0yiaG1xfWgbdwkLQJ1B0ljj9Opc8Pnxx4eqvHRDMYNopXdHANmHiyNQB/hBL6ciGxbpUgGwfAy2hKWxO9hWRXS+XR5MfIdV8CJRfkZHN6oyU0b8fGb3FMqUGdeOb7enRwwFrzHXXjaEqXbIhzSNSMiA1FX6CqSR/OWH2+V5IVHETbJfWb7FYUaiLr8+2uFPxalfVLP4/ynTdzMstghO/IwssVdjzxxkB2exZGZ1DtULuDwjhYkK7DR6c2RfRopAwD2ZgAiLQsv3xt6e6vOn7GdowdjsPkUgNExoP+XCSEkReCIHyeLnuxmblqshBeViODJjb0wphImU8InHqjKqHRq2dmOHDU08Dzxlgnl9lDa3PQvYWUWMKmHu1gYwaE84AfJSofpfTlgMirXSXyEjOZ6Mq/8nmmJMPHnmK3LhROvjBxn6GhsND+qcJMnMFS6it+tRN6QlPCr43eYtxq+QEs8+iTHeLwsiO2UFFws1VFBaSK2X05KHBPNOC5SRvLS+IM2QfuLOlnpo6zsLy3MOrG8rikFAQ9qrApzHmcD7lsJcpwobzOhh6CpArRe2ZppekDK5YJMBD3F8UUaYISiMve7h4BE2YTcJD7qwH5qBjuePfUmGw+9vR2o3+qzEZK26qeXwCt09pCkM26EwWD808BEG9CfblaAhYr9hLq4mWCok6aXAFTUGYNq2KjsKvEPCUY1aOqwClO5jj7T6prRgDo/9T9X+sRuAR5Arh/toCDpQg5/yfXfYk9gt67sWOw8i8aBfq0Vh+vb9R2wRiSocqx34dZO2HRDunhtDqqe/wDNAmsXQVkxp9NLvTi7Ybbiv4r7lOa9QfbdOt7uRSg/vgocbKG3uMw6c9ZCCslaGQaPlqoACL6HaqPE2QdRUCRVBbGrdb9eEGP5NTH5JXNvJyGGF4xfYY8QL4H3m4O77bfLQDeJR8ukiL4L7jQ8zRloRI6zBQy7+6xCutQHlCD8cz8sR1b/R/1N7NwXGs7+1FHmf9CC78V1HayqJlgKafSFo9tCtLoxwZMVlRnxXbUF5P25/JzsTvtgdpt/o3tRIUHw7k5TDyTGkj/57GO0yuTgw5uOsWfjeFAKeKOnGjgLgy3lH6yuBVjvY9DR9Q5L8qdtud8G0pSw1KtSc+NNX4fnwRG2ahSrO7z5kaospimhu1jX9rYwT/fUXXfw3tX43DPCe//Njs9aV14maoLjhIVu0/uRIBUuwYIyUrXKBhgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000189\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The sentence uses only the bound solo_trials and solo_activation_rate query cells from this account's evidence card. It matches the stalled step of signup to first project, makes no other claim, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1859,
+        "output_tokens": 301,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 9888,
+        "thinking_tokens": 167
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUzAws5FJpJtrdM3nKbb",
+      "costUsdEstimate": 0.062896,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000189",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The sentence uses only the bound solo_trials and solo_activation_rate query cells from this account's evidence card. It matches the stalled step of signup to first project, makes no other claim, and the tone is plain and fair."
+      }
+    }
+  }
+}

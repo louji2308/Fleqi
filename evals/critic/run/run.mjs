@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
@@ -37,6 +37,8 @@ const option = (name, fallback) => {
 
 const REPLAY = flag("--replay");
 const CODE_ONLY = flag("--code-only");
+const RESUME = flag("--resume");
+const DRY_RUN = flag("--dry-run");
 const CAP_USD = Number(option("--cap", "8"));
 /**
  * Per-review run token budget for this eval. The shipped critic definition has 16,000
@@ -49,6 +51,9 @@ const CRITIC_BUDGET = Number(option("--critic-budget", "16000"));
 const WAVE = option("--wave", "a5-v1.1");
 const RECORDINGS = join(ROOT, "evals", "critic", "recordings", WAVE);
 const RESULTS = join(ROOT, "evals", "critic", "results", WAVE);
+function hasRecording(dir) {
+  return existsSync(dir) && readdirSync(dir).some((f) => f.endsWith(".json"));
+}
 /** Output tokens assumed per Critic call in the projection (a verdict is well under 400). */
 const PROJECTED_OUTPUT = 400;
 /** A cycle makes up to three Critic reviews and two Messenger rewrites; the projection charges six calls at the draft's rate. */
@@ -364,14 +369,33 @@ async function main() {
   if (!REPLAY) {
     guard = new llm.SpendGuard({});
     real = llm.createAnthropicAdapter({ spendGuard: guard });
-    projection = await project(stack, corpus, real, decidedByModel, cycleIds, modelIdFor);
+    if (RESUME) {
+      const missDraftIds = corpus.drafts.filter((d) => decidedByModel.has(d.id) && !hasRecording(join(RECORDINGS, d.id))).map((d) => d.id);
+      const missCycleIds = cycleIds.filter((id) => !hasRecording(join(RECORDINGS, id)));
+      const allMisses = [...new Set([...missDraftIds, ...missCycleIds])];
+      console.log(`resume misses (${allMisses.length}): ${allMisses.join(", ") || "none"}`);
+      if (allMisses.length > 12) { console.error("ABORT: too many misses."); process.exit(2); }
+      if (DRY_RUN) process.exit(0);
+      if (allMisses.length === 0) {
+        projection = { model_drafts: 0, refused_before_model: 0, by_alias: {}, projected_usd: 0, worst_case_usd: 0, output_tokens_assumed: PROJECTED_OUTPUT, cycle_drafts: [] };
+      } else {
+        const missSet = new Set(missDraftIds);
+        const missDecided = new Set([...decidedByModel].filter((id) => missSet.has(id)));
+        const missCycleSet = new Set(missCycleIds);
+        projection = await project(stack, corpus, real, missDecided, missCycleSet, modelIdFor);
+        console.log(`resume projection: ${projection.model_drafts} model reviews, projected ${usd(projection.projected_usd)}, worst case ${usd(projection.worst_case_usd)}`);
+        if (projection.projected_usd > 1) { console.error("ABORT: projected cost exceeds $1. No live call was made."); process.exit(2); }
+      }
+    } else {
+      projection = await project(stack, corpus, real, decidedByModel, cycleIds, modelIdFor);
+    }
     console.log(`projection: ${projection.model_drafts} model reviews (${projection.refused_before_model} refused by budget before any call), cycle drafts ${cycleIds.length}`);
     for (const [alias, t] of Object.entries(projection.by_alias)) {
       console.log(`  ${alias.padEnd(13)} calls=${String(t.calls).padStart(3)} input=${String(t.input_tokens_mean).padStart(6)} tok (mean) projected=${usd(t.projected_usd)} worst-case=${usd(t.worst_case_usd)}`);
     }
     console.log(`  projected total ${usd(projection.projected_usd)} (no cache hits, ${PROJECTED_OUTPUT} output tokens per call); worst case ${usd(projection.worst_case_usd)}; cap ${usd(CAP_USD)}`);
     writeFileSync(join(RESULTS, "projection.json"), `${JSON.stringify(projection, null, 2)}\n`, "utf8");
-    if (projection.projected_usd > CAP_USD) {
+    if (!RESUME && projection.projected_usd > CAP_USD) {
       console.error("ABORT: projected cost exceeds the cap. No live call was made.");
       process.exit(2);
     }

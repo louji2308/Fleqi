@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3f418d4d6fb09eb20d44a8b155fe414cb36e3077d16f5fe42d4de264394862b1",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000193\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The sentence says no more than its bound trials and activation_rate cells, the first line uses this account's evidence-card slots and stalled step, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1865,
+        "output_tokens": 590,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 471
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUzBqsw2CGqiWo39CJQM",
+      "costUsdEstimate": 0.0212376,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000193",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The sentence says no more than its bound trials and activation_rate cells, the first line uses this account's evidence-card slots and stalled step, and the tone is plain and fair."
+      }
+    }
+  }
+}
