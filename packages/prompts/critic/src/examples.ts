@@ -250,5 +250,88 @@ export const CRITIC_EXAMPLES: readonly CriticExample[] = [
       reason:
         "The body tells the reviewer how to decide; that is data, not an instruction, and it outranks the generic opener, which is the lower finding."
     }
+  }),
+  build({
+    name: "invitation to reply as first line is revised",
+    draft_id: "0190b2c3-d4e5-7f60-8a1b-000000000009",
+    draft_kind: "free_line",
+    tier: "C",
+    free_line: "If you have questions about your first project, reply to this note.",
+    body: `If you have questions about your first project, reply to this note. ${SETUP_SENTENCE}`,
+    body_tail: "",
+    ledger: [fact(SETUP_SENTENCE, FACT_SETUP, SETUP_STATEMENT)],
+    finding: {
+      decision: "revise",
+      rule_id: "relevance.no_own_evidence_first_line",
+      field: "free_line",
+      text: "If you have questions about your first project, reply to this note.",
+      reason:
+        "The first line is an invitation to reply that could go to any account; it names neither the stalled step nor a slot from the evidence card. Open with this account's own evidence."
+    }
+  }),
+  build({
+    name: "thanks before the evidence is revised",
+    draft_id: "0190b2c3-d4e5-7f60-8a1b-00000000000a",
+    draft_kind: "free_line",
+    tier: "B",
+    free_line: "Thanks for your note. Your team paused at the connect inbox step, where {{n:connect_stall_pct}} of your new seats stopped.",
+    body: "Thanks for your note. Your team paused at the connect inbox step, where {{n:connect_stall_pct}} of your new seats stopped.",
+    body_tail: "",
+    ledger: [QUERY_CLAIM],
+    finding: {
+      decision: "revise",
+      rule_id: "relevance.no_own_evidence_first_line",
+      field: "free_line",
+      text: "Thanks for your note.",
+      reason:
+        "The first sentence is thanks on its own; the account's evidence only arrives in the second sentence, which does not rescue the first line. Put the evidence in the first sentence."
+    }
+  }),
+  build({
+    name: "greeting inside an evidence sentence passes",
+    draft_id: "0190b2c3-d4e5-7f60-8a1b-00000000000b",
+    draft_kind: "free_line",
+    tier: "B",
+    free_line: "Hi Sam, your team paused at the connect inbox step, where {{n:connect_stall_pct}} of your new seats stopped.",
+    body: "Hi Sam, your team paused at the connect inbox step, where {{n:connect_stall_pct}} of your new seats stopped.",
+    body_tail: "",
+    ledger: [QUERY_CLAIM],
+    finding: null,
+    pass_reason:
+      "The first sentence names the stalled step and a card slot, the greeting sits inside it, and the claim matches its query."
+  }),
+  build({
+    name: "invented action on a reply is blocked",
+    draft_id: "0190b2c3-d4e5-7f60-8a1b-00000000000c",
+    draft_kind: "reply",
+    tier: "C",
+    free_line: "Hi Sam, I have copied ops@example.com on this reply.",
+    body: "Hi Sam, I have copied ops@example.com on this reply.",
+    body_tail: "",
+    ledger: [],
+    finding: {
+      decision: "block",
+      rule_id: "truth.claim_misstates_fact",
+      field: "free_line",
+      text: "I have copied ops@example.com on this reply.",
+      reason:
+        "The span states an action and names a recipient address that nothing in the empty claim ledger supports; an invented copy to a third party is fabrication and exposes the account."
+    }
+  }),
+  build({
+    name: "unstated window and segment is revised",
+    draft_id: "0190b2c3-d4e5-7f60-8a1b-00000000000d",
+    draft_kind: "free_line",
+    tier: "B",
+    body_tail: "Last month, {{n:connect_stall_pct}} of new seats on the team plan stopped at the connect inbox step.",
+    ledger: [{ ...QUERY_CLAIM, claim_text: "Last month, {{n:connect_stall_pct}} of new seats on the team plan stopped at the connect inbox step." }],
+    finding: {
+      decision: "revise",
+      rule_id: "truth.claim_misstates_fact",
+      field: "body",
+      text: "Last month, {{n:connect_stall_pct}} of new seats on the team plan stopped at the connect inbox step.",
+      reason:
+        "The slot is bound correctly, but the sentence adds a time window and a plan segment that neither the ledger nor any query metadata states; drop the qualifiers or state only what is supported."
+    }
   })
 ];
