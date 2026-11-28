@@ -99,6 +99,10 @@ Auditor Q, independent of author D. All 150 drafts reviewed against rulebook v1.
 | kst-150 | gold_verdict: revise | block | typed digit outside slot: code stage severity is block (ND-04) |
 
 
+## A5.4b: relevance relabel and clean-draft top-up (Q, 2026-11-28)
+
+Relabelled 27 gold-pass free_line/template drafts whose first line was generic (no account evidence) to revise / relevance.no_own_evidence_first_line / stage model, with planted_span = first sentence. Reply pass drafts untouched. Reviewed 6 truth.claim_misstates_fact false blocks (kst-034,044,051,055,097,106): all claims supported by cited facts; no relabel. Added 20 clean free_line/template drafts (kst-175..kst-194), author Q, audited true, opening with account evidence. Counts: pass 56->49? Actually before this change pass 56; after relabel pass 29; after top-up pass 49. revise 59->86. total 174->194.
+
 ## A5.2d: coverage drafts kst-151 to kst-174 (Q)
 
 Reviewed 24 of 24. Changed: 11 compliance drafts (footer moved out of text), 9 planted spans set to null, 2 pass drafts edited. Before-fix error rate: 13 of 24 drafts (54%) had a defect (11 structural plus 2 unclean pass drafts of 6, 33%). Rule ids, stages and verdicts were all correct: no change.

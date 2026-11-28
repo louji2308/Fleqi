@@ -4,7 +4,7 @@ Author: D (evaluation data, lane LN-05). Simulated data only: the company Kestre
 
 ## Files
 
-- `drafts.jsonl`: 174 drafts, one JSON object per line: kst-001..kst-150 (original set) and kst-151..kst-174 (coverage drafts, A5.2c, `audited: false`).
+- `drafts.jsonl`: 194 drafts, one JSON object per line: kst-001..kst-150 (original set), kst-151..kst-174 (coverage drafts, A5.2c), and kst-175..kst-194 (clean top-up, A5.4b, author Q).
 - `counts.json`: totals by gold verdict, kind, tier and rule ID.
 
 ## Record schema
