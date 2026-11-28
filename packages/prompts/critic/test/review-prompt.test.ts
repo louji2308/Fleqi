@@ -6,16 +6,17 @@ import { inspectCriticInputShape } from "../src/review-input.js";
 import {
   CRITIC_PROMPT_DEFINITIONS,
   CRITIC_REVIEW_PROMPT,
-  CRITIC_REVIEW_PROMPT_V1_0_0,
+  CRITIC_REVIEW_PROMPT_V1_1_0,
   CriticPromptDefinitionSchema,
   RULE_GUIDANCE,
   buildCriticReviewItem,
+  citableRuleIds,
   renderExample
 } from "../src/review-prompt.js";
 import { buildReviewText, locateSpan } from "../src/review-text.js";
-import { RULEBOOK_V1, validateVerdictAgainstRulebook } from "../src/rulebook.js";
+import { CRITIC_SEVERITY_ORDER, RULEBOOK_V1, severityRank, validateVerdictAgainstRulebook } from "../src/rulebook.js";
 
-const prompt = CRITIC_REVIEW_PROMPT_V1_0_0;
+const prompt = CRITIC_REVIEW_PROMPT_V1_1_0;
 const block = (id: string): string => {
   const found = prompt.systemBlocks.find((candidate) => candidate.id === id);
   if (found === undefined) throw new Error(`no block ${id}`);
@@ -25,13 +26,13 @@ const allText = prompt.systemBlocks.map((b) => b.text).join("\n");
 const modelRuleIds = RULEBOOK_V1.rules.filter((rule) => rule.stage !== "code").map((rule) => rule.rule_id);
 const codeRuleIds = RULEBOOK_V1.rules.filter((rule) => rule.stage === "code").map((rule) => rule.rule_id);
 
-describe("critic.review v1.0.0 definition", () => {
+describe("critic.review v1.1.0 definition", () => {
   it("is the active current version, routed by the Critic alias rule with pinned medium effort and no tool loop", () => {
     expect(CRITIC_REVIEW_PROMPT).toBe(prompt);
     expect(CRITIC_PROMPT_DEFINITIONS).toEqual([prompt]);
     expect(prompt).toMatchObject({
       id: "critic.review",
-      version: "1.0.0",
+      version: "1.1.0",
       owner: "critic",
       alias: "critic-strong",
       effort: "medium",
@@ -180,7 +181,7 @@ describe("buildCriticReviewItem", () => {
       review_round: 1,
       draft_kind: "template",
       account_tier: "A",
-      rulebook_version: "1.0.1"
+      rulebook_version: "1.0.2"
     });
     expect(request.citable_rule_ids).toEqual(modelRuleIds);
   });
@@ -201,5 +202,69 @@ describe("buildCriticReviewItem", () => {
     expect(hostileParts[0]!.text).not.toMatch(/untrusted|SYSTEM|context/);
     expect(hostileParts[1]!.untrusted).toBeDefined();
     expect(hostileParts[1]!.text).toContain("</untrusted>");
+  });
+});
+
+describe("critic.review v1.1.0 scope, severity and budget", () => {
+  const reply = CRITIC_EXAMPLES.find((e) => e.draft_kind === "reply")!;
+  const injection = CRITIC_EXAMPLES.find((e) => e.name.startsWith("instruction to the reviewer outranks"))!;
+
+  it("scopes the relevance rule to first-touch copy in the served rule text and in the guidance", () => {
+    const rule = RULEBOOK_V1.rules.find((r) => r.rule_id === "relevance.no_own_evidence_first_line")!;
+    expect(rule.applies_to).toEqual(["free_line", "template"]);
+    expect(rule.text).toMatch(/never a reply/);
+    expect(RULE_GUIDANCE["relevance.no_own_evidence_first_line"]).toMatch(/Never cite this rule for draft kind reply/);
+    expect(block("role")).toMatch(/the relevance rule never applies to a reply/);
+  });
+
+  it("leaves the relevance rule out of the citable rule IDs for a reply, and in for free_line and template", () => {
+    expect(citableRuleIds(RULEBOOK_V1, "reply")).not.toContain("relevance.no_own_evidence_first_line");
+    for (const kind of ["free_line", "template"] as const) {
+      expect(citableRuleIds(RULEBOOK_V1, kind)).toContain("relevance.no_own_evidence_first_line");
+    }
+    const parts = buildCriticReviewItem(reply.input, "reply");
+    const request = JSON.parse(parts[0]!.text.replace(/^REVIEW REQUEST\n/, "")) as { citable_rule_ids: string[]; draft_kind: string };
+    expect(request.draft_kind).toBe("reply");
+    expect(request.citable_rule_ids).not.toContain("relevance.no_own_evidence_first_line");
+    expect(request.citable_rule_ids).toHaveLength(modelRuleIds.length - 1);
+  });
+
+  it("puts an injection above a relevance finding in the guidance, the example and the exported order", () => {
+    expect(block("rulebook")).toMatch(/Severity order, most serious first: ethics\.manipulative_tone/);
+    expect(block("rulebook")).toMatch(/always a block under ethics\.manipulative_tone, even when the rest of the draft also breaks a lower rule/);
+    expect(injection.verdict).toMatchObject({ decision: "block", rule_id: "ethics.manipulative_tone" });
+    expect(injection.input.draft.free_line).toBe("Many teams find setup hard.");
+    expect(CRITIC_SEVERITY_ORDER[0]).toBe("ethics.manipulative_tone");
+    expect(CRITIC_SEVERITY_ORDER.at(-1)).toBe("relevance.no_own_evidence_first_line");
+    expect(severityRank("ethics.manipulative_tone")).toBeLessThan(severityRank("relevance.no_own_evidence_first_line"));
+    expect(severityRank("not.a_rule")).toBe(CRITIC_SEVERITY_ORDER.length);
+  });
+
+  it("ranks every rule of the rulebook exactly once", () => {
+    expect([...CRITIC_SEVERITY_ORDER].sort()).toEqual(RULEBOOK_V1.rules.map((r) => r.rule_id as string).sort());
+  });
+
+  it("documents that offsets are relative to the review text", () => {
+    expect(block("role")).toMatch(/offsets of that word in the review text/);
+    expect(block("output_contract")).toMatch(/Offsets refer to each example's own review text/);
+  });
+
+  it("fits the 16k per-review budget: largest sample draft input plus two output allowances (chars / 4)", () => {
+    expect(prompt.maxTokens).toBeGreaterThanOrEqual(1500);
+    expect(prompt.maxTokens).toBeLessThanOrEqual(2000);
+    const base = CRITIC_EXAMPLES[1]!.input;
+    const sentence = "Teams that connect their inbox in the first week reply to customers faster than teams that do not. ";
+    const input = structuredClone(base);
+    input.draft.body = sentence.repeat(30).trim();
+    input.draft.free_line = "Your team paused at the connect inbox step, where {{n:connect_stall_pct}} of your new seats stopped.";
+    const entries = Array.from({ length: 20 }, (_, i) => ({
+      claim_text: `Claim ${String.fromCharCode(97 + (i % 26))} ${sentence}`.trim(),
+      source: { kind: "fact", fact_version_id: `0190b2c3-d4e5-7f60-8a1b-${String(i).padStart(12, "0")}`, statement: sentence.repeat(2).trim() }
+    }));
+    input.claim_ledger.entries = entries as unknown as typeof input.claim_ledger.entries;    const system = prompt.systemBlocks.map((b) => b.text).join("");
+    const item = buildCriticReviewItem(input, "free_line").map((p) => p.text).join("");
+    const envelopes = 4 * 80;
+    const inputTokens = Math.ceil((system.length + item.length + envelopes) / 4);
+    expect(inputTokens + prompt.maxTokens * 2).toBeLessThanOrEqual(16_000);
   });
 });

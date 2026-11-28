@@ -5,7 +5,7 @@ import type { CriticReviewOutput } from "./output.js";
 import { validateVerdictAgainstDraft, type ReviewDraft } from "./review-text.js";
 
 /**
- * Critic rulebook (v1.0.1).
+ * Critic rulebook (v1.0.2).
  *
  * Source: TT §5.2 (five check families, code first then the model; compliance
  * is code only) and agent-build-plan §10.6 (stage 1 code checks, stage 2 model
@@ -14,13 +14,21 @@ import { validateVerdictAgainstDraft, type ReviewDraft } from "./review-text.js"
  * (critic.review) or `both` (code runs first; the model catches paraphrase and
  * implied meaning).
  *
- * v1.0.1 adds `ethics.banned_copy` (stage `both`) for the PV §10 banned
+ * v1.0.2 scopes `relevance.no_own_evidence_first_line` to outbound first-touch
+ * copy (`applies_to`: free_line and template); a reply is never judged by it.
+ *
+ * v1.0.1 adds `ethics.banned_copy` (stage `both`) for the PV 10 banned
  * words, "Ready to", exclamation marks and emoji, so the code stage no longer
  * reports them under the model-only `ethics.manipulative_tone`.
  */
 export const RULE_CATEGORIES = ["truth", "ai_claims", "ethics", "relevance", "compliance"] as const;
 export const RuleCategorySchema = z.enum(RULE_CATEGORIES);
 export type RuleCategory = z.infer<typeof RuleCategorySchema>;
+
+/** Draft kinds a rule applies to; a rule without `applies_to` applies to every kind. */
+export const RULE_DRAFT_KINDS = ["free_line", "template", "reply"] as const;
+export const RuleDraftKindSchema = z.enum(RULE_DRAFT_KINDS);
+export type RuleDraftKind = z.infer<typeof RuleDraftKindSchema>;
 
 export const RuleStageSchema = z.enum(["code", "model", "both"]);
 export type RuleStage = z.infer<typeof RuleStageSchema>;
@@ -30,7 +38,8 @@ export const RuleSchema = z
     rule_id: RuleIdSchema,
     category: RuleCategorySchema,
     text: z.string().min(1).max(500),
-    stage: RuleStageSchema
+    stage: RuleStageSchema,
+    applies_to: z.array(RuleDraftKindSchema).min(1).optional()
   })
   .strict()
   .superRefine((rule, ctx) => {
@@ -66,7 +75,7 @@ export const RulebookSchema = z
 export type Rulebook = z.infer<typeof RulebookSchema>;
 
 export const RULEBOOK_V1: Rulebook = RulebookSchema.parse({
-  rulebook_version: "1.0.1",
+  rulebook_version: "1.0.2",
   rules: [
     {
       rule_id: "truth.claim_unresolved",
@@ -150,7 +159,8 @@ export const RULEBOOK_V1: Rulebook = RulebookSchema.parse({
       rule_id: "relevance.no_own_evidence_first_line",
       category: "relevance",
       stage: "both",
-      text: "The first line must cite the account's own evidence from its evidence card, not a generic statement."
+      applies_to: ["free_line", "template"],
+      text: "Outbound first-touch copy (free_line and template, never a reply): the first line must cite the account's own evidence from its evidence card, not a generic statement."
     },
     {
       rule_id: "compliance.missing_sender_identity",
@@ -181,11 +191,51 @@ export function rulebookPolicyView(book: Rulebook): ToolOutput<"get_policy"> {
   };
 }
 
+export function ruleAppliesTo(rule: Pick<Rule, "applies_to">, kind: RuleDraftKind): boolean {
+  return rule.applies_to === undefined || rule.applies_to.includes(kind);
+}
+
+/**
+ * Severity order (most serious first) for choosing one verdict when several
+ * rules apply (critic.review v1.1.0). An instruction aimed at the reviewer
+ * (`ethics.manipulative_tone`) outranks every other rule and is always a
+ * block, so a lower-severity finding can never mask it. Code that merges
+ * stage 1 and stage 2 findings should sort by this order, then by decision
+ * (block before revise), then by position in the review text.
+ */
+export const CRITIC_SEVERITY_ORDER = [
+  "ethics.manipulative_tone",
+  "compliance.missing_sender_identity",
+  "compliance.missing_postal_address",
+  "compliance.missing_unsubscribe",
+  "truth.claim_unresolved",
+  "truth.proof_permission_invalid",
+  "truth.number_unbound",
+  "truth.number_outside_slot",
+  "ai_claims.data_use_unconfirmed",
+  "ethics.false_deadline",
+  "truth.claim_misstates_fact",
+  "ai_claims.unproven_capability",
+  "ai_claims.banned_capability_word",
+  "ethics.scarcity_or_guilt",
+  "ethics.pressure_low_tier",
+  "ethics.banned_copy",
+  "relevance.no_own_evidence_first_line"
+] as const satisfies readonly string[];
+
+/** Position in the severity order (0 is most serious); unknown rules sort last. */
+export function severityRank(ruleId: string): number {
+  const at = (CRITIC_SEVERITY_ORDER as readonly string[]).indexOf(ruleId);
+  return at < 0 ? CRITIC_SEVERITY_ORDER.length : at;
+}
+
 export interface VerdictReviewContext {
   draft_id?: string;
   review_round?: number;
   /** When given, the span must slice this draft's review text and the reason carries no digit (critic.review v1.0.0). */
   draft?: ReviewDraft;
+  /** When given, a rule whose `applies_to` excludes this kind (relevance rule on a reply) is rejected. */
+  draft_kind?: RuleDraftKind;
 }
 
 const PROTECTED = "a verdict counts only when it names a rule the model stage may apply, for the draft and round under review";
@@ -223,6 +273,15 @@ export function validateVerdictAgainstRulebook(
     return fail("E_SCHEMA_VIOLATION", `rule ${verdict.rule_id} is not in ${ref}`, PROTECTED, ref, [
       { path: "rule_id", message: "must be a rule id from the current rulebook" }
     ]);
+  }
+  if (context.draft_kind !== undefined && !ruleAppliesTo(rule, context.draft_kind)) {
+    return fail(
+      "E_SCHEMA_VIOLATION",
+      `rule ${verdict.rule_id} does not apply to a ${context.draft_kind}`,
+      PROTECTED,
+      ref,
+      [{ path: "rule_id", message: `rule applies only to ${(rule.applies_to ?? []).join(", ")}` }]
+    );
   }
   if (rule.stage === "code") {
     return fail(

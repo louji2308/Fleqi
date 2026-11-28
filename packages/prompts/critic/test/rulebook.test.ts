@@ -6,6 +6,7 @@ import {
   RulebookSchema,
   RULE_CATEGORIES,
   rulebookPolicyView,
+  ruleAppliesTo,
   validateVerdictAgainstRulebook
 } from "../src/rulebook.js";
 import { loadFixture } from "./fixtures.js";
@@ -16,10 +17,10 @@ function verdict(path: string) {
   return parsed.value;
 }
 
-describe("RulebookSchema and rulebook v1.0.1", () => {
+describe("RulebookSchema and rulebook v1.0.2", () => {
   it("parses the rulebook and holds 10 to 20 rules", () => {
     expect(RulebookSchema.safeParse(RULEBOOK_V1).success).toBe(true);
-    expect(RULEBOOK_V1.rulebook_version).toBe("1.0.1");
+    expect(RULEBOOK_V1.rulebook_version).toBe("1.0.2");
     expect(RULEBOOK_V1.rules.length).toBeGreaterThanOrEqual(10);
     expect(RULEBOOK_V1.rules.length).toBeLessThanOrEqual(20);
   });
@@ -124,5 +125,30 @@ describe("validateVerdictAgainstRulebook", () => {
     expect(otherDraft.ok).toBe(false);
     const otherRound = validateVerdictAgainstRulebook(pass, RULEBOOK_V1, { draft_id: pass.draft_id, review_round: 2 });
     expect(otherRound.ok).toBe(false);
+  });
+});
+
+describe("rule scope (v1.0.2)", () => {
+  const relevance = { ...verdict("verdicts/valid.revise.json"), rule_id: "relevance.no_own_evidence_first_line" } as ReturnType<typeof verdict>;
+
+  it("refuses the relevance rule for a reply and accepts it for free_line and template", () => {
+    const refused = validateVerdictAgainstRulebook(relevance, RULEBOOK_V1, { draft_kind: "reply" });
+    expect(refused.ok).toBe(false);
+    if (!refused.ok) {
+      expect(refused.error.code).toBe("E_SCHEMA_VIOLATION");
+      expect(refused.error.issues?.[0]?.path).toBe("rule_id");
+    }
+    for (const kind of ["free_line", "template"] as const) {
+      expect(validateVerdictAgainstRulebook(relevance, RULEBOOK_V1, { draft_kind: kind }).ok).toBe(true);
+    }
+    expect(validateVerdictAgainstRulebook(relevance, RULEBOOK_V1).ok).toBe(true);
+  });
+
+  it("does not expose applies_to through get_policy, and ruleAppliesTo defaults to every kind", () => {
+    const view = rulebookPolicyView(RULEBOOK_V1);
+    expect(view.rules.every((rule) => !("applies_to" in rule))).toBe(true);
+    expect(TOOL_SPECS.get_policy.output.safeParse(view).success).toBe(true);
+    expect(ruleAppliesTo({}, "reply")).toBe(true);
+    expect(ruleAppliesTo({ applies_to: ["template"] }, "reply")).toBe(false);
   });
 });
