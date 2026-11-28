@@ -209,16 +209,19 @@ export const criticReviewHandler: AgentHandler<Inputs, State, VerdictSubmission>
     if (!codeStage.ok) return codeStage;
 
     const input = review.value;
-    const citedQueryIds = [
-      ...new Set(
-        input.claim_ledger.entries
-          .filter((entry) => entry.source.kind === "query")
-          .map((entry) => (entry.source as { query_id: string }).query_id)
-      )
-    ];
+    const citedEntries = input.claim_ledger.entries.filter((entry) => entry.source.kind === "query");
+    const citedQueryIds = [...new Set(citedEntries.map((entry) => (entry.source as { query_id: string }).query_id))];
+    const citedCells = citedEntries.flatMap((entry) =>
+      ((entry.source as { slots?: Array<{ source: { kind: string; query_id: string; row: number; column: string } }> }).slots ?? [])
+        .filter((slot) => slot.source.kind === "query_cell")
+        .map((slot) => ({ query_id: slot.source.query_id, row: slot.source.row, column: slot.source.column }))
+    );
     let queryMetadata: QueryMetadata[] = [];
     if (citedQueryIds.length > 0) {
-      const meta = await ctx.source("critic_query_metadata", { query_ids: citedQueryIds.join(",") });
+      const meta = await ctx.source("critic_query_metadata", {
+        query_ids: citedQueryIds.join(","),
+        cells: JSON.stringify(citedCells)
+      });
       if (meta.ok && Array.isArray(meta.value.data)) {
         queryMetadata = meta.value.data
           .map((entry) => QueryMetadataSchema.safeParse(entry))

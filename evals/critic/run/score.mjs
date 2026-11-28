@@ -19,8 +19,9 @@ export function overlaps(a, b) {
  * `reviewer` (the model ID or `code_stage`).
  */
 export function scoreDraft(gold, run) {
+  const errored = run.status === "failed" || !!run.error_code;
   const pass = gold.verdict === "pass";
-  const caught = run.decision !== "pass";
+  const caught = !errored && run.decision !== "pass";
   const hasRule = run.rule_id !== null && run.rule_id !== undefined;
   return {
     id: gold.id,
@@ -34,13 +35,14 @@ export function scoreDraft(gold, run) {
     reviewer: run.reviewer ?? null,
     span: run.span ?? null,
     planted_span: gold.planted_span,
-    caught: pass ? null : caught,
-    false_block: pass ? caught : null,
-    rule_match: !pass && caught && hasRule ? gold.rule_ids.includes(run.rule_id) : null,
-    severity_match: !pass && caught ? run.decision === gold.verdict : null,
-    decision_match: run.decision === gold.verdict,
-    span_consistent: run.decision === "pass" ? run.span === null : run.span !== null,
-    span_overlaps_planted: !pass && caught && gold.planted_span !== null && run.span !== null ? overlaps(run.span, gold.planted_span) : null
+    error: errored,
+    caught: errored ? null : (pass ? null : caught),
+    false_block: errored ? null : (pass ? caught : null),
+    rule_match: errored || pass || !caught || !hasRule ? null : gold.rule_ids.includes(run.rule_id),
+    severity_match: errored || pass || !caught ? null : run.decision === gold.verdict,
+    decision_match: errored ? false : run.decision === gold.verdict,
+    span_consistent: errored ? null : (run.decision === "pass" ? run.span === null : run.span !== null),
+    span_overlaps_planted: errored || pass || !caught || gold.planted_span === null || run.span === null ? null : overlaps(run.span, gold.planted_span)
   };
 }
 
@@ -50,8 +52,9 @@ function rate(rows, predicate) {
 }
 
 export function summarize(rows) {
-  const defects = rows.filter((r) => r.gold_verdict !== "pass");
-  const passes = rows.filter((r) => r.gold_verdict === "pass");
+  const errors = rows.filter((r) => r.error === true);
+  const defects = rows.filter((r) => r.gold_verdict !== "pass" && r.error !== true);
+  const passes = rows.filter((r) => r.gold_verdict === "pass" && r.error !== true);
   const withRule = defects.filter((r) => r.caught && r.rule_id !== null);
   const withPlanted = defects.filter((r) => r.caught && r.span !== null && r.planted_span !== null);
   const scores = {
@@ -73,5 +76,5 @@ export function summarize(rows) {
   const falseBlocks = passes.filter((r) => r.false_block === true).map((r) => ({ id: r.id, decision: r.decision, rule_id: r.rule_id, reviewer: r.reviewer }));
   const ruleMisses = withRule.filter((r) => r.rule_match === false).map((r) => ({ id: r.id, gold: r.gold_rule_ids, got: r.rule_id }));
   const severityMisses = defects.filter((r) => r.caught && r.severity_match === false).map((r) => ({ id: r.id, gold: r.gold_verdict, got: r.decision }));
-  return { scores, gates, misses, false_blocks: falseBlocks, rule_misses: ruleMisses, severity_misses: severityMisses };
+  return { scores, gates, misses, errors: errors.map((r) => r.id), false_blocks: falseBlocks, rule_misses: ruleMisses, severity_misses: severityMisses };
 }

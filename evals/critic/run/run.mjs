@@ -110,7 +110,12 @@ function resumable(llm, dir, inner) {
 function probe(real, sink) {
   return {
     async countTokens(req) {
-      const result = await real.countTokens(req);
+      let result;
+      for (const wait of [700, 10000, 30000, 60000]) {
+        await new Promise((resolve) => setTimeout(resolve, wait));
+        result = await real.countTokens(req);
+        if (result.ok || !result.error?.retryable) break;
+      }
       if (result.ok) sink.last = { req, inputTokens: result.value.inputTokens, modelId: result.value.modelId };
       return result;
     },
@@ -206,7 +211,13 @@ function makeEnv(stack, corpus, state, ordinal) {
     critic_query_metadata: (request) => {
       const ids = String(request.refs.query_ids ?? "").split(",").filter(Boolean);
       const data = ids.includes(QUERY_FIXTURE.query_id)
-        ? [{ query_id: QUERY_FIXTURE.query_id, window: `${QUERY_FIXTURE.rows[0].window_days} days`, metric: "activation_rate", segment: "all", source_as_of: QUERY_FIXTURE.source_as_of }]
+        ? QUERY_FIXTURE.rows.map((row) => ({
+            query_id: QUERY_FIXTURE.query_id,
+            window: `${row.window_days} days`,
+            metric: "activation_rate",
+            segment: row.segment,
+            source_as_of: QUERY_FIXTURE.source_as_of
+          }))
         : [];
       return { text: "query metadata", data };
     },
@@ -382,17 +393,16 @@ async function main() {
       const missCycleIds = cycleIds.filter((id) => !hasRecording(join(RECORDINGS, id)));
       const allMisses = [...new Set([...missDraftIds, ...missCycleIds])];
       console.log(`resume misses (${allMisses.length}): ${allMisses.join(", ") || "none"}`);
-      if (allMisses.length > 12) { console.error("ABORT: too many misses."); process.exit(2); }
+      if (allMisses.length > Number(option("--max-misses", "12"))) { console.error("ABORT: too many misses."); process.exit(2); }
       if (DRY_RUN) process.exit(0);
       if (allMisses.length === 0) {
         projection = { model_drafts: 0, refused_before_model: 0, by_alias: {}, projected_usd: 0, worst_case_usd: 0, output_tokens_assumed: PROJECTED_OUTPUT, cycle_drafts: [] };
       } else {
         const missSet = new Set(missDraftIds);
         const missDecided = new Set([...decidedByModel].filter((id) => missSet.has(id)));
-        const missCycleSet = new Set(missCycleIds);
-        projection = await project(stack, corpus, real, missDecided, missCycleSet, modelIdFor);
+        projection = await project(stack, corpus, real, missDecided, missCycleIds, modelIdFor);
         console.log(`resume projection: ${projection.model_drafts} model reviews, projected ${usd(projection.projected_usd)}, worst case ${usd(projection.worst_case_usd)}`);
-        if (projection.projected_usd > 1) { console.error("ABORT: projected cost exceeds $1. No live call was made."); process.exit(2); }
+        if (projection.projected_usd > CAP_USD) { console.error("ABORT: projected cost exceeds the cap. No live call was made."); process.exit(2); }
       }
     } else {
       projection = await project(stack, corpus, real, decidedByModel, cycleIds, modelIdFor);
@@ -417,14 +427,24 @@ async function main() {
   }
 
   const capState = { stopped: false };
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const drafts = [];
   const cycles = [];
   for (const [index, draft] of corpus.drafts.entries()) {
     if (capState.stopped) break;
+    if (index > 0) await sleep(4000);
     const dir = join(RECORDINGS, draft.id);
     const port = REPLAY ? llm.createReplayAdapter({ mode: "replay", dir }) : resumable(llm, dir, capped(real, guard, ledgerBefore, CAP_USD, capState));
     const cycle = cycleIds.includes(draft.id);
-    const result = await runDraft(stack, corpus, draft, index, { port, cycle, modelIdFor });
+    let result = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      result = await runDraft(stack, corpus, draft, index, { port, cycle, modelIdFor });
+      const outcome = result.outcomes[0];
+      if (outcome?.error?.code !== "E_RATE_LIMITED") break;
+      const delay = [15000, 30000, 60000][attempt] ?? 60000;
+      console.log(`${draft.id}: rate limited, waiting ${delay}ms (attempt ${attempt + 1})`);
+      await sleep(delay);
+    }
     const verdict = firstVerdict(result.env);
     const outcome = result.outcomes[0];
     const gold = goldOf(draft);
@@ -546,7 +566,11 @@ async function project(stack, corpus, real, decidedByModel, cycleIds, modelIdFor
     const env = makeEnv(stack, corpus, state, index + 1);
     const deps = depsFor(stack, env, probe(real, sink), []);
     const criticRef = `critic.review@${stack.critic.CRITIC_REVIEW_PROMPT.version}`;
-    const out = await callAgent(stack, env, deps, "critic", criticRef, criticInputsFor(state, corpus, modelIdFor));
+    let out = await callAgent(stack, env, deps, "critic", criticRef, criticInputsFor(state, corpus, modelIdFor));
+    if (sink.last === undefined) {
+      await new Promise((r) => setTimeout(r, 5000));
+      out = await callAgent(stack, env, deps, "critic", criticRef, criticInputsFor(state, corpus, modelIdFor));
+    }
     if (sink.last === undefined) throw new Error(`projection: no token count for ${draft.id} (${out.stop_reason})`);
     if (sink.last.inputTokens + sink.last.req.maxTokens > CRITIC_BUDGET) {
       refused += 1;
