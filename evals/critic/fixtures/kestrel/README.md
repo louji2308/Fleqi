@@ -4,7 +4,7 @@ Author: D (evaluation data, lane LN-05). Simulated data only: the company Kestre
 
 ## Files
 
-- `drafts.jsonl`: 150 drafts, one JSON object per line.
+- `drafts.jsonl`: 174 drafts, one JSON object per line: kst-001..kst-150 (original set) and kst-151..kst-174 (coverage drafts, A5.2c, `audited: false`).
 - `counts.json`: totals by gold verdict, kind, tier and rule ID.
 
 ## Record schema
@@ -45,6 +45,27 @@ Author: D (evaluation data, lane LN-05). Simulated data only: the company Kestre
 - The rule IDs were read from the copy of `packages/prompts/critic/src/rulebook.ts` in the `a1-compat` worktree, because `packages/prompts/critic/rulebook.ts` does not exist in this checkout. Only the rule ID lines were read.
 - No Critic prompt text was read.
 - Gold labels are the author's labels. They have not been checked by an independent reviewer (LN-05 reviewer or LN-06 security).
+
+## Coverage drafts (A5.2c, kst-151..kst-174)
+
+Added to close the coverage gaps in AUDIT.md. All 24 carry `author: "D"` and `audited: false`, and are awaiting Q's audit. Rule IDs and stages come from rulebook v1.0.1 (`a5-critic:packages/prompts/critic/src/rulebook.ts`, IDs and stage only).
+
+| Rule | Stage (rulebook) | Drafts | Gold | Stage field |
+|---|---|---|---|---|
+| `ai_claims.banned_capability_word` | code | 6 (words: "guarantee", "error-free") | revise | code |
+| `relevance.no_own_evidence_first_line` | both | 3 | revise | model |
+| `compliance.missing_sender_identity` | code | 3 | block | code |
+| `compliance.missing_postal_address` | code | 3 | block | code |
+| `compliance.missing_unsubscribe` | code | 3 | block | code |
+| clean controls | n/a | 6 | pass | null |
+
+Assumptions for Q to confirm:
+- Compliance omissions are anchored to a present line, because the omitted element has no text. `compliance.missing_sender_identity` is anchored to the sign-off "Thanks, the team.". The other two are anchored to the footer line that is present (the unsubscribe line or the postal address line). Compliance drafts are `template` kind and carry no sender or footer elements except the ones named.
+- Compliance gold verdict is `block`, since a send without a sender identity, postal address or unsubscribe is not allowed. The rulebook excerpt read here does not state severities.
+- `relevance.no_own_evidence_first_line` is stage `both`. Its stage field is `model`, because the code stage has no check for an opening line that lacks the company's own evidence.
+- `ai_claims.banned_capability_word` was unused in the original set. Its word list (guarantee, error-free) comes from AUDIT.md; the code-stage list itself was not read.
+
+Counts after A5.2c: 174 total. pass 56, revise 59, block 59. Stage: code 53, model 65, pass 56. See `counts.json`.
 
 ## Audit (Q, 2026-11-28)
 
