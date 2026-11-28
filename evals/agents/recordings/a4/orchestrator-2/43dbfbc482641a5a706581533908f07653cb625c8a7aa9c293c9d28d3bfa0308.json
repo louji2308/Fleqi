@@ -1,0 +1,40 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "43dbfbc482641a5a706581533908f07653cb625c8a7aa9c293c9d28d3bfa0308",
+  "promptRef": "orchestrator.shortlist@1.0.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"shortlisted_finding_ids\":[\"a4f00001-0000-4000-8000-000000000001\"],\"grounds\":\"The top-ranked solo finding is about new accounts stalling before activation, which the Activation nudge serves without an offer, and the Library holds no earlier lessons for this play. The team free-limit finding is left out because this build runs only the Activation nudge, and the upgrade reminder that would serve it is a separate play. The enterprise trial-ending finding is left out because only the trial extension offer serves it, and this build runs no offers.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1965,
+        "output_tokens": 182,
+        "cache_read_input_tokens": 5439,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUcMhNgCdWbyE4MquWVa",
+      "costUsdEstimate": 0.0125878,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "shortlisted_finding_ids": [
+          "a4f00001-0000-4000-8000-000000000001"
+        ],
+        "grounds": "The top-ranked solo finding is about new accounts stalling before activation, which the Activation nudge serves without an offer, and the Library holds no earlier lessons for this play. The team free-limit finding is left out because this build runs only the Activation nudge, and the upgrade reminder that would serve it is a separate play. The enterprise trial-ending finding is left out because only the trial extension offer serves it, and this build runs no offers."
+      }
+    }
+  }
+}

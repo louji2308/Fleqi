@@ -1,0 +1,40 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "85c3b553022dde66b67421cd8af2fe3471e1ed1d1f8381091278d8eba361a487",
+  "promptRef": "orchestrator.shortlist@1.0.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"shortlisted_finding_ids\":[\"a4f00001-0000-4000-8000-000000000001\"],\"grounds\":\"The solo signup finding is top-ranked, the Activation nudge serves its conversion state without an offer, there are no earlier lessons for that play, and its mid forecast band reaches the provable lift within the planned runs. The team free-limit finding is left out because this build runs only the Activation nudge, which does not serve that state. The enterprise trial-ending finding is left out because only an offer play serves it and this build runs no offers.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1983,
+        "output_tokens": 180,
+        "cache_read_input_tokens": 5439,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUcP1EzHda8TEL9cuK7a",
+      "costUsdEstimate": 0.0126198,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "shortlisted_finding_ids": [
+          "a4f00001-0000-4000-8000-000000000001"
+        ],
+        "grounds": "The solo signup finding is top-ranked, the Activation nudge serves its conversion state without an offer, there are no earlier lessons for that play, and its mid forecast band reaches the provable lift within the planned runs. The team free-limit finding is left out because this build runs only the Activation nudge, which does not serve that state. The enterprise trial-ending finding is left out because only an offer play serves it and this build runs no offers."
+      }
+    }
+  }
+}

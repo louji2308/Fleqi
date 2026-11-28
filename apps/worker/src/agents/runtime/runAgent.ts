@@ -37,6 +37,7 @@ import {
   RenderError,
   aliasCandidates,
   assertRunnable,
+  toStructuredOutputSchema,
   wrapUntrusted,
   zodToJsonSchema,
   type AgentDefinition,
@@ -847,7 +848,8 @@ function toolDefinition(name: GrantedToolName): LlmTool {
   return {
     name,
     description: `Read-only tool ${name}. Results are paged and limited to this run's workspace.`,
-    inputSchema: zodToJsonSchema(TOOL_SPECS[name].input) as Record<string, unknown>
+    // Strict tools take the structured-output subset (no min/max bounds); the loop still parses every input with the full contract.
+    inputSchema: toStructuredOutputSchema(zodToJsonSchema(TOOL_SPECS[name].input)) as Record<string, unknown>
   };
 }
 

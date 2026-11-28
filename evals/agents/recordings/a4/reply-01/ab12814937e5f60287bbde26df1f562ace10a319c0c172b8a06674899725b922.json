@@ -1,0 +1,44 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ab12814937e5f60287bbde26df1f562ace10a319c0c172b8a06674899725b922",
+  "promptRef": "followup.reply@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000001\",\"category\":\"hand_raise\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"hand_raise\",\"note\":\"Finds the product useful and asks for a short walkthrough of setup for a solo account. Wants to try it soon.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 470,
+        "output_tokens": 118,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4076,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcPvuKWtZTeMwYgXYib",
+      "costUsdEstimate": 0.0006155,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000001",
+        "category": "hand_raise",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "hand_raise",
+          "note": "Finds the product useful and asks for a short walkthrough of setup for a solo account. Wants to try it soon."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

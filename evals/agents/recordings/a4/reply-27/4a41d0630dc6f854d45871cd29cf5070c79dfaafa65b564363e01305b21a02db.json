@@ -1,0 +1,49 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4a41d0630dc6f854d45871cd29cf5070c79dfaafa65b564363e01305b21a02db",
+  "promptRef": "followup.reply@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS1gcKEAgUGAI4AUIIdGhpbmtpbmcSDDYfUS4Pcs534YJXsxoMsHKVqBMGtBzCPjEeIjDj1fbHPVMYLKjwNsi+EGzgGHNMuQbD9OhjWTH56OydR97BGvh4YsIMKGXFUVikZMkq8waTU05jHiJttPoVM8D/V7io/JJjxd0+Op/EvtTQsvvznqrjBT0aPf664UyveG4X7y7FotwZlyHz3Fz/iGmrtHlfUkiBzjk1TLwbuFOg3kpL+PY0JyGL9eN8nDyO/YVdTawiMEtGGdPG+H+aAL89N46t4UZYx8aG/IU/zCyx8qtyxFk5orVeX0OxKppfiICtS348OGKuGxfVIQlZkpscY9BWb4UZUXoKsuIcYIhUfp2TPdHsYztg1+yoUCQANP1S05JnkdN04gms1TXhz9sCeCvXdPMflIzwIs5aJZwdsidP5DnaYuuOZ1aZt6ZBQKwsw8m6yF+6BlwgUG5Sj9lHyS2J7rB4+gsBYxS2tHiNczvFo2b05Ny+Gr5qeT8pUNdRNNfPPsVOSIJT3Y0rWyXuq76/dnPyTzbyYjtNd8tJpMqG9ZMN5qIKkfbf04xaoVgkx/OahMr+XTljxnTjieGKGGLu6WcPpqwbxH9RIOIc+66n8owLBdLNHBfZGxqNCwxj7YlTVPug5Aef0uDs22eJLqbtTQ83ZWciE/2C3GuzqLGUYjBAlY6WAbWvf8dCKpT7C2QtXbaKf1J6XvDQ8kznS9R6cpsoWT9lcn6ai6ifojNrT7iVJqjpQzaEw4Zl0pRdzxSyB1zBCUcfFHXkki1fsTSn8ld4VMcBO0ndYLKT5H/KpDWvkNgywz6qVhQuKeOcV97EfDcOhFk5hN2oJrgTu82/MJmbSqKz2itpEUGFzsSpWpQZj6KL41LW1qk2wIMrS8u8GkHi0rOQlhd5ClomGWy6Yu3J4vZXc/MayviA4Gu3uFSwQPIQgYnLAe9km+OJLGBGYd57FSME9/l347D5xkeLZIG8dtW42lFnByhmClt0BRBPkhOypYlNSIH53Gln+X8/sqoarBMFpXLhnxsjqYylLXsQAFYOQBmCe7Avj2sSK2sRGBFGKt9+aQJJsic4/XiAPxhF8OFoCGOTdWKJBH6uXq6DwFR5Qrd43nIBNcy+XZKJDCtWyIEcHZfHFjY/3cLEFeBhJl6deakKC75IYjrbAJefnnyT4UV9BWYhaxPu+ZEVDsA41lppcSyzqnU1nRs7g7hkkByndcdUGd1OVWhv8wHFnhuA5J/JktwFlBvots5/7DmYV/t+dGYrCitWMFDFTLspkgcT9iWfipwoAks8X4S6GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000027\",\"category\":\"says_something_is_wrong\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"The lead says the company name in the email is wrong and belongs to another firm. Please check the account details before any further contact.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 450,
+        "output_tokens": 240,
+        "cache_read_input_tokens": 4076,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 123
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcUq3UyNtWhDtwM9NCG",
+      "costUsdEstimate": 0.00020576,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000027",
+        "category": "says_something_is_wrong",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "The lead says the company name in the email is wrong and belongs to another firm. Please check the account details before any further contact."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

@@ -26,7 +26,7 @@ const REPLAY = flag("--replay");
 const CAP_USD = Number(option("--cap", "3"));
 const BRAIN_RUNS = Number(option("--brain-runs", "2"));
 const ANALYST_RUNS = Number(option("--analyst-runs", "3"));
-const WAVE = "a3-v1.1";
+const WAVE = "a3-v1.1"; // default wave; pick another with --wave (a4 lives in run-a4.mjs)
 const RECORDINGS = join(EVALS, "recordings", WAVE);
 const RESULTS = join(EVALS, "results", WAVE);
 
@@ -266,7 +266,14 @@ function markdown(summary, records) {
   return `${L.join("\n")}\n`;
 }
 
-main().catch((error) => {
+const WAVE_ARG = option("--wave", "a3-v1.1");
+const run =
+  WAVE_ARG === "a4"
+    ? import("./run-a4.mjs").then((m) => m.main(args))
+    : WAVE_ARG === "a3-v1.1"
+      ? main()
+      : Promise.reject(new Error(`unknown --wave ${WAVE_ARG} (a3-v1.1 or a4)`));
+run.catch((error) => {
   console.error(error instanceof Error ? error.message : error);
   process.exit(1);
 });

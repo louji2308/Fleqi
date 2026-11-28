@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "288869fa488eb761b03116350655640fd1d93b2bbc99d51094aa7db7c0c460c9",
+  "promptRef": "followup.plan@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"plans\":[{\"lead_id\":\"a4e00001-0000-4000-8000-000000000003\",\"play_id\":\"activation_nudge\",\"offer_id\":null,\"next_step_id\":\"s1\",\"stop_rule_ids\":[\"stop_on_reply\",\"stop_on_unsubscribe\",\"stop_on_activation\"],\"selection_grounds\":\"Account is in a trial that is ending and has clicked the setup link, with no earlier step of this play shown in the lead row.\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 369,
+        "output_tokens": 155,
+        "cache_read_input_tokens": 3347,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcVfHtkS4cGdtqbJ1qK",
+      "costUsdEstimate": 0.00014787,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "plans": [
+          {
+            "lead_id": "a4e00001-0000-4000-8000-000000000003",
+            "play_id": "activation_nudge",
+            "offer_id": null,
+            "next_step_id": "s1",
+            "stop_rule_ids": [
+              "stop_on_reply",
+              "stop_on_unsubscribe",
+              "stop_on_activation"
+            ],
+            "selection_grounds": "Account is in a trial that is ending and has clicked the setup link, with no earlier step of this play shown in the lead row."
+          }
+        ]
+      }
+    }
+  }
+}

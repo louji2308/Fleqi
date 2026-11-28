@@ -1,0 +1,46 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "1cc1558aa313fd0f23b09a13569be6a392709687392a29fec7527f172e358523",
+  "promptRef": "followup.reply@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000012\",\"category\":\"not_now\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"Open to revisiting after their current audit closes, and says it is not the right time now. No objection to the product is stated.\"},\"objection_keys\":[\"timing_not_right\"]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 444,
+        "output_tokens": 118,
+        "cache_read_input_tokens": 4076,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcSN2j4aJTeG9GBZF34",
+      "costUsdEstimate": 0.00014416,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000012",
+        "category": "not_now",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "Open to revisiting after their current audit closes, and says it is not the right time now. No objection to the product is stated."
+        },
+        "objection_keys": [
+          "timing_not_right"
+        ]
+      }
+    }
+  }
+}

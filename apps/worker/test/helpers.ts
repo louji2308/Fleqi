@@ -202,6 +202,14 @@ export function codeStageData(overrides: Record<string, unknown> = {}): unknown 
   };
 }
 
+/** The founder-confirmed card as the context source supplies it (ConfirmedCardContextSchema). */
+export const CONFIRMED_CARD = {
+  play_id: "activation-nudge",
+  offer_id: null,
+  steps: [{ step_id: "step-1", purpose: "Point the account to its next setup step." }],
+  stop_rule_ids: ["stop-on-reply"]
+};
+
 export function defaultContext(): Record<string, ContextFixture> {
   return {
     section_current_version: () => ({ text: "No confirmed facts yet for this section." }),
@@ -210,8 +218,18 @@ export function defaultContext(): Record<string, ContextFixture> {
     confirmed_metric_contract: () => ({ text: "Confirmed metric activation-rate.", ids: { metric_ids: ["activation-rate"] } }),
     mission_card: () => ({ text: "Mission card for activation nudge.", ids: { segment_ids: ["seg-smb"], play_ids: ["activation-nudge"] } }),
     confirmed_card: () => ({
-      text: "Confirmed card: activation nudge, no offer.",
-      ids: { play_ids: ["activation-nudge"], offer_ids: [], step_ids: ["step-1"], stop_rule_ids: ["stop-on-reply"] }
+      text: "confirmed card",
+      data: CONFIRMED_CARD
+    }),
+    revision_request: (request) => ({
+      text: "revision verdict",
+      data: {
+        draft_id: D1,
+        review_round: Number(request.refs.review_round ?? "1"),
+        rule_id: "ethics.manipulative_tone",
+        offending_span: { start: 4, end: 20 },
+        draft_text: "You must act now, before your setup window closes."
+      }
     }),
     critic_code_stage: () => ({ text: "code stage facts", data: codeStageData() })
   };

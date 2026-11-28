@@ -5,12 +5,18 @@ import {
   ReplyIdSchema,
   type ContractResult,
   type LeadStepId,
-  type ToolOutput
+  type ToolOutput,
+  type ValidationIssue
 } from "@fleqi/domain";
-import type { FollowupPlanOutput, FollowupReplyOutput } from "@fleqi/prompts";
+import {
+  ConfirmedCardContextSchema,
+  type ConfirmedCardContext,
+  type FollowupPlanOutput,
+  type FollowupReplyOutput
+} from "@fleqi/prompts";
 import { section } from "../runtime/context.js";
 import { err, fail, ok } from "../runtime/errors.js";
-import { failed, missing, validateWriter } from "./common.js";
+import { failed, missing, structuredContext, validateWriter, withIssues } from "./common.js";
 import type { AgentHandler, AssembleContext } from "./types.js";
 
 /**
@@ -56,7 +62,11 @@ async function treatedLead(
   return ok(lead);
 }
 
-export const followupPlanHandler: AgentHandler<PlanInputs, null, FollowupPlanOutput> = {
+interface PlanState {
+  card: ConfirmedCardContext;
+}
+
+export const followupPlanHandler: AgentHandler<PlanInputs, PlanState, FollowupPlanOutput> = {
   promptId: "followup.plan",
   agent: "lead_followup",
   inputs: FollowupPlanInputsSchema,
@@ -65,21 +75,47 @@ export const followupPlanHandler: AgentHandler<PlanInputs, null, FollowupPlanOut
     if (!lead.ok) return lead;
     const reply = await ctx.read("read_reply", { lead_id: ctx.inputs.lead_id }, { allowMissing: true });
     if (!reply.ok) return reply;
-    const card = await ctx.source("confirmed_card", { mission_id: ctx.inputs.mission_id });
-    if (!card.ok) return card;
+    const source = await ctx.source("confirmed_card", { mission_id: ctx.inputs.mission_id });
+    if (!source.ok) return source;
+    const parsed = structuredContext(source.value, ConfirmedCardContextSchema, "confirmed_card", "followup.plan");
+    if (!parsed.ok) return parsed;
+    const card = parsed.value;
+    // CF-29: a plan chooses from the confirmed card only, so the card narrows every catalogue allow-list.
+    ctx.restrict("play_ids", [card.play_id]);
+    ctx.restrict("offer_ids", card.offer_id === null ? [] : [card.offer_id]);
+    ctx.restrict("step_ids", card.steps.map((step) => step.step_id));
+    ctx.restrict("stop_rule_ids", card.stop_rule_ids);
     return ok({
       sections: [
         section("lead_row", "item", lead.value, { source: "get_lead", id: "lead_row" }),
         reply.value === null
           ? section("latest_reply", "item", "none")
           : section("latest_reply", "item", reply.value, { source: "read_reply", id: "latest_reply" }),
-        section("confirmed_card", "segment", card.value.text, card.value.untrusted)
+        section("confirmed_card", "segment", card)
       ],
       item: [{ text: JSON.stringify({ task: "plan the next step for one treated lead", lead_id: ctx.inputs.lead_id }) }],
-      state: null
+      state: { card }
     });
   },
-  validate: (raw, ctx) => validateWriter("followup.plan", raw, ctx),
+  validate(raw, ctx) {
+    const value = validateWriter("followup.plan", raw, ctx);
+    if (!value.ok) return value;
+    const { card } = ctx.state;
+    const issues: ValidationIssue[] = [];
+    if (value.value.plans.length !== 1) issues.push({ path: "plans", message: "plan exactly the one lead in the item" });
+    value.value.plans.forEach((plan, index) => {
+      const at = `plans.${index}`;
+      if (plan.lead_id !== ctx.inputs.lead_id) issues.push({ path: `${at}.lead_id`, message: "the plan must be for the lead in the item" });
+      if (plan.play_id !== card.play_id) issues.push({ path: `${at}.play_id`, message: "play_id must be the confirmed card's play" });
+      if (plan.offer_id !== card.offer_id) {
+        issues.push({ path: `${at}.offer_id`, message: "offer_id must be the confirmed card's offer, or null when it has none" });
+      }
+      if (card.stop_rule_ids.some((id) => !plan.stop_rule_ids.includes(id as never))) {
+        issues.push({ path: `${at}.stop_rule_ids`, message: "every stop rule of the confirmed card must be listed" });
+      }
+    });
+    return withIssues(value, issues, "validate:followup.plan");
+  },
   async write(output, ctx) {
     const steps: LeadStepId[] = [];
     for (const plan of output.plans) {

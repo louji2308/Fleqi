@@ -1,0 +1,51 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8ed10584131f567f1a02a72e8837744187ad70315d38af14eb37b7a1c896b81d",
+  "promptRef": "followup.reply@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSlQgKEAgUGAI4AUIIdGhpbmtpbmcSDLgquQ/midfBOSde/xoMGuRpd+3FmaOko6mUIjAzofPQ8GUncG/HrwRr4K8wVoXDVUlrWV8mDweKK6L078zE1CZY98NlkzYC4SUOQB0qsgcuiTMMY29r/oIg5EBUwDMoB4bk1JwgCURG2d0B12dkGn1202gx4SOemxjUAlwbV4o3VFUDdDqAON3PrlYVa9UigT4LqQhPxqS1juglOk71TAqPL0Jt/UGI4HnagA0LjQg5ve1wFwdcJpDdk3PFEImorHR6Vga5/l0aqp/9biYd8eoEOXfcUBv6XkzK5fesOwisT9Ug+YkGyFI8UXDwM4FFVyccCh0ygqg/B4LQd9kP5slDfwNRWvGxalErhxPJiI/TgQUuEY0dgltmyrGVvwmUX2zx0IarxOLvRxg/L/1laVvheSJnE0bx3fiheaFOunROfgaRCMJm5v76l6qokswB5fKkSt29eszJIXrBWlcwBkADUtKUOnKjEtPU4BXASKkeKxOScyEDH6QbWRCmdOKjggNZibstCroFCFZXTEcor1V2lIHHSwIFQMP4ft/g3KjF9+UeNFSbVlM0oZslGxAl8IX3rrql8oi9+KbRT0VtPM19ufYExdjIVD//Tle1BMfsRi/q1sJ6IYa8OOsrN0MVogIzM6L0cjwosHT/+47n6imv3AjnBJc61NkosQxmo/U3TwX3jNmhcpPQMHazF1PpcfaOvTykdBzMnLCxpxsj/8XgCnieDNFPnpnRrFA1WkHRWhqgzOw0qfH+vntokA+E2sl6OZePFjcAD6FEiXuqOcwEb9xpXFYl1ut+Zp7G/DGhwQAZMV2pTmGire7WOFXp78bamo7NBiMynmzj0+FnAXl9bsHyjW95FWSnIpcL39BMxqjjizIa0wk+lXPsdU8pO3qFCrl6Q/Xx5FeegMPPVHkCmdFRrQYjkXKhB+FE1MECoYxjz9gLEyVZAlF4FlXcHZF89DlrndJstbwCuMDALlc8KJ0toP6oknuPs6+qsc1OIYyk5qD9OIxZr7kzjwOntGX1QP5uV0hCTweIDDd4lGpJ2fzJUdlG/teG8lvUps2Bbcck/fotDTXNdmxvkLJJKsF7/y7ImV+LSkO6niFHqvI4j5I2zTgYvojUihyHg3+N5t9zdfFz7BYJLBEGUtCe5HbAGmYgfcYrkWummmAZ81+uLcWaFaifQvhzYmAm99NrpPbNGqlJq+Du9kZGxodgc3FflKInIER0Pnq0HsbEh3vp9jW1q7srFfDFkKstq6Bx2nQQsb89znk6w30ZTEMriBVarXJGy0AuSd+mGnSKVJuJqQ7em9PU9hsqbcWBCmp+uEsw3gFLGUjzDJJB91gyKQ+enPhVPeqDJdrWLi7iNgf4GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000008\",\"category\":\"objection\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"Says they already use another tool for this and are unsure they need a second one. No clear no was given.\"},\"objection_keys\":[\"already_have_tool\"]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 450,
+        "output_tokens": 257,
+        "cache_read_input_tokens": 4076,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 147
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcRT4pc4o1x6sAw5ptN",
+      "costUsdEstimate": 0.00021426,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000008",
+        "category": "objection",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "Says they already use another tool for this and are unsure they need a second one. No clear no was given."
+        },
+        "objection_keys": [
+          "already_have_tool"
+        ]
+      }
+    }
+  }
+}

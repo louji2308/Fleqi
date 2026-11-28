@@ -1,0 +1,56 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "0b3b6ed7659a9d95835f925fb935b62efd69347e42435d1ddd90807a2b43bc28",
+  "promptRef": "messenger.template@1.0.1",
+  "alias": "mid",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"play_id\":\"activation_nudge\",\"step_id\":\"s1\",\"subject\":\"Your next step: your first Kestrel project\",\"blocks\":[{\"kind\":\"fixed\",\"text\":\"Hi there,\"},{\"kind\":\"free_line\"},{\"kind\":\"fixed\",\"text\":\"New trial accounts receive a first-project template on their first day, so a first project is a good next step.\"},{\"kind\":\"fixed\",\"text\":\"If something is getting in the way, reply to this email and tell us what it is.\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 873,
+        "output_tokens": 158,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4501,
+        "thinking_tokens": 0
+      },
+      "alias": "mid",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUcWTrqTDnZJueU2p5zu",
+      "costUsdEstimate": 0.0145785,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "play_id": "activation_nudge",
+        "step_id": "s1",
+        "subject": "Your next step: your first Kestrel project",
+        "blocks": [
+          {
+            "kind": "fixed",
+            "text": "Hi there,"
+          },
+          {
+            "kind": "free_line"
+          },
+          {
+            "kind": "fixed",
+            "text": "New trial accounts receive a first-project template on their first day, so a first project is a good next step."
+          },
+          {
+            "kind": "fixed",
+            "text": "If something is getting in the way, reply to this email and tell us what it is."
+          }
+        ]
+      }
+    }
+  }
+}

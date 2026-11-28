@@ -3,7 +3,8 @@ import {
   FindingIdSchema,
   MissionIdSchema,
   type ContractResult,
-  type ToolOutput
+  type ToolOutput,
+  type ValidationIssue
 } from "@fleqi/domain";
 import type {
   ContextSection,
@@ -40,14 +41,24 @@ type LessonInputs = z.infer<typeof OrchestratorLessonInputsSchema>;
 
 interface State {
   shortlisted: string[];
+  /** What the card's fields must agree with, per shortlisted finding (empty when measurability was not read). */
+  findings: Record<string, { segment_id: string; conversion_state: string; band_ids: string[] }>;
+  plays: Record<string, { conversion_states: string[]; requires_offer: boolean }>;
 }
 
 type RankedItem = ToolOutput<"get_ranked_findings">["items"][number];
 
+interface Core {
+  sections: ContextSection[];
+  shortlisted: RankedItem[];
+  top?: string;
+  state: Pick<State, "findings" | "plays">;
+}
+
 async function assembleCore(
   ctx: AssembleContext<unknown>,
   options: { shortlist?: readonly string[]; size: number; measurability: boolean }
-): Promise<ContractResult<{ sections: ContextSection[]; shortlisted: RankedItem[]; top?: string }>> {
+): Promise<ContractResult<Core>> {
   const menu = await ctx.read("get_offer_menu", {});
   if (!menu.ok) return menu;
   if (menu.value === null) return fail(missing("get_offer_menu", "orchestrator"));
@@ -76,6 +87,19 @@ async function assembleCore(
     if (!m.ok) return m;
     withMeasurability.push({ finding, measurability: m.value });
   }
+  const findings: State["findings"] = {};
+  for (const { finding, measurability } of withMeasurability) {
+    if (measurability === null) continue;
+    findings[finding.finding_id] = {
+      segment_id: finding.segment_id,
+      conversion_state: finding.conversion_state,
+      band_ids: measurability.forecast_bands.map((band) => band.forecast_band_id)
+    };
+  }
+  const plays: State["plays"] = {};
+  for (const play of menu.value.plays) {
+    plays[play.play_id] = { conversion_states: [...play.conversion_states], requires_offer: play.requires_offer };
+  }
   const lessons = await ctx.read("get_library", { limit: 10 });
   if (!lessons.ok) return lessons;
   const lower = items.filter((i) => !chosen.has(i.finding_id));
@@ -86,11 +110,11 @@ async function assembleCore(
     ...(lower.length === 0 ? [] : [section("lower_ranked_findings", "item", lower)])
   ];
   const top = items[0]?.finding_id;
-  return ok({ sections, shortlisted, ...(top === undefined ? {} : { top }) });
+  return ok({ sections, shortlisted, state: { findings, plays }, ...(top === undefined ? {} : { top }) });
 }
 
 function assembled(
-  core: { sections: ContextSection[]; shortlisted: RankedItem[]; top?: string },
+  core: Core,
   extra: ContextSection[],
   task: unknown
 ): Assembled<State> {
@@ -98,7 +122,7 @@ function assembled(
     sections: [...core.sections, ...extra],
     item: [{ text: JSON.stringify(task) }],
     ...(core.top === undefined ? {} : { topRankedFindingId: core.top }),
-    state: { shortlisted: core.shortlisted.map((i) => i.finding_id) }
+    state: { shortlisted: core.shortlisted.map((i) => i.finding_id), ...core.state }
   };
 }
 
@@ -139,9 +163,29 @@ export const orchestratorDecideHandler: AgentHandler<DecideInputs, State, Orches
   validate(raw, ctx) {
     const value = validateWriter("orchestrator.decide", raw, ctx);
     if (!value.ok) return value;
-    const issues = ctx.state.shortlisted.includes(value.value.finding_id)
-      ? []
-      : [{ path: "finding_id", message: "the card must use a shortlisted finding" }];
+    const card = value.value;
+    const issues: ValidationIssue[] = [];
+    if (!ctx.state.shortlisted.includes(card.finding_id)) {
+      issues.push({ path: "finding_id", message: "the card must use a shortlisted finding" });
+    }
+    // The run-wide allow-lists hold every finding's IDs; the card's fields must belong to the chosen finding.
+    const finding = ctx.state.findings[card.finding_id];
+    if (finding !== undefined) {
+      if (!finding.band_ids.includes(card.forecast_band_id)) {
+        issues.push({ path: "forecast_band_id", message: "the band must be one of the chosen finding's forecast bands" });
+      }
+      if (card.segment_id !== finding.segment_id) issues.push({ path: "segment_id", message: "segment_id must be the chosen finding's segment" });
+      if (card.conversion_state !== finding.conversion_state) {
+        issues.push({ path: "conversion_state", message: "conversion_state must be the chosen finding's state" });
+      }
+    }
+    const play = ctx.state.plays[card.play_id];
+    if (play !== undefined) {
+      if (finding !== undefined && !play.conversion_states.includes(finding.conversion_state)) {
+        issues.push({ path: "play_id", message: "the play does not serve the chosen finding's conversion state" });
+      }
+      if (play.requires_offer && card.offer_id === null) issues.push({ path: "offer_id", message: "this play requires an offer" });
+    }
     return withIssues(value, issues, "validate:orchestrator.decide");
   },
   async write(output, ctx) {

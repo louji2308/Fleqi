@@ -1,0 +1,51 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c75ffbbcda9848794593647ad4af99d0e7f20ee467abbaa7244bf3bfc5a9e8f0",
+  "promptRef": "followup.reply@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSrgoKEAgUGAI4AUIIdGhpbmtpbmcSDP2vVQH9gNTWEjemDxoMTSoEF4HbMiEhlxNGIjAx2uktw8xefOMOdgxD/Tb+onVQ6qNuWSwn9r7wbX97BK2J8TV11v0ZTxpU49jADJcqywl4pXIw11aw0d+ffWwNzXylKNdOo1fgAuNsJUWG0Ko7BYmX3I3VikL1Lnl0D0jfiXgiKBhoFgqAThJ0nXG1LpJQZadxGPSJMEinvHhFGuuQ/M0TInlE3kV2+U/9gHPbgWldkVr7PNgYR/QdApIb7KEzuL6+I1+9U3ya90+GWf+AViNZqsoa3F/9jVtFXjtncceBoee1J4nebtl+srDd8BFsKJ2UOMrF9Qz/A1n2Eadk4fAcXC1DPT3srz+gJMgPqUEZjJYpyuCvNa3Bh04UiKFLwYMs4jLO2o1+CXHzlJzSA383JLi85a2sTQsymYJroL+IczainYjlAa7IMkv8zeLDNHMq2Mop+BGsLZkj6qTcqxtbD/PDPFbShxYZ9t34QW7a3ik5vPzvqJ5yigj860AB89lKl0k+OG2tbGZnQNDmuhCc7FPUN/pgQRqLuBbalT1t7GhHaLAaNPbEckpP9AUH2mcSgD3f8Hel78zuHYPxcpPcNZ7NSqZJR3/4b1ZuIaaboY1eu7r4Od/Y3xsLp7IGGU4LwXxCkuAch00JPy51c75Z2zfP/s4uNT8wvEatxvx11aigIlzDnjmfaPi3jpCAjZvEA4g+gHi1D6Ocyn33wsbeEOz84BKQXSB4b5XnXe7rIDGNwfxtYeRV9pzv888t5gKJUzkIeYa3TIOGKADbln0NrIltu62lOv5HWORhAN6e+HB+5qoo0Zp3PyHwe/uRHijG5EFAc9BDJJ9lBf5hXtpD4zwPCBoCo5c336pkBq0VaYxdw6wJC4WFy8FtvhfX2AdIZCrDeSdj3bEGlF88I5lz5VeYyjBPzPUso/q1VEEKVYyA+d4jylJLdBJVaBe6+0qZk1EB6P8CYEf5UiUH79Hq4HtKra2MC4l6i1k1wI+EDtT3ER1yYnQG+AzIuo6hhifq5MUUH3B3DqQBm1u7kKKa5ljOlo34jOWGBB8Pp+cmUSdolv9zIuYTwkDRgRMjezLLqaQZxNbifbU4MNiLpDe7A4l0249DvkGG2w50HBM1U1ZlIQ6R+ZjhZ8a/hPGJCYF3JPp5cFNp/wDFzbzic2yVfDU84GBxOgfUAHB9ABUYAGuIU6IWT0BRCT3TXiB9Em7Iyefj3pJz3tdgu+QSEKarPl4S6RRdyS4Tnj7lN1YyCTosAKK1/ces1QaCS9eqUKd7zfPeoT9U/ImKmNKaAEok3rZuRNHNVYtog4p8edFMm+WMPzMBytKsq7SmXjx5dpsrzjdv3lSno9yrcFT30rBI6f/6STWSDEw3Z7E6Rye1lIW725jKKvcy5sAYRF4+2qQtWWs/cMl+HJMG8K/KWwDmCpxXv8u/NsWZui1RPL+fF7mCcZ4kfImTk+rcY9AyUvqhG047feIq/FX+ttaWyC/QDwbqBfJyzcQEXzlGh6reBa9qiviFEUHx+0A9fPIp1I/ADEvX9XkqPWbzcWspzSdkZchX733GsidthZV9eua41tH9V7uPvcS3eni8oFS3iyx36O7jYpAFpLqDI2H7EhN28R0igIszKv2EFdnkRy92yfKSkHnrGSvNpZ9gkcVg0ZC21DYlbjqMJFDZG7DeBB1MjxzDDMuStYE0lKxeHEaO5XTuS00Gmnj0DYGUrLPagg7NLaN81XHFMgAYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000010\",\"category\":\"not_now\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"Says now is not a good time because they are busy with a launch, and asks to be contacted again later. No reason against the product is given.\"},\"objection_keys\":[\"timing_not_right\"]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 459,
+        "output_tokens": 370,
+        "cache_read_input_tokens": 4076,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 249
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChUcRxJE6jKxNmVJJHx6C",
+      "costUsdEstimate": 0.00027166,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000010",
+        "category": "not_now",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "Says now is not a good time because they are busy with a launch, and asks to be contacted again later. No reason against the product is given."
+        },
+        "objection_keys": [
+          "timing_not_right"
+        ]
+      }
+    }
+  }
+}
