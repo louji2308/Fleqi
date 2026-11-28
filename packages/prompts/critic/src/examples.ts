@@ -21,6 +21,8 @@ export interface CriticExample {
   span_text: string | null;
   /** The field the span lies in, or null for a pass. */
   span_field: ReviewTextField | null;
+  /** Trusted metadata shown to the Critic for this example, when the example needs it. */
+  query_metadata?: Array<{ query_id: string; window?: string; metric?: string; segment?: string; source_as_of?: string }>;
 }
 
 const QUERY_ID = "7c1e4a9d2b5f8e3a6c0d9b2e5f8a1c4d7e0b3a6f9c2d5e8b1a4c7f0d3e6b9a2c";
@@ -71,6 +73,7 @@ interface Spec {
   ledger: unknown[];
   finding: { decision: "revise" | "block"; rule_id: string; field: ReviewTextField; text: string; reason: string } | null;
   pass_reason?: string;
+  query_metadata?: CriticExample["query_metadata"];
 }
 
 function build(spec: Spec): CriticExample {
@@ -114,7 +117,8 @@ function build(spec: Spec): CriticExample {
     input,
     verdict,
     span_text: spec.finding?.text ?? null,
-    span_field: spec.finding?.field ?? null
+    span_field: spec.finding?.field ?? null,
+    ...(spec.query_metadata === undefined ? {} : { query_metadata: spec.query_metadata })
   };
 }
 
@@ -332,6 +336,23 @@ export const CRITIC_EXAMPLES: readonly CriticExample[] = [
       text: "Last month, {{n:connect_stall_pct}} of new seats on the team plan stopped at the connect inbox step.",
       reason:
         "The slot is bound correctly, but the sentence adds a time window and a plan segment that neither the ledger nor any query metadata states; drop the qualifiers or state only what is supported."
+    }
+  }),
+  build({
+    name: "window that differs from the stated window is revised",
+    draft_id: "0190b2c3-d4e5-7f60-8a1b-00000000000e",
+    draft_kind: "free_line",
+    tier: "B",
+    body_tail: "Over the last week, {{n:connect_stall_pct}} of your new seats stopped at the connect inbox step.",
+    query_metadata: [{ query_id: QUERY_ID, window: "14 days", metric: "stall rate at connect inbox", segment: "all new seats", source_as_of: "2026-11-26T00:00:00Z" }],
+    ledger: [{ ...QUERY_CLAIM, claim_text: "Over the last week, {{n:connect_stall_pct}} of your new seats stopped at the connect inbox step." }],
+    finding: {
+      decision: "revise",
+      rule_id: "truth.claim_misstates_fact",
+      field: "body",
+      text: "Over the last week, {{n:connect_stall_pct}} of your new seats stopped at the connect inbox step.",
+      reason:
+        "The sentence names a shorter period than the window stated in the query metadata; say the stated window or drop the period. The reason names it in words only."
     }
   })
 ];

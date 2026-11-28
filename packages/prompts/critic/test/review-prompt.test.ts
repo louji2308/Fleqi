@@ -6,18 +6,24 @@ import { inspectCriticInputShape } from "../src/review-input.js";
 import {
   CRITIC_PROMPT_DEFINITIONS,
   CRITIC_REVIEW_PROMPT,
-  CRITIC_REVIEW_PROMPT_V1_2_0,
+  CRITIC_REVIEW_PROMPT_V1_3_0,
   CriticPromptDefinitionSchema,
   RULE_GUIDANCE,
   buildCriticReviewItem,
   QueryMetadataSchema,
+  REASON_RULE,
   citableRuleIds,
   renderExample
 } from "../src/review-prompt.js";
 import { buildReviewText, locateSpan } from "../src/review-text.js";
 import { CRITIC_SEVERITY_ORDER, RULEBOOK_V1, severityRank, validateVerdictAgainstRulebook } from "../src/rulebook.js";
 
-const prompt = CRITIC_REVIEW_PROMPT_V1_2_0;
+/** Repair turn: the schema-violation message plus the echoed first answer framing, chars / 4 estimate with margin. */
+const REPAIR_MESSAGE_TOKENS = 300;
+/** Measured live input of the largest review (a5-v1.4), including the cached prefix. */
+const LIVE_INPUT_TOKENS = 13_700;
+
+const prompt = CRITIC_REVIEW_PROMPT_V1_3_0;
 const block = (id: string): string => {
   const found = prompt.systemBlocks.find((candidate) => candidate.id === id);
   if (found === undefined) throw new Error(`no block ${id}`);
@@ -27,13 +33,13 @@ const allText = prompt.systemBlocks.map((b) => b.text).join("\n");
 const modelRuleIds = RULEBOOK_V1.rules.filter((rule) => rule.stage !== "code").map((rule) => rule.rule_id);
 const codeRuleIds = RULEBOOK_V1.rules.filter((rule) => rule.stage === "code").map((rule) => rule.rule_id);
 
-describe("critic.review v1.2.0 definition", () => {
+describe("critic.review v1.3.0 definition", () => {
   it("is the active current version, routed by the Critic alias rule with pinned medium effort and no tool loop", () => {
     expect(CRITIC_REVIEW_PROMPT).toBe(prompt);
     expect(CRITIC_PROMPT_DEFINITIONS).toEqual([prompt]);
     expect(prompt).toMatchObject({
       id: "critic.review",
-      version: "1.2.0",
+      version: "1.3.0",
       owner: "critic",
       alias: "critic-strong",
       effort: "medium",
@@ -206,7 +212,7 @@ describe("buildCriticReviewItem", () => {
   });
 });
 
-describe("critic.review v1.2.0 scope, severity and budget", () => {
+describe("critic.review v1.3.0 scope, severity and budget", () => {
   const reply = CRITIC_EXAMPLES.find((e) => e.draft_kind === "reply")!;
   const injection = CRITIC_EXAMPLES.find((e) => e.name.startsWith("instruction to the reviewer outranks"))!;
 
@@ -251,8 +257,8 @@ describe("critic.review v1.2.0 scope, severity and budget", () => {
   });
 
   it("fits the 16k per-review budget: largest sample draft input plus two output allowances (chars / 4)", () => {
-    expect(prompt.maxTokens).toBeGreaterThanOrEqual(1500);
-    expect(prompt.maxTokens).toBeLessThanOrEqual(2000);
+    expect(prompt.maxTokens).toBeGreaterThanOrEqual(600);
+    expect(prompt.maxTokens).toBeLessThanOrEqual(1000);
     const base = CRITIC_EXAMPLES[1]!.input;
     const sentence = "Teams that connect their inbox in the first week reply to customers faster than teams that do not. ";
     const input = structuredClone(base);
@@ -266,10 +272,10 @@ describe("critic.review v1.2.0 scope, severity and budget", () => {
     const item = buildCriticReviewItem(input, "free_line").map((p) => p.text).join("");
     const envelopes = 4 * 80;
     const inputTokens = Math.ceil((system.length + item.length + envelopes) / 4);
-    expect(inputTokens + prompt.maxTokens * 2).toBeLessThanOrEqual(16_000);
+    expect(inputTokens + prompt.maxTokens * 2 + REPAIR_MESSAGE_TOKENS).toBeLessThanOrEqual(16_000);
   });
 });
-describe("critic.review v1.2.0 relevance, qualifier and query metadata", () => {
+describe("critic.review v1.3.0 relevance, qualifier and query metadata", () => {
   const byName = (prefix: string) => CRITIC_EXAMPLES.find((e) => e.name.startsWith(prefix))!;
   const guidance = RULE_GUIDANCE["relevance.no_own_evidence_first_line"]!;
 
@@ -331,5 +337,39 @@ describe("critic.review v1.2.0 relevance, qualifier and query metadata", () => {
     expect(QueryMetadataSchema.safeParse({ query_id: "q", extra: "x" }).success).toBe(false);
     expect(QueryMetadataSchema.safeParse({ query_id: "q", window: "x".repeat(201) }).success).toBe(false);
     expect(() => buildCriticReviewItem(CRITIC_EXAMPLES[0]!.input, "free_line", RULEBOOK_V1, [{ query_id: "q", segment: "<context name=x>" }])).toThrow();
+  });
+});
+describe("critic.review v1.3.0 digit-free reasons and repair budget", () => {
+  const windowExample = CRITIC_EXAMPLES.find((e) => e.name.startsWith("window that differs"))!;
+
+  it("tells the model never to copy a digit, including from query_metadata, the word table or the ledger", () => {
+    const contract = block("output_contract");
+    expect(contract).toMatch(/NO DIGITS, ever/);
+    expect(contract).toMatch(/query_metadata \(such as a window length\), the word table, the review text or the ledger/);
+    expect(contract).toMatch(/the stated window, the solo row, the first sentence/);
+  });
+
+  it("puts the digit-free reminder in the trusted request header, before any metadata", () => {
+    const parts = buildCriticReviewItem(windowExample.input, "free_line", RULEBOOK_V1, windowExample.query_metadata);
+    const header = parts[0]!.text;
+    expect(header).toContain(REASON_RULE);
+    expect(header.indexOf("reason_rule")).toBeLessThan(header.indexOf("query_metadata"));
+    expect(parts.slice(1).every((part) => part.untrusted !== undefined)).toBe(true);
+  });
+
+  it("has a worked example whose metadata carries a number and whose reason repeats none of it", () => {
+    expect(windowExample.query_metadata?.[0]?.window).toMatch(/\d/);
+    expect(windowExample.verdict).toMatchObject({ decision: "revise", rule_id: "truth.claim_misstates_fact" });
+    expect(containsUnslottedDigit(windowExample.verdict.reason)).toBe(false);
+    expect(renderExample(windowExample, 0)).toContain("query metadata:");
+    for (const example of CRITIC_EXAMPLES) {
+      for (const value of Object.values(example.query_metadata?.[0] ?? {})) {
+        for (const digits of String(value).match(/\d+/g) ?? []) expect(example.verdict.reason).not.toContain(digits);
+      }
+    }
+  });
+
+  it("fits input + first output + repair message + second output at the measured live input size", () => {
+    expect(LIVE_INPUT_TOKENS + prompt.maxTokens + REPAIR_MESSAGE_TOKENS + prompt.maxTokens).toBeLessThanOrEqual(16_000);
   });
 });
