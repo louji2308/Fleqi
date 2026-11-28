@@ -99,6 +99,10 @@ Auditor Q, independent of author D. All 150 drafts reviewed against rulebook v1.
 | kst-150 | gold_verdict: revise | block | typed digit outside slot: code stage severity is block (ND-04) |
 
 
+## A5.6c: reply-scope relabel (Q, 2026-11-28)
+
+kst-153 carried relevance.no_own_evidence_first_line on a reply draft; rulebook v1.0.2 scopes it to free_line/template. No other defect found; relabelled to pass. Scan: no other reply draft carried the rule. pass 44->45, revise 91->90.
+
 ## A5.6b: adjudication of Critic disagreements (Q, 2026-11-28)
 
 False blocks (13): (a) fix gold for kst-051,124,132,185,190 (Critic right on merits); (c) keep pass + input_gap:query_window for kst-044,055,097,098,106,176,179,182 (missing query window in harness). Misses (6): (b) keep gold for kst-006,059,091,103,130,153 (Critic wrong). Counts: (a)5 (b)6 (c)8. pass 49->44, revise 86->91.
