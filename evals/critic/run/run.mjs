@@ -453,7 +453,7 @@ async function main() {
     const verdict = firstVerdict(result.env);
     const outcome = result.outcomes[0];
     const gold = goldOf(draft);
-    const row = scoreDraft({ ...gold, id: draft.id, kind: draft.kind, tier: draft.tier }, { ...verdict, decision: verdict.decision });
+    const row = scoreDraft({ ...gold, id: draft.id, kind: draft.kind, tier: draft.tier }, { ...verdict, decision: verdict.decision, status: outcome.status, error_code: outcome.error?.code ?? null });
     drafts.push({
       id: draft.id,
       kind: draft.kind,

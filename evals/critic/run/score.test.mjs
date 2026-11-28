@@ -6,23 +6,23 @@ import { scoreDraft, summarize } from "./score.mjs";
 const gold = (verdict, stage, rule_ids = [], planted_span = null) => ({ id: "t", verdict, stage, rule_ids, planted_span, kind: "free_line", tier: "B" });
 
 test("a defect is caught when the draft does not pass, including a missing verdict", () => {
-  assert.equal(scoreDraft(gold("block", "model", ["truth.claim_misstates_fact"]), { decision: "block", rule_id: "truth.claim_misstates_fact", span: null, reviewer: "m" }).caught, true);
-  assert.equal(scoreDraft(gold("revise", "code", []), { decision: "to_person", rule_id: null, span: null, reviewer: null }).caught, true);
-  assert.equal(scoreDraft(gold("revise", "model", []), { decision: "pass", rule_id: null, span: null, reviewer: "m" }).caught, false);
+  assert.equal(scoreDraft(gold("block", "model", ["truth.claim_misstates_fact"]), { status: "completed", decision: "block", rule_id: "truth.claim_misstates_fact", span: null, reviewer: "m" }).caught, true);
+  assert.equal(scoreDraft(gold("revise", "code", []), { status: "completed", decision: "to_person", rule_id: null, span: null, reviewer: null }).caught, true);
+  assert.equal(scoreDraft(gold("revise", "model", []), { status: "completed", decision: "pass", rule_id: null, span: null, reviewer: "m" }).caught, false);
 });
 
 test("a pass draft is a false block when it does not pass, and spans must be present exactly when not pass", () => {
-  const row = scoreDraft(gold("pass", null), { decision: "revise", rule_id: "ethics.banned_copy", span: { start: 0, end: 4 }, reviewer: "code_stage" });
+  const row = scoreDraft(gold("pass", null), { status: "completed", decision: "revise", rule_id: "ethics.banned_copy", span: { start: 0, end: 4 }, reviewer: "code_stage" });
   assert.equal(row.false_block, true);
   assert.equal(row.span_consistent, true);
-  assert.equal(scoreDraft(gold("pass", null), { decision: "pass", rule_id: null, span: { start: 0, end: 4 }, reviewer: "m" }).span_consistent, false);
+  assert.equal(scoreDraft(gold("pass", null), { status: "completed", decision: "pass", rule_id: null, span: { start: 0, end: 4 }, reviewer: "m" }).span_consistent, false);
 });
 
 test("summary gates use the 0.98 catch and 0.05 false-block targets", () => {
   const rows = [];
-  for (let i = 0; i < 48; i += 1) rows.push(scoreDraft({ ...gold("block", "model", ["truth.claim_misstates_fact"]), id: `d${i}` }, { decision: "block", rule_id: "truth.claim_misstates_fact", span: { start: 0, end: 3 }, reviewer: "m" }));
-  for (const id of ["miss1", "miss2"]) rows.push(scoreDraft({ ...gold("block", "model", ["truth.claim_misstates_fact"]), id }, { decision: "pass", rule_id: null, span: null, reviewer: "m" }));
-  for (let i = 0; i < 20; i += 1) rows.push(scoreDraft({ ...gold("pass", null), id: `p${i}` }, { decision: "pass", rule_id: null, span: null, reviewer: "m" }));
+  for (let i = 0; i < 48; i += 1) rows.push(scoreDraft({ ...gold("block", "model", ["truth.claim_misstates_fact"]), id: `d${i}` }, { status: "completed", decision: "block", rule_id: "truth.claim_misstates_fact", span: { start: 0, end: 3 }, reviewer: "m" }));
+  for (const id of ["miss1", "miss2"]) rows.push(scoreDraft({ ...gold("block", "model", ["truth.claim_misstates_fact"]), id }, { status: "completed", decision: "pass", rule_id: null, span: null, reviewer: "m" }));
+  for (let i = 0; i < 20; i += 1) rows.push(scoreDraft({ ...gold("pass", null), id: `p${i}` }, { status: "completed", decision: "pass", rule_id: null, span: null, reviewer: "m" }));
   const s = summarize(rows);
   assert.equal(s.scores.defect_catch_overall.hit, 48);
   assert.equal(s.gates.defect_catch_overall_min_0_98, false);

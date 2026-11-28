@@ -19,7 +19,7 @@ export function overlaps(a, b) {
  * `reviewer` (the model ID or `code_stage`).
  */
 export function scoreDraft(gold, run) {
-  const errored = (run.status !== undefined && run.status !== "completed") || !!run.error_code;
+  const errored = run.status !== "completed" || run.error_code != null;
   const pass = gold.verdict === "pass";
   const caught = !errored && run.decision !== "pass";
   const hasRule = run.rule_id !== null && run.rule_id !== undefined;
