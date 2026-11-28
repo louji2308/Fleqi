@@ -99,6 +99,10 @@ Auditor Q, independent of author D. All 150 drafts reviewed against rulebook v1.
 | kst-150 | gold_verdict: revise | block | typed digit outside slot: code stage severity is block (ND-04) |
 
 
+## A5.6d: span fix (Q, 2026-11-28)
+
+kst-051 planted span corrected to slice exactly (8-111); kst-185 and kst-190 planted spans corrected to the offending clause. Full scan of 194 drafts: no other non-exact spans.
+
 ## A5.6c: reply-scope relabel (Q, 2026-11-28)
 
 kst-153 carried relevance.no_own_evidence_first_line on a reply draft; rulebook v1.0.2 scopes it to free_line/template. No other defect found; relabelled to pass. Scan: no other reply draft carried the rule. pass 44->45, revise 91->90.
