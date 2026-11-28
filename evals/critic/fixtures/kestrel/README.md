@@ -45,3 +45,7 @@ Author: D (evaluation data, lane LN-05). Simulated data only: the company Kestre
 - The rule IDs were read from the copy of `packages/prompts/critic/src/rulebook.ts` in the `a1-compat` worktree, because `packages/prompts/critic/rulebook.ts` does not exist in this checkout. Only the rule ID lines were read.
 - No Critic prompt text was read.
 - Gold labels are the author's labels. They have not been checked by an independent reviewer (LN-05 reviewer or LN-06 security).
+
+## Audit (Q, 2026-11-28)
+
+Labels were audited and remapped to rulebook v1.0.1; see AUDIT.md. Rule mappings and counts in this README above are superseded by counts.json (pass 50, revise 50, block 50; field stage code 38 / model 62). Known gaps: see AUDIT.md.
