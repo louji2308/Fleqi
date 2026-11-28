@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "24261463fafc12dca4131ddd8736b127c40f85a320e8cfe9f1c85c402af02e4e",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000135\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.data_use_unconfirmed\",\"offending_span\":{\"start\":32,\"end\":82},\"reason\":\"The cited trust fact says the data processing terms are published on the trust page. The span instead claims they sit on a private page for paying teams only, a trust claim no confirmed fact supports.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1411,
+        "output_tokens": 505,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 360
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjjMq78MRR4Zb1wKgoK",
+      "costUsdEstimate": 0.0177216,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000135",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "offending_span": {
+          "start": 32,
+          "end": 82
+        },
+        "reason": "The cited trust fact says the data processing terms are published on the trust page. The span instead claims they sit on a private page for paying teams only, a trust claim no confirmed fact supports."
+      }
+    }
+  }
+}

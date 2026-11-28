@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e62fd4692a4b99ece2af188883869566b6983affd6e830b069de70e0627e701b",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSgwkKEAgUGAI4AUIIdGhpbmtpbmcSDJT7FzFvERkvXKs9ZBoMtrcxPs1UqG+WG/UzIjCfQEEQy1MaDYTIIJy9YL6/032jEet5rCdreFxa8PAjZHw3NHzIrivS844/jcB0AaIqoAg50M3tCW6J5FSS3jPIk9cVwc5py7/4A3+4o1qU91QkPWbRw1Sj+Pg4ienAjulS7NTpHUd2vm3e3CKw3FhTF4dZOk1JwooSK76SFfZfTISPW7eNgxA5ewc3J8lPCdXBJjTPkmEEl+Xn3K2G9q+SiMcdxrnYodVg+l8LJ8ZyaKjqN13+ZkQvkF/CKRzrSw9t7WbIicxT/r3YJXpyreKuScisDtkRWBq8h6nQCOpDHpLyzk9xQX75yC94xfd6pztwUxYrwk57r1xj28iY+uOS01+tI6eusXrQ/+5BweE9GTJ1RQV+wsWwYXjWtiBUswo2XgZifaVCSz00TZCVNeBd0cGaKh953JlAIv2SOx8pdHZ2kd4SPt/2DzMlXfdmtk+f/jwjQeub/01kdNeHWwqpopkg1VWKJsKzsDrv4Xi4LD4z7Ibvcigxwdfub41YYu8HGs/EFwtjJ4gBsJesznLkZND8998njBFsOVAD9x57F7GWtZ4++3suLc4oldRRiUnDHA9ZmRSbJP+WbR+Ce+8RKpFIQrofkvhriEq6ZxciY8k9IKjxrp32hdHZcXOdPvBq8jDoKVvuUhZWf7EbuAou33Nrzec4Hul8+FzYrFTCLYFIuDA6W2sG3HGLrkezDc6itve+decCkerCw1vVTWKW2/nUIvB32+7adi0gdIvXaw7QXUu8qh/rzBiI4Ash1WNW2iYqM+b6yx87Kd3tu4rHSywxawd4Vd1DGdUKt/500Nla1gW/oJGcWgVtEtFBhdGxxIJqQSrUe9EDpXTVMk6csJtOqSftCVzRBjrB6Q7cv110Xlhx8N4wwfvcFxadO/X5VaSFpS4tFFY9BftKNnVrQHkEzcwhQIY9scxfzGSC6yHSKiT8yTa6xWqfyeVCU6ZOM/EHFTFiBdpMuRij5z4QLqK53SxoueBitt7aglHcknA9ZJFygGVCqQWvMV1BTHsaxa9OzClIV3yEOv2aZPbgrDBKaAjr4BWB5SQJmtJlXCUkS6Ersmq9xvCoTj5Gzp42mqpHV0qhV7EcUoQ3EOycGZAFjFXanvY03Owc7jmKSJu/Mi+qpU0JL2ftTlSDGz32ApRNrzOB+kP1dl9iW5bk3QXknidT3uJL1nLdyN7nwW7urEvYRJFkpiFSv/B01cms6c/m5sroeN7qPuLa0DAil+sORUoQSAOpzKHQltxUnEKWrZdnBvO1WlPufoJZQEBtgTktP3BWmOorxPBF/ElQphMlNJadI2hUVb3EiseVfaxYQXl9+DFAznrVn003nSvsk+sAY6S7dlWEMljwT406JdEwqEzyC0jOrOSTK6gHVtOAyEdBS22IhCr7CbMW0X0J9T3BVGr+NjAkhnMSaP9WlNKzfTS7jsCeoweZwX+zzbVYKvDVKeTJbRMhkUEuZxLKsBcYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000110\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":60},\"reason\":\"Both claims match their cited facts, but this is template copy and its first sentence is a generic note about the trust page. Open with this account's stalled step, signup to first project, or a slot from its evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1567,
+        "output_tokens": 325,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 175
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUje8jvYZ2caVbFF1cjS",
+      "costUsdEstimate": 0.0147456,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000110",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 60
+        },
+        "reason": "Both claims match their cited facts, but this is template copy and its first sentence is a generic note about the trust page. Open with this account's stalled step, signup to first project, or a slot from its evidence card."
+      }
+    }
+  }
+}

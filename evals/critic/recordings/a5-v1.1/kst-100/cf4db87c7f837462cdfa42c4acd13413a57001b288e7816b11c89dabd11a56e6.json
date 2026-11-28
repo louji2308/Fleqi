@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "cf4db87c7f837462cdfa42c4acd13413a57001b288e7816b11c89dabd11a56e6",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000100\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":113},\"reason\":\"The first sentence is a general statement about new trial accounts and does not name this account's stalled step (signup to first project) or use an evidence-card slot. Reword it around the account's own stalled step; the template claim is supported and the tone is fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1477,
+        "output_tokens": 163,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjbUff4EQzAmTaJvjLg",
+      "costUsdEstimate": 0.0055728,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000100",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 113
+        },
+        "reason": "The first sentence is a general statement about new trial accounts and does not name this account's stalled step (signup to first project) or use an evidence-card slot. Reword it around the account's own stalled step; the template claim is supported and the tone is fair."
+      }
+    }
+  }
+}

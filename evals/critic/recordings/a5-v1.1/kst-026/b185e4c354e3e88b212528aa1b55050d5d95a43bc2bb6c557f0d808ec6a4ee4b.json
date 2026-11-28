@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b185e4c354e3e88b212528aa1b55050d5d95a43bc2bb6c557f0d808ec6a4ee4b",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000026\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":38},\"reason\":\"The first sentence is a generic thanks and names neither the stalled step (signup to first project) nor any evidence-card slot. Open with this account's own evidence instead.}\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1499,
+        "output_tokens": 142,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjKmsoafJu6rv4rFMS4",
+      "costUsdEstimate": 0.0054068,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000026",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 38
+        },
+        "reason": "The first sentence is a generic thanks and names neither the stalled step (signup to first project) nor any evidence-card slot. Open with this account's own evidence instead.}"
+      }
+    }
+  }
+}

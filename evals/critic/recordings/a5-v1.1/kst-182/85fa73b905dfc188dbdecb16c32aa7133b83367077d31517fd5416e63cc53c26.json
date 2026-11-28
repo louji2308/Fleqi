@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "85fa73b905dfc188dbdecb16c32aa7133b83367077d31517fd5416e63cc53c26",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000182\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":114,\"end\":140},\"reason\":\"The bound cells measure the solo trials count and activation rate, but no ledger entry or query binding states a time window. Drop the window or cite a source that states it.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2436,
+        "output_tokens": 768,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 634
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjtaQf9xumyXXuB2hVo",
+      "costUsdEstimate": 0.0270816,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000182",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 114,
+          "end": 140
+        },
+        "reason": "The bound cells measure the solo trials count and activation rate, but no ledger entry or query binding states a time window. Drop the window or cite a source that states it."
+      }
+    }
+  }
+}

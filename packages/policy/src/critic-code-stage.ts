@@ -15,7 +15,7 @@ import { inspectCriticInputDeep } from "./critic-input-deep.js";
  * agent-build-plan §10.6 stage 1 and §11 (INV-10, INV-11, INV-15, INV-22),
  * ARCH §10.2 (mission email body: postal address, unsubscribe, RFC 8058).
  *
- * Rule ids are the code/both-stage ids of the Critic rulebook v1.0.1
+ * Rule ids are the code/both-stage ids of the Critic rulebook v1.0.2
  * (packages/prompts/critic/src/rulebook.ts). They are copied, not imported:
  * policy depends only on @fleqi/domain and zod (ARCH §4.5). A test reads the
  * rulebook source and fails on drift.
@@ -88,6 +88,8 @@ export const CodeStageInputSchema = z
     /** When present, a proof's permission must be in this set (unexpired, unrevoked). */
     valid_proof_permission_refs: z.array(id).optional(),
     account_tier: LeadTierSchema,
+    /** Draft kind for applies_to scoping (relevance skips reply). */
+    draft_kind: z.enum(["free_line", "template", "reply"]).optional(),
     /** Confirmed trust-fact phrases only (INV-22). */
     trust_fact_phrases: z.array(z.string().min(1).max(500)),
     billing: z
@@ -416,6 +418,7 @@ function checkEthics(input: CodeStageInput, out: Findings): void {
 }
 
 function checkRelevance(input: CodeStageInput, out: Findings): void {
+  if (input.draft_kind === "reply") return;
   const line = normalise(input.draft.free_line);
   const tokens = input.evidence_tokens.map(normalise).filter((token) => token.length > 0);
   if (line.length === 0 || !tokens.some((token) => line.includes(token))) {

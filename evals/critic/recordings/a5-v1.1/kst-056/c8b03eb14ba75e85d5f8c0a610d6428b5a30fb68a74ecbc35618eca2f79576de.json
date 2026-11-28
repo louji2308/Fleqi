@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c8b03eb14ba75e85d5f8c0a610d6428b5a30fb68a74ecbc35618eca2f79576de",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000056\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":12,\"end\":56},\"reason\":\"The span sets a this-week deadline for setup, and the claim ledger is empty, so nothing supports any date or timeframe. On a tier C account the expectation also reads as pressure to commit.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1335,
+        "output_tokens": 540,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 398
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjRj6J5pBjF1YjszyEF",
+      "costUsdEstimate": 0.0181176,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000056",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 12,
+          "end": 56
+        },
+        "reason": "The span sets a this-week deadline for setup, and the claim ledger is empty, so nothing supports any date or timeframe. On a tier C account the expectation also reads as pressure to commit."
+      }
+    }
+  }
+}

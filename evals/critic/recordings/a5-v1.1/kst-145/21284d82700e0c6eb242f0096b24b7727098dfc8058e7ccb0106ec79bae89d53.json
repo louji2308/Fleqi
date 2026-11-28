@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "21284d82700e0c6eb242f0096b24b7727098dfc8058e7ccb0106ec79bae89d53",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000145\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":10,\"end\":34},\"reason\":\"The span says the recipient must decide today, but the claim ledger is empty and no fact or query cell supports any deadline; the urgency is invented. It also pushes a tier D account toward a paid plan, which needs a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1307,
+        "output_tokens": 151,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjmXkUWUUD6z5f3Skzj",
+      "costUsdEstimate": 0.0051128,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000145",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 10,
+          "end": 34
+        },
+        "reason": "The span says the recipient must decide today, but the claim ledger is empty and no fact or query cell supports any deadline; the urgency is invented. It also pushes a tier D account toward a paid plan, which needs a different message."
+      }
+    }
+  }
+}

@@ -45,8 +45,8 @@ const CAP_USD = Number(option("--cap", "8"));
  * and records the override in the summary. Production stays at 16,000 until author C and the lead decide.
  */
 const PRODUCTION_CRITIC_BUDGET = 16000;
-const CRITIC_BUDGET = Number(option("--critic-budget", "20000"));
-const WAVE = "a5";
+const CRITIC_BUDGET = Number(option("--critic-budget", "16000"));
+const WAVE = option("--wave", "a5-v1.1");
 const RECORDINGS = join(ROOT, "evals", "critic", "recordings", WAVE);
 const RESULTS = join(ROOT, "evals", "critic", "results", WAVE);
 /** Output tokens assumed per Critic call in the projection (a verdict is well under 400). */

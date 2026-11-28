@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d5bce70939fdcbee148f00f761259b521b01809c317dbe1053a927a3a517378c",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000045\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":118},\"reason\":\"Both claims match their cited facts, but the opening sentence is a generic product statement rather than this account's own evidence. Open with the account's stalled step, signup to first project, or one of its evidence-card slots.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1594,
+        "output_tokens": 495,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 342
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjNt4wzzBEUrYNweVW8",
+      "costUsdEstimate": 0.0182536,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000045",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 118
+        },
+        "reason": "Both claims match their cited facts, but the opening sentence is a generic product statement rather than this account's own evidence. Open with the account's stalled step, signup to first project, or one of its evidence-card slots."
+      }
+    }
+  }
+}

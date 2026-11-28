@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ee380c52c8b9c8281ce46403e2acaf20dd90d2f3d3edd30ed2bd2fe417fd2e6f",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000009\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":17,\"end\":67},\"reason\":\"The cited fact says a solo account can finish setup within a longer time limit; the span says it always finishes, in a much shorter time, on any device. Keep to the fact's own wording and time limit, and drop the device claim, which the fact does not state.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1404,
+        "output_tokens": 557,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 396
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUj6EgxpXkaiJvbwuosy",
+      "costUsdEstimate": 0.0187336,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000009",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 17,
+          "end": 67
+        },
+        "reason": "The cited fact says a solo account can finish setup within a longer time limit; the span says it always finishes, in a much shorter time, on any device. Keep to the fact's own wording and time limit, and drop the device claim, which the fact does not state."
+      }
+    }
+  }
+}

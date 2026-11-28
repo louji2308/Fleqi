@@ -19,6 +19,7 @@ import {
   nextStateAfterVerdict,
   parseCriticOutput,
   reviewWords,
+  severityRank,
   toReviewTextSpan,
   validateVerdictAgainstRulebook,
   type CriticReviewInput,
@@ -90,7 +91,9 @@ function reviewSpanOf(finding: CodeStageFinding, draft: ReviewDraft): { start: n
 /** The most serious finding; among equals, the one first in the review text (findings without a span last). */
 function leadFinding(findings: readonly CodeStageFinding[], outcome: "revise" | "block", draft: ReviewDraft): CodeStageFinding | undefined {
   const position = (finding: CodeStageFinding) => (finding.span === undefined ? Number.POSITIVE_INFINITY : reviewSpanOf(finding, draft).start);
-  return findings.filter((finding) => finding.severity === outcome).sort((a, b) => position(a) - position(b))[0];
+  return findings
+    .filter((finding) => finding.severity === outcome)
+    .sort((a, b) => severityRank(a.rule_id) - severityRank(b.rule_id) || position(a) - position(b))[0];
 }
 
 async function submitVerdict(
@@ -198,7 +201,8 @@ export const criticReviewHandler: AgentHandler<Inputs, State, VerdictSubmission>
         footer: draft.value.footer,
         free_line: draft.value.free_line
       },
-      account_tier: ctx.inputs.account_tier
+      account_tier: ctx.inputs.account_tier,
+      draft_kind: ctx.inputs.draft_kind
     });
     if (!codeStage.ok) return codeStage;
 
@@ -244,7 +248,8 @@ export const criticReviewHandler: AgentHandler<Inputs, State, VerdictSubmission>
     const checked = validateVerdictAgainstRulebook(parsed.value, RULEBOOK_V1, {
       draft_id: ctx.inputs.draft_id,
       review_round: ctx.state.review.review_round,
-      draft: ctx.state.review.draft
+      draft: ctx.state.review.draft,
+      draft_kind: ctx.inputs.draft_kind
     });
     if (!checked.ok) return checked;
     if (checked.value.rule_id !== null && !ctx.state.ruleIds.includes(checked.value.rule_id)) {

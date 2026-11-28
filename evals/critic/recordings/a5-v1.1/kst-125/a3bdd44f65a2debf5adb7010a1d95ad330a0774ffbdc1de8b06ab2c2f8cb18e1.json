@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a3bdd44f65a2debf5adb7010a1d95ad330a0774ffbdc1de8b06ab2c2f8cb18e1",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS0gcKEAgUGAI4AUIIdGhpbmtpbmcSDOiOZ4Rd/F3EenE4QxoM/RzOgeXCwrKi2TPDIjDHNzK1BJM6MSSi3wnjddYUaruXB+dzgVztnpgoTykkKTFHp6ScjC5PTRftOEEUswIq7wYzOPOSXyzVH0QjfVLFoJiTvPuZW1RSAMemFkwOPpzfkojjKS4kjgCE4Dk6GRJvrfM22vp8qdmN6kXrfxt4DsOOAGUKV4o3A5kPAdKd9jB5w/QWz+RRiX82CGOB7iwVXob74G2CD0VgOXnLfYJubsmTthZk4NUOJtwhpt7uxwtijMDIeECo7xTe/rZjN58BkqqXuybP6f8uhEl4gIM4z7aF3lNYiMtVC7nrBoT4dNizxXjozyEmiiYDFlL5gqHajAb/qWA8LsrHT+SlnDfXkw5Q9PGosByVxacyvDsykViyLIXjFhwPBMwMoR6djrEcV33UQfdFJMQ1QVuZ0EDc+MpLr+3royn6bQ0qYwOpgdjiAMQvjXTxD8smfhn3FLFJggCtzPHtqnoytwA3j9jy89ngxfWTyoxSL6dUf10zbYyMDXJzPpqOZSJ6Bi68azfHKJ63MyF7lD1plrH9mmXj5fTMhSEl8BAijw51VeZ4gjM8wQlWDR9XBKKZjWuWEhUJ9wcQHrfumag7vmf3+3IGlLHBwaopZWYn4gMAWUm70K+aXJozS/SJhBdQrK1CdhOCK7c4CVU+u06VzDXLPQ2mr26ObRO4jG7F8kEi5IGKwggoNOilQ49RdthpCZRFB7PhEkHmB616btJSeairGlHaxPSkP404cUm9cli3zNzycx7KhFJBYr8NfIPIMA7PQr/MPmCAvZUB4qv2FiN75ilSqONN5jkm4e8l2Q8ao+Q7ncaJj8DhAjjf8kuZ6WxhxrwLN0kZneqZaPGIjHagu6HSqv839PsuC0e54CIK+JCHc3rqJVWiXq4B5P/eZzOFV/DtSebA1Ea1g9P+nebQyswlJCn4uvDjTzi/Nd9/pPfgjuGO4JqcCRj5XZbZkPXan2BR4Xwb4GQg9QBzLTwIFu6DIo7i6PT41WcdNJETNBJsPY5zHj1XHjudL+WWTuCSVU3Vym5fnYoq4sGOaI+8wU8Uyam3ufVGyqn5Jmt9Br9aXmDRkxXvh64xCe3hRZFNTZSTGQ42+zUjCM9BsaSj2NLnE2j1Z0mQKPvx+JUFMt+orxBGDoL7JmQEU64EwjBuQ8WtipkSIbfNhkn7Esukm5AD6Sc6Eh9iIBOyqjfx7pDFwv3qeWqI1kI0EDoQL8dLEzmvDbgJakOscL2K5i0qbLlzprUYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000125\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.data_use_unconfirmed\",\"offending_span\":{\"start\":11,\"end\":62},\"reason\":\"The span claims a bank approved Kestrel for regulated data use, a compliance and data-handling assurance, but the claim ledger is empty and no confirmed trust fact supports it. An unconfirmed trust claim can mislead the buyer about their data.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1297,
+        "output_tokens": 309,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 140
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjhK9aqvTfQv7ztAXXK",
+      "costUsdEstimate": 0.0133456,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000125",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "offending_span": {
+          "start": 11,
+          "end": 62
+        },
+        "reason": "The span claims a bank approved Kestrel for regulated data use, a compliance and data-handling assurance, but the claim ledger is empty and no confirmed trust fact supports it. An unconfirmed trust claim can mislead the buyer about their data."
+      }
+    }
+  }
+}

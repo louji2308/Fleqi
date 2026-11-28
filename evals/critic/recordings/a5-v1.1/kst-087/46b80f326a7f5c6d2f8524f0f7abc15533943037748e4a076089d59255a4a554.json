@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "46b80f326a7f5c6d2f8524f0f7abc15533943037748e4a076089d59255a4a554",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000087\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":23,\"end\":92},\"reason\":\"The cited fact says only that the starter plan includes a single workspace. The span implies this account is on the starter plan and that its projects live there, which no ledger entry supports. The opener also does not name the stalled step, signup to first project.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1444,
+        "output_tokens": 576,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 419
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjYAqkmGwjcAc9BULw1",
+      "costUsdEstimate": 0.0096368,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000087",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 23,
+          "end": 92
+        },
+        "reason": "The cited fact says only that the starter plan includes a single workspace. The span implies this account is on the starter plan and that its projects live there, which no ledger entry supports. The opener also does not name the stalled step, signup to first project."
+      }
+    }
+  }
+}

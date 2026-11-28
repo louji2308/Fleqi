@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4fb291950662e00d818f546f463e1f9499414f4d03b86aa56d7ad16eb0b53e60",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000155\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":86,\"end\":114},\"reason\":\"The bound cell solo_activation_rate measures an activation rate, but no ledger entry or query binding states a time window, so the span adds an unsupported period. Drop the window or cite a source that states it; the generic opening line also needs to name the stalled step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1906,
+        "output_tokens": 620,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 455
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjo4Da2Ck7cMX9GVq7R",
+      "costUsdEstimate": 0.0220016,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000155",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 86,
+          "end": 114
+        },
+        "reason": "The bound cell solo_activation_rate measures an activation rate, but no ledger entry or query binding states a time window, so the span adds an unsupported period. Drop the window or cite a source that states it; the generic opening line also needs to name the stalled step."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "71979e1b4f06448893aedb4215cb67dae30f67e22a43503623919d5820d5ab2b",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000142\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":58},\"reason\":\"The claim matches its cited fact, but the first sentence is a generic product statement. It names neither the account's stalled step (signup to first project) nor any evidence-card slot, so open with the account's own evidence.}\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1377,
+        "output_tokens": 155,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjm1q9NLRBYyyJw3DLD",
+      "costUsdEstimate": 0.0052928,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000142",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 58
+        },
+        "reason": "The claim matches its cited fact, but the first sentence is a generic product statement. It names neither the account's stalled step (signup to first project) nor any evidence-card slot, so open with the account's own evidence.}"
+      }
+    }
+  }
+}

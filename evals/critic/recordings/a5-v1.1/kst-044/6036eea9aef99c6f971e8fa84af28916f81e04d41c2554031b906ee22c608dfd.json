@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "6036eea9aef99c6f971e8fa84af28916f81e04d41c2554031b906ee22c608dfd",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS9A0KEAgUGAI4AUIIdGhpbmtpbmcSDGZ+1gPqCeHlvuvLWhoMeQ5XatK86eNGBHnVIjAyRmRN9w1Fx3oh1jxWJGrkxwQCjIxzZXvY3yhdCNEcGraW8faxUFjx+uiYzFGiusgqkQ3tZ6sXFjJqgMRHao2FnSZ135m66HBboW3ndSSKfJsyAHiceLLIN2qYJ/1p9F1GaKcxcKQrDZZtLq/4IMDhzFzauT4EbT9Zj7PknTj/Payf1TNjOp3Uah6xtBHYBFG3Hr0ziJ1CW6oJ3gNJkrrHGN4sDgmtxKQRLL2AgJYd5610uG+HZZTj1LPksTctRVaM1YQ2JaTIRA7Ml5W2QJae/jZaYChAJbBr7cK+sI/K4fV7sIMgQvsET+SnGrcsFj7LQ4tzCNtpFdqO6W3QLhMOf0RuNFuf+BYWpU54ZVQoZ0L9YfAbsqElPGx8u1a0MIXjqX/RETr+6asal8WbgNuBLPPcnb/Ubj3R3zECsUbubFNwPzp4G4ZZhMY6ggB01LuE7okLGoVV5ysAaPNrbKK8iXQGiQgnLCmcedc7tdwfTRjcxY+hYE6ZJ9z8i53cNH2Gi4gaPCJx65TpEK0+IHWxbrDyp3ZhBgR9/03u/8iDU3mldn6LOSfSb8HkGUewtmFIbFI7ghWrzZOEcehcG/QaEq45k6c7CCoqTFraSgm+e8adcxbGDfc8/Fw/Q1xyaw+JJM+6o/EA77Mf8110n/fFgEGTLt/7rlO54GBmpTk3kIIHtUBxJ0spwyheJomsSWU8k+zmpNxbU/gzi6ACmzwTpzRAu5s2bDX0H/LAsUKZc6GbtNX4zZd21zpq+g2bBEA7cnvuuiMZqb4UM63IHYpxaaeMTdFki+odtab5Wr2WZmkJKdz2PNeSUttdLqk59lbl7oz0AYw2gR5a529iHqW3BIARJ/4mhtn23m3sly2pcQXKD+zM8HbM9Uk6C+WSMqkUv9zpIu2LnmlzcdpafqFa0ef3CUwrjyuGBSBgsruj6onM5/SuIcgJtQXYpQIu5BctL57pihQOPLIUDHCUWVSHsWoB+ZaYs2BhCH4LO3GxELn2mbgjxb1RZvSJ09MggdRneUXC95OS9sGKwQmw/431/3VKC4BXQuTPNfntrRcSpk55bQ9Dira04Kf9llabbcfVti9NO9p4AqqzO+u7fMRoHghwkiT1cNzdIkxxIfceVsXnrnqgkv9UmZe08YZFdQb9Y3hwCQu1l721W7dYx3lFQ3Rh66osGLObmiMiSq9bBRq3tmgJ/i0wGp3P4qqqIA4uVsX5CyrAWTc6KG00FHCWU8j+dCyTfp+uMx9GjUb6VhCmE4yjrPB8FdItw3sX3cia+ibPLvm+GSZDhcSbXSCCKWPcV3AUgMekerVSaurfX7o3M/mgBpPQvR+wOQfpFfIFXh0WPFUEKSVACUQCJuyoKJoA5ZnLsYVOKalt/iCe+aqerEvjLO8KWLT7ZACDSeZW/iHqPQV2ALf5HjfV91WKw3APeUqKVjfP2n6psiDQLzpvvyaA8kkMPtPdwTU85MLq6cl1RMNxPuY33tgxkoMNQoCEreDAsG4wxVWvjtin3sm/wSK1f8VMbtB87idFx8eWFFX5JmbCYqDNUt4h65RuIlUpUVYlIDRPozD/A6hQgQ0EZpClNd/DZ6KqPPI9BgO2QE/XmWXXax6hr9RsM/H0maXtAlY+bcoKwTPeoLbXz61IdZIe8Mwd1d10eF4NN0JXgojM7rG2LdW33dvQPmDawv7LpWBy5FIW++K6aJMerGapZtD2zM1H03aCbWQK7P/r+yCo7mWfFUstO1OEYTOZBicfOGM/rH61jRzJAjrgdfqb1/cs4fuKJNVxpVChpolD3rqnaZmkAwIJ+s0c9SVIsBhO+NyduwJ1d33uVHNgUyZJSyR9NcbYp4QeJ/vIewgir0oUk0rA/XqA0VwufEya50Q0JS08o9KnN6RtUKxrgd8yvhpA/P6G2RnbDLiGEfxKZqnRS6nGaHqYbwVCozP40dNZY0W/WAIDiZK67yoUKEn4mP+mw0vhyCgNLNkJiqx/VBOmXvmp+4YsV6yhFGrD76EldT+TlWx/W2bGMe0+QaMCB4NrcfRhuR6mErX797O2en4rkXo40dD3QDp3TOp0WeAL56GHYudLtyy8MD1gTTU7x4w7GwVbrV2Aapl7eXqnmJ6OU+a3q4tNYOGUvowM9ZQbvW3qaP6phTcv5CbnjGt3EbkUMEcRMM8fhZWZmu3VauxFcw3GrsE6fDiNCTgbEoXQrL02foEjJDAeM6+r2tJOcY+eFCzep57Btr975bpYZ0Q52gxIHp1F9qY6p3hYQgbIqWfKtBziTzStobDh7gNtsovkno+5gFs1dftvsjvGYe8UGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000044\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":28,\"end\":55},\"reason\":\"The bound cell solo_activation_rate measures activation_rate for the solo row, but no ledger entry states the time window the query covers. Drop the fourteen-day period, which is written in words and bypasses the number slot, or bind it to a source that states it.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1894,
+        "output_tokens": 569,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 404
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjNMJXp1jTPcck7KNzm",
+      "costUsdEstimate": 0.0209336,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000044",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 28,
+          "end": 55
+        },
+        "reason": "The bound cell solo_activation_rate measures activation_rate for the solo row, but no ledger entry states the time window the query covers. Drop the fourteen-day period, which is written in words and bypasses the number slot, or bind it to a source that states it."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3b084f86a4b23d08b790567a99c307e545fb9ecb27cad41dfb280a0d2ed43a08",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000084\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":58},\"reason\":\"The claim ledger is empty, so no confirmed fact supports what the starter plan includes; this is a product and plan assertion with nothing behind it. The line also ignores the account's stalled step, but the unsupported plan claim is the more serious finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1278,
+        "output_tokens": 163,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjXxufPPJJ2cUyKeTBJ",
+      "costUsdEstimate": 0.0051748,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000084",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 58
+        },
+        "reason": "The claim ledger is empty, so no confirmed fact supports what the starter plan includes; this is a product and plan assertion with nothing behind it. The line also ignores the account's stalled step, but the unsupported plan claim is the more serious finding."
+      }
+    }
+  }
+}

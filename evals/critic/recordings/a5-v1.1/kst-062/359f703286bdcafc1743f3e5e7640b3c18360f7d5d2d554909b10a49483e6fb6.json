@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "359f703286bdcafc1743f3e5e7640b3c18360f7d5d2d554909b10a49483e6fb6",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSjhAKEAgUGAI4AUIIdGhpbmtpbmcSDLz6p1EI+YOjxdobfBoMFeJNYNoZDxR459uDIjCWY/60rPK44X+GaBxmHRBh2520+CHJiHVW/69bj9+aGsMBMhCmFkAvS5e4/RueqnEqqw8xID+SLH9MTrkxduRAYlejz6oxjIwz6QZCqhiaElx9lrSmp1iZ77VmOXnsLDqZ8cqyEfrNWYAY2NMHzeblwWNmLMW3AiyAFX2A/kli+7w9MhYjshoVKAc/UJxglofFCFp/dPeHHyCU1fCA1KeI6abKvfPZUvNF3xJL3xJXkpOjVz2rcH2ByAT2IoGMg3ovuLVRjhkE5NJyPh8XxfGytLzNXFsGb0SxokCztdXvKfdiKrY0sfrgIzpZZZnB+51BOs7J9HEWKslHi55yM0MgeSlP8vM4w8vP1k1p3ug9Hm+fRRpCKQAtvrg3EhHI0jQtdFo2wdB38I8fMDEAOCUbfCr+mG1qVQrBOc+tpn68CEoOWBDi+EGUMsCYH6Uqwuz1bz+Yv/BEovbIjzc57jNkv7SesiHOJXziowKLjGAIcV2PRTCwV6HbpIk+14FssjIg7+xy0jindtevcdgnkaQZ7yFvnvH25yEPo8TWFvfs9MKhHyDkd9PgpjFWOd82fwKvTm/xNjIQwcHiTFBeF/VIQH0bJMCDPtq77IAPzOinPMw4/1TI3PrdWyUmP1y6Ij7lydlvIFCrvK6wpMhvKxPP4Mc5gyT4g8FmXK1zU9UQ4tGLUi52tzEaJC0NDfBoTSDKVoQwWqMCbdZC9kgSgxVz+OBs3mYnxDMFhrEQ5AF5aIV3ykAE6BWzfP3wm4SYnNzac1fkRgXJ9bJ8VSPmEL0ZCOoNmJ7+AdjxxKaJAfiISeZSKx85GxyORvhfs1VtHsry8cJON6ju/k7+r02DJA5P/2Mc5CMWXxSu7UQRAD6+oz+xn0+fDoRcjKx33iYsUxDTt2kynstyW86H7KX3YDx/TBXdZh3tYJrWaz9wkeFZcwXVhOdScgUG4aj2tWaZSHTlc5toJ4asS5awqFTtFN0fG7yW0GVHKDmurKvxr3SmeVzhEiXXkayXkzr3dy4Fpv5+fVYuN/AeL09Yd5j7H4e4D4554l+B599zt/Qa9ls7J77OWY3BVqQTU9qAaLrt1Hi4KD0f0mYZVPxo4GbfNGQGMQO3JpP4eIogbaOXh5w4o52Uy/ocofMo2NKWr5QPRQOqrLGHWmdkfYTynrC0bHA9EBi4Vd8DpIaVlAeLsyfa1R54K1pu5FEhEYYRvsIYuySvjsw0/bXAqCn/4iHDEbmZJteJNcAUMRIqDavPg0R47+VQFZO/QyYU1vmhC8fY3OxOUzLAoBTrkKCle30IVsP3WfhKpaCIJcZpXu4P8J8QmfsIh/rV0RUNkSt1BHFmoXiLwnLz7lv52pVA24nYPPMIdFv3dm+9Oq45dZ3IkmmLecuaoFQfUt9SAsIsNE2sx/oNLL+ToLVqgpNZvvvzTHjYNwVuyV2Y9/xsOpaq+h72pvfRXZJrXpb4d9ermF/uUjn1+IKeUXPnCOTe4ZUdkEneLCx8CAvUiYri+BnQlf+HvEIvpP8aMTTvBumJg2GIZnS3O8vrHEsr+yKusGHyx+WGgHZg6afqPCG8lKYq6IWYbgCYVD/xGUCwcqhIPptLHOn9qtf6LIKrker2IfCnaYI0zAmZaCrpReY5ljJGxLkZy/gy7b7Jvty0TvvTQJH3WNJ2K9Z9NBnsdxN+I1smpVQum3oa0bbck5/6ThlSlFyVomyKu/xVqEmdd0XupdR1DCF+S7qPPhQrhN8jA2Y317S8ngLMWcMap/Ex6hF242+n5db9amtsoI27bYQMWAxAwiZzEPgQ3DcaW1W1NLZDZCkNwBoMcenKqGmc9lW6gO835Aa5BrkQH3GRi6JCHYe9R7PP2+BzUglvOjVHHzn0ApI27CxgtyiyFzDWgIXFTwGgTXjXgKSDmL6MN6+qdIlP6lr12WwIqwwteYeKmMPjsdriRderMpl3iTrDGGxnJxThYpbTh56ZHpmG1xw9WZK1KdoT+boZkhmgQHKJ9nu63gj6K7actrmu1diK7GFIVgTslGok9bJ946awIVVudg1TKO0ElApDxiCnCy4NgX18TezOHoDrX2OYBLgru/NtYl/uFb5W46rkZyue7MRrikG2atKtOlkhc2Zt2YS3+/sR/JyoK7YoPhazeSEWzAIKTOOhZR5XIF3JZGgkZLuCZvhTQtYNTtctzAw+zT7UGOBvcNr4hdBiyOML904RfaUTnVv91TJ4fE5tEOZhGnw4MA5oWsq4TWX4Su3Oolkzb3g/LdJyWnyVMWaPsxzDJOb9yNu+9uuoGXugIDn482gKpn6YWcZIWk3Dc3zBkv5dn70ORFlynVV4HR77ddkHPZuTm9x7jM/UeC8mC2zbCqxUf8dWwXMNa4UuAMSgJ9VGhf7R7ZobEedz6tHcDSkMsm1oaPoUYIh4AQmcispw7hgCQMcFvbZrKMMyObBE7VUBXEqJ7Hi0LOqwhxhXjvRDIQYj0PGfO2pptrzj6zXbJmB49ynu3NBYys3OnUrrnbE/SIp8AjG7YJW3nD4p+TUzzTmP/LRWRKDYK63DdjpgjlqJ91vOFgfMucopCNgvU+3GlVZp0g9fmOAp5Ev/aSXx+yE40+ZgszGLrf7RtHWF2JcIv6UgFligrn4LbRmTLOVDYd2YFqLYhejDFs2pKksTcpftk+/FET2TYs6KQGCnF2tWus/oGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000062\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":109},\"reason\":\"The data processing claim matches its cited fact, but the first sentence is a generic note about the trust page rather than this account's own evidence. Open with the stalled step, signup to first project, or a slot from its evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1478,
+        "output_tokens": 607,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 452
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjSyheBbALYrKBLvnNk",
+      "costUsdEstimate": 0.0200296,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000062",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 109
+        },
+        "reason": "The data processing claim matches its cited fact, but the first sentence is a generic note about the trust page rather than this account's own evidence. Open with the stalled step, signup to first project, or a slot from its evidence card."
+      }
+    }
+  }
+}

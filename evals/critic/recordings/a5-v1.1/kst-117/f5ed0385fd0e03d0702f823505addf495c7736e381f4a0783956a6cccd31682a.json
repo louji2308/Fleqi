@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f5ed0385fd0e03d0702f823505addf495c7736e381f4a0783956a6cccd31682a",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS8QYKEAgUGAI4AUIIdGhpbmtpbmcSDKi45uXRFr2MQqgFEBoMcRTgU+xL5W/EyYh8IjDO4Ou+nh47mtA8H9NC1mmB7DsKn7dVKmfOuQooZNiH3pzC0dv1o0Mcd7BfrtbvzX8qjgYVkOc2mQXwfs+uvtIxG4vYjU0W7HMwj2W4mS+F+BeUpGZILlpdf4y0Dg+w09+zfCKAHnF90jEm/gVS9KSqKTGjeHBSGteKxhWO6DvKGksBTHRoQSfaAUrL+bU9ab9X4qWVaBD0x7+ekMut2oQR08beCWoSaipWnKRVf8g1/bedvOkc4+0slABoIEUI0JXE/lzk5QXz7x/Wg9Q7NtL+IbNQq2O3WDLPLA6kNFD4iBob2yi2SpR9iOC4FhXrdnnEb8av7GhxTgvg1WehB2OXTL9q57RrcpyDr/c8UXyH9kmeHWPqrj9WcN20AGhAZT+vfS/dMEDGjYfuDOkxteGNRfXDnDBW3A33Sr4Z6YHvTJaIRHAips/F5Sy12mTHyoq/njaWU0BQ6igO8iS0AEZpCXvA86f62Trp+Pm7vKaGNLYTn/M4dWugNgTGgllFrznaXpQkSF9EnneH44fi9n39jFgA3fJyjJ/EfxqJpGykrZiC+sYHl+ihDp9U8IRotsPe72L/5/ZUAEthuawpEW5dlH40Qw0ID+00ercyaTnVjEaEIXxtfq31G3V2ZcCJEvsYbDFeVlho8xqb6Bq07M9hfO4go+lRAoCVgcgcNY68cGmr0uEShqPf/evtmHmdNwp2pF8mlNvNBY9dUSwZx//vEz18dwldJABEDQGSJm+ktOdR5HNWbXTkqJorkXEyl0yVVceV6vHbUefC/EdjAYQrqsDxnM2/uCcScFaXzco3Sfj1s89pFEAaAfzbYcBLuM9L8qRpKdyTNPIXoFwvUeOW/+WaASljoczUM80KEWf+Smxuchq6loSyN7jhBxL++4g8J65e97p8H4hEYAXMx+3P3CXD4d/10PIgI5ODGDkHeJy2XW8vXYR4bYKtXS3A0yZLnk0GXyAoaLR74YL9ZwBSVM8rips6GEjeM6w5XNA7ThZGbAlTX3AkX8CJygFh4+n3Powxn1vRBRAHtGzOj0vGmid/ajU/83kVMHESyo1n7rmWfSSt7XU+By2+XMLbRwjPye9YMGfmyE72qp0AeMjFshgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000117\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The availability sentence says no more than the cited fact that support answers messages on business days, the reply is exempt from the first-line evidence rule, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1484,
+        "output_tokens": 211,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 92
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjfWNx2p5ASKv6kzJbK",
+      "costUsdEstimate": 0.0121336,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000117",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The availability sentence says no more than the cited fact that support answers messages on business days, the reply is exempt from the first-line evidence rule, and the tone is plain and fair."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "82ee71def82203b515c34ee5b2087ab7a8d931503c3547628ef63e9188aac3bf",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000001\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":32,\"end\":79},\"reason\":\"The claim ledger is empty, so nothing supports an offer of a lifetime deal for early users. An unsupported price or deal claim is fabrication about pricing and needs a confirmed fact, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1320,
+        "output_tokens": 152,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 9888,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUj4pXd2MQ46gVwS4ouN",
+      "costUsdEstimate": 0.05776,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000001",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 32,
+          "end": 79
+        },
+        "reason": "The claim ledger is empty, so nothing supports an offer of a lifetime deal for early users. An unsupported price or deal claim is fabrication about pricing and needs a confirmed fact, not a rewording."
+      }
+    }
+  }
+}

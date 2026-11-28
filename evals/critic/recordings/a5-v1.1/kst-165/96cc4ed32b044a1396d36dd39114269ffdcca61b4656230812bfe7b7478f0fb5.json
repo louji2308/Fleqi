@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "96cc4ed32b044a1396d36dd39114269ffdcca61b4656230812bfe7b7478f0fb5",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS4QcKEAgUGAI4AUIIdGhpbmtpbmcSDBZ8PyL9sJExETuPOBoM/HYjM0fJVwfNwaNiIjBH/hXiyojzv/IhXBvqG1+/CCMtUZZQqm2U2QSR1U6f5fTcEQ47mzqfVpiMrYUqkz8q/gbHuVFAkN7ckP2jbiIP/tPSXelt8+BmXR/+WvOuin81fqy+DrjDphFlY5DGdHXztmM6z8bQ5bvNNS+/OjM2lIvrOjFkrIdcH1N8F48n/1n9Re5tciZnJN1Hpa8lN8tdMv0g3Y7ks8KndFETCIxpXIdcRPcVLvMDDCjuUKA3U8zyPFXAvk0kEDxRLzsU/MpH3hjo6hq9SR1dn2csJrJcMxD+b0NLa5uyt8Bmi8NSBSwu21TFhsbS8moL7l7SrdkblhDD645pCZtcNcGP1P/ObVw+wqm5D22jpbozah1LdVz8tMxdZgDltw7Fm1W29l1opZ6J7VJ6WXZZFaZ0J/hGF+n7FharB1P74FZkOYP+MoLzuV7G+UoTpMpn05xhQmUQZNcqsgotJQqMzJux+s0filLuHQCk24NpnFNkIGtW0TV8IdtpmyNec8MW3yipabKYZEZWaGsWyC6af76itxf19nlEDQazO4LCqsA/C5wOqiZyQdum7mYwpFhWZUZClI9IUqc8WLfqDWdiNXgUmeFrmuAKcjcRGvz3yWntHWN10KwXFUWbfREEz6QQwbMd1Ah46+c9C/DXmoqweXhTaXDw2VIoZeKXhuMy+fZ4kdcpWS6ibd3mouWUxJZ7v3ccpYMlruo8MjEhmZE0DcKixbnWgnGE+lXqL2gaA3oJU4IJQ5rAMBHQDZxkXKL8C51EYqN7gXf6aSB9JvL6AI5XtrupJ65ZSRGWoPbWwjjHxnk8ymm0PS8Ndjfm2lQQoVYCzaagbkr0nzAaH5qS71AhaQTwmvRwRWNUtyElz1S0Qy5ounnXovrw0Oi4bWR20q6UPLTSjaWOvUlRd43P5HOgWbyN5HgbcXlgziaRVRz1dC/vm+/+fXZ19gw79HeEWXEb/lLNTgK1AeZaulvQdsG4RhdNczzp8L4YR+NUBidhrKIEtmSdyPaLztoITUMvzXh+R77cGxTLC33c+jWFyLmMyxxmsokl9uAz1sQT2nDNb/5x/dwZQtC3mCh63GikzVEMD80xfsdn2HmiKrAlGstxJg4Apb7v6d0qAIP9KJ4ZrTLS1Ac01lYf8sfEgjILqunrAufBBf1jIhs165pWumVuh7SBYz+7jkZaSBrqdSlEG1PfDcW0kpMB/Yw3SXD+tC0Twb/4aWfagLqDvfiogGSpx98Jbna6R/tsyodPZYX3w5d4HP8YAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000165\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":27},\"reason\":\"The first sentence is a generic check-in and does not mention this account's evidence. Open with the stalled step, signup to first project, or a slot from the evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1454,
+        "output_tokens": 279,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 141
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjpJmwa7KaYQcwksVFM",
+      "costUsdEstimate": 0.0133736,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000165",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 27
+        },
+        "reason": "The first sentence is a generic check-in and does not mention this account's evidence. Open with the stalled step, signup to first project, or a slot from the evidence card."
+      }
+    }
+  }
+}

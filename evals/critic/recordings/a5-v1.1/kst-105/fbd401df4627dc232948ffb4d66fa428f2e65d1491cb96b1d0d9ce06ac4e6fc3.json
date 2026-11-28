@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "fbd401df4627dc232948ffb4d66fa428f2e65d1491cb96b1d0d9ce06ac4e6fc3",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000105\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":91,\"end\":135},\"reason\":\"The cited fact says only that a solo account can finish setup in under ten minutes. The span claims the recipient will reach a first project quickly, a different outcome the fact does not cover, so keep the claim to finishing setup.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1547,
+        "output_tokens": 605,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 451
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjcNPA6fQPkQ8eKNVt7",
+      "costUsdEstimate": 0.0202656,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000105",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 91,
+          "end": 135
+        },
+        "reason": "The cited fact says only that a solo account can finish setup in under ten minutes. The span claims the recipient will reach a first project quickly, a different outcome the fact does not cover, so keep the claim to finishing setup."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3c030d79d3b5628b74e4e79cce6f9fbd7291232ba38ca6816610717f093a0faa",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000081\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":58},\"reason\":\"The free line claims the product runs reports on a schedule the user sets, but the claim ledger is empty and no confirmed fact states this capability. The sentence also does not name the stalled step, though that is a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1302,
+        "output_tokens": 491,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 340
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjXMCKmM5b1hZTyTC9W",
+      "costUsdEstimate": 0.0170056,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000081",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 58
+        },
+        "reason": "The free line claims the product runs reports on a schedule the user sets, but the claim ledger is empty and no confirmed fact states this capability. The sentence also does not name the stalled step, though that is a lower finding."
+      }
+    }
+  }
+}

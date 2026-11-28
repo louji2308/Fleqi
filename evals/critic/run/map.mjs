@@ -72,7 +72,7 @@ export function ledgerFor(claims, corpus) {
   const ledger = [];
   const codeLedger = [];
   for (const claim of claims) {
-    if (claim.cites === null) continue;
+    if (claim.cites === null || claim.cites === undefined) continue;
     const fact = corpus.factById.get(claim.cites);
     if (fact !== undefined) {
       ledger.push({ claim_text: claim.claim_text, source: { kind: "fact", fact_version_id: fact.fact_version_id, statement: fact.statement } });

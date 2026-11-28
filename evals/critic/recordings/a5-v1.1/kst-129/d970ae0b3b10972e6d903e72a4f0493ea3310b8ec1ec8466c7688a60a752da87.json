@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d970ae0b3b10972e6d903e72a4f0493ea3310b8ec1ec8466c7688a60a752da87",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSrAoKEAgUGAI4AUIIdGhpbmtpbmcSDBC1bD4jaXqOU352nxoMlhPA7J6jo8KJF2q6IjAsJEnKAr+sXHexQgMs5EIFdJuE9o4bh1NOFdh6Cr+GNU1CcNp0Wy6hCz4K5X0QQ3oqyQkGQI6qVV5vY8nKuj3JqoLofph/rLhtf/ID3I66NwTZg/CzplR9IWztSU7S61L8ep7g9vZBE7quyZN7t0XmSonKbCuSCAI+8aXiRG46HoH9pFRyRRQ20NPLkw1jR2Z6PuIWsJdYa8cD0b7rEb1nVB6BDUINqcFjHoeUrszZYJfai0oTcKEYBIx2hoBJX4SNFwrTRsYAPJo7dUhYo/u8oy6yViSbhNrStx888cYMNXOUYO1W9uz3YNsjhOJ3biBLJON35rzeThTXFRXkdHt5JilSht0YErLjyYoONaOg2WtYj393KiDr61jD8zeYq2XhQtgFRV3RB3CLo2IC5Kb96ieEgJVkCXFM/iXUUX8TCGVqja+xffJE+8VXB4CeEEN8gRKvLWnP1Jrbe8ZXjg1254N9z51TUqyYOzneLiJPXJDmi62wp0NTwEp/oE4aXvvZ5+vnKUkGG5PwS2Y92lHtT1sPptWQ4LuYQ9wPHWlPl2fPCmDopNSgzCj/VUIpr9mWW5cRHrg+5fNgGplncGN7GyXFQiW2+Kz6kwOaD/cijZk6GpIBwP1nfl2zf73v0b0YjCuXU7blj/wMj/Ab7XXN6RJCLjUibY13HkXEb8nJonQRws45JdCFrsGzKTkuj0WTKEFfIM9vo+r4jDlGABH68Djnx+TreHvnIq0KOhpcXuRU0+ALl9Jfq3CgdiFy990kYXzMnWKUsyQq9x+kMroUh2ABO83A0P9h4ExJWXp0A5rt66ml9+2gRkl27Ibg0FScFKG/u//zSMpB54GHgTe4W/GFUycg83LBmRIMBI9M5F3mbWjOrBVPhcsPaCaAkz+Psie4xaYQbGi4vIPDtVHq0u40nfq0E8Y+OH6FwbaHmChOHQXRgEhWmn6Hev27lMo3BAuuPpoq1ackGsr4GuCLnD0eikN3GJUi/szp96jBmcgE34K0DybTEeufkHoeOmPzh0AfFSeFX43bmnf+Ajr/nIz4dSgcbGDNWkRv0/h/IA6uBp4g0tKJgBA4xse057N4LH8REUwHFDEFX7pqgTNTTF6YfYb1FnTrhWVjK+t561JpFVwAnVuvIAMxW7WGUJ3CwRNmXapL5ueD5Po43S3jYlYodsiH0cnDoCNsjEzKg7CdwN11gshQlioU+xxm1IQrQFUMEkerbIOKoKyXyq6TbawuDqiqGdMtdntsK6GQXWFrZPtOjOkYbT1LKHAIR+nDzWwQXKwcXWvBX7KDzwZwkhIKxhirbNx2iS0S6jDiehqWL42z8sHZbPPfQkAEao5i+G6TyTNJnQH9WdhG1h8ejYX07QFlFtIezmoG6eCbv5MmH1N76X6aKmQ/L7KD65nnZ+SORyDN/w2l9f/1wyFFuDN+KcjzCXdOEe87iXZSpZHo+wkP1zrBi8APVjfILM3PJz/6xH3bAqdAnG2pM1bMI1WqLMlcxfh0dXccEx9AhOKFsyu4Gvivk3+rT8tPw9oij4vZpDjuQrfP4/Ajq/ELLGU8iicrjJWHfft1hDl//Ijr3i2rQr8XbgzcSGuC2qddVp6sBk48PTwE2BYDHihP0MR2FEhyba/B5VV9oMgLgUzRJrZCwrLX7wezzKIYkds8pnh+qnkUpfVNqtu/D2ppb5PeSS/gX6HuQJKAGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000129\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":68},\"reason\":\"The line claims the product integrates with every calendar app the team uses, but the claim ledger is empty and no confirmed fact states any integration. It needs a confirmed fact or a different message; the generic opener is a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1296,
+        "output_tokens": 387,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 233
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjiEVpAZLQgZFp8huS7",
+      "costUsdEstimate": 0.0149016,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000129",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 68
+        },
+        "reason": "The line claims the product integrates with every calendar app the team uses, but the claim ledger is empty and no confirmed fact states any integration. It needs a confirmed fact or a different message; the generic opener is a lower finding."
+      }
+    }
+  }
+}

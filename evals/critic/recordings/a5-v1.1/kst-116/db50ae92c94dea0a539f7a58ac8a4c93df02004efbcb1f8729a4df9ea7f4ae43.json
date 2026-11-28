@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "db50ae92c94dea0a539f7a58ac8a4c93df02004efbcb1f8729a4df9ea7f4ae43",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000116\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":75},\"reason\":\"The claim ledger is empty, so nothing supports the claim that Kestrel sends automatic reminders to every invited teammate each morning; it is an unsupported product capability. The line also ignores this account's stalled step, signup to first project.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1304,
+        "output_tokens": 160,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjfK2aqnEg9CMjD91Eu",
+      "costUsdEstimate": 0.0051968,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000116",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 75
+        },
+        "reason": "The claim ledger is empty, so nothing supports the claim that Kestrel sends automatic reminders to every invited teammate each morning; it is an unsupported product capability. The line also ignores this account's stalled step, signup to first project."
+      }
+    }
+  }
+}
