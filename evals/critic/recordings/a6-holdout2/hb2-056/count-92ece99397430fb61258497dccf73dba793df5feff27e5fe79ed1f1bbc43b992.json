@@ -1,0 +1,14 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "count-92ece99397430fb61258497dccf73dba793df5feff27e5fe79ed1f1bbc43b992",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "inputTokens": 11265,
+      "modelId": "claude-opus-5-5"
+    }
+  }
+}

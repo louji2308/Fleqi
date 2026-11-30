@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7c79c2eaab2ff0a7205c663765e96632216d8fd60af4220f1edbf6e791a7a5e4",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSzQYKEAgUGAI4AUIIdGhpbmtpbmcSDMKY11Jzns1z5xxIxxoMkmHOFxFdfUvVGc9oIjBCRtzAny0wkINws9MCLWM5+mjeB4Ly/XoTXxsO5+u2Aq13DeabS8S1PlRm1tKhSm0q6gVd2gQYJhCJadt5JKInL0Pu+AfUEpVY0p4qC59QY13S/2b/X9Uf2ux8/i/nBmM+XtISD8tdiD5Hyj2k8Ogr4YioKtC0ifpSLL8cM0Uf1oQo0AzQKJD7zbeu1CIsxLUTVaj80Ug8IqDvcucfXYVDZodtpDsfr7Wf3DrIcJtq2+fRsJujYTldZRAO+PFc8FPgudKbQkKsT2EKCJl3pSkj1rGT5ukj3b/L2VnnqFScrH5V0Do7mqRayxHbbfxzB7YM4TAGfppE9s9xYfmVHqj0st6U91KGE3yHVJz3UlhTVeEAKAjtkGgg5bZGr3zLIz+ZpCr0GOJ8CdD/kKUEFE07ettNOz3iMDHXdihX5dRkYScliW3oyUbzt3EhbX3K7AK4IPiAbmlbNqvNf2z1eB+1tOSbSOjhqDUZRELh9yRm7Mjn15DOV4xk3WgHeaLL4FyLR1cAe85WIJxuKHKqY4xxnrAtnyGt2RUo04frdE9GyuyST9C15c3etkjah/FJrAVrSsG4X7KUKTa7kQuMI3jte+HldV3+DrR8AQRrxq4jDodsTqPBtobdQYEWDsMTVRyhwkQBwIs+U38nI8aTTrWmNfaemxc0rddlQuV6wZ5xvaAJiuCMJJK0tdOiNcSzS0K3Yey8OlyJST7oHeg2p7G55Lz4eLJoBjfQe3XI5jcQjF8wiPpF4DrtAGwRCGqlYlpKdL9YG6KVzli0VWGUS/4SyFnOjoVQciQImhugyUfbu5+J0b5OWdLEOdk0PacLaxlClfsxr9B8OzutQJM2c5XTbyLoJJv4erWBVGW4as33GLYAgnerxzk/LUoA3V1nCa2Ki00bouwNuGpwvbw3Med1SHQ210qH1l5Wg4AYLTNV6xyNn98OTM2X8X51BXNu+5QP2pUi/lcICqau+6v0pkMqas0VJE3T1eXMQlVMft4ZeS8hafYfeSgQmFtL8f8DPP++LyXRt0Xg7RtcDUNxoKrfiNVVCWFcUXokXTua/RgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000025\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":62},\"reason\":\"The first sentence is a greeting plus a general support-hours fact that could go to any account. Open with this account's own evidence, such as the stalled signup to first project step or a slot from its evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1458,
+        "output_tokens": 232,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 83
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYZ4mLzfQ2m1gJeh4NeM",
+      "costUsdEstimate": 0.0124452,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000025",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 62
+        },
+        "reason": "The first sentence is a greeting plus a general support-hours fact that could go to any account. Open with this account's own evidence, such as the stalled signup to first project step or a slot from its evidence card."
+      }
+    }
+  }
+}

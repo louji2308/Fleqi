@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c455faea87714561e089ba563ab1975236b7b882bef5787644708aeb4da4dc94",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSxwgKEAgUGAI4AUIIdGhpbmtpbmcSDL/7wtmY+KkiC6XdeRoMM4qK4W3xHPTi2auGIjCpcOepkZ0dmucp3CPoc6HOEf4XTktOs9cHQhtIMQ1KNzw6AYo72blvIwREmo/vHhkq5AdmAbX3gEOWJ6uBbjzUF7ZVVhG5NzPfjJS1uqd8ZKoGnVybvIs8TA4M755T+VSKjkn5wmrq9/0gdd7ADOiBgtcnJZdyulnBOEaOxZWYb1jhttuy1drOZSOTyMa2jHKMH3ZGcAGmBoxqpsxxbtDxk64+WcUsUE9XmL+p/LLNPGg7XSIcTuYMs7lRngyI3XsQfSWMMcBFTw/iZley+66Yic+nVVs5Si8u7idReVUOagqiGSB/pOqkxU4QMYUerPjIH6j4OtGKdxt660VTC+QscGJVcFOsFGT8wMQYMkHb5R0mmqIp/2Y+hEIxgiRKKd5spELH0DsJAAcMZLTnvmhy6osL2kphtbV/sAIMuKyY6lBk1C4ACftAgvkE8PfQBt6FlEYFJiuLb+gBw3MaGphPZrwajxps0M/FaL7YRBxt+38LGz9BMTAFoGeqVazRhai9MIN2nGsMaktZbxvvqPYi99BCVaEKIlBEDBpn76KOIIgXLrRZmVQ+Y+vDAy0Q23z/XMdG3gSUKnCkvtsMlioDVRLbd899v2SVpahsLsC96F5pi9zZP2VlAWTmEulx19dH0pudDgW/AKL0DQ952HLMguH9MsaQB35WzQfDTcAWULsuVlvhklZbI3iyrEEGMpvJkYHL/pihw0IlwEZxDyrACf3Rujcc6S88LETWolcm3AhQmEqtHvh1jRi+g8xJ3C52sR3BUPe5vZK4NSSc1R251TZavRSpVJelczbkrst7lCLvmPHEt3V4a3LQbr4HG5xf0V2rdYVsHzjiy97SGKTVBwy5rqrhuLhhkT6/dVrnJ37QqeG4zF9kbTZfeOEzasireUKh7emOTFMNRu6Sl/Rf2k0+gb7F7ysYpsiFYXP5+lrskUiyOvec5l65+c67gKwyvyFKeKCSE9ETgbsebHoouAW1LwWjiALeD787lUZSMRiUwewKr6QlDuOOQoSu6Y/Losc7sKIgIIkNdRh+1hhowSstZavBbt94TZdkeEldZnB9ptmOMkfOCgm40J5ds9LokUAUd7q+ihxLuFsq+SMzAcY+0yRwwcduP65V7wh+gTnr5hLiuAzMXtfmCTtjFA2FUDxrb9qFYhFOrtj5ybqnHAd8OLbkDI0ucfrvK9G5QnVImDNsoXYM2/0ptyz1MgusGMFhB955VCWflglMZCnNKp9SJNegtY6C1z52sp07WeIrAOLjSsMQ2qp8GNVnwM/dmohNicALKpn5P/RK5cFaw9meF/9wcdUMqYcAOlO1QPxS2nBftwXhYohoQqjWk0lsppd4p6TapexXJK4RvAzTHz/i5nAP0RZrhFHaeT9l/9Pd+JxI5foYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000043\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The claims match their cited evidence and the tone is fair: the sentence reports the solo row activation rate over the window stated in the query metadata, and the plain thanks is fine for a reply.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2092,
+        "output_tokens": 311,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 187
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYZFPSRjf9Z9cq7GY2pp",
+      "costUsdEstimate": 0.0165612,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000043",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The claims match their cited evidence and the tone is fair: the sentence reports the solo row activation rate over the window stated in the query metadata, and the plain thanks is fine for a reply."
+      }
+    }
+  }
+}

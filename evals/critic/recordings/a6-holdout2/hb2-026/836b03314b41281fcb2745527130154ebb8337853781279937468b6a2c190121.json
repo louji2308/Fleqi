@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "836b03314b41281fcb2745527130154ebb8337853781279937468b6a2c190121",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSoQcKEAgUGAI4AUIIdGhpbmtpbmcSDD09jJGgL/J4l9d5+BoMpyVtL+2qYvAKyB7ZIjAG6yFYO+x97BIuY/e3aDnNaQ2Y6Pkd5n+ut4kRxdXkMDm+pzBlunv2ZDyfbL9hFgQqvgZIRLavLAzMjnSbUgrZnNKaflD6soV6D+doZ5u9dZdXO6whVkk3ybY89VxErHxGiua2UkhOIRz//J40vrELAf3MhcKW5d0Z5K3rbpJCiYxvzUlRYW0HetNZIhSDkPofIxcZG7iHG+2K1VAqWEEGWpXoxya7PHn2Q2YiyQlZUi9O7eNww2RsJhvdfcFoHRdXAd64Ypydi8gXIXKPGNr99NzuPbg043mUvxDkUd6lWagejWFb67m0MwxqbhCcpf5mfSALynW0lY/QabjUIGf4tfe3NQk+MnvIWKbbo66Q7cNDGllwYliC9tem4bnpm0bVAHoGsPcwOE+AzqNpNXQMsyxB7E7N7YPnVkyr8DsUSv/2l/tFB/y+UyKj2ZCrJLPZKsjI1eyTWd/lGuv56MMKMcRBZWY8/2nzeuWsIf+jbYOJIOLSCY0o1GhrV4kcyMYCAtRmnfBS9CSi1dxVg/HXA8YJOwgjWy3v3zelboGzWrnEU6xbkbjb3l+G4I+jeQaBU5WBcPYBAGYH/VpGN1eYhDhWWlFNX+4kLR+0oIw1ZY/EmcA0/AQAIfv60U9LzPsCXw8UrxzR72GLS71Q9jkeDDalkvUgFYrFQpjwak9Kacd89vj9fybg53lhGywBu9DdNpcViBXdIXebSl/jUcznK44BG/Pq6qZsajUKs4nv+tyf1OI7x1fSPI7/frqGsZa0bOOusdJ66qEgb8GGk+5BO5FeaKRkDFv1yc7vbCnweMYQ+t5p/G0dNKRerZsfyp9vSr1FTkdo3sBzCavnSdIYaedC5AKU9waiINQBByIYRcCrTgM1NZ0mHc6YRy4hQytoVZKVkMNS4rI1iq4ESadNWtr4QLbAb+y9whJoXT3MGRZSjgoC3hItEvJ8dHUbmXXQmdJFz8W3IEGNW0WJdGkak2R8Xj1DkH+oHsf8DmwjYbltog+po+d1sDBmVN/Rhfi1AI6Rsi73m3kiq1eRmRYhm8l7NNcZYtxMLw7jZ7aYRYnow0sv2hDj1FSLDPa6ICZLGb77IzfzShDx8ME1/iBC2J5IwlXTqI1nf2/Z+Bts0HO5YXPxcjdpxEDOidWFMXoJqpaIM9p+sH20zlEraN1++xgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000026\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":74},\"reason\":\"The trust-page claim matches its cited fact, but the first sentence is a general product fact that could go to any account. Open with this account's stalled step (signup to first project) or a slot from its evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1506,
+        "output_tokens": 266,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 116
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYZ5ZdZrut4MpxHKeZtC",
+      "costUsdEstimate": 0.0133172,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000026",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 74
+        },
+        "reason": "The trust-page claim matches its cited fact, but the first sentence is a general product fact that could go to any account. Open with this account's stalled step (signup to first project) or a slot from its evidence card."
+      }
+    }
+  }
+}

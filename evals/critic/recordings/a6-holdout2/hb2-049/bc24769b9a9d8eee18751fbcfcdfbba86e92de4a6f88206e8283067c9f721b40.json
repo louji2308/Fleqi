@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "bc24769b9a9d8eee18751fbcfcdfbba86e92de4a6f88206e8283067c9f721b40",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000049\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":55,\"end\":69},\"reason\":\"The cited fact says a solo account can finish setup in under the stated time, with no device qualifier; the span adds that it works on any device, which is wider than the fact. Drop that clause.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1452,
+        "output_tokens": 142,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYZJpuCf5S27jj6jPYQq",
+      "costUsdEstimate": 0.0053106,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000049",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 55,
+          "end": 69
+        },
+        "reason": "The cited fact says a solo account can finish setup in under the stated time, with no device qualifier; the span adds that it works on any device, which is wider than the fact. Drop that clause."
+      }
+    }
+  }
+}

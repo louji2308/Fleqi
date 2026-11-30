@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "684554c7362c1a7d466acd6525517f045d09fbba671b264b4af1716714d1c1a6",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS0QgKEAgUGAI4AUIIdGhpbmtpbmcSDEmDnmoCnTpv/6On/RoM+xh0HdQFhwB/KtE4IjBiEm+aD6KU9TlDvXdbhdQrl1m1wVHKJHNYxU1TnrQriARMjoGeXcIYss9Z93Ll3ksq7gcNgpoBo18DdLjhfit6gA+IJGL8L8d3Iox2sTLu0l1yYCzcYDMlhGLoiimch925rtOc997mUNsPP3P/tMF5fPKZaVB+FEW290VJ2G/a3mbqji9HEDCNi4eSwRnkxU/W/t5gJ4EQYD7sUYRXXoW81WGlvZbjPLAscemB+4bfmomc7r26zhFSsmdP1hvs9DRiYkCT/LJKSja26aw85Wy7D7MEgATu7twUVcITYb/r4Y5QgVOvW2p2Beu+JZHAkzWmuuP+GERs4Avx2oOaEwq7gFXXrB3l1difgZXqv0O3Z3rBTPj+WDrgVcfZIwUaFaH2KB+KiZn54+rnL0ZdtSc39WM6QVrUVJKcjbq/OY9zH/MwPF9zj9VNEw1+1YOw1iGyvLCdLcT2UB3G7U0HeuBA3Ud2VD3u6sFIpNDewwF1mSCNv0l14lMw6sll+1o38HxieIC6GDRW2k3gTkYC9BqCSAZyP6f0AkFSvQb41RuOKlF2MyOcoZIrCXe1z5ScmnoukSJ2LfVrsQMDpvyu5UuIKu/pkK4lHu9zWQYH24c94L8a8pU+C0hgI7ROdNIaTiQKWff73v3dJ0GM3DKkRkZk1JHOlbOlXe6XaDfPrH4YYZbZCSFjhg+QYzmpk+SjqccAG5BfdpfgxK9Wt2XEo29sM5RrJy4ZhcutiKCIChGuk9uTTNZIFn+woEBda1bqNcvvYe+HL3nAzp3r6RQ6VL3tuukOsXTt7WKsnMBDO/RyXthuPWenPr/Vf7SeWKnHGjYW6fRKX1jDMHWTosESXlFMwaQNAKCr1Ahok1DSAoagK4nyRAaCIK0GWMc4ryfEQ7pMKWDjlCDN0YpAlZgLenwcRgZyvxnSEgTy4NOb8jY0XbrchnAyNh6KyV/aHFTwRTWkT9Jq0c2W/qZSo8wqONW5ypI5jjc+4RQUwELJTzP+YMw4m4MFfBRgDazYymEGxxpI+km+7HxVAYOlk2EW3W3kFon9cuOrilkvm6YCQtaPgRVz6h+dluDGG4kxsrSHFLTQAltnmL6dUO2esAr1NMxh0xQrMVVF3LyrZ87ZP9Nn81Mv2ZZgsNF8hOru04o4lCm+X+j9NgIeP5RZF7kEdYEjBf2tlw7aXGLdc2MCPE83wMj2IJo6h7gGreDzSvyETpVOiYSvzOOBEZD/ihsjTIoAk4OzFyquBQ1DnwMw9dvwUhZ3nkbfbrrrT5OmeC2X63d1GfW+zJ7BLk3NTJTUSBgX/qAUVUD0wTXoPEIyNB5pOpCp7Qgxb3udNx8tJkcEwOh5kQXK8Ja/v2jLoceo8Cejinn9E/plLSNLPpm1tl+Z5X+loPh5tjxt0MDuObcbwi4GGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000050\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":83},\"reason\":\"The slot is bound to the solo row's activation rate, but the query metadata states a window of days, not this month. State the window the metadata gives, or drop the period.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2097,
+        "output_tokens": 327,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 193
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYZKMDLSFD8aqnoZ4WHr",
+      "costUsdEstimate": 0.0169012,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000050",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 83
+        },
+        "reason": "The slot is bound to the solo row's activation rate, but the query metadata states a window of days, not this month. State the window the metadata gives, or drop the period."
+      }
+    }
+  }
+}

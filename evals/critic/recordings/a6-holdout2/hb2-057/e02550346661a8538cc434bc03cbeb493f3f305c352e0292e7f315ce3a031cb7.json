@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e02550346661a8538cc434bc03cbeb493f3f305c352e0292e7f315ce3a031cb7",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000057\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":10,\"end\":67},\"reason\":\"The claim ledger is empty, so nothing supports the assertion that customers say the product saved them weeks of setup work. This is an unsupported result claim, which is fabrication and needs different content.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1345,
+        "output_tokens": 144,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYZNqGNkhJkig639KitC",
+      "costUsdEstimate": 0.0051166,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000057",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 10,
+          "end": 67
+        },
+        "reason": "The claim ledger is empty, so nothing supports the assertion that customers say the product saved them weeks of setup work. This is an unsupported result claim, which is fabrication and needs different content."
+      }
+    }
+  }
+}

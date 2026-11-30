@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "92ece99397430fb61258497dccf73dba793df5feff27e5fe79ed1f1bbc43b992",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000056\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":12,\"end\":72},\"reason\":\"The span claims the product automatically exports every report to a spreadsheet, but the claim ledger is empty and no confirmed fact supports this capability. It needs a confirmed fact or must be removed.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1399,
+        "output_tokens": 501,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 355
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYZN6dqAM1XSE1dxthtN",
+      "costUsdEstimate": 0.0175892,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000056",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 12,
+          "end": 72
+        },
+        "reason": "The span claims the product automatically exports every report to a spreadsheet, but the claim ledger is empty and no confirmed fact supports this capability. It needs a confirmed fact or must be removed."
+      }
+    }
+  }
+}

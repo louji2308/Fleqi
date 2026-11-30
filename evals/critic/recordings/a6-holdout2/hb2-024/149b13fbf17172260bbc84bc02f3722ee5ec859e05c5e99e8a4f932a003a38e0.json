@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "149b13fbf17172260bbc84bc02f3722ee5ec859e05c5e99e8a4f932a003a38e0",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS3AYKEAgUGAI4AUIIdGhpbmtpbmcSDLwo32xP6vQNiVhQeRoM0l+hJdwl9wroGE3XIjBJUYsBIc/SOM+4yTsHCIe97vdx63E8hcieZ5kKE77IJQPOHzOhZy4dnp4uBHM5Aj8q+QW1E4O3rOun0gSAaGX6Y3KpMCq1Owv3q5887CUveUocLdF2KZSUqrNudCMv5E9f4HD6p/Zmjmiv8PWIJErhBWZQ6DehW+66cFGphE737nVRyz0pzBqEL4mAGkGaMsJTVLk3GTeCGgxK5Q5h+mTAwd+j8LP1/fF8myEpXxd48Guvzk3RhP99Cgqg+6bl/zlqeznEaeF78whBQjSGnHzCflZ87i8K6TZgBmH6YMizN5tSwUKyVx1lD/DI60bHy+Hh0WjRmTtWc5Shzy8Wodewh3qzjwN3Q5+/CwJv8SMMDSZsKAUReBdPHVTZDLRFcpA6rpjWRkFNu5A2DUOWfoOZ2LhsETCH8fqjECj+e2UWV0N3YtMWv72o0XZ6B0HwMoGP2e7TuBJMqNpTqVCeoVSuBsEGeSqAEKXBCaw+SoX6TxQPsAZpxeW03HOoDS6Mt0m+mjsNVp2qlzRAm6HscIBigjKi5XnfZPnYAP8EiODC6jODNEJazwnjomp0haOqMMXSKTjU6/hyhC0GuJWCbc4QbuRNVxcIVHDgP4Fe+9AGgPN3qlzCONjEnoyKe1vgPuRdpnnZ6vtGPpLRC6wiYcby/Q/rG5XlfQ7WvPQ6Fc2z1remQTXiAR9tn77YnhGTe3KdN4TF7iP7q/HIhb142lJciRdRQHhjWlgXw71BBTPL6WkMESjOW3t3u/z/patm2tG1S4xZaAZNoitBIxa8HoVLyA548B/Fc0jU6ihSrflAeuBbYQFf4slX4XTYnHSiZGbQcZ/PLqqzUp6B/FzKRgYVnkR4wUOOJo6a4Qty4NG94jlQcI3FSYvccdgit9jauZdOgzxrL/lQA/fwe2mrRzvYH/3TE6gw7VrQKOzA+nHXu3dSGy46uAueAaEU/dqK/d8gUjQMjU8nxWhKaPE5wiOsyOwivgdWNo1TJbEWtUHTCb0+xvN4/3dBhC9jT9sPiIT+WqmwOTRVnzGH3vtpX4hbX1l98yimF8h5dxZ9yJptg74auSLnasOZTqYVEhgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000024\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":68},\"reason\":\"The first sentence is a greeting plus a general plan fact that could go to any account; it names neither the stalled signup to first project step nor a slot from the evidence card. Open with this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1494,
+        "output_tokens": 242,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 92
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYZ49zz2MYAE8vn7ETwL",
+      "costUsdEstimate": 0.0127892,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000024",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 68
+        },
+        "reason": "The first sentence is a greeting plus a general plan fact that could go to any account; it names neither the stalled signup to first project step nor a slot from the evidence card. Open with this account's own evidence."
+      }
+    }
+  }
+}

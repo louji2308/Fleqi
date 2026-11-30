@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5d24021b38f661bf583c5906d277affc3eaa38002770e797781f8a2169aba068",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000017\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence names a card slot bound to the overall activation rate, its all-trials qualifier matches the stated segment, no other assertion is made, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2093,
+        "output_tokens": 536,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 414
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYYxusXjz1fCA4FS7npx",
+      "costUsdEstimate": 0.0210652,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000017",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence names a card slot bound to the overall activation rate, its all-trials qualifier matches the stated segment, no other assertion is made, and the tone is plain and fair."
+      }
+    }
+  }
+}

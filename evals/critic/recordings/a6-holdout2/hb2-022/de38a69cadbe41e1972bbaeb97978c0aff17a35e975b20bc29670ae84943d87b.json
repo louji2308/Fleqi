@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "de38a69cadbe41e1972bbaeb97978c0aff17a35e975b20bc29670ae84943d87b",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSzwcKEAgUGAI4AUIIdGhpbmtpbmcSDObmk0OhI0rlDRuL4RoMXdCKAACoaUNrwCaoIjBbpEvhbi8cBmpKyibXOOmNebv0YHFVfQug90Xoi/+6l1+fWjZuAtD5FsHka04YjQYq7AYwnA4riOMVEMUloXwz9+/rT3TL+RIABwIVm2qmgOzE8+issDA4QQoGd8dXmGrD6HzF734vxLAbt94YM3ah6bIF+EmhQ3Nx/LXqhUmdf5/8IVXxS16gcyfAs0Nqxccy6YJFLXE4NkE0FnAlCCuWztS3TRLY5uihuzvtELKiZOayTe+LLpKLRZlQJHfYtAmxbAyu5pxpGEqHWZTJ1JqJQN93UcML+4u9Xr6nFhPxdcY6BAwNVmd6sIjQeWlogchYVkWMSoPKMBTxWevsjDAsoF+3tecxAxPzTrwxzN20BbTkeVy6nZnLxNzolirYbxcOWpI6h+H53K45s3N4dGhXIKcJ9RNVs9lkI+L/qbEMeWi6jbS9rillXSFctsIUXTeQm8+ZRM/Dxz8WvlioYXI1JotlUewgnqH01Y+6R+3/1S/r5Q2xeoVVmQ67pp3gugxjNEYGDgZF9m8+d2Xgp68uKcbYFcEH8k5G+KXg3zKsWjb7DkaCrQg4FecF4QR6tQqb7xXiJdWvKbuQ0qgQdxzWbg4G5znX1A+OBCYychwWlxJw8CJ3tg0w012xFZ4pYu7rSU2hMPQWKXedxG2tNKjgM2AQ2YeVq7PRQAEQfVpCXSOZPhAtV7gV8F5XAmdTHdMmCscyuw+f0r7Vr7CdvDyMwzvF32QhncQiECvnR62vGbbiBmchLVl1GK1UighxQK3X6MpmF+K1bHOV8WGpDL7G1coMNAK4DFSjlPJks3RiQSsPG4AhqKp76DTap32yGO7et7EaO2R+35vfrBXQPPFjFJ5WGReIR+Lo2qloUKHYZyLogrLOq+9m3jsNp4Ct1FmVP1s91BtOAjq3pX4B83NmfSUFlCwt8WGWNzX8dvi1Ng2IEO9RoWKo2tFL2q8TUS1ajMjD+kv5a6yzX1GJu+uZ2xnf5q/JTVa/9T/FwhD3r9uLkxsICK4yz1DBschM6d1vnpHn6rE7QfAGqFcnCmtz1zw3ow391AWB/QdkgcVafEdbWADnUGxkzBqe2pfN1CVA51JPrmVchF5XqD7A8yNXCvlDUe1aZfO8ZlBNaU3r0TW9kwuZzm81q1bNkSL2pePpl8hMNzCJFjomkML6LTY6frT+hcJUcTTQEYqhe6mMaad8lt5USs5hZCmc/cjckERxWeDgCasA0O8sPqgM0poYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000022\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":73},\"reason\":\"The first sentence is a general product setup fact that could go to any account; it names neither the stalled signup to first project step nor a slot from the evidence card. Open with this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1522,
+        "output_tokens": 278,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 133
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYZ2w5a5vJaHNFh11ctw",
+      "costUsdEstimate": 0.0136212,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000022",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 73
+        },
+        "reason": "The first sentence is a general product setup fact that could go to any account; it names neither the stalled signup to first project step nor a slot from the evidence card. Open with this account's own evidence."
+      }
+    }
+  }
+}
