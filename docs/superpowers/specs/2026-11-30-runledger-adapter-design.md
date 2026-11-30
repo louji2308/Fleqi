@@ -3,7 +3,7 @@
 **Date:** 2026-11-30  
 **Owner:** LN-02 implementation, LN-05 independent verification  
 **Lead/documentation owner:** LN-01 (DL-125 assigns the new `docs/superpowers` path)  
-**Status:** approved by user delegation; implementation present in the TD-1-18 worktree, pending forced replay and independent LN-05 verification
+**Status:** verified by independent LN-05 replay and locally merged under TD-1-18/DL-127; development-only adapter with no EX-02, phase-exit or live-gate claim
 
 ## Trace
 
@@ -69,6 +69,7 @@ Additional focused tests cover schema rejection, non-contiguous step order and a
 - `pnpm exec turbo run typecheck build test --force` green with the full test count increased by the new focused tests.
 - Independent LN-05 replay on the delivered revision with exact commands, revision and observed counts.
 - Ledger close under TD-1-18 only after that replay; EX-02 and all gates remain open.
+- Recorded on 2026-11-30: candidate `e5c74dd`, local merge `c2a64b7`; LN-05 QA session `ses_dd36b714affeJSKPLkSNJanbfl` PASS with 21/21 filtered tasks, 10/10 targeted tests, 33/33 forced tasks, 864 tests and five adverse variations PASS. The merge tree equals the candidate tree and its forced replay was 33/33 tasks, 0 cached, 864 tests, EXIT=0. No gate opens.
 
 ## Risks and assumptions
 
