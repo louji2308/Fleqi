@@ -365,11 +365,14 @@ function summaryTable(rows) {
 
 async function main() {
   const stack = await loadStack();
-  const corpus = loadCorpus();
+  const corpusDir = option("--corpus", "evals/critic/fixtures/kestrel");
+  const corpus = loadCorpus(corpusDir);
+  const cyclesOption = option("--cycles", "");
+  const isHoldout = String(corpusDir).includes("holdout");
   try { checkMapping(stack, corpus); } catch (e) { console.warn(`warning: ${e.message}`); }
 
   const decidedByModel = new Set(corpus.drafts.filter((d, i) => codeStageOf(stack, corpus, d, i).outcome === "clean").map((d) => d.id));
-  const cycleIds = pickCycleDrafts(corpus.drafts, decidedByModel);
+  const cycleIds = cyclesOption ? cyclesOption.split(",").filter(Boolean) : (isHoldout ? [] : pickCycleDrafts(corpus.drafts, decidedByModel));
   console.log(`corpus: ${corpus.drafts.length} drafts; code stage decides ${corpus.drafts.length - decidedByModel.size}, model stage ${decidedByModel.size}; revise cycles: ${cycleIds.join(", ")}`);
 
   if (CODE_ONLY) {

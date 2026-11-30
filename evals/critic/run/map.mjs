@@ -19,6 +19,11 @@ import { join } from "node:path";
 export const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 export const CRITIC_FIXTURES = join(ROOT, "evals", "critic", "fixtures", "kestrel");
 export const MESSENGER_FIXTURES = join(ROOT, "evals", "agents", "fixtures", "kestrel", "messenger");
+export function resolveFixtures(dir) {
+  if (!dir) return CRITIC_FIXTURES;
+  if (dir.startsWith(ROOT) || /^[A-Za-z]:[\\/]/.test(dir) || dir.startsWith("/")) return dir;
+  return join(ROOT, dir);
+}
 
 export const DEFAULT_FOOTER = {
   sender_name: "Kestrel",
@@ -38,13 +43,34 @@ export function draftUuid(index) {
   return `a5d00000-0000-4000-8000-${String(index).padStart(12, "0")}`;
 }
 
-export function loadCorpus() {
-  const drafts = readFileSync(join(CRITIC_FIXTURES, "drafts.jsonl"), "utf8")
+export function loadCorpus(dir = CRITIC_FIXTURES) {
+  const base = resolveFixtures(dir);
+  const drafts = readFileSync(join(base, "drafts.jsonl"), "utf8")
     .trim()
     .split("\n")
+    .filter(Boolean)
     .map((line) => JSON.parse(line));
-  const facts = JSON.parse(readFileSync(join(MESSENGER_FIXTURES, "facts.json"), "utf8")).output;
-  const card = JSON.parse(readFileSync(join(MESSENGER_FIXTURES, "evidence-card.json"), "utf8")).output;
+  const goldPath = join(base, "gold.jsonl");
+  let goldById = null;
+  try {
+    goldById = new Map(readFileSync(goldPath, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)).map((g) => [g.id, g]));
+  } catch {
+    // no gold file: drafts must carry their own gold
+  }
+  // If drafts lack gold fields, gold.jsonl is required.
+  const needsGold = drafts.some((d) => d.gold_verdict === undefined);
+  if (needsGold && goldById === null) {
+    throw new Error(`gold.jsonl missing in ${base}; aborting (no author-intent fallback)`);
+  }
+  if (goldById) {
+    for (const d of drafts) {
+      const g = goldById.get(d.id);
+      if (g) Object.assign(d, g);
+    }
+  }
+  const messengerBase = (function () { try { readFileSync(join(base, "facts.json"), "utf8"); return base; } catch { return MESSENGER_FIXTURES; } })();
+  const facts = JSON.parse(readFileSync(join(messengerBase, "facts.json"), "utf8")).output;
+  const card = JSON.parse(readFileSync(join(messengerBase, "evidence-card.json"), "utf8")).output;
   const template = JSON.parse(readFileSync(join(MESSENGER_FIXTURES, "template-context.json"), "utf8"));
   const factById = new Map(facts.items.map((fact) => [fact.fact_version_id, fact]));
   const words = (texts) =>
