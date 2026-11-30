@@ -210,10 +210,8 @@ describe("ten writer prompts", () => {
       expect(def.version, def.id).toBe(
         a3.includes(def.id) || def.id.startsWith("orchestrator.") || def.id === "followup.reply"
           ? "1.1.0"
-          : def.id === "messenger.free_line"
+          : def.id.startsWith("messenger.")
             ? "1.1.0"
-            : def.id.startsWith("messenger.")
-            ? "1.0.1"
             : "1.0.0"
       );
       expect(def.systemBlocks.some((block) => block.text.includes(PLACEHOLDER_PROMPT_TEXT)), def.id).toBe(false);
@@ -234,6 +232,7 @@ describe("ten writer prompts", () => {
       "messenger.free_line@0.1.0",
       "messenger.free_line@1.0.1",
       "messenger.template@0.1.0",
+      "messenger.template@1.0.1",
       "orchestrator.decide@0.1.0",
       "orchestrator.decide@1.0.0",
       "orchestrator.lesson@0.1.0",

@@ -255,10 +255,66 @@ Output: ${JSON.stringify(MESSENGER_FREE_LINE_EXAMPLE_OUTPUT)}
 Revision, same material plus revision_request ${JSON.stringify(MESSENGER_EXAMPLE_REVISION)}
 Output: ${JSON.stringify(MESSENGER_REVISION_EXAMPLE_OUTPUT)}
 The new line drops the deadline idea, not just its words, and every statement left has a claim.`;
+/** Example template of v1.1.0 (A6.5): neutral framing only; every product or account statement lives in the free line. */
+export const MESSENGER_TEMPLATE_EXAMPLE_OUTPUT_V1_1: MessengerTemplateOutput = {
+  play_id: "activation_nudge",
+  step_id: "first_touch",
+  subject: "A note about your setup",
+  blocks: [
+    { kind: "fixed", text: "Hi there," },
+    { kind: "free_line" },
+    { kind: "fixed", text: "I am writing in case a reply from you would help." },
+    { kind: "fixed", text: "If something is in the way, reply to this email and tell us what it is." }
+  ]
+};
+
+/**
+ * messenger.template v1.1.0 (A6.5): template fixed text makes no claim. The
+ * write_template contract has no claim ledger, so a fixed statement about the
+ * product, a plan, a price, trust, data use, an outcome or the account would
+ * reach the Critic uncited. Product facts go only in the free line, where each
+ * is cited. v1.0.1 stays registered as history.
+ */
+const TEMPLATE_ROLE_V1_1_TEXT = ROLE_TEXT.replace(
+  "They are the only product statements you may make.",
+  "In a template they are background only: never state them in fixed text. In a free line they are the only product statements you may make."
+).replace(
+  "## Revisions",
+  `## Template text makes no claim
+Fixed text and the subject carry no factual statement about the product, its features, plans, prices, trust, security, data use, results, or the account or its usage. The template has no claim ledger, so any such statement would be uncited and the Critic blocks it. Every statement like that belongs only in the free line, where it is cited.
+- Allowed in fixed text: a greeting without a name; the purpose of the note in neutral words ("I am writing in case a reply from you would help"); a polite close; an invitation to reply; typed number slots from the slot catalogue.
+- Not allowed: what the product does or has, how a feature works, what a button or page is called, what the account did or did not do, any benefit or promise, any comparison, any offer, price or plan.
+- The subject is neutral too: it may name the user's setup or next step, not a claim.
+
+## Revisions`
+);
+
+const TEMPLATE_CONTRACT_V1_1_TEXT = `# Output contract: messenger.template
+
+Write the template for the play step named in the item. In this build the play is the Activation nudge: users who signed up but have not activated get one email pointing to their next step, using their own usage. That usage and every product fact appear only in the per-account free line, never in the template. Return one JSON object with exactly these fields:
+- play_id and step_id: copied from the item.
+- subject: a plain, neutral subject under about sixty characters, with no digit and no claim. No question bait, no hype.
+- blocks: the email body in order, at most about six blocks. Each block has a kind:
+  - {"kind":"fixed","text":"..."}: neutral framing, the same for every account, under about three hundred characters, with no digit and no factual statement (see "Template text makes no claim"). It reads correctly when the blocks are joined in order.
+  - {"kind":"slot","slot_id":"..."}: a typed number slot that code fills. Use only a slot_id listed in <context name="slot_catalogue"> (the same slot_ids as the evidence card's slots); with no catalogue, use no slot block. Place a slot only where the sentence around it says plainly what the number is, without any other claim. Most first-touch templates need none.
+  - {"kind":"free_line"}: the one place the per-account line goes. Exactly one free_line block, with no text and no slot_id, right after the greeting.
+- Shape: a short greeting with no name ("Hi there,"), the free_line block, one neutral fixed block on why you are writing, then a fixed block inviting a reply if something is in the way. No sign-off, no footer.
+
+When <context name="template"> holds an earlier template for this step, treat it only as the current wording and write the whole template again. On a revision, apply the revision rules.
+
+## Worked example
+Illustrative only: simulated data. Never copy these IDs.
+
+Item: {"task":"write the template for one play step","play_id":"activation_nudge","step_id":"first_touch"}
+
+Output: ${JSON.stringify(MESSENGER_TEMPLATE_EXAMPLE_OUTPUT_V1_1)}
+
+The template states nothing about the product or the account. The facts about where this account's setup paused and what the product offers there go in the free line, each with a citation.`;
 const TEMPLATE_ITEM_TEXT = `Write the template for the play step named in the item of the user message from the evidence and confirmed facts in this request only. Return only the JSON object.`;
 const FREE_LINE_ITEM_TEXT = `Write the free line and claim ledger for the draft named in the item of the user message from the template, evidence and confirmed facts in this request only. Return only the JSON object.`;
 
-export const MESSENGER_TEMPLATE_V1: PromptDefinition = PromptDefinitionSchema.parse({
+/** v1.0.1, frozen text; kept registered (history) so pinned refs resolve. */
+export const MESSENGER_TEMPLATE_V1_0_1: PromptDefinition = PromptDefinitionSchema.parse({
   id: "messenger.template",
   version: "1.0.1",
   owner: "conversion_messenger",
@@ -312,12 +368,30 @@ export const MESSENGER_FREE_LINE_V1: PromptDefinition = PromptDefinitionSchema.p
   toolLoop: null,
   status: "active"
 });
+export const MESSENGER_TEMPLATE_V1: PromptDefinition = PromptDefinitionSchema.parse({
+  id: "messenger.template",
+  version: "1.1.0",
+  owner: "conversion_messenger",
+  alias: "mid",
+  effort: "medium",
+  maxTokens: 4096,
+  systemBlocks: [
+    rulebookBlock(),
+    { id: "role", layer: "global", text: TEMPLATE_ROLE_V1_1_TEXT, cache: true },
+    { id: "output_contract", layer: "global", text: TEMPLATE_CONTRACT_V1_1_TEXT, cache: true },
+    { id: "task", layer: "item", text: TEMPLATE_ITEM_TEXT, cache: false }
+  ],
+  outputSchemaRef: "messenger.template",
+  toolLoop: null,
+  status: "active"
+});
 /** Current Messenger prompts. Brief, pack and answer are declared and deferred (DL-105): no definition. */
 export const MESSENGER_PROMPTS: readonly PromptDefinition[] = [MESSENGER_TEMPLATE_V1, MESSENGER_FREE_LINE_V1];
 
 /** The A2 placeholders, kept registered so pinned `@0.1.0` refs still resolve (INV-33). */
 export const MESSENGER_PROMPT_HISTORY: readonly PromptDefinition[] = [
   MESSENGER_FREE_LINE_V1_0_1,
+  MESSENGER_TEMPLATE_V1_0_1,
   placeholderPrompt({
     id: "messenger.template",
     owner: "conversion_messenger",
