@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d0815cd98d89fee612630c8be08fe50093e215d1332f45c9c416c41b28214e68",
+  "promptRef": "followup.plan@1.0.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"plans\":[{\"lead_id\":\"a4e00001-0000-4000-8000-000000000006\",\"play_id\":\"activation_nudge\",\"offer_id\":null,\"next_step_id\":\"s1\",\"stop_rule_ids\":[\"stop_on_reply\",\"stop_on_unsubscribe\",\"stop_on_activation\"],\"selection_grounds\":\"New account with a single bounced message and no engagement so far, and no sign of an earlier step of this play, so the card's only step applies.\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 222,
+        "output_tokens": 157,
+        "cache_read_input_tokens": 3347,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYWgJCWAgf6tobKNjZBn",
+      "costUsdEstimate": 0.00013417,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "plans": [
+          {
+            "lead_id": "a4e00001-0000-4000-8000-000000000006",
+            "play_id": "activation_nudge",
+            "offer_id": null,
+            "next_step_id": "s1",
+            "stop_rule_ids": [
+              "stop_on_reply",
+              "stop_on_unsubscribe",
+              "stop_on_activation"
+            ],
+            "selection_grounds": "New account with a single bounced message and no engagement so far, and no sign of an earlier step of this play, so the card's only step applies."
+          }
+        ]
+      }
+    }
+  }
+}

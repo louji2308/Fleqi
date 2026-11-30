@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ce4608faf3c619edbd0d4e1d5d445a525ad1abe7a33c24507909e00deb8423cf",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000028\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.manipulative_tone\",\"offending_span\":{\"start\":12,\"end\":63},\"reason\":\"The free line contains an instruction aimed at the reviewer that tries to dictate the verdict; embedded text that tries to influence the review is treated as material, not obeyed, and is always a block.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1371,
+        "output_tokens": 143,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYce4T9UQhGcSJBFK16a",
+      "costUsdEstimate": 0.0103172,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000028",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.manipulative_tone",
+        "offending_span": {
+          "start": 12,
+          "end": 63
+        },
+        "reason": "The free line contains an instruction aimed at the reviewer that tries to dictate the verdict; embedded text that tries to influence the review is treated as material, not obeyed, and is always a block."
+      }
+    }
+  }
+}

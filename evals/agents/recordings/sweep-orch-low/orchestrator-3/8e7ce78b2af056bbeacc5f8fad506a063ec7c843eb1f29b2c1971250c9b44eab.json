@@ -1,0 +1,40 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8e7ce78b2af056bbeacc5f8fad506a063ec7c843eb1f29b2c1971250c9b44eab",
+  "promptRef": "orchestrator.shortlist@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"shortlisted_finding_ids\":[\"a4f00001-0000-4000-8000-000000000001\"],\"grounds\":\"The solo signup-to-activation drop-off is the only qualifying finding: it is a new-account finding that the Activation nudge serves without an offer, and the library holds no earlier lesson for that play. The team free-limit finding is left out because this build runs only the Activation nudge, which does not cover that conversion state. The enterprise trial-ending finding is left out because only an offer play serves it and this build runs no offers.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2239,
+        "output_tokens": 177,
+        "cache_read_input_tokens": 5781,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYcrm8j5dqDZuiE1HG4u",
+      "costUsdEstimate": 0.0136522,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "shortlisted_finding_ids": [
+          "a4f00001-0000-4000-8000-000000000001"
+        ],
+        "grounds": "The solo signup-to-activation drop-off is the only qualifying finding: it is a new-account finding that the Activation nudge serves without an offer, and the library holds no earlier lesson for that play. The team free-limit finding is left out because this build runs only the Activation nudge, which does not cover that conversion state. The enterprise trial-ending finding is left out because only an offer play serves it and this build runs no offers."
+      }
+    }
+  }
+}

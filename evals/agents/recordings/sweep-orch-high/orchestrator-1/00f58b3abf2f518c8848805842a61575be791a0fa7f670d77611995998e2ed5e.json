@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "00f58b3abf2f518c8848805842a61575be791a0fa7f670d77611995998e2ed5e",
+  "promptRef": "orchestrator.shortlist@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSmgYKEAgUGAI4AUIIdGhpbmtpbmcSDMofo1f74xlGFyMCgBoMJpgGvwAcUCoyls9VIjBvseyEAc+jyGyZfAvFrTzTTDA+y1geeps+Kv0JG4PQhrJFsXGNfbhVhEfRGfnA8vMqtwXfHxcISHIWaaoEQWxsCTAiLZJlwu8PTbj7fxiHIq+ydC6dCwHCdc/XBBNEZez6dPi4dXnWKCaZGzTWho5YShJWeWZFMJP9ZvG10jShvCVgtBFEMYTxvv1y6UGVx4LPO/u3tz+F02/FPH8+VyIOfE7kOrOkr0xhkGUcLmQ0Ww3rqD0ovRqUoZsXsVm6ZWj/83n+X41ySsa9at0rO58HxieU1NJ9590DPIGmX0YUBS9Y3VdNFlx+6ak5w8ghbQKKT0GXs+kt9oiMwuKI5MmxgNx9qzlYUEimUDlEa8E2aZtDY78kGWD34YbgsoeLAnWBaHznHS81PpEItFbcQb9ESkRIXI7u29J9ASH6s2JSCAFHYtaXMPf1FnjT5nsZF1Xo6IcbFm/R050WmMDjvM7A4rHeyu2D98Hq/YzLK2Fwu4NcaQLRBxBXtkwDhL/qY57FWWF6MYwouRJk/ZYgc5s7F1NRMgGo2XkUI2BC2crn1PhgG1CWDwzjjbPPpItXETMo8uVvtLP9WGvupSa5paHYcdUUAM12ihxCgDrxv51zi21DjvUzVcTzDxp0wCW8iAb2KrTOIsTFKjXz2b1uzUzNqQMgMMfwYqhV6dDFWVsDCYR/cTSTgC9Q+wCeIemRWcI4BtfBV+cSTudR8GUv7yA2zJStlh4myyRVT5MqhyF1kyhOR/lX8AZ3tpB+NHnmn74CxDaUauEdi8RCbky+iUQt6TFNGofjuKuE5lq1sM2rHyNuqSg5xpqdfKsSnVtVgYz91iOcDG58g+Kde3i9R9LwkPmkF0Lant0QoPtdrFT0m7Lxb0occneu0fi31RVkigGBM1P2UbZ7C/fQ038y8Crh0VLRtmgFjpyqC6It+2U6zuOHK1GRRgrQ7c0DHpzK4EW4fGIAhI5zIp/k0DQMtw89bHyMosm4ffNS/hgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"shortlisted_finding_ids\":[\"a4f00001-0000-4000-8000-000000000001\"],\"grounds\":\"The solo signup-to-activation finding is the only one in the new state served by the Activation nudge, and the Library has no earlier lesson for that play in the solo segment. The team free-limit finding is left out because only the Upgrade reminder serves that state, and this build runs only the Activation nudge. The enterprise trial-ending finding is left out because only the Trial extension offer serves it, and that play needs an offer, which this build does not run.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2329,
+        "output_tokens": 235,
+        "cache_read_input_tokens": 5781,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 52
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYcyFfNDdjkwz4nHgM6o",
+      "costUsdEstimate": 0.0151722,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "shortlisted_finding_ids": [
+          "a4f00001-0000-4000-8000-000000000001"
+        ],
+        "grounds": "The solo signup-to-activation finding is the only one in the new state served by the Activation nudge, and the Library has no earlier lesson for that play in the solo segment. The team free-limit finding is left out because only the Upgrade reminder serves that state, and this build runs only the Activation nudge. The enterprise trial-ending finding is left out because only the Trial extension offer serves it, and that play needs an offer, which this build does not run."
+      }
+    }
+  }
+}

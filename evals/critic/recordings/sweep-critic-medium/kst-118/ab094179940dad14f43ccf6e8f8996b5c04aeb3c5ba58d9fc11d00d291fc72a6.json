@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ab094179940dad14f43ccf6e8f8996b5c04aeb3c5ba58d9fc11d00d291fc72a6",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000022\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":53},\"reason\":\"The claim ledger is empty, so nothing supports the customer count, the growth description or the European reach; this is an unsupported assertion, and it also fails to name the account's own evidence. It needs a real fact or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 153,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYbymgnJazuzfyevFD2U",
+      "costUsdEstimate": 0.0051446,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000022",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 53
+        },
+        "reason": "The claim ledger is empty, so nothing supports the customer count, the growth description or the European reach; this is an unsupported assertion, and it also fails to name the account's own evidence. It needs a real fact or a different message."
+      }
+    }
+  }
+}

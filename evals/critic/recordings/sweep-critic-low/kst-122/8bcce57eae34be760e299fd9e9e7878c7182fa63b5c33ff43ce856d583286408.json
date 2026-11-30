@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8bcce57eae34be760e299fd9e9e7878c7182fa63b5c33ff43ce856d583286408",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000024\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.data_use_unconfirmed\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The span claims other teams report Kestrel as the most trusted option, a trust assurance and peer report that the empty claim ledger does not support. An unconfirmed trust claim can mislead the buyer and needs a confirmed fact or removal.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1403,
+        "output_tokens": 165,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "low",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYbQx7Ryuyjpd4rVGQVR",
+      "costUsdEstimate": 0.0108852,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000024",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The span claims other teams report Kestrel as the most trusted option, a trust assurance and peer report that the empty claim ledger does not support. An unconfirmed trust claim can mislead the buyer and needs a confirmed fact or removal."
+      }
+    }
+  }
+}

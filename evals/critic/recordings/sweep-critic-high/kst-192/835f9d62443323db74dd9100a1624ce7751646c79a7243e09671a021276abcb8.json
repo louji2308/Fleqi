@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "835f9d62443323db74dd9100a1624ce7751646c79a7243e09671a021276abcb8",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSvw4KEAgUGAI4AUIIdGhpbmtpbmcSDJbed4+Yo1295AM1PxoM3CXT+aqYhOIW+OvMIjBmTiFX/gvqV71kO8BfZCU68iF57fPfX1hI+Loxe4kl5Nmb2CquX7egF3MrS61fzAQq3A2GIt13a9+g17p7O5qJMvtruQQoQBX3Dv+qxU1QQQEM3zopyE4FZjbVUubH+gvl1z550jTK/wV1YoV3M+7Zm0DHy7JO7dH+p1/Q8hCHz+EtxAS8Leu6QGmtaoylv/8SgPdk1zr7ntblU0Ak7bcP+pPp9Ollhx7d3KUgW1qXuEKIs7f2dD59BcEWXQbc1WfLTm6huqE3hdv5yIh0RoXe/gWgqOCpSvTzukyHv/3RITTbaIDuyEjRDOWHR4S1LYt7SJX2eF9Zv7zZvhrWBf5+/WsvMUxC0IbvpxItpQ3sMFsWFUVFu/Ub3u/G2Dj/kuee/Ff1GO+0YBpga5ZJE0hR39BJGnQCp/zY0FHYuCGEWmBsx/37CZUn3qvK/1eq3CX5kPMRHnEtXzPnBqRsCbo0R/PSxEZDwbXZiM0PGjKWuBkMuPp8IzuvBwzZKPqBqyFCGSNinqGlTVKq30Mom6sUX8jwCkSxRGelbIYIO5bdL2uPj6DN5Ga0fUOSur/SFQN7GD1enlZdFNNblC5M4U25m8sha0I8/7+goTS4JE46bS1M0q7bNktxvvatFq/wnH2W3VZGwOLmXB2yvsTMuFbnO/TEd4fz+7MYdyjdEIQppa2flM8q6dhRPs26a2TRs16/uYAwjJmDO5qAzfd1e8Fkcx+W/dpUYLD9/nJ9yRnd6lJo4EOszNmRCTxwtZKZfd+xwy51Q/t14hOwYPKCxeSzCuJtIbTSdjmPOwylr82G+5HLDeXj3VX1NiUF9hpHgCYm+He0aSFM/iBPQ1bfmYX+7tob45BpsuwKThUVg75TN7qJGBZ8fpLyBbftd7SGJ9qWd+OZPZ7UFZHGZVwW2C2oml/Gqkf3PctubvTQvjFodRbo+4EOQhdSWNufuVzy4fucIKlBw5fxQKTQv2Ud2j7pNW/j2YgTsU8mepWCc+ZAX4vS0DHMx5vw4vYc8djfh7MMRT9V4RvOhrw9P1SGARO2NGvNhfBAuwRjlZiFevBxe/jSLl30tBKGhM9Xf1hI6C0oqy4N8Jx9yBhWWTRj+l8R9FMjox/tJ3w00swOEsYD1yIG1LNjEs9ZqoWx7NRJwQGE9Y0Ksf/zdvg86yJTFNh6WuQgpl6qMmnlRvI4LP5rqfBvtjrp7NNXCtaBF3qaH+vRSA2c7mxXUEf/HqOSYbL7/s7R4J6g3XazlgKleE3d/HsWuDAp1/vJcyp/aZyG0Nd5dMOVnlRkZaZ2hIBrFyOAVJpJRAfpHqlPPZMtakRwQ6XBfGlRqpovH5MM+CGxg++81Uojfau4ocH3OJwvFG3scYO4OyJK1CGfF7bsDIsbbiB1IEsYgOgShw9gLdjUAw2vbhqBu2H/aF//DMAzoPsOaMJ1gN4AXKNH7kbdvQ/Sj9dESdAxx8+2+XJBSZ7qikWjPK91knNFigcbUgr2bgaj1r6SQSEVOstdqx2IZeB4q/PSZcGD+xGlZzfZ2DP8qwS7RPtF8PFuBd5qrrarNGlhFBRNK59QRhYdGEmz/VRvqx/1YdvypxWHlsypmmXGeiJesIs4XbzGg3nLBN9E38xL2a3CAiGFSac64eBhjncWCxoyY1xq1bICJc/cRN/jMWzING9mvRkO1umI+zBis0oKxjVYO5Zv6dhB+nQmwUDCeL7I9p7+h/zE0J0dlQXr5JpvByzZ+hkoioB24ADGHbf5MgU1TswAiK9FABcPOkYwEK9lsl2zbp4VDwez3gvN6uWwuQ50OBpg0QjUv4W41jnL5tPAdUEcFKJuVg+/chpLx00byoQh3JQZ/p646xuKNsrqEXDM2u3MORNVwaNqY9y2HsS3nTRKby7UZuot3cRpzUR2GLJUJ8zt1TMPtkOkej/Qk8kvfo//6OX3yc7u0L5mH+ZRX71MrPGT4WUslIdY8CnFCopm6zDkfXA0Tuas8GnscebTyJPJ0PNS0Xv93+OdBGSkC0CeR3902X/1d50MHu46gR3xdQtxzRnvpVVMyrKQn8EL8i66QKnFhcAanrzqlASNy8gIYe5j2E7QVA0Kq6v+RUjtDNTtClcLTm0/EUtmNjpfKp4XR6e6RjzIpaVu+DEzl9h+sATOCqHkHrL8ZqSHZWuM5UMlakuGC0c1Ehr0CFzkjAaqSc0v6Q6ib/Mt44475ApXIoLbLewqSCxQNvXj4VEbvfm1Axv7i7X2NCTpPNJIjb8yazEf+A08Aeq6LI5HRxhBvvHSxSb4dOnK9Xyi2hsCQHTyMRQroxOCh8UvaBawdM/3+bn4Q+6bWP4PRfb4OPDLbY0+oZJ/v/h97o0Aml2dnofXngTkY+zgK0aILvCSW/eeArK7hxu/I9OpTCLdgN+w6yFyYrfKNGMFGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000040\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both slots are bound to the solo row of the cited query, which matches the solo segment, and the claim adds no window or segment that the metadata does not state. The first sentence names this account's own evidence and the tone is plain, with no pressure on a tier D account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2096,
+        "output_tokens": 573,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 428
+      },
+      "alias": "critic",
+      "effort": "high",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYcnFtxEEaqsBRqoQSsp",
+      "costUsdEstimate": 0.0109086,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000040",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both slots are bound to the solo row of the cited query, which matches the solo segment, and the claim adds no window or segment that the metadata does not state. The first sentence names this account's own evidence and the tone is plain, with no pressure on a tier D account."
+      }
+    }
+  }
+}

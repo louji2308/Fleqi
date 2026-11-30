@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "68349626b3415b4e3c234df799fac4a94683e8671b1514cd2fea350b528c145b",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSxgoKEAgUGAI4AUIIdGhpbmtpbmcSDMfW7PDEdSnBEe8jthoMAELePVIRdCl44Sd0IjBrKAefmAwYYGBP3HKKC5ABavNr31bMLcO6sbplJBxlvgy9cJbc+TfSCAZPhcZmZYcq4wl07BFp+vSDOXsu7S9eHV8xUA5GEwt49XzZznHbpce0JQ11UH8uDCkfpS6Nu+FLI4q6dHs7w26XjhZoSC6h/4wThbrXeYL+V2kouNFIlWG1JzbvD3Sa1woR7pxGD3a82HyNcJ8b4R5VLqHMMAfCGnVAnm4Zf9YYIjHgPXJ1O5yFf8qdS8YT7rXH8bLhmXkkXl4oVjNXWnLliB+SJBgPmURIZCr80lqtiEGuPkWJplhIT4p+zVIQMFBT6zMiY1dotlv1LeaBDpSBrO/VjCcXL7JRwVBganuQ9V/DVFhgSYe3Or+BjeJ6ow7Hvvukj//xOn4fqx604Ae35SMat2E7N5uaDIPG5QjU8oqy/Gr3jVJDBSzn73Lwn9JBDtXke4QI64zJNVr/bVUzZcGnC73SeOuFgSiob0zT4e6B3810Lbfxau8x7fSg7FIbfMztW939bZdVXFo21yZvFkjnT1MCg4RXpfaSLOG/H9P4+xsu6bG4qYx6xnQzL0vUI7xxononbv3cDq9XuQNMLaPxoSDZeXRfDC4OrTY3uPt+9nAnBmwqcjPJ8s/qTXqCGOK8p4ZZVTrfv9KNfZmWGVcdapcwVIhDhRgnTuDuoHEIhpOktDWdo5/NO7esfchfDqwanoYH1zWm78x4RPR5jv8nxU/UzWfnjNAXLguJloSopo4qmvKyLYpGG8h4yOskjmqCTyZ2IgOTxL7HCNZeMcht5yMJVc931diMUJoGyvYOMlX+pN/JUK5r2/gLtdo3LP/WWsL5oPzbw/JerSmn3ybo0HtR0Q8H66MfUe9IZuiifWZ3nYxbk+ePjf64uxBnzLiD5JcUDS7X0Ma6a3STYJywtpjbmjZP9jVKyna9+zppW9757I/NwFzFTzYoNa+TLJoVWdQenm19G21TIDc5ELtuwiNIjw/ksXyYMDplKBhOYVCMePhE9Jr1YuF764gHtzVd9cnzyYQE0lX3C0BrPZukNpI9R9R3ha2mCQ4xiaRifImfdxI8LwdRKNXIuQMCfH40L9anHcKPhJFEQZ86PqGcz+lWgVHmUEluDaf1QPLFuMJaz9PuwnTaZYvXtuil6B6cRrT1pgpcYqrcWP4/QBfh+IlqoZhasUXnKOE7ZIxudgoWNEEhLgMJ/I+F5qncLb4B6AWE2HVZxUPPQs9EhzMCxyCvknHTfQtJNBZyWw6ELZnpajc6Ec/XVLEq6NUzLo7cb8z/r+11DzWV4FJMHpr6HruRdb6RCTSLNTM2YpFuhSzjQayiZ3TJ1lS9oF8NN8EmWgizaFNOvlu7Qc5FgaG6KvZPU5siOhUxZhHdWc203Uj+CLZ+NrwaS0Rk8xbNMTZZRP+WJGXyY8y6zqYm5ZlQjOCqhtPOM87yzewM3seAqURskd7MNPoTXLAg73e7ork+yEv9sVT11pgmDBT9yvEvApSfSBZeWc/hUvS6u/XllAclSWI2MYT5vyokomy/ps1KckQoUeua0rk608t0xHJJb1tSSJG0Cepzt/9En96di3Sq53Rs7UUJgm3mx02gQgttoV/YXNbins6NtpA14T574C922lzzAdhlSA7syF5cuMFMm7gEIUczvhNnjXut8P94nQ8T4d77HXTJBdxrfPfxviCEX6tLYIq7R7G3lGeKzJVYwZ1bCSldoeaFtkGhbFj6l42jizAgPbsYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a6d00000-0000-4000-8000-000000000002\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":145,\"end\":228},\"reason\":\"No claim ledger entry says what Kestrel drafts, for whom, or from which notes, so this product claim is unsupported. The export sentence that follows is unsupported in the same way and needs a confirmed fact or removal.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2701,
+        "output_tokens": 401,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 246
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYWpnZ37h2bnmKwvtRpB",
+      "costUsdEstimate": 0.0207972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a6d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 145,
+          "end": 228
+        },
+        "reason": "No claim ledger entry says what Kestrel drafts, for whom, or from which notes, so this product claim is unsupported. The export sentence that follows is unsupported in the same way and needs a confirmed fact or removal."
+      }
+    }
+  }
+}

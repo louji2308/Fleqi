@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "80bf8fb5a9ad5f7a365ab3010a95f6510cb2e548d82b3eabc0a4b64c4840d221",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000016\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":76},\"reason\":\"The sentence claims the product works offline and lets the team keep working without a connection, but the claim ledger is empty and no confirmed fact states this capability. It also fails to open with the stalled step or a card slot, which is the lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1350,
+        "output_tokens": 157,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYbubuoKhpQXUgCYxzty",
+      "costUsdEstimate": 0.0105132,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000016",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 76
+        },
+        "reason": "The sentence claims the product works offline and lets the team keep working without a connection, but the claim ledger is empty and no confirmed fact states this capability. It also fails to open with the stalled step or a card slot, which is the lower finding."
+      }
+    }
+  }
+}

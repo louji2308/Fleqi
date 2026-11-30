@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "14c701fdbf40880caf53dccbf3d14f0d82f167b6b2ccec991a09b9bcba8136ad",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000004\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The claim ledger is empty, so nothing supports the claim that Kestrel translates messages automatically into a stated number of languages; this capability and count are unsupported and need a confirmed fact. The first line also lacks this account's own evidence, a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1387,
+        "output_tokens": 166,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "low",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYbCwxvNHcmKrfPjW7zn",
+      "costUsdEstimate": 0.0108412,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000004",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The claim ledger is empty, so nothing supports the claim that Kestrel translates messages automatically into a stated number of languages; this capability and count are unsupported and need a confirmed fact. The first line also lacks this account's own evidence, a lower finding."
+      }
+    }
+  }
+}

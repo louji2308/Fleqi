@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a1832c56833c2e66c5885471d0a2bf8ecf2ab5182b990edeaef610a7d9c70dc2",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS5QYKEAgUGAI4AUIIdGhpbmtpbmcSDDYOze30kihvw+ItvBoMzOznEx88cQ/yOmNQIjBUUs7pe9Odi+FgEnK4c8wcdk4rJR8MwPlL6ruBQNU8lzDg5mT1h95Vik7omu6spX4qggaEOTmFgWbslueKgaQkdGhjI6DV1mbLBNZC2kMx2Sa3U2DxtytQizb+oQiyx4XEGUdL0Qs3kRmK2fBuQcxGV8PCFsMDjXmWM6nzm6re1vQUe0fscTLt29nIOEv6QgN5zixrwXiJwSccz414BdHV/FNL4glBwbqBMjEfcWvoNBIgS+j1eVoFdFMSHPVi+lUf0PxwkPXaXsGhnud+tVPPxP9IpH7rY9vLN63IVcr8mFZD9galIst5FKHoGmGAJLVh9UYMGKvMtE8KXBfdB3s/OaItxTw1QZ+VFwL5IgR9RBmoR0PrCmEIitr9XVn6kNVroWR9wfZmIFgF0fTl/Rwd78FX6KIh69m8VsaP4+fB2huTJJ3FTglXD99nq4vUkxYY1eXZJrlJZYSqFpZZRKo7/1U2WFUKDVolJvgra4GwqMFHBocDHOQAuOd6j+cTS12LbJVfJmogd2ytQfgQD5OC8s4kI9hQSqcj5Q1fUJ4z6PdCjfl7LyDS0/VzQ4DPJRQhhpxMs0dZLMYTR62qMyK1qS/acHQqGxw+At8yVvdqtgSNjGXe41k4e4Kl+od8NUPp91GTtgf2jtKpcY7IpeQdVmg6hoIuMk1afnL+g+4gNYidULV5aWoEeIwDls8rRaJai9KGtWU1exVH0H1VIlz/wYM1OqodAKMCA4f/vUDV9zqVMnqiMlEjcLoGSosiAAMQPdrDiMwmO8rsP2Adq2chuYlrGqkUBlSlH9BQm2JPo0gT22dYZbsmLmmYIvnhkd/mmRhaL7mykeEtgL9OH8YL4xk4NxK153L85Grkp7JiGXjh3sfulCudMMa3Adv0gxykHzbKPbLPu7ESjWB+ZuTyHNYZ5bVr1PATSGWSgIAwe3RbTfGEIVu2Tusk7Lmzs78M8Vdc+2L3ElQUpqBhPxFCkzgowtVHG9+qzRtKN4eFZ9nCvUClt676LYX1O9an5zN5k1s50BBlJ1dUopCZ+Zl8MSf+Y7RUyzXZYZ4E9RG1SMNn7wuMePGo7+fw9ij7/Brs1mopHxgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000035\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":71},\"reason\":\"The first sentence is a general product fact that could go to any account; it names neither the stalled step from signup to first project nor a slot from the evidence card. Open with this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1474,
+        "output_tokens": 241,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 97
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYc83BfnKJv9QaRyoZbb",
+      "costUsdEstimate": 0.0126892,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000035",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 71
+        },
+        "reason": "The first sentence is a general product fact that could go to any account; it names neither the stalled step from signup to first project nor a slot from the evidence card. Open with this account's own evidence."
+      }
+    }
+  }
+}

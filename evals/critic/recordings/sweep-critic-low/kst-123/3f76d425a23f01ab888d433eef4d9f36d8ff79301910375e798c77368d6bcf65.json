@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3f76d425a23f01ab888d433eef4d9f36d8ff79301910375e798c77368d6bcf65",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000025\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":72},\"reason\":\"The claim ledger is empty, so nothing supports a customer case study or a doubled activation result for solo teams; this is an unsupported result claim and counts as fabrication. It also fails to cite the account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1346,
+        "output_tokens": 153,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "low",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYbRXAGWLWz8ds2YLHwy",
+      "costUsdEstimate": 0.0052086,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000025",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 72
+        },
+        "reason": "The claim ledger is empty, so nothing supports a customer case study or a doubled activation result for solo teams; this is an unsupported result claim and counts as fabrication. It also fails to cite the account's own evidence."
+      }
+    }
+  }
+}

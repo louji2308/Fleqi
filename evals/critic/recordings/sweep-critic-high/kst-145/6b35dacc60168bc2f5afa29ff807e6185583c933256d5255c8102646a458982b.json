@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "6b35dacc60168bc2f5afa29ff807e6185583c933256d5255c8102646a458982b",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000031\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":10,\"end\":64},\"reason\":\"The span sets a same-day decision deadline that the empty claim ledger does not support, so the urgency is invented. It also pushes a paid plan on a low-tier account and needs a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1343,
+        "output_tokens": 468,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 327
+      },
+      "alias": "critic",
+      "effort": "high",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYcfiWuDn4RhPTDKdsUw",
+      "costUsdEstimate": 0.0083526,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000031",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 10,
+          "end": 64
+        },
+        "reason": "The span sets a same-day decision deadline that the empty claim ledger does not support, so the urgency is invented. It also pushes a paid plan on a low-tier account and needs a different message."
+      }
+    }
+  }
+}

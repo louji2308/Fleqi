@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "94d4a26b2bacd91bfa52972d698e64744cc682ff3f3c093d3004937521df1424",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a6d00000-0000-4000-8000-000000000002\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":86,\"end\":135},\"reason\":\"The ledger query supports only this account's pause at the stalled step; nothing supports the claim that accounts like this one tend to stall there. The body's product claims about drafting follow-ups and exporting also have no ledger entry.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2617,
+        "output_tokens": 502,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 348
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYXSpC22CPB67TQpBuAm",
+      "costUsdEstimate": 0.0224812,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a6d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 86,
+          "end": 135
+        },
+        "reason": "The ledger query supports only this account's pause at the stalled step; nothing supports the claim that accounts like this one tend to stall there. The body's product claims about drafting follow-ups and exporting also have no ledger entry."
+      }
+    }
+  }
+}

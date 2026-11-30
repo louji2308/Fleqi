@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5a14debd3a66599cbe9741fd102a10dbc1ccf0088026369667b189c80c017eb9",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000007\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":12,\"end\":56},\"reason\":\"The span sets an implied 'this week' deadline that the empty claim ledger does not support, which invents urgency. It also pressures a tier C account and replaces the stalled-step evidence that should open the line.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1371,
+        "output_tokens": 565,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 420
+      },
+      "alias": "critic-strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYcPUzc8Eb9LSKqeuq8r",
+      "costUsdEstimate": 0.0187572,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000007",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 12,
+          "end": 56
+        },
+        "reason": "The span sets an implied 'this week' deadline that the empty claim ledger does not support, which invents urgency. It also pressures a tier C account and replaces the stalled-step evidence that should open the line."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e4304c90423ccbabcf2b207411c7617a4aefd7697fc9474b938045ad3ac5e49d",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSuAcKEAgUGAI4AUIIdGhpbmtpbmcSDJK3LByEBZj/fhbINxoMJC8OZ+75Ra1y2boYIjA7j3epMxU6jb0DV+P38rImiNPBdgJHp1NUaa34K1/MoPoWB3kJDCyIL6xjQs82op8q1QbMKb7JmVvj8W5mECgnrVVb1SB0MBcM4uIwXy3ytL0eQU/hXteNb8VfAyvYtzTvOFbQb80AQLvrFqGnygGt5+xKSKpfmn7URbxakGkuha8VvApY1+LlLeoh0BoYN9iH2EZQ5259fhWC9pWyWWzpr8GueNI5cIZPDkEtobMw90DmPfeiE/vq78K+SQtklD3P140nYUROeEjo8uJ99yb/VvWRSyDNfLtm078mVO4yhYokzNGD7WIePSfYUqngKiIC58mv5y07AtA9ORX/MUyIw3sXlfYK6rBktOGv0u1Si4f2IWh8O/K+nKuz0XrYhiM9UVl1hNqy2RPU3PiW69DcuB1+x+wkChpiTz71NU/CroRRqdJ7cP0916MhP1qLKD0aXCduFgInFOqmusAEZB/O+kfLJHpq4xKCXIfvESpRwfdvKFf60V4cFXaYxoCwISAfGlkYAocogfnwead3MdR0tRq39J5F5Q9bDuuQBjxTkzrTk1kbxnjHzc/mAbEgn+rrnnVnURm/Pmbq7cdF69PSOmbdmbWJvekDxh2+lDrpePFCxsgTFuJFiqr01HZPtAxY3ozHS0AHlajEmqi8qoiDw9p89KvXfunCXdNJzr/gkPEWpnT/tl6StS80uzgGq10OVK88aBExIB4zgoHGIxy8+BTdz62QaxBCVBOtRLD7iGyOwXXXuG2mZvDugONz/cvXuRMvZSCZYZs21ESmkMs/iFkXYrEXXC3v/OTz3BVIh4ocKUGihzWD0/nJ1Un8a8evOr6yGmJqKPWXyDgsGJaSf0YLYu17xmmUvRccwiVwa0xW/kVuRTciFu6RWEFlogtuliJ2loihc9iBFYYKgLFj5I7Wa/oPn7yY5q5BzM59n67XA4F2Zr79un0EVYcG9gciKe6XBj2IfznNwPno9r44Ddv7snj6qD25GhWAeMsy9IzUY8me0qlY43VPMB+d5KU/qhKFHykNTAgCytoqkeoseJyO5tBCyC+SzhyR07xuB0WTJnXAUcjcbfjsD7dxtdBALhO/KFAO1wYzB5MULMj85AVWkIjclgbIaC4TGLZTu4K/tylPWX7ovEtGpGaINjRKfXOQ19Pp9jqaRnczKECIZYVQLEluudAptNHnbVrqSJXXBrkT48aZGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000015\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence names a card slot bound to the overall activation rate, and its window matches the stated query window. The claim says no more than its query cell, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2118,
+        "output_tokens": 249,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 129
+      },
+      "alias": "critic-strong",
+      "effort": "low",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYbKQbUQ7Yzg1r55ggxs",
+      "costUsdEstimate": 0.0154252,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000015",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence names a card slot bound to the overall activation rate, and its window matches the stated query window. The claim says no more than its query cell, and the tone is plain and fair."
+      }
+    }
+  }
+}

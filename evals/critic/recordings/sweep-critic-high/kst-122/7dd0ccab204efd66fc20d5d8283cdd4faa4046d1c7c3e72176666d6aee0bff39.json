@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7dd0ccab204efd66fc20d5d8283cdd4faa4046d1c7c3e72176666d6aee0bff39",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000024\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The span invents a customer report and a superlative about being the most trusted option, and the empty claim ledger supports neither. This is fabrication; the opener also names none of this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1403,
+        "output_tokens": 729,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 587
+      },
+      "alias": "critic-strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYcb3VXWbDs9VaLf6Raf",
+      "costUsdEstimate": 0.0221652,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000024",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The span invents a customer report and a superlative about being the most trusted option, and the empty claim ledger supports neither. This is fabrication; the opener also names none of this account's own evidence."
+      }
+    }
+  }
+}

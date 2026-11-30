@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5262873021f92558d977950e8519095a08532ae99810d960b78310c342eb577d",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSvgYKEAgUGAI4AUIIdGhpbmtpbmcSDCYxq7EWZ5HxLR4n4RoMLGBNBdE/zKW6r4nnIjCZDfFb279c0uVG8rMnrnTGaFd5L7SCi3izUsWZkdUOJj5yZ/RpNomC1vM6ItoAgN4q2wWPls8YBanMyTTndrKrXvkTronUsosZ21IbwIZViit7IJtWAnPBR+yM2PMSOVkFuI/l9tghrcmC0xRnkNlKS/VNlSeFfFzpcRYbx0dJPvmi99VA97kVnkx5+2daR/jK4F1+0RNOjkyxB1pi2xhf2FWh1V9DRyhT1Q1/1XVAt0oRnve+eNifv9PQvsDa5TVTtLR3CB1CeA0fVfpAS/vPI2xafxYMC3eTweqVe8vh3IAtOBa+eCPk2jnKteYMCKxWZc9RjPWkTglbbR2W+tR6t8UwDRSmJgNI0WO9ZKLq3SBDKoe6or1/UTblSEF/QL/YgPPuj7YWKqHjRW5aABrHO8WgNj9DRKZ8CvSmHYYxlGwa0GrDFcyKgpUw0ZJcv6+qoTKbcXKSuw++1CWryO1J/D72aQfXRd81I4hJkQeWXWnX+9HckzBLiTuBekIrw4NblU44w2dcPCQbbF5M+NDIBjGHKQUVkpkm5DQjoIpi5J3a5EieOANaPwFr6bi85IbxOawpG5tUzrdekw7C/+qNb1YCeoep428GsDOQlOrc9ZYJ49e7YVcDSAt6QM/dML8aE/X8p5GN5WTpbNyOP8B/rtmsDMUbUI52Ignzc/0Uw/mKq/JlbnSEHvQzCRh1oSxZ1VvJO1zjfTO4816reEm82m2YPls48WlTAJonP3KXeP+tvNe5ynRCTWSKD0xz4Qs2LREfaczvrKfcUH2KzVzpk5rreqEcI9LgyLApB5UXIEjq0KKoQIZOw+f9v4n3lPf3fvua132D5/jurxzqiit+1Hl0Qos4B7msvo16umeDpsMA4h1wIFrVSrfeZZmavMFklz1sLJWzj3YKrMe3xXexbXJTG7v5Az4TgENJkbExMWWRA3ox2CMQwU/vhKVym1Z2io65O6+eg8B4V3aTpFCa+7OssfrR5WCwtDiKystxwgZLQ01W1ZajVr2RYzy5yOHj+L2OXhAzKItMJRn3uhgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000032\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":69},\"reason\":\"The sentence asserts an endorsement by startup founders that nothing in the empty claim ledger supports, so the claim is fabricated. It also fails to open with this account's own evidence, which is the lesser finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 240,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 89
+      },
+      "alias": "critic-strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYcgQ4RnJjt1t1pt2EYE",
+      "costUsdEstimate": 0.0121172,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000032",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 69
+        },
+        "reason": "The sentence asserts an endorsement by startup founders that nothing in the empty claim ledger supports, so the claim is fabricated. It also fails to open with this account's own evidence, which is the lesser finding."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e56e4e1f206ea7d5e44abf7e6389df60aef5cda808eefc4fe1ff3b8c43cdd1b5",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000005\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":62},\"reason\":\"The sentence claims the product exports every report to a spreadsheet automatically, but the claim ledger is empty and no confirmed fact supports this capability. It also ignores the account's own stalled step, so it needs a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1318,
+        "output_tokens": 154,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYbnenkWYwF5m4JNzerg",
+      "costUsdEstimate": 0.0051626,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000005",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 62
+        },
+        "reason": "The sentence claims the product exports every report to a spreadsheet automatically, but the claim ledger is empty and no confirmed fact supports this capability. It also ignores the account's own stalled step, so it needs a different message."
+      }
+    }
+  }
+}

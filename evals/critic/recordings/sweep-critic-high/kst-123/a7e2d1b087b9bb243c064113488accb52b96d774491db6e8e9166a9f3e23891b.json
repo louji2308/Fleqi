@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a7e2d1b087b9bb243c064113488accb52b96d774491db6e8e9166a9f3e23891b",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000025\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":72},\"reason\":\"The claim ledger is empty, so nothing supports a customer case study or the claim that Kestrel doubled activation for solo teams; this is an unsupported results claim. It also is not this account's own evidence, so it needs a different message built on the card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1346,
+        "output_tokens": 162,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "high",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYcbzPmoP83VEaAv41ZQ",
+      "costUsdEstimate": 0.0052986,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000025",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 72
+        },
+        "reason": "The claim ledger is empty, so nothing supports a customer case study or the claim that Kestrel doubled activation for solo teams; this is an unsupported results claim. It also is not this account's own evidence, so it needs a different message built on the card."
+      }
+    }
+  }
+}

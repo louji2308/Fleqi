@@ -1,0 +1,40 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8d9776e804bd7d884e3374d0b6328b6cf218c757eb49c9a2b6993f810e715129",
+  "promptRef": "orchestrator.lesson@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mission_id\":\"610b219f-0000-4000-8000-00000000000c\",\"lesson\":\"Activation nudge with solo accounts: Measurement reports the label as pending and the stage as open, and the forecast has not been scored. No lesson about the effect can be drawn yet. Before planning another mission with this play and segment, wait for the provisional and final labels.\",\"play_id\":\"activation_nudge\",\"segment_id\":\"solo\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 475,
+        "output_tokens": 142,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4353,
+        "thinking_tokens": 0
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYYjU6PChKRSZ6SS2acG",
+      "costUsdEstimate": 0.026505,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "mission_id": "610b219f-0000-4000-8000-00000000000c",
+        "lesson": "Activation nudge with solo accounts: Measurement reports the label as pending and the stage as open, and the forecast has not been scored. No lesson about the effect can be drawn yet. Before planning another mission with this play and segment, wait for the provisional and final labels.",
+        "play_id": "activation_nudge",
+        "segment_id": "solo"
+      }
+    }
+  }
+}

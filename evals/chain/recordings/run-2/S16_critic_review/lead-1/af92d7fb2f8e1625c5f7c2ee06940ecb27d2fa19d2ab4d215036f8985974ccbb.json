@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "af92d7fb2f8e1625c5f7c2ee06940ecb27d2fa19d2ab4d215036f8985974ccbb",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSsQsKEAgUGAI4AUIIdGhpbmtpbmcSDKxN5z3bXhtgpixFNxoMyQzJUUISoPlZwE+2IjB237cOZShepx+utBMKFIkX4NH3d1zr3gVV16MVrOky8WYsyDtCZEkcx06vcFX+oxkqzgrPZjQhY7VVlwBNd0uVPv7NxR9LmCdNEkfbofYmdZmEzkvlzZBVZeTodOaHxIULNSY3p6Vpg3+6QMcCszljkWCmZvQYu0L4YwmdL13b3Om8pmFqNEu1k5FgJkOnvSWds75wsBMA9maa/KZxfKPiYx3bCEfK0Q83NAejceyuWllNDyTpplqFu9Vxhma1ApeUpofa3/trKCuNv4mdB3Gp4MzGURXnVAjIXyQInGzfIYsceFAZZotdjgSteztqYToFs9J/KIYGJXdAH553MoRssKROC8JMYXlPKASZ8UqYI9ojb+l7yxS7nxxBf9CmCElasmYhRLKNotfGG2/KS8lsh4McDrvDg6SsSSvf8GMwr3hGHj/1ORLIqzzQ3aMLqB9Giv+jLCCphTekWT5ehUOx7yXLb8ON3PkDuFh7dOznivahFmqSfT2aEYrQh5b8PXaPrykye/R69scfBSeiAA7TBovJYo5KwmFRUcQd5g4XZml2+iYeHX6S30GW4QGZiHr4ctkgSjpZule6h1IcZEK2UL4n50oocFQ0lRWtWcnmKy5qT4oI6XB5qrQ3Gky0nLeaCgQfeyvmBWsL2bkoE0us3UGbplEiDYRk2cXFXyAgWtsn1VrNwcNfvynaoC0bcxkDo+ynEy+7SIp7JXIIYlycH/49Qy5q9gNpvkQpI8rM7BuGkIremS6NwsqoSacRdhInLnStgW0M+uEwlxOlr4NP4wDSCsGME0t8pEEZcYO/Q+87f20V2cNZy+TrEQHGMjoTmJVuEubcUUoGQ7b6YguRqVrD+TZm34IDPVHR7UDiXVDwMTzuCb68ClfcPf4XLCcz97UE2++jmotH5pxscrwlgaghM/uq4AQHj75ebec00qWR8j5HSgNDfIT9E3sets8OTQW/a56zbyxJ3WIuqnnRvIi8y+eK0FFdKetwc6Tn8geA9oO5hRQSmzHMjdRfSvwUjCBYsGsev/fqejssNSFkIT6P5yAgmy08DP7LyHpPIW/OIofwal6boPIE9N1a60StMg5N8A34ncQzezxXyvjSoDtP1GnjCc2DLE0vGCvLI4tFMjr1vQNgKnn7NzRUdHA5zWYyx30+oFsU9rgYb2aJSmyB1gHqNvOJr0s278Oz4VQgyUdxCLaNrPo2N7roHF3OXW4FyjyhlJzbsplbcqHtGMVzqR2xb2bpN/Cy1tPV2g2sEveAluMOc3RVa47jU0I3wnTntOpVpGGK+xOwRfiQWpaIIRLts7ZII+nEQ6yMZpNrQ5wnbu6roX9doUCv4q1e3slA4/djdkVS9bcrA9vfZO40uW5NDWLM1JrelCw/nqyjCcTEGvddsVmyarbZfVJoEtqlC3vucdHK1mbWXrVDxxMWsRG0rOjscijw0TVm3WWRdMNQEZzKXLnGZ9EX/etKo5onw0gXaIkjyw0/BQvyzdLjCEsgnbH3rnZDn0IpS4IOI8qv4tGEzTs8+p/1onjcLUMo1CXP5TfkK6/EWvt+8a70ZBd9Je+Jlt1AGeCwAuWG58suz8/uKZsle4yivgF6PUi4TXybmEWoG8QiiCDa6Vr8jyXaAo8OVhh5xTWa5CrM0ukgh//AUhRCBSr3oHnm9IqYJfAxWTXlGTIok6DSD6z9Jv1lOOrOKk/B0sMyz+08CdzaRAK2p4oEgYivvuu/nG9f0UzA5c/MxSo45M7G+TNIdVr/IzjXVguo1yQmStLozQB2xpoMF7HoBhtnvmI5+w1SDGLDXIgPtuz1vFHnVhSqm013RPjXYLI8vCp1llj1ZeEHBJpPj/Jt4xpHxHWwgkYK2n8lHJOPn06PimgpbxgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a6d00000-0000-4000-8000-000000000001\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":84,\"end\":132},\"reason\":\"The ledger supports only that this account's setup paused at the stalled step; the clause adds a claim about accounts like yours stalling there, a comparison population no ledger entry or query metadata states. Drop the clause or keep to this account's own pause.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2333,
+        "output_tokens": 443,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 9866,
+        "thinking_tokens": 281
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYYbtgGa3gypMrwwmdoL",
+      "costUsdEstimate": 0.067522,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a6d00000-0000-4000-8000-000000000001",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 84,
+          "end": 132
+        },
+        "reason": "The ledger supports only that this account's setup paused at the stalled step; the clause adds a claim about accounts like yours stalling there, a comparison population no ledger entry or query metadata states. Drop the clause or keep to this account's own pause."
+      }
+    }
+  }
+}

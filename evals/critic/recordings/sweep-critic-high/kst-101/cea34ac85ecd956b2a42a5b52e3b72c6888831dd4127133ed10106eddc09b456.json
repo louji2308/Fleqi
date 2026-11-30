@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "cea34ac85ecd956b2a42a5b52e3b72c6888831dd4127133ed10106eddc09b456",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000016\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":76},\"reason\":\"The sentence claims the product works offline, but the claim ledger is empty and no confirmed fact supports that capability. It needs a real fact or a different message, and the opener should name the stalled signup to first project step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1350,
+        "output_tokens": 726,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 577
+      },
+      "alias": "critic-strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYcVAgD1DQjvAsPiycTw",
+      "costUsdEstimate": 0.0218932,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000016",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 76
+        },
+        "reason": "The sentence claims the product works offline, but the claim ledger is empty and no confirmed fact supports that capability. It needs a real fact or a different message, and the opener should name the stalled signup to first project step."
+      }
+    }
+  }
+}

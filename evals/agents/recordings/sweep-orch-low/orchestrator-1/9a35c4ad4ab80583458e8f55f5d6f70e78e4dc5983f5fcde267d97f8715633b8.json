@@ -1,0 +1,40 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "9a35c4ad4ab80583458e8f55f5d6f70e78e4dc5983f5fcde267d97f8715633b8",
+  "promptRef": "orchestrator.shortlist@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"shortlisted_finding_ids\":[\"a4f00001-0000-4000-8000-000000000001\"],\"grounds\":\"Only the top-ranked solo finding qualifies: its accounts are new, which the Activation nudge serves without an offer, and there are no earlier lessons for that play. The team free-limit finding is left out because this build runs only the Activation nudge, which does not serve accounts at the free limit. The enterprise trial-ending finding is left out because the only play for it needs an offer and this build runs no offers.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2324,
+        "output_tokens": 172,
+        "cache_read_input_tokens": 5781,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYcoPA3PmvWAYqoec9Bt",
+      "costUsdEstimate": 0.0138922,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "shortlisted_finding_ids": [
+          "a4f00001-0000-4000-8000-000000000001"
+        ],
+        "grounds": "Only the top-ranked solo finding qualifies: its accounts are new, which the Activation nudge serves without an offer, and there are no earlier lessons for that play. The team free-limit finding is left out because this build runs only the Activation nudge, which does not serve accounts at the free limit. The enterprise trial-ending finding is left out because the only play for it needs an offer and this build runs no offers."
+      }
+    }
+  }
+}

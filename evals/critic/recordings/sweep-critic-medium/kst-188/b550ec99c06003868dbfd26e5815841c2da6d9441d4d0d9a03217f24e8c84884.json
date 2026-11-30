@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b550ec99c06003868dbfd26e5815841c2da6d9441d4d0d9a03217f24e8c84884",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000039\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":83,\"end\":125},\"reason\":\"The bound cells give the trial count and activation rate for all trials. Nothing in the ledger or query metadata says the measurement starts from the first step after signup, so that qualifier is unsupported; drop it.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2108,
+        "output_tokens": 651,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 500
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYcAfs6WdQYfDUGzXqiC",
+      "costUsdEstimate": 0.0117126,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000039",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 83,
+          "end": 125
+        },
+        "reason": "The bound cells give the trial count and activation rate for all trials. Nothing in the ledger or query metadata says the measurement starts from the first step after signup, so that qualifier is unsupported; drop it."
+      }
+    }
+  }
+}

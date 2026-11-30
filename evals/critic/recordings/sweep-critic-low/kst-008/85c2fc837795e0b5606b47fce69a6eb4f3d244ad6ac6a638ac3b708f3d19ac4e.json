@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "85c2fc837795e0b5606b47fce69a6eb4f3d244ad6ac6a638ac3b708f3d19ac4e",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000002\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":47,\"end\":70},\"reason\":\"The claim ledger is empty, so nothing supports the statement that the template is set up for this account; it is an unsupported assertion about the product and the recipient's setup. The emoji and the one-click framing are lower findings.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1362,
+        "output_tokens": 152,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "low",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYbBp8bW9qEagzYMaF4z",
+      "costUsdEstimate": 0.0052306,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 47,
+          "end": 70
+        },
+        "reason": "The claim ledger is empty, so nothing supports the statement that the template is set up for this account; it is an unsupported assertion about the product and the recipient's setup. The emoji and the one-click framing are lower findings."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "935e5c95bda724853b0aeb2ef19ebfe02629556a23394793ce4bf32eecc0cd61",
+  "promptRef": "orchestrator.shortlist@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSrQYKEAgUGAI4AUIIdGhpbmtpbmcSDNiIc3t+EvxZ5kWeGxoMq4+Xogmlchu+qgoMIjCTTID3zp/GvueAWRsN57NW0JosPshFO4SadfV5DijTDPdbItCI7CfXoBaEtWKfJCwqygWuAsnD1l8Fx9zE3Cnbtc6HgDpQASyuzO2S+84+vHXzcAumQ41/xV5cvyLu+8pU1i7DOz/zW0/g6SZ5lqQK+DvulYjR1ExQ0VzjRimIJGZIW0g5jlnADX3ioPmoC74hZML4JNNMMqp65EtRDOOg99A3afy1/6vq8vpOQYYfiR1y4KAHtVN8V0dTJ/1zpN1Lpfk0F8wVGUxoyovQjpbRHs7wYPyI9WyIR+xzggweoude/DYWVekam3dzdJo3JOvpeu0nTWnBhm0jK7X1Sr7ZhGB8Be/cy0uFWJAkwK9Dtdk80ZmyvEOoQbtUccNyP1j1JwWlZRDwI90FvO2/WtfiEvuIkNbaVf0IeQlUxusIDMspae/dILqQKpm3SaIzIrj/ReESSWJN+5VdhbV2NbEvkwE9nus8Af6M8/gIf1N4wYnbj1CDzYHVSkofCKLXTMbuCHQTKNCNwlH7i2URwgV3j9r3emfMTmYqFPjinL5wMk6NPltsa0bDXfpU0FSIVtGa+bcWsRg/olva++C6IpehWqVyhtLFTSpL1N3KZ4YOR41roHU6V837/DguMlRpHJWB5/JfTnWCfZOscCLKxW7HG2SaUR95g2FemQLlhzPPaVLEOXkjmULL2wUto4y/kKzkaDUlXK8W3YqMV11WVesfqSvXPher5ceo1abKzX67eQ59y83ggKCO4vXmhAtqej0wklxoqFL7vP33Z/htMbZl/4fw2fSdt0x7SlJEsK5a2WpZftHJs4po7za23CEtuZaOfaI5oeGcE/Tfl19WxViOcR6rYzxxl8c/Ohh7PimGrAQ+Jec/jI9hTYU51fge6LaysWCBVC8Y32jHNCSLimph3OlxemY1QKri8SYpI3+6VmUs2VKEg0vO+Tcp09F4k9+VzGE8nwKiGYVzkMi8+uqCSlQ+pWT5058ncQoSGvinWgbCP6N5NiafJZgpG+sYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"shortlisted_finding_ids\":[\"a4f00001-0000-4000-8000-000000000001\"],\"grounds\":\"The solo finding is new accounts that signed up but have not activated, which the Activation nudge serves without an offer, and it has forecast bands Measurement can plan runs for; the library holds no lesson on this play. The team free-limit finding is left out because this build runs only the Activation nudge, and the enterprise trial-ending finding is left out because only an offer play serves it and this build runs no offers.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2284,
+        "output_tokens": 228,
+        "cache_read_input_tokens": 5781,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 58
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYcv1x3EucJd7arK8Vbx",
+      "costUsdEstimate": 0.0148522,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "shortlisted_finding_ids": [
+          "a4f00001-0000-4000-8000-000000000001"
+        ],
+        "grounds": "The solo finding is new accounts that signed up but have not activated, which the Activation nudge serves without an offer, and it has forecast bands Measurement can plan runs for; the library holds no lesson on this play. The team free-limit finding is left out because this build runs only the Activation nudge, and the enterprise trial-ending finding is left out because only an offer play serves it and this build runs no offers."
+      }
+    }
+  }
+}

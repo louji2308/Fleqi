@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "cde73cbfe33c1a59ba360f7be3b26493f346f2277cae86134f6e8b8d37a8a260",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000019\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":72},\"reason\":\"The span promises a free upgrade from the starter plan to the team plan, and the claim ledger is empty, so this invented plan and price benefit is unsupported. The first line also names none of the account's own evidence, which is a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1411,
+        "output_tokens": 600,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 443
+      },
+      "alias": "critic-strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYcXNk3WauBTqDW6mS5W",
+      "costUsdEstimate": 0.0196172,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000019",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 72
+        },
+        "reason": "The span promises a free upgrade from the starter plan to the team plan, and the claim ledger is empty, so this invented plan and price benefit is unsupported. The first line also names none of the account's own evidence, which is a lower finding."
+      }
+    }
+  }
+}

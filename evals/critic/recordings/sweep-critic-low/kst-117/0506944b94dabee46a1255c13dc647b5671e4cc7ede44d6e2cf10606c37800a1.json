@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "0506944b94dabee46a1255c13dc647b5671e4cc7ede44d6e2cf10606c37800a1",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSnQcKEAgUGAI4AUIIdGhpbmtpbmcSDLqVrNG1vN3/VFIkNRoM/9yxqLcNjtn5RO09IjA9VaPUH58ggrffNlbsSqBmE9xaVaCZLwkAP/Yn8ZZApo5J7A8KUVzDJUCRTT5k4yUqugZD2UDfegvJwrhW69m1Cvy9FBFo6jCqO9L6GcavuxdyWSYmRaC9QTB8HqaG0V7ecB8UL7eDmx9ZwvSaBrXxIdvvs7BgovnSFq53pUthsr4TWDrO8LoyuHvTj2DGx/gxbdMB9h6bAnlEr3dP5JaCVE2qOW3vxlRAvy2FgI5hklzb9RIbFmKmz/E4e8m3VABHObI0QMALopUAnVftDqDvr0vL9aMi3BHo3fKVlWtEn2g5WKpuW4oZnJ+e8iUZx2KX1wONVhK2G7TmiPXh9LAablILjZjXVj4LLFkuWD0YyGlqjmQemEsV4beC7wk+uZOaQi82Yx/VjSeIo/nWwwCkTQ+dBgUao2l6MaYFVoBQ7u2uAHYBbH6K4+hvR3RnOi6faltpki6sXQgsTmKaEkiUdwGokZshCrpy9BBfMbounxTzuZ2Uswbb0bgrj2FKjcaUTWyQgSlsInkM9Ud8ICImzs9KEjSjUTZwsC1phIzuBWJZ+cVPyzp5ZhIUHFm5et5Ma/p5U4AYg+oBXllDV1XM6QEs4/mCaN7/RBQ/8sE7at2ZybFSMJRsSv3ENMoCCHvYoX9y9m7E1HnqLv/esmrOdy2fJizq9jdAZbVkaRqGICRRd8sVv5rPK7JrZzlbHt8wpgWZUwoJHI7CogtAqKGmPc+BzgO/Dc1vKrQI9rnnUSiDUEOubx6zaxRvPvpoTjIfpsiWGWB4nyslegk/4s3DBYw3S75vFk87ZpRs/KauO5elejfF/B3XWN+4wpkz6yAsUYt3pkBm9cPhFhAPaNYdsX6bITa66E8ECtCpqkYPzTu0yjJDM2EwTXrtToRdTAAUcyVu7JyCYA+R/BtOKynsnaMCFFQ2sf1L1yzsw6arsRdEz1uapx8bbSfNoYR9nbKE1qaELfcnDFCPPIeYuQa3TcOaYyeXrgNBmEh7NA6RdfoFv6I8BdzO8jcC1oEVr4V5nry/xdLes7615juuX25lpUKrfmwMklvfgFGs1dMYuG3V4WSBsqlNgjZDzgMQoZxYS4FnEEMT3p7LejEd+HoHnpQIgTPF0rThCw5hWWVTt8nL4pBpQsFFlpmEaWGdTojx/Q/UVnfFeBsdBA1FGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000021\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The claim about business-day availability says no more than the cited support fact, the first-line evidence rule does not apply to a reply, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1520,
+        "output_tokens": 224,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 110
+      },
+      "alias": "critic-strong",
+      "effort": "low",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYbPJeep4cH3zRtZqa5U",
+      "costUsdEstimate": 0.0125332,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000021",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The claim about business-day availability says no more than the cited support fact, the first-line evidence rule does not apply to a reply, and the tone is plain and fair."
+      }
+    }
+  }
+}

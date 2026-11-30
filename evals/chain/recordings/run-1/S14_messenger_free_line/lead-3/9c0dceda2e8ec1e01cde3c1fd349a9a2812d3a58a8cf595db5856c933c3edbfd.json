@@ -1,0 +1,52 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "9c0dceda2e8ec1e01cde3c1fd349a9a2812d3a58a8cf595db5856c933c3edbfd",
+  "promptRef": "messenger.free_line@1.0.1",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"free_line\":\"Your account paused at the Activated within the window step. Activation needs a set number of product actions after signup.\",\"claims\":[{\"claim_text\":\"Your account paused at the Activated within the window step\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\"},{\"claim_text\":\"Activation needs a set number of product actions after signup\",\"fact_version_id\":\"688d2988-0000-4000-8000-000000000009\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 809,
+        "output_tokens": 948,
+        "cache_read_input_tokens": 4221,
+        "cache_creation_input_tokens": 811,
+        "thinking_tokens": 774
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYWjWfgWyk2RqTkdh6Fx",
+      "costUsdEstimate": 0.00069849,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "free_line": "Your account paused at the Activated within the window step. Activation needs a set number of product actions after signup.",
+        "claims": [
+          {
+            "claim_text": "Your account paused at the Activated within the window step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "Activation needs a set number of product actions after signup",
+            "fact_version_id": "688d2988-0000-4000-8000-000000000009"
+          }
+        ]
+      }
+    }
+  }
+}
