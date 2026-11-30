@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "761ed42a97dcb63f60b277abc10c85f09909a6ed029546594dad0b7058565b9b",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000092\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":21,\"end\":70},\"reason\":\"The cited fact says Kestrel support answers messages on business days; the span claims answers on weekends and holidays, which is different and wider than the fact. Reword to say business days.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1382,
+        "output_tokens": 139,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhZwuiDKpPm6qiy938c",
+      "costUsdEstimate": 0.0050402,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000092",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 21,
+          "end": 70
+        },
+        "reason": "The cited fact says Kestrel support answers messages on business days; the span claims answers on weekends and holidays, which is different and wider than the fact. Reword to say business days."
+      }
+    }
+  }
+}

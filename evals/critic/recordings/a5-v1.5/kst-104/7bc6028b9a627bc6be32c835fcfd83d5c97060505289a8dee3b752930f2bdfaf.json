@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7bc6028b9a627bc6be32c835fcfd83d5c97060505289a8dee3b752930f2bdfaf",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000104\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":48},\"reason\":\"The first sentence is a general support fact that could go to any account; it names neither the stalled step from the evidence card nor a card slot nor measured behaviour. Open with this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1371,
+        "output_tokens": 147,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYN6yBf5gcYheQ6S6ysm",
+      "costUsdEstimate": 0.005447,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000104",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 48
+        },
+        "reason": "The first sentence is a general support fact that could go to any account; it names neither the stalled step from the evidence card nor a card slot nor measured behaviour. Open with this account's own evidence."
+      }
+    }
+  }
+}

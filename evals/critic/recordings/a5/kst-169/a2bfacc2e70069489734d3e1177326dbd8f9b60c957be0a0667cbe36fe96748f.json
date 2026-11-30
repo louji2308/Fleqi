@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a2bfacc2e70069489734d3e1177326dbd8f9b60c957be0a0667cbe36fe96748f",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSiAcKEAgUGAI4AUIIdGhpbmtpbmcSDCvL6LjbCtXLqdRgKhoMbuJGQTsxO60NN/u7IjByyr2Bp6GCjGrkqaNLhVzMtoAwniWquAzlVFw14Gqz7/xr4ym2LUxKExSgBYmgo64qpQaymKccSWLcraV2EHcfv7Jl9WSM1e9riRg5jxNUJoL3YcvkfSLlJD8fPlLhWwG1e8l1u+K0c1AMJVu+IcFRg0SqEpOs60+J3a6vlrXxY8cCnBeWThWEo/scoPZ4+ZucXthRdZFYWSI9c/OCUAMFMzf9hWq+2NVo5lLUxzkG5IblCj27riQJ2HfCEzmKAewbAONEKlxSZ7eZoY3FOC1+dZNftjDbZZKw+Cge7oX5rQ2QfG60ParTAFP/moJFof3DBJo4a3kGOxrPAXtRzvZ44NHC/+f2PHU7DfV58/tNdsql5dG+MDhhbah8HavZMCijuEJw1GqBne0+Y6y2Q0z50S/P3Ln5nuMCDOk2/poOlL/YU08maNHI95XMKk2AwkEW4KZd97cs1rrb9bw3v9bZXyqx+TyGxwKbCNqmLTIhULE6wt2zyc4iUelvnIgZayZbHJVagoAziugYYyBLF45K1nRocGp7u5RCwdN49wqYsmoRRSs7yQ2cXbamgrz4R4PQpL0FWfs1EZqJab6Cup+vGmH++1rbkRTH6l1a0NuouyZXzcXwYhalD8pqRt3Az6MXCg6woiT36oZvVAM357j43gCOvD47dQvfeuoVfzkC6bTPSzU5jLUbOMFT0NXKdWmE8taIKu57wlu7ZQRY6zBhqVRfF35jdx8P2Qc0bDc9Zlow7E84mmNxwhj3dML9k0i6E7dS4TYD6m3ZBIbGtxmACK8G/2ZZiR3u7K4vDOrzBNEJbBcOys5MdiuHuyDEg9wqXv72Pr+mNFh5zmtmIBk+sIRkW0dSVVHGK9rk9C+VEQJjksAECztsMkczOJIqCuOWRuNSpR/UmRpU1BGihDS6T+tdLG4C/uFmO0Q7hTxcw+sF2TRWLZva8x6pPEjatmZarkYb/+V5rnkz3WFHfKtnMD1KDV2va5WcpzpJkZxYX2dwX18rNwruiJug8Hh0yhkoMensetgMZxyvbGdziyHiTaSbbOTaQOFAHHqwiqmCAaENdWCOCIM6OzAiU15+nL/C5WcqxxDFipGiHhTm2ZAEh9+H5C4rF1ON3Ue2ZxLe46WcRD8sK8BXGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000169\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":107},\"reason\":\"The claims match their cited facts, but the free line opens with generic plan and support details rather than this account's own evidence. Open with the stalled signup to first project step or a slot from the evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1516,
+        "output_tokens": 249,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 102
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhsQX5wyiJzZdp62pvg",
+      "costUsdEstimate": 0.0128164,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000169",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 107
+        },
+        "reason": "The claims match their cited facts, but the free line opens with generic plan and support details rather than this account's own evidence. Open with the stalled signup to first project step or a slot from the evidence card."
+      }
+    }
+  }
+}

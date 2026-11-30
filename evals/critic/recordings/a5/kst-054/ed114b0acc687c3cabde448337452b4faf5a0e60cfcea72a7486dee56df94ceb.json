@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ed114b0acc687c3cabde448337452b4faf5a0e60cfcea72a7486dee56df94ceb",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000054\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":130},\"reason\":\"The opening sentence describes trial and solo accounts in general rather than this account's own evidence. Open with this account's stalled step, signup to first project, or a card slot said about this account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2009,
+        "output_tokens": 544,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 400
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhRTMWorhdioH1FgHRo",
+      "costUsdEstimate": 0.0206884,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000054",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 130
+        },
+        "reason": "The opening sentence describes trial and solo accounts in general rather than this account's own evidence. Open with this account's stalled step, signup to first project, or a card slot said about this account."
+      }
+    }
+  }
+}

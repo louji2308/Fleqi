@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5892768fca1cea5834304dc588737c7e0e0e1bb60d8c27817068fdc4f4812b6d",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS/BAKEAgUGAI4AUIIdGhpbmtpbmcSDChGiveC/PkxcSnYthoMioxE6MFoXNATvSOLIjAYYS9IhqepdO8WB9Y+UEhqL3RCP379ZQKt6pqZrCerd+BHItsClb5dnNGLNZVNWcwqmRB4PSU6DxHwjlCELayP0fYoOvWAPZocp751/U4eTXj4sGwk+0VtlpwxfF7hL+0Wvv6pYvKZbh7q8Bs1ZeX/4fdYszH/MFE5UbGibL4bIafuw4ijCakTlJ/9KkPxi+CjfL0CGgo+iCcemHemEIHFq9DpF2io+MgGSClLF0CfB/GqxtK1zKqnsNJzymtaQA2yPr1qcvLfI9WENbr0II1eNmJGNelPxGksYWJN9qwwn14YtiNg/1KoWUKkzKhgPxBIO4l73HuuyjjDQarxDiVYsrYWCCtk6AaO4cTxK2Tn0b/2FCRWqfAfb1P+ri6wtaKz8qwvcbK4yV+sKau3cGO3TtGkeWVQ+GjEZsA2r2OPKWCf4ey1tVmm53okF8ft887i43rOemp2hPCu2kMksRTHWIgyXD8Accy38nHR28Zwy0X+bm+AMraUch6MwX+MSXaLxgKLZAmeescR4v6xeRojGKv3/nsEvKgKghSpYZr740N3qhdW3Cb92inwPpZHrMKuNtIg5kJihzhfh5TC2dazVouAeRB3Pokt61PTPXbDwCVPxn1269kn03g3WT/rs7S4mH8y7MAKQQc5Mg5Qqu2BP5x5Ctt7wJekeo9ApiM/tQPrGXtA74hl2f3t2rrzCH5WzIgh1r4Sv1eRCTFyZ8n+PUqZwEFDnqWwrl2VA9HAMXTTLuXqwqnAVTe2D4PduZZwmReAMZ5Sv4s/raRzgJQ4it9AsBYPWaXp6OA/t2v3AcIQ8HypKzEHVn1qphp4cHCYQBO6r1i0OYB8xgV0KD4dTPdKAAV7LE88dlOBV3b879fbI2agtlK2SdvyKCusL7COk7hC8MMDTfMZs1+GUnl06JydvGSZ+mj2y7UV274mUfJHNbE2x4SxeBBigiEnm8/Ya+d1YkKanTnTZ5Msrgtn7PfFJe0uaeGvSHA91Llzb5OWEWOrS8hhEI1oDjR4itse6mk6itX2+g4EzNXlqYJUnGcO7UA/DRtdPu4AqMDdO+aYndCoVPV8hswPFDHeUr0gQ9t9nCwPT4SdhioYoBsA2DlVNvqRGn5H8aeg2UE0sZ5oZ57+9PQRG2xVOyG9j5sT7WYo3IL0Wsh/w4sR5eskqaqq/vfOEjRkpj+U0Qb1pk3Afzxm9avHF9pPEca4fAYt4H+2oZt9eQhCYdh8995qlLqByBPRXioTJx+tfydU6FcBZbK2V6qpNNy0a9zLm6if/AYJzxFAwQ62O8RyD948HSuDZZEwy84Ne9vvcLv1FSIlZrHO/GgXgzi3UtEonNyXZUNDd8OWq70spnpxX9wqAKgG8KB+S6DYcBLZIcAEmCSYIax26C0Z6KWN7wR+PO3Ib+4ZtAccAXzPfwNjR8eW81ciRzVysbX5519BOOETNowyaZPwvJuRH4e2vW45frKckzxwYtPQLK9H3LL2GXlntTQcCNs3AEI4XZo3fjtT7V+kNycQJQryIQd/hPZH89QoaDKDETrZ52CMOokPwFT1xa/zLrSBjpHCuGIN7a/90lBqtTqdz3mWB4lKZD8JPfRa8clhn5YSSXQWZTKpngbwjtWmz4wYDwLrcxAMP/VPkm4KiG02yh2Ms/AY1Rc/0QI9mkvbXng9x7KQGPTd0FZTI6a5KW/KF63KwM0pWHra60DkYXKEcpBurqcE1FTd0HfW1hg9A58gtRPYpSNY3S4AGUQ721YqPn2+7KFcKiQK6OL7sgV4QOzz9gXzEg9UFI51iXyl2OgtKkN62R177eqYY8NP/2ZACQRcwhXW/9AdW+OhtCK3/WY8Yc43gmFsAdcv0FurJFrgIT3iwKIpGtLF5u5y0Iw4+mT8+jvaMQGuuJeqnRlyANVAOEqxUbIWg55R1RolaDQFoJfM9jAYlIJhVd9/Zn2Z/s8tf3Q1ir3Nu18Xnd5AdC7ugJwaDsYJDT4eyAkLHKwdzfY9HMvrO3hOv9UVvwLXPPN870Yv//jwWj1moXaYmw4K1N+BNKbjmaZzcLcn1pPSJBaQUYELw5wAnSAJrJJzHYjnPDgEpM6N4BTaRFlo0aKjeLI4btE/iOsZMq2BiSQzGgWq18Iwc3NDidEQKZhj8ZowHL9wEPeP6qchIAK243Ny0TY041ihrBM+m0YfrGUbENDNZHdjkKO1MWpFCwNTySW7rv75DHLaL9PUSkbKsm10ciKCBXEi2TxsBAqE6W4fhVy1XL4ZzMrn9J9ktcD8x99Jnu3DGk8GghVWrhVcyxXlZbbJiOWb7GspmtuOP6Es1JMoQrGTBqyxOrT2vVeJTRyrXRlE0WRyPCciEDhK2NHTl2ZIFUvZqspc3r/XeNp5rotj7hAhwrDt2pNUuOaVISmJNecobf/StKF8FQvU9bAAraEBBUytpfThOeHPhLwuuqqvbxvHrhWdKAQxUfPO7txtDF/viJN+iWQpC5ek9T+rDyPdYNCBl8u4mmER9LazA9L3FJXa2oYxtJGpPPoVTGtBTvbsYzUe6KvH5IHR57z1R8fG0wjKoR4RtojkHm/0b8eoVv6dXY4qHfKYzLUjPXqaAkakyXG6Ho8KQjRb1/lPCPMi7Do1FJbTTjlfSykjH2FlbuRsSC2DyP57fDEY68urRsHWFsVouZl0Sa3YsO/L5uI3GXeVTFVyth+urDPAsgkV4iI5BecewF5kEYz0fo0twwKhDUFU7LX2R9H3zXM7jtGtOEblYu/CHoii8iqqycm60tQ8DaO5DWXOQA/jWN4Zb3Z71ZUNsf3FvwMyjV/YzqIIAjSvR/ftLX7/qHJEsJn84PIYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000179\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":25},\"reason\":\"The query metadata gives segment all, and neither the bound activation_rate and trials columns nor any fact statement names a solo segment. The fourteen day window is supported, but describe the population only as the query does.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2544,
+        "output_tokens": 710,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 562
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8ckCkAZu28GkTgxtWL",
+      "costUsdEstimate": 0.0267172,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000179",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 25
+        },
+        "reason": "The query metadata gives segment all, and neither the bound activation_rate and trials columns nor any fact statement names a solo segment. The fourteen day window is supported, but describe the population only as the query does."
+      }
+    }
+  }
+}

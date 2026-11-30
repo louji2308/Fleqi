@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "39265bbfd76064d096c32c0780d992227276d296580524ffe5d7c490e46d5f69",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000105\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":91,\"end\":135},\"reason\":\"The cited fact only says a solo account can finish setup quickly. It does not say that finishing setup gets a team to its first project, or that this account is solo, so drop or narrow the clause. The generic thanks opener is a lower finding to fix next.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1583,
+        "output_tokens": 605,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 443
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYN7XzsKWeepsv62FSBs",
+      "costUsdEstimate": 0.020902,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000105",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 91,
+          "end": 135
+        },
+        "reason": "The cited fact only says a solo account can finish setup quickly. It does not say that finishing setup gets a team to its first project, or that this account is solo, so drop or narrow the clause. The generic thanks opener is a lower finding to fix next."
+      }
+    }
+  }
+}

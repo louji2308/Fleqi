@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7527efcf77967603a4107708cd7943d748a5a603ed801176af9c864bb5f857ba",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000109\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The starter plan sentence says no more than its cited fact, the reply plainly acknowledges the account's question and the tone is fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1415,
+        "output_tokens": 618,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 512
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhgKnGZ7T8ffR6seaSi",
+      "costUsdEstimate": 0.0197924,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000109",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The starter plan sentence says no more than its cited fact, the reply plainly acknowledges the account's question and the tone is fair."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "884c660a32b2a4d3eb08fdf585ec7a0173756426cafe51d1bf97e60e6b568f51",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000062\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":109},\"reason\":\"The first line is a generic note about the trust page, not this account's stalled step (signup to first project) or a slot from its evidence card. The clause implying the trial has not started is also unsupported and should be dropped.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1478,
+        "output_tokens": 714,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 562
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhU1h15kFgbLGxpVEUa",
+      "costUsdEstimate": 0.0219644,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000062",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 109
+        },
+        "reason": "The first line is a generic note about the trust page, not this account's stalled step (signup to first project) or a slot from its evidence card. The clause implying the trial has not started is also unsupported and should be dropped."
+      }
+    }
+  }
+}

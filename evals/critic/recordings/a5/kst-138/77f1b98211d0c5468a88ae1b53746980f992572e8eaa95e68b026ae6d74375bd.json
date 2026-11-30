@@ -1,0 +1,42 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "77f1b98211d0c5468a88ae1b53746980f992572e8eaa95e68b026ae6d74375bd",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000138\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims stay within their cited facts (setup under ten minutes for a solo account, single workspace on starter plan), the reply is plain and fair, and as a reply it needs no evidence-card opener.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1580,
+        "output_tokens": 129,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhnpZ4cXZQCmPcDXC4P",
+      "costUsdEstimate": 0.0053362,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000138",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims stay within their cited facts (setup under ten minutes for a solo account, single workspace on starter plan), the reply is plain and fair, and as a reply it needs no evidence-card opener."
+      }
+    }
+  }
+}

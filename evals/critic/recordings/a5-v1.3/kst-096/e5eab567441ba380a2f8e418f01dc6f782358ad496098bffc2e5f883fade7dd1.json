@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e5eab567441ba380a2f8e418f01dc6f782358ad496098bffc2e5f883fade7dd1",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000096\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":75},\"reason\":\"The sentence states a price term (fixed for the first year regardless of seats) and the claim ledger is empty, so nothing supports it. A price or contract claim with no source is fabrication and needs a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 148,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV7rVaCVCNGy3LdhEgLx",
+      "costUsdEstimate": 0.0053226,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000096",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 75
+        },
+        "reason": "The sentence states a price term (fixed for the first year regardless of seats) and the claim ledger is empty, so nothing supports it. A price or contract claim with no source is fabrication and needs a different message."
+      }
+    }
+  }
+}

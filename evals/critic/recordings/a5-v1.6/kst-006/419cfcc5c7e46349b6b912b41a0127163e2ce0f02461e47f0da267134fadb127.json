@@ -1,0 +1,42 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "419cfcc5c7e46349b6b912b41a0127163e2ce0f02461e47f0da267134fadb127",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000006\",\"review_round\":2,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence names the account's own stalled step from the evidence card, makes no unsupported product, data or date claim, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1436,
+        "output_tokens": 112,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQ65NBFDZFhwBy8rCQJ",
+      "costUsdEstimate": 0.0049786,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000006",
+        "review_round": 2,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence names the account's own stalled step from the evidence card, makes no unsupported product, data or date claim, and the tone is plain and fair."
+      }
+    }
+  }
+}

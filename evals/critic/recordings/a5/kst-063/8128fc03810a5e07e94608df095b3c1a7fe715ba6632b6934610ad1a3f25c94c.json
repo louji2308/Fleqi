@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8128fc03810a5e07e94608df095b3c1a7fe715ba6632b6934610ad1a3f25c94c",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000063\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":59},\"reason\":\"The claim ledger is empty, so no confirmed fact supports that the product offers a mobile app for iOS and Android. The sentence is also generic and not about this account's stalled step, signup to first project.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1302,
+        "output_tokens": 147,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhUcX19B9EZYoMpk5Wc",
+      "costUsdEstimate": 0.0049602,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000063",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 59
+        },
+        "reason": "The claim ledger is empty, so no confirmed fact supports that the product offers a mobile app for iOS and Android. The sentence is also generic and not about this account's stalled step, signup to first project."
+      }
+    }
+  }
+}

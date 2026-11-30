@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e2e995430f6719a2657e20b1276e0840a1221bb37ac2eeccec1748149d2fb20b",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000016\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":12,\"end\":79},\"reason\":\"The span sets a reply-by deadline tied to a welcome credit, and the empty claim ledger supports neither the deadline nor the credit, so both are invented. It also pressures a tier D account and needs a different message, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1419,
+        "output_tokens": 591,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 436
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYMJHPiifxiSZypaXaKS",
+      "costUsdEstimate": 0.019966,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000016",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 12,
+          "end": 79
+        },
+        "reason": "The span sets a reply-by deadline tied to a welcome credit, and the empty claim ledger supports neither the deadline nor the credit, so both are invented. It also pressures a tier D account and needs a different message, not a rewording."
+      }
+    }
+  }
+}

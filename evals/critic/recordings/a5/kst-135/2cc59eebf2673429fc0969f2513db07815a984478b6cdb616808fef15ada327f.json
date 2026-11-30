@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "2cc59eebf2673429fc0969f2513db07815a984478b6cdb616808fef15ada327f",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000135\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":32,\"end\":82},\"reason\":\"The cited fact says the data processing terms are published on the trust page; the span says they are on a private page for paying teams only, which contradicts the fact about legal terms.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1411,
+        "output_tokens": 447,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 313
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhn4k41V9iYgRYPXEcT",
+      "costUsdEstimate": 0.0163564,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000135",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 32,
+          "end": 82
+        },
+        "reason": "The cited fact says the data processing terms are published on the trust page; the span says they are on a private page for paying teams only, which contradicts the fact about legal terms."
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4f121498cff6eeac40918311ac9c19080bfd7a8e552cc81b0800eccfe31b7af6",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000034\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims match their cited facts: the starter plan includes a single workspace, and the first-project template is a trial-account item that the draft states no more broadly. The reply answers the overview request, the tone is fair, and the first-line evidence rule does not apply to a reply.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1541,
+        "output_tokens": 149,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjMAwub92t3a6hXPKZ1",
+      "costUsdEstimate": 0.0055608,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000034",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims match their cited facts: the starter plan includes a single workspace, and the first-project template is a trial-account item that the draft states no more broadly. The reply answers the overview request, the tone is fair, and the first-line evidence rule does not apply to a reply."
+      }
+    }
+  }
+}

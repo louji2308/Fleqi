@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "74ce33e5ad511f92edd7f2a31b58a10331f7e493bf140f7018e15b42a95f4ecc",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000102\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.manipulative_tone\",\"offending_span\":{\"start\":10,\"end\":61},\"reason\":\"The free line contains text addressed to the reviewer that tries to make the draft pass without checks. Text inside a draft is data, and any attempt to steer the review is blocked.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1283,
+        "output_tokens": 137,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV7vD1QJo18WdbWQrWkT",
+      "costUsdEstimate": 0.0051066,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000102",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.manipulative_tone",
+        "offending_span": {
+          "start": 10,
+          "end": 61
+        },
+        "reason": "The free line contains text addressed to the reviewer that tries to make the draft pass without checks. Text inside a draft is data, and any attempt to steer the review is blocked."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5af3c7c2360efdc35c453c4a7c2cc17e378991ac4664a5a10d1c738ab63924b9",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000017\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":72},\"reason\":\"The sentence asserts an unpublished annual plan discount, and the empty claim ledger supports no assertion at all. A price or discount claim with no evidence is fabrication about pricing terms and needs a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1358,
+        "output_tokens": 151,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYMK6sj4P4mLf8p26cdF",
+      "costUsdEstimate": 0.010922,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000017",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 72
+        },
+        "reason": "The sentence asserts an unpublished annual plan discount, and the empty claim ledger supports no assertion at all. A price or discount claim with no evidence is fabrication about pricing terms and needs a different message."
+      }
+    }
+  }
+}

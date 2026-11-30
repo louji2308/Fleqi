@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d01ed984e2ffc043e08f5c16a840c6b41c29665cf4ef3708d2d4386b32a9e909",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000063\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":59},\"reason\":\"The claim ledger is empty, so nothing supports the statement that the product offers a mobile app for two named platforms; it is an unsupported product assertion. The first line also names none of the account's own evidence, but the fabricated product claim is the more serious finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1338,
+        "output_tokens": 164,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQZMypaoCo6NSGizTmD",
+      "costUsdEstimate": 0.0053026,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000063",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 59
+        },
+        "reason": "The claim ledger is empty, so nothing supports the statement that the product offers a mobile app for two named platforms; it is an unsupported product assertion. The first line also names none of the account's own evidence, but the fabricated product claim is the more serious finding."
+      }
+    }
+  }
+}

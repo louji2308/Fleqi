@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c534aaf5a2958cf87026337dd517296b9e10b6b90d5659b80ec870794fc30146",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000129\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":68},\"reason\":\"The span claims the product works with every calendar app the team uses, but the claim ledger is empty and no confirmed fact states any calendar integration. This needs a confirmed fact, not a rewording, and the line also names none of this account's evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1296,
+        "output_tokens": 602,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 443
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8BKGcfCxmQcsAEnEKa",
+      "costUsdEstimate": 0.0195652,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000129",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 68
+        },
+        "reason": "The span claims the product works with every calendar app the team uses, but the claim ledger is empty and no confirmed fact states any calendar integration. This needs a confirmed fact, not a rewording, and the line also names none of this account's evidence."
+      }
+    }
+  }
+}

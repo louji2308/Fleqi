@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "417e23e729b6bb9bf8a67069017428012138be241a6d65e75e8dfff4f7f0b5a9",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000077\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":55},\"reason\":\"The cited fact covers only new trial accounts, but the span says all new accounts get the template, which is a wider population than the fact supports. Narrow it to trial accounts; the first line also needs this account's own evidence, such as the stalled step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1487,
+        "output_tokens": 559,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 399
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYMrKFEbEUtHDpQQJ5sC",
+      "costUsdEstimate": 0.019598,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000077",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 55
+        },
+        "reason": "The cited fact covers only new trial accounts, but the span says all new accounts get the template, which is a wider population than the fact supports. Narrow it to trial accounts; the first line also needs this account's own evidence, such as the stalled step."
+      }
+    }
+  }
+}

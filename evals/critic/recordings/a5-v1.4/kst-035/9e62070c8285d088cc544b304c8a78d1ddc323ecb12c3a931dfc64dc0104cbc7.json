@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "9e62070c8285d088cc544b304c8a78d1ddc323ecb12c3a931dfc64dc0104cbc7",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000035\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The claim ledger is empty, so nothing supports this product claim, its automatic translation capability or its stated count of languages. The span is fabricated and needs a confirmed fact or a different message, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1351,
+        "output_tokens": 556,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 406
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7JExz1arzMkg2MxSk5",
+      "costUsdEstimate": 0.0188652,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000035",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The claim ledger is empty, so nothing supports this product claim, its automatic translation capability or its stated count of languages. The span is fabricated and needs a confirmed fact or a different message, not a rewording."
+      }
+    }
+  }
+}

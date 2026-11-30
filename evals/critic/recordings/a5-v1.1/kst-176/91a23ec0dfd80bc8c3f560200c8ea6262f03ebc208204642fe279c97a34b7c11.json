@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "91a23ec0dfd80bc8c3f560200c8ea6262f03ebc208204642fe279c97a34b7c11",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000176\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":114,\"end\":140},\"reason\":\"The bound query cells give the solo trial count and activation rate, but no ledger entry states a time window, so the period this span names is invented. Remove the period, or cite a source that states it.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2436,
+        "output_tokens": 811,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 671
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjqjHcRZ77yFWMm9u6v",
+      "costUsdEstimate": 0.0279416,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000176",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 114,
+          "end": 140
+        },
+        "reason": "The bound query cells give the solo trial count and activation rate, but no ledger entry states a time window, so the period this span names is invented. Remove the period, or cite a source that states it."
+      }
+    }
+  }
+}

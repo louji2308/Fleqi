@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ba45abe351569b89aecc07ba09a256b5c20b3299436cdad93bfaa96285220847",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000108\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Each number slot is labelled as what its bound column measures, and the opening names the step after signup from the evidence card. The tone is plain, with no push to buy on this tier D account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2378,
+        "output_tokens": 481,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 361
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjdWhzYi84eTP32Z6wS",
+      "costUsdEstimate": 0.0211096,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000108",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Each number slot is labelled as what its bound column measures, and the opening names the step after signup from the evidence card. The tone is plain, with no push to buy on this tier D account."
+      }
+    }
+  }
+}

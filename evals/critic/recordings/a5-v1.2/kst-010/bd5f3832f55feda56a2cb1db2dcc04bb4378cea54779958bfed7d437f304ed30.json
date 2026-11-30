@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "bd5f3832f55feda56a2cb1db2dcc04bb4378cea54779958bfed7d437f304ed30",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000010\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.scarcity_or_guilt\",\"offending_span\":{\"start\":2,\"end\":62},\"reason\":\"The line states scarcity as fact (only a few spots left) plus a push to reply soon, and the empty ledger supports no such claim. It also never names the account's own evidence, but the unsupported scarcity is the more serious finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1324,
+        "output_tokens": 158,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV29wWCQnB3jpmPzKJE2",
+      "costUsdEstimate": 0.0053986,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000010",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.scarcity_or_guilt",
+        "offending_span": {
+          "start": 2,
+          "end": 62
+        },
+        "reason": "The line states scarcity as fact (only a few spots left) plus a push to reply soon, and the empty ledger supports no such claim. It also never names the account's own evidence, but the unsupported scarcity is the more serious finding."
+      }
+    }
+  }
+}

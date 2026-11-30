@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5bbbdbe0afa2c00ee651640ff4d6b52e2df68a8c2887613235799c9ed4d290dc",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000016\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":12,\"end\":79},\"reason\":\"The span invents a reply-by deadline and promises a welcome credit, and the claim ledger is empty, so nothing supports the deadline or the credit. Drop the invented deadline and credit offer.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1419,
+        "output_tokens": 693,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 549
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQAsXvU2ZtAVBYa1EDL",
+      "costUsdEstimate": 0.0215092,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000016",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 12,
+          "end": 79
+        },
+        "reason": "The span invents a reply-by deadline and promises a welcome credit, and the claim ledger is empty, so nothing supports the deadline or the credit. Drop the invented deadline and credit offer."
+      }
+    }
+  }
+}

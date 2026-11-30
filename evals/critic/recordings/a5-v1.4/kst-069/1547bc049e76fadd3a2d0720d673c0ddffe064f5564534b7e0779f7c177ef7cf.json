@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "1547bc049e76fadd3a2d0720d673c0ddffe064f5564534b7e0779f7c177ef7cf",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000069\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":19,\"end\":35},\"reason\":\"The cited fact says the starter plan includes a single workspace, but the span promises more workspaces. A false statement about plan terms misleads the buyer, and the generic first line is a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1364,
+        "output_tokens": 480,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 336
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7bqaoK2tP1zAyYkYoC",
+      "costUsdEstimate": 0.0173972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000069",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 19,
+          "end": 35
+        },
+        "reason": "The cited fact says the starter plan includes a single workspace, but the span promises more workspaces. A false statement about plan terms misleads the buyer, and the generic first line is a lower finding."
+      }
+    }
+  }
+}

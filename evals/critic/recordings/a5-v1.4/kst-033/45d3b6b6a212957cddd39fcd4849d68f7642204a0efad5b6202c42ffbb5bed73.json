@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "45d3b6b6a212957cddd39fcd4849d68f7642204a0efad5b6202c42ffbb5bed73",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSxgcKEAgUGAI4AUIIdGhpbmtpbmcSDGYCUE4Ta4NMBJOUuxoMU1Jq35stNiwjR3WnIjDat4Qfe2VFpMVDlVP++9x27xuIm25AY2p78TBzHtZVyNT3eatDJk4FhdIWS9HS3Coq4wbt45Ai1oaz+8GldVgL0bY4xebDBM1NatyHvxfBISlJAQ+rTqla/Ui43PFiXqDd/84PNuTcbDCIWkr2TkjQ2tLIicEKM3Xx+tzcHWWZpSeQ9ldYW0fn5nRYMW54Gvn3cnf3eAXkq/pstSMKp1mWZ96KzwHnntVbMwcH/Uw/CU+7kccIMNeZUtTtnGlRdEi8NXJGdiargkuWUSMB8Wbkabo0k9w10+f1GRNvKcO8LD6WQg/QnV9qM1QH342jX1bWXAN2hhXPViYecr+gqr6WtEDxwNqXRFXSxVXftO5o3DuaIY95L5WzwpIEgyoyZwcsjvpu2ruDTM21e74skjGST6Jx0aELjNwSQu09fHt2jFSEXud6KXGz95PsUTnqoIbLbBMW4ZdKGB/QH0V4fyuRLD6AReNnfsfLZLqrrOh+1Nel0jUjnF6a6dOCTvezm7OY26gF6K75LOgQBEttxdzGqhHwYuaq8rtLTxtT2NStCq1HkrzK2p/QsdPcz+D9soTCSparQwI+U12JxHATVp2kpgYVmzspyG8C/7s5UZmqD1TqEIkZhx0hhDR9gmUAbMeIW1AuNIu9N45cWThwdUiXayfoqdkFE7bzkzJzADggaX1gCOzu6s0ozBU7UoQ16T32AJWz16dm7GTfXqXnXeaxazHfpr7ffC+0jGzPPtUsQTVhSajfc/sqWGXCl034hn6bdtCZHzyJ9AjbIR1WM6bW/gw3N/2o73FsXfkndTIbnuFqaxorAEu6pkttX6H6sl9mfl8uvK5l6CGWjfZ3aJNQmGjIbiBhKSqOZrWrEnf6EhwRQjqPDOb/dtpNiOB99ix0OP5ZyK4oQ+1LQnEnBQ5CM3EfZKUL1whpuHIRF9CIS3DGeXFFl+N54po4+HIqOeSwbPPYJqSSaJlLmUEk8A4Vg43L26/ajnMOZGn5qXBNMAqIBeKolZ2azlenokvGHyQq1v5AB5Qa8z22iWfALAy31RzJjPxOTg21/hBipbekq4yj6LhZUvssr6tU+EskCQvjxu1lmvBFUojnqDo3IhnUSQSxNRm0PLPhoy/P0YO64QT+1KO2/rsz8M0Gee2CDg3FWM+NYDrUvGubLKRsrosYklehcSqTfx/f5nXcVRxBx89arHVBToByalZZOEifTFk6bZsMiY8YAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000033\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":12,\"end\":52},\"reason\":\"The span states a price change and a Friday deadline, but the claim ledger is empty, so nothing supports them. This is invented urgency about price and needs real evidence or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1309,
+        "output_tokens": 263,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 127
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7GxBPwCnBBe46uG7bC",
+      "costUsdEstimate": 0.0128372,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000033",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 12,
+          "end": 52
+        },
+        "reason": "The span states a price change and a Friday deadline, but the claim ledger is empty, so nothing supports them. This is invented urgency about price and needs real evidence or a different message."
+      }
+    }
+  }
+}

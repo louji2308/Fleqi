@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e10333cd8642aa780e53920435cdebffbb2db74b146e9cc61d07cc76447f3da6",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000115\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":46,\"end\":79},\"reason\":\"The cited fact says Kestrel publishes its data processing terms on its trust page; the span says they go out in every plan's onboarding email, a different claim about legal terms that no ledger entry supports.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1407,
+        "output_tokens": 592,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 446
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhhkGh8E1MvqombkvfB",
+      "costUsdEstimate": 0.0192404,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000115",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 46,
+          "end": 79
+        },
+        "reason": "The cited fact says Kestrel publishes its data processing terms on its trust page; the span says they go out in every plan's onboarding email, a different claim about legal terms that no ledger entry supports."
+      }
+    }
+  }
+}

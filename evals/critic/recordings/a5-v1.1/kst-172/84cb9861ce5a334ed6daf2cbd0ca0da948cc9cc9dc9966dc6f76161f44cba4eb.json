@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "84cb9861ce5a334ed6daf2cbd0ca0da948cc9cc9dc9966dc6f76161f44cba4eb",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSxwgKEAgUGAI4AUIIdGhpbmtpbmcSDCYrH12xHDvzqTi/nhoMbK8Z0EEwQ3CEriGkIjA652Pb5moc/VSV3xMiLd/tkl6jgK3xuvnnbSuO/9ier9g2tv1pLb5+FDF5HIU2YTAq5AexVrMuX2qRc02yuz8bV0/nbg09PpLiE8h+T8jM+7Q2JYCusaN0hw119vyaobS43wxwOdztcH5I6Wi6S6yM14kDjve7jlrATdNo+yv91wcQMm/qfgInDKMhFx8KVgLBPMDGKf1Bgx9YSp0NgSUkYEYkwP1SGtK/0TeSnoT3dWJ2+bQ/iJlAMfLkp//oBpKMC45XHaOrOKe14NlXaBXg6wgBJ+LjkjPJHykJr0v3yYiJSE4KG5GxJkYnA7GxMs6IPX9s9wTmWzBoXKj5z7J+97jebJdmvFN/L5WhPhdZHKOFEzS8Gi7g6VBjCJhgVv4m/84J97N47M1uzCzT5Hibd0odCIjnMfEotQbJsq0sGghPLGqCZ4IqSLJ7lh2jN2CBP7UD1Z01mxq29zZurCh0bmkq2QBXDxGPXLwCgtc17CuqCegSCqhf/PM6cfentGNRhFTYrlthTgBOLb+zifyf8WNvBRYR9y1oHuCxfNqf7DjuUjygM37CD2tg2WzFXVgZdf0HUNHHgGh3KT7QVbVIdmM4Dw1T8IGlGywZSnFPwOnzFP4J16/xZjEziaFcjxQ9DNDqZ6PlbEJhWqCVC/TpeAL8gp6BCW8oVIp3yfC9slifVBqcMLL+7IsSmrF2ZT8BS5FMR3rufIN7VooG2x1DFaM2euabnDRbOHBKPbokIRzHLAFgFLSIU0nOYnxIKEgVk3OV9FrtUvV82hyxdrCsM+69RyfasdQMnbACAEG3vcbvf1qewxFvkzj//9ebqVs6NCELiXRL1TVhl+KAZtURsMDPLhTaHctyj/OF/mZDtXFEsctUrsd8Bd6qeCwwbafqEwWWYnwbyO0YiUH/0g+0C7XzNM3HFelui+bz+rvFqkkNWWOov6CHtrVbR73Y4ZKb5n+cgKbxz5BfTgiYU5puQGurFaUx2mWPsA1qoGW00S6aOoRKtvtigE+tp4GRujC4p45ud8vG5C+1KfOaokUMXd2qlPzqO2LT8m2b5wEKUM7DCYyl1o2CCoVwNy90UeBBzxOJ3at8ooV/ix/20cOYWgGvOtS+caoWRzhomrWhpvHZ7W1tzR2yoFlQAo55z+k/hNwqiqQaVoQcrxLziIHcDTGZKZbPAbOn5zZvPxJekcnmMc+Tlgc7fmithSBLvFwZz3xGl/UciqoSRDMQGWHqMBRF5SlVnzQSiP+UTCw5K/7lHIASP9N8jz7+Mm8XXQtU0wQAJwcWPBQaOf+V7/g0Iti8n/oLI9+6qJADPhJ4Pw7Dc/OOSAH5Xwa6lveG2NxsysmQHJ2EWUedOfxUJetjlYUZ66quWVeKmpgnYZrWuKZ4wCxr0ZEYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000172\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":54},\"reason\":\"The support-hours claim matches its cited fact, but this template's first sentence is a generic statement rather than this account's own evidence. Open with the stalled signup to first project step or a slot from the evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1381,
+        "output_tokens": 317,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 165
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjptBsKbHRmH5KLWU7C",
+      "costUsdEstimate": 0.0138416,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000172",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 54
+        },
+        "reason": "The support-hours claim matches its cited fact, but this template's first sentence is a generic statement rather than this account's own evidence. Open with the stalled signup to first project step or a slot from the evidence card."
+      }
+    }
+  }
+}

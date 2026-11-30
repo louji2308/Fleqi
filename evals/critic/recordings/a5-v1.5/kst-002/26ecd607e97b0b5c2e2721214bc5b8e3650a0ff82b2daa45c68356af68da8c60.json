@@ -1,0 +1,42 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "26ecd607e97b0b5c2e2721214bc5b8e3650a0ff82b2daa45c68356af68da8c60",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000002\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims match their cited facts: a solo account can finish setup in under ten minutes, and new trial accounts receive a first-project template on day one. The tone is plain and fair, and the first-line evidence rule does not apply to a reply.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1629,
+        "output_tokens": 140,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 12350,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYMAQNwEX9z7hC2FYLyW",
+      "costUsdEstimate": 0.035533,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims match their cited facts: a solo account can finish setup in under ten minutes, and new trial accounts receive a first-project template on day one. The tone is plain and fair, and the first-line evidence rule does not apply to a reply."
+      }
+    }
+  }
+}

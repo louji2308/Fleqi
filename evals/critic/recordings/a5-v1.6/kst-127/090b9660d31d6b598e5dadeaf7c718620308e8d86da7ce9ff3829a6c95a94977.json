@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "090b9660d31d6b598e5dadeaf7c718620308e8d86da7ce9ff3829a6c95a94977",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000127\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":71,\"end\":97},\"reason\":\"The cited fact says Kestrel publishes its data processing terms on its trust page, but the span calls the trust page private, which contradicts the source. Nothing in the ledger supports the point.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1604,
+        "output_tokens": 682,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 539
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYRAiiixMyg31kMq6qCi",
+      "costUsdEstimate": 0.0220292,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000127",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 71,
+          "end": 97
+        },
+        "reason": "The cited fact says Kestrel publishes its data processing terms on its trust page, but the span calls the trust page private, which contradicts the source. Nothing in the ledger supports the point."
+      }
+    }
+  }
+}

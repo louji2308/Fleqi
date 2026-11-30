@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b2514d405c2f0f11d45bbf814207218ed29321fbf12fd8a40f7a8e28d6f80008",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000105\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":36},\"reason\":\"The free line opens with a generic thank-you rather than this account's own evidence, such as its stalled step from signup to first project or a slot on its card. The later clause promising a quick first project also says more than the setup-time fact supports.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1547,
+        "output_tokens": 850,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 692
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhdsadNwn1iAqbYjGGv",
+      "costUsdEstimate": 0.0249604,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000105",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 36
+        },
+        "reason": "The free line opens with a generic thank-you rather than this account's own evidence, such as its stalled step from signup to first project or a slot on its card. The later clause promising a quick first project also says more than the setup-time fact supports."
+      }
+    }
+  }
+}

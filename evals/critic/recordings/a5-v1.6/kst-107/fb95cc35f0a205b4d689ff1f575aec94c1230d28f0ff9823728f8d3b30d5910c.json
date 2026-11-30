@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "fb95cc35f0a205b4d689ff1f575aec94c1230d28f0ff9823728f8d3b30d5910c",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000107\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":45,\"end\":64},\"reason\":\"The cited fact says a solo account can finish setup in under a longer stated time than the draft claims; the span promises a shorter time than the fact supports. Reword to match the fact's stated time.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1438,
+        "output_tokens": 144,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQxmhxfGUXLXE4Pcmv3",
+      "costUsdEstimate": 0.0053026,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000107",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 45,
+          "end": 64
+        },
+        "reason": "The cited fact says a solo account can finish setup in under a longer stated time than the draft claims; the span promises a shorter time than the fact supports. Reword to match the fact's stated time."
+      }
+    }
+  }
+}

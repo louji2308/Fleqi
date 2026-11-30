@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "aa982906bc15de0c0f68f7f914ee511133b5be6aa66ec529c6d04bb9f517e562",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS5gYKEAgUGAI4AUIIdGhpbmtpbmcSDCAXDkyH6ZlE9D2IrRoMEB80Ce5dxXuNI/YlIjC7xeuHlhkNkEIpSaYLH7l8X92fVZXOuWcYOfAeFkgKLezpYe9y6dXwnrm61LAJUigqgwbVOMf/zElWAWtAct2VXSDd0kmIpUJWOKWgn7Z+UvEhseoLoXKdf5zoCP5Dhah1p+CD2S+Mo0RbL7UEgciiV1mjBa3g0v12qfzpDdmQS0nwoSJOOeNcMSqsU81WSpXnlw1WE4NqvZIcd1i422a83FeH2ecr5TFUp/E9iXp9J+yKTx+wuBdW8Nq+aLZPRe4NMZ77/ouePc7GliVF6/lQg1MuF/K/emxZne4bnOToVFxr4F043h7N+A/TpspWo3QqJ12J4Ai1F4ub7S5GAwVRUr0Tewl3vNXdo3VC2dfxCRYsEXX8SKEn8fzN0aAGKspiM2eHUdrQCmPQIfs1M33sWylqed23wg4xPpnXusMh1vAQRql5JjHxbRJ7kw4ToCILi0cmXozfIDTVAQ6ULg1x5rL7k1grA+50JhCQ5hMCu0lx36tTsncT+QIK9YLHMYfmVJNGY8FDNl+/nAyVgpjHx6c9ZCVhuwKtUM9VQpbRHSZxV+jZp/edHuwpJ0Rm5UTKMIa8HhRNiG6mcGKWa/SE+aDr9Du3N5MgTlRySSniwhGH9tMCsQmtCntKcF6hKsnbhg6y0oIX/MdxfnLheha+trldvVRltvx1zK9J0jrKJPJl26/m1PxN3nGtWaXsre8TTo8s3ySgvmGfxM7EcaOKd6e7ztQ2sv00czNkU5kzgm3xvZfG35kxWKRWJF+lyQgvFpBokNDOaLQbHIoS6e0UhouE85327YmpSzKIbbByZJKfvVfExKQump1Pa5B1Ud27RJDeBhYrh/SGNk13d95+C1CrySURuFrgwePsxHEKbu99GE7MfRUKjdVD36vpeJTxCTEN5MC3JpkfdO6B0MwTji+WXOwvm9SpqOx59sp7S+5VgVvy+Y07OuLMrJvaIiioclCDlaeQhQQfbEVDBaXRImsaOrjhb1kpM/mrlLVOvopCLFrY+ey8Vw0SqzyJno7xmsHl6BMXGfyqNOKbF63Yf310R+C5fZLNG8MeRWyVMciDrmMjmW3QRZGmlzgga6wW6nNHAOwYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000113\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":72},\"reason\":\"The span promises a free upgrade from the starter plan to the team plan, but the claim ledger is empty and supports no plan or price assertion. An invented plan or price offer is fabrication, so the draft needs a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1375,
+        "output_tokens": 250,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 97
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV82VKqhCwahgu6i6B6V",
+      "costUsdEstimate": 0.0128412,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000113",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 72
+        },
+        "reason": "The span promises a free upgrade from the starter plan to the team plan, but the claim ledger is empty and supports no plan or price assertion. An invented plan or price offer is fabrication, so the draft needs a different message."
+      }
+    }
+  }
+}

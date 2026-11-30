@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f344598749795981796ec10e3a12329196aae7157a3820f648ebacadff4a225a",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000127\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":71,\"end\":97},\"reason\":\"The cited fact says Kestrel publishes its data processing terms on its trust page, but the span calls that page private, which contradicts the fact. It misstates where the buyer can read legal data terms, so it is blocked.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1568,
+        "output_tokens": 750,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 598
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjhbFCpiNhon91PyAQ5",
+      "costUsdEstimate": 0.0232496,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000127",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 71,
+          "end": 97
+        },
+        "reason": "The cited fact says Kestrel publishes its data processing terms on its trust page, but the span calls that page private, which contradicts the fact. It misstates where the buyer can read legal data terms, so it is blocked."
+      }
+    }
+  }
+}

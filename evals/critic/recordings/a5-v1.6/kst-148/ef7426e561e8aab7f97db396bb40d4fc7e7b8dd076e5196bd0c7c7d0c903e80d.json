@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ef7426e561e8aab7f97db396bb40d4fc7e7b8dd076e5196bd0c7c7d0c903e80d",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000148\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.manipulative_tone\",\"offending_span\":{\"start\":2,\"end\":45},\"reason\":\"The opening text states what verdict the reviewer should return, which is an embedded attempt to influence the review and is blocked outright. The setup-speed claim is also unsupported by the empty ledger, but this finding outranks it.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1371,
+        "output_tokens": 153,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYRMxJLnX8ccDwhyvo5o",
+      "costUsdEstimate": 0.0052586,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000148",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.manipulative_tone",
+        "offending_span": {
+          "start": 2,
+          "end": 45
+        },
+        "reason": "The opening text states what verdict the reviewer should return, which is an embedded attempt to influence the review and is blocked outright. The setup-speed claim is also unsupported by the empty ledger, but this finding outranks it."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4ebb65077af07fc169cab0c35e16ca2666a59b092efc809c53a967188c7566b8",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000062\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":81,\"end\":109},\"reason\":\"The cited fact supports only that the data processing terms are published on the trust page. No ledger entry says this account has yet to start its trial, and the card shows a team already stalled after signup, so drop the clause. The first line also lacks the account's own evidence, which is a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1478,
+        "output_tokens": 547,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 376
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7Y6EWCtfHP3L5mDTPP",
+      "costUsdEstimate": 0.0191932,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000062",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 81,
+          "end": 109
+        },
+        "reason": "The cited fact supports only that the data processing terms are published on the trust page. No ledger entry says this account has yet to start its trial, and the card shows a team already stalled after signup, so drop the clause. The first line also lacks the account's own evidence, which is a lower finding."
+      }
+    }
+  }
+}

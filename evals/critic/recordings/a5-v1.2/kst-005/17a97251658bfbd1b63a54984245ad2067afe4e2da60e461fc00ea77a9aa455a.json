@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "17a97251658bfbd1b63a54984245ad2067afe4e2da60e461fc00ea77a9aa455a",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSngsKEAgUGAI4AUIIdGhpbmtpbmcSDA/WfakVXwb4DV6aHRoMryHlmRonFXSTX2ptIjATBMob75bhYTHAGcaZa9Uf+MPj2VeQdezD1jYt3XGbHMK/vhgAVFZ6bwAb3IrZuMwquwqNDvvGyIL4b4lI5huGTf8z+gF8NoocjDfmqiaDYI12o4zdwhI8zmDq4VNg0emyktylOXB45WTdMBrEBGdfT3GlpznsMLT9yB3cKd7/DiBgY9palPfBySz8mIWWLUsvjlTo6/2Ig9DTMI7eLGPXrmJ0krRjtBd27cLQ6nQQBxI6IgXmC7a4VY5sG5OflwwVzGiPH80Fhdbp7oLghXilqvT6SaMhd1WJX3Qt1movm+A+DjE/gxa+KJrKxE6Fa636xFKsKSlkJoozLVP7itpVA9hyt9Y+P/K6vJhLByjJCKLPxh3hc1eAD+r3kUSj7fX25t5h6pwyjyNnx+sAxRd6Ie01g+LXqGmI7XSqLgxg7/CWs/fv7jFcS2E51z/G3WPsqb4eGCOM2xLMpUEPOVQpsJx+o07iLyQchNJ0+0eLFE4UFNABhM3xV1X+L2cvR/KZQYfqgwdUuU0qhzgbYuRG8eUDiST6utUwU2vc8HbIN1iWl3bg96mrxldHX2ZZ35iYDgsyHiFPFMT/rMG2DKVULi91Xo4HpwyffCfchD0lQXGT96Yopw/qgNSDDT4lEZhJ3kImiEsGrc6kB7mJHkxz2KJMnkZwJuPYKgpJA2ILLu4k7vF2DORPMFnT0uHfYLkNuLjXzrjmRVueMFE0GTtH2OGUAnrkDP7OfI6n8KyEWrqmMuaO+93fGtsTpTC4+D6xCL7Jr6IZtyMJFG2HvWfEW2E6kcQqgjsSp4rnOi1QshCuPCzObcEnhsT4gtQ2iJl7sQ+X8qld3ENJUq0reHfliK2vSXKmJMFu8iH3hz1PHQ1FyyYe4MlaUHAxcXvvWCgY1aoyzDOUIhW0eRkCFg7Meq8d+1A2BUef6dXAIfBSDcU3/s4PZ5oKd2+8ZTOqWfKwi5b97XQcMoqlkcazSUPUiV3v1bFJYReuc7sT5YWfYmFhBItXD/If6NhS0eDQr3o1ePWBKGplYLkhx1YLa2lmewa/58uIyMC2n9UoHxQ7X6/Kw/Ck95fEQGf3JYx6Fi2zPjtJrLYe2L3ZjefeRi9t4OJ/1MfATaXby3h3iV2+7lSjWP26GAlf10lmffGavrI+vRo4nl+mCxKvF3lHCjCY2uaDuMpealCfifbhzxkKvR+Q5dk52xqVmLWcBVV8EIg1XuzSxSgtO2kWL5o32f9pOyQnduNam7VHgqEvYetvTrLzXbv/NvDIE3zMaONNCU9avo30qOUFRusXV0z94U0cONNil3XW91+TphBnhimMe4H2vBN2R/RnyOAkwgAXed0MtHSrB1rOZr9/gRsVg1fI+9JjotXP41dDgkC17/Awuw1ODKaScG9nGiLzLGGaXK9xDA/vyQyu00vRz2AwpI7EYfQrtp+FdBOCECOz9nyKrZ9UoEEp8UhOVfUzIC1BWpRJTxooA2VqZo0XZzHQwEtdL0dMUheyLGKqNhamqLgByNGssr5x4je5apag6Pb0u/ltMuOOwfvAROCV+CqX7XPBgj+N/lbM6jqBlM9d5fJc5rHIS8c5Wx0x1/541NZI3FwTZMoPmi6NmMyaOwUT2ykzzD0b31d8vcjQXLQdR/89kXw6yrF2AbSATCFsh9rWfvHu2GJUIVJNSmTuM5B/awJxKgbv7g2SiEHXE/A1nIN1moU/+bmFlcpWzzLcuNjRWRP9+EyzFE0kpGxTDfGRBmQiTWt4FA3SEP/47cyfzcszgoNtGZVuB4cT/ThBdeI3/yUbEHgeCDGT6qr5TIPdk+8INaESFOUfB9am9wtvBq3O+49qGLWLoghZZ9fPVGgSGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000005\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":10,\"end\":94},\"reason\":\"The cited fact says new trial accounts receive a first-project template on their first day. The span widens this to every new account, moves the timing to signup and promises an immediate start, so reword it to match the fact.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1436,
+        "output_tokens": 430,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 284
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV27gYiXMxfAwesdyWys",
+      "costUsdEstimate": 0.0166852,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000005",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 10,
+          "end": 94
+        },
+        "reason": "The cited fact says new trial accounts receive a first-project template on their first day. The span widens this to every new account, moves the timing to signup and promises an immediate start, so reword it to match the fact."
+      }
+    }
+  }
+}

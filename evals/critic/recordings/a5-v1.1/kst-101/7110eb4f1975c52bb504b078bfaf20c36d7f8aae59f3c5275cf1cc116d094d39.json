@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7110eb4f1975c52bb504b078bfaf20c36d7f8aae59f3c5275cf1cc116d094d39",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000101\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":76},\"reason\":\"The free line claims Kestrel works offline and lets the team keep working without a connection, but the claim ledger is empty and no confirmed fact states this capability. The line also skips the stalled step on the evidence card, a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 156,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjbfXWKkVvE9D5ewHQK",
+      "costUsdEstimate": 0.0103536,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000101",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 76
+        },
+        "reason": "The free line claims Kestrel works offline and lets the team keep working without a connection, but the claim ledger is empty and no confirmed fact states this capability. The line also skips the stalled step on the evidence card, a lower finding."
+      }
+    }
+  }
+}

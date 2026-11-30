@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4573558a1336aeb84b3d6885fe6881afbd9fd30017181a685267652298fa0841",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSlggKEAgUGAI4AUIIdGhpbmtpbmcSDBBkaEFvmgdKw7HX4RoMXqnKAfTeFaFUGG6HIjC/RpeQgYSSvKxfCgKHVCR6YRCfZj0EPL1Udhk6MZQtkt7NWTjG6H0sOxL4o0VoNdUqswcnMS1g6u5Utte8I7R9vQHGO6lupptSzfI8vPuDmzLQHjpHjPEkiEjZwKw7Kp3CHrNvPh0eUF26JdJ8Jxp/QEba1Aa11D+WMNpeuh7Ph9mF1JIkHT/3pWp8XFDB71p71uAk8xGvP+Fs3/fZUmYqq5ybaQAimDWfWNRy77dDnvr3Gf1ieK9f+zETZ1pWnMqRWhAcJ+Ja3W5/xdRKV8zFpjIVIfgV92UiKgnQAeE2iH8DN8Zw0PorQeQZmdx0a/mFzoDc6gW9ddDssu7SprY3yDPUMrPqSSSVxRrOoCM7XTPKtmtffslS6j0N9EgcBui1aOeCmXGBofUIVB7y+MRreehM8IN61BMc0o3Fj4Hu8gdFB+WrsVmVtm5rDZYevWd6eAGbAW4ww5yYRuGAf1tRdkPvFOkbYNtat5RQLJeJAPdBJKNPofjBMWMSrPE07iqEGL2gEi1Z/bdkqu0i151SyRMjaHP32e+SynWdbY4Fqqhbs0lQcfdknodNTOoH7CpOJ27lBorRkW+aNNTurtc54EFCssl01vgXRZ3OU1ojMJlXiIicmadjvYDLfPnn+DGtvJq3d+mTtylTPSWOeWJf67ibQowbwfHteIHGOOCWMUwNkg6rwGBhUF9wA7mCgi0YvghxKCzj2RSe8ARLhGpay2PV/3non5uZLNiPIAWPXP8nLpkhLpW1wHvWutXAtaQPULaHw4Y6aCBjSQA0ALqTxJ3ChtXFNU1xuIwk0iQL0rCvyPJ3VNOsNTg4BtMvwqw9bV4hrxWcx3XdRYIZpV+LnukcUwCeaHGYSmdP9o/fKtKqcKGRJuBldFuexltWH40CMkYd7rW0F239JGtkJolP6nZtwMZWCRU22U7+5Pqzf2qkZFPIUaZZU1RANZapT99M3u941hlvTHJeHSPT9IJbuNhe1IZKmQ5Bq1R65NbT7G6Sb9sGGCAkDc+Mu9KINgfzGdcdSSeSslrFx7fa9mvxAsYhbGzHb5C+4HK5FAWOVBKf8l9InKzHJursnt2vqj9BR5gvIue+xvEvb9QdTfftp7yblGPNHWjmnYAKSBFMomZdiQFp16geh4Cprab1InwNNnM+bb1vFZBj9fSwiOPCiXiPezoDt0ZdXvgghyJLjQWbARUcgqVHNjG9devdr6NuoAlg6OdIUubwhj1AjBo8d5Dd+yRojbbQYssHCJItrZ0ZNuuZKJK1y0wvg4Sy4dX77pTQiXwZKIPvIKluF0SsXD3PGPfBwXrdZi1rHYz447PSPwJeRxgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000093\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":54,\"end\":74},\"reason\":\"The cited fact says new trial accounts receive the template on their first day, but the span says they receive it a week after signup, which changes the timing. State the timing the fact gives, and open with this account's stalled step or a card slot.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1428,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 147
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQor7d6RmusdDZAAJWz",
+      "costUsdEstimate": 0.0136852,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000093",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 54,
+          "end": 74
+        },
+        "reason": "The cited fact says new trial accounts receive the template on their first day, but the span says they receive it a week after signup, which changes the timing. State the timing the fact gives, and open with this account's stalled step or a card slot."
+      }
+    }
+  }
+}

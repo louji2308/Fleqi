@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "2d6aeb9deed1387eec06c77e0d1bcaa22ce2c50c690fd843f4b1fa0689aa4cc3",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS1Q0KEAgUGAI4AUIIdGhpbmtpbmcSDNFnq6rejdOsrHXr/hoMk6MLxF6+ufbmr/HtIjAlpEEkuzpNVCiIVB3q7nIrkPLlZnJTVeJOsjURT5Lzux0mUblKQT0KZm/TwXkhPX4q8gw6gjw0IxzWPLgM6Qj5a3LfeGD3f9bLGNJHBK1In+9LPOe7YI+ZnM/oJXjxHNjFPDv1dCHTK1i59gl+TLeI72CT3qSz/7BZhXVrKPjCsoe8SNe6jEvblsB1/F1r4gLVP/M3m/uc7VQ06ZVJC5BZEoCbswLwpj/PFh9GzHj/J6RCD6Mtkwpws07w5PtVuAK0u+A4BVTmbyCRAxwFtfjwko7+/xpLljeVlgnWisp1exkmA+m19tXhTxXXA7CzvXAQ8U8x4N+RzHfeoa2OFzBvYOJX7RdciI5AY6ogr1295y9FVHermSY/ghPaVwf61FozdjVPkNMH3w+f29WuWH/PAdWrbeMqJM9NNRtqq/38TSBpcnuxWzRVtTpkQeetU0VqXMaYLHmZbC1PF+RrxVaz+tbByerpqQDVoVWrW9IMTeK9/3lHHOZ1Ei4VrMqjCyzrlU6WwLQ52irEc0VmCESBtubC64vOIKAmw77SRKfXPctsuNptpI3OU44PAwwT/xJBBIezyufsF7AON4M3I+USpRp4B7E21iFFPx+yHhuqLPFItqESdACsW1lsmiMM+pe5wZpVeANp+JgyWVtHc+AxzM86KqkAZKIp/4wTSMrHyZC7nvC1wl6O00g4TIZg0ga12nWVUOjEiS7B/SQwOgO25FsT6CSOmp1upU1w4CMNvNmOLp6afcE4d/q+J+VkM7O18bWjWz3z76de6naCr4x+3myzykqlIXkyiX49Z5TGeNHDGomzUFX4E7nJXCa7t6f/Fsi7VzCm2iQgVbPmQuzD3LWXQHiHRC93kNCRY8kv/MHkZ0G+TKm1UnH2F8qoPBbpll5VypqExO2BvGHzU5M/jzSjQ/fgNbXHwq/+nPF0Unxbt+GLL8f9dY78FeCq2Mrae1lbN2yQBfimuTPDxXyxjcI/2jZLkaXXSR0KxYzYprSHTlSLWZVkQN1RUUtB5UAJyYVs11FtRAQN5q93gGHRLc2aRwOhX1+finMtZ4w4HqDOayepsVI4AtV+BTc0JzYvYRA4ZIkZHMIre+7lf68j97tKqiTkM+grhoJXZoiUv11R5dEyna4LqrvR3sMJsBo448YZFmFmzppHkL5ODpd9qY4Ye8mHnsh33SSYFlpEiJSjVCuOpZxnQsSVH8V2QSxFtQTaxOzpWElh0rif1ntwJEngTqDSybPvPNc70123pHTph8nNz/P/BMivBCF9oHg8rY99skqJHf5dizUd93U3Y/EttQDvAdUfomxDts4Qs2h+lo5Xw05r7HkjTI1GrU+ycOVhIRmoLezENGatd6QvU2S77+Y9DWdkF3atem6cPVLQT4mE+yBog05WlYRrtyk+25cLVPJklwEGTGQwWmRRH6X5NdGu8i/7pDZQ0e90+UPRDBgyYJGfbgKBc5D5Zu1nHb9rEhHVXjDRuhzrqfiVmMFbrty9vc3i0BkZigjbFCY459guVB6FEXmRyTQN/U8u4HZK7g7bL6z+9h+Opju8+pWv1qvKrj3f3GJHQArWoHtRdjxPEl3oXHeF4fDSWAbqB+bba/ptWt1Xk012JW9cTh0pBhW0p8W3Ph6NIAMwH4XVYbZjE+GF33GRmDMZL5u+LJpgthz/KWrgAk+DlEk9mdAC21s3NUdiqF2v6xoW+CMJX06JFggmz+47dx0hi6U5CaY/hQQdXbg8kjwOsefgLqWEtqc3i6rzCfAyCCqez7QLnOofF+xe/mG4hlDaDOOyC7mGj+6SCbJcGCjfDEGtTP1IP+Riul3lEXqYWoqdOpYpqCkhlUm//pe+c58SHt5ZKENBhKRsLo43O+kbCxZQ3GxQ+nTXBJ/F3n+S9QJ8YohoKsFWptVSD+xxNdabbAHmIGek+Bf78t73PD+lArzLIwIUYNGDpB7dm+11FBqn+OjMoI7cktluOZuF7w6F356QWD2XbAncHlLhKt8MnJV++xP7NE5kMzn47ZfddiNDPGFRZN0yqQ8QkWtHLfqFv2l3/akcfuOyqsxSE8+9WqiUBfRzZMmRLpl8dWd2zQjKOxjYSge9zPkwTXi5rNaUF7QhdsAznRH+Y4za3Nf+a8Jkd0S+YRBB3p4efv0sPwDq2v4Sae/cfRqfhk+/P/pFib5uy18ILAakwrMTdOPuFJfF1KN8OMA0jWEXWAHImU4sw0tq7qq2ZaB3aWgacGNYFoAiHXi52Da4Pmc+HPLlh2foVUsc2nQYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000044\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":87},\"reason\":\"The fourteen-day window matches the query metadata, but the solo segment qualifier is not stated by any fact or the bound activation_rate column, and the metadata gives the segment as all. Drop the solo qualifier or state only what the query supports.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2002,
+        "output_tokens": 587,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 425
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7MwtBUAbbUuPYdFtTy",
+      "costUsdEstimate": 0.0220892,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000044",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 87
+        },
+        "reason": "The fourteen-day window matches the query metadata, but the solo segment qualifier is not stated by any fact or the bound activation_rate column, and the metadata gives the segment as all. Drop the solo qualifier or state only what the query supports."
+      }
+    }
+  }
+}

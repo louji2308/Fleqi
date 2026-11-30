@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "dc482bd684bda9d757a9d39980018f28e46945de44888ede1f379ac20d558411",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000078\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":21,\"end\":67},\"reason\":\"The claim ledger is empty, so no confirmed fact says the product supports single sign-on on any plan; the capability and its all-plans scope are unsupported and need a real fact or removal.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1288,
+        "output_tokens": 143,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjWvivfWyncP1koypbT",
+      "costUsdEstimate": 0.0049948,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000078",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 21,
+          "end": 67
+        },
+        "reason": "The claim ledger is empty, so no confirmed fact says the product supports single sign-on on any plan; the capability and its all-plans scope are unsupported and need a real fact or removal."
+      }
+    }
+  }
+}

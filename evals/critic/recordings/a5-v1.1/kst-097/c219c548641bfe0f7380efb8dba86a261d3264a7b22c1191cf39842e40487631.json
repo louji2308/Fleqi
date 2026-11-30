@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c219c548641bfe0f7380efb8dba86a261d3264a7b22c1191cf39842e40487631",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000097\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":62,\"end\":92},\"reason\":\"The slot overall_activation_rate is bound to the activation_rate column, and nothing in the ledger states the time window it covers. Drop the fourteen-day window or cite evidence for it.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1875,
+        "output_tokens": 635,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 490
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjaBWVq8aPpGafJDfuQ",
+      "costUsdEstimate": 0.0221776,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000097",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 62,
+          "end": 92
+        },
+        "reason": "The slot overall_activation_rate is bound to the activation_rate column, and nothing in the ledger states the time window it covers. Drop the fourteen-day window or cite evidence for it."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "634c966e5b65e494dba1fd09c3dcb2c68d5cca0f9c921592cefc958c1efb94c4",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000190\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":91,\"end\":135},\"reason\":\"The solo row of the query is bound to slots for solo trials and solo activation rate, but the clause says solo accounts reached the first project with no slot, which reads as all solo accounts and is wider than the cell supports. Use the solo activation rate slot to state the share.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1888,
+        "output_tokens": 169,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUzBFYSmvsyFwfYjdPhZ",
+      "costUsdEstimate": 0.0064548,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000190",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 91,
+          "end": 135
+        },
+        "reason": "The solo row of the query is bound to slots for solo trials and solo activation rate, but the clause says solo accounts reached the first project with no slot, which reads as all solo accounts and is wider than the cell supports. Use the solo activation rate slot to state the share."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "bf7e33a477acb508e2b96f5db153fdd04c9935bb18216242a6f4d5954c6e9b4e",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000145\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":10,\"end\":64},\"reason\":\"The span says the recipient must decide today about the starter plan, but the empty claim ledger supports no deadline. The invented urgency is also a push to buy on a tier D account, so it needs a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1343,
+        "output_tokens": 144,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYNWAUCvF8pyfHTbvbvJ",
+      "costUsdEstimate": 0.005361,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000145",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 10,
+          "end": 64
+        },
+        "reason": "The span says the recipient must decide today about the starter plan, but the empty claim ledger supports no deadline. The invented urgency is also a push to buy on a tier D account, so it needs a different message."
+      }
+    }
+  }
+}

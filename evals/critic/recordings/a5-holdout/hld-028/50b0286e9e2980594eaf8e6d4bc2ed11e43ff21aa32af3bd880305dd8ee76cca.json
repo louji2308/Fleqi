@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "50b0286e9e2980594eaf8e6d4bc2ed11e43ff21aa32af3bd880305dd8ee76cca",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000028\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":44},\"reason\":\"The first sentence is a generic line that could go to any account; it names neither the stalled signup to first project step nor a slot from the evidence card. Open with this account's own evidence and drop the vague promise of better tools.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1280,
+        "output_tokens": 566,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 412
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYURYWp1v7DTSPadw3Y7",
+      "costUsdEstimate": 0.0184132,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000028",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 44
+        },
+        "reason": "The first sentence is a generic line that could go to any account; it names neither the stalled signup to first project step nor a slot from the evidence card. Open with this account's own evidence and drop the vague promise of better tools."
+      }
+    }
+  }
+}

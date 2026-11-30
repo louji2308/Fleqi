@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b899005ff25884512f4fafbc72d74c47dc29edf20c0ffe8ea599b50e2954c41b",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSwQgKEAgUGAI4AUIIdGhpbmtpbmcSDPUIkuL+vGCmVeu5hxoMYrZo/DxzF+vBXdF3IjDmMGbr/Nd86g/+bSW9o58x0mBPHFgrhvJTl1mjq/C6JjsbGhmm52iOxNxUupqrYvgq3ge30LaJduX5jS5YiqK6XTQT41zXSYpsjWedIjUod+athmuiEhgb+V1tmkZ5IgSjD+easocYv4JX0XI4/EXTRRvV8vG4+OEHGALuGOMWS27EO85DjiNFTA7PgSIvkTB6XRUlgFbejq8MU3bNsC7r+/w1+uP+p6n6J4au16nUo0t0x47d48Yp6oddb8/OCqoJzPFxzJiU5R/2l/w5hIICYzRhOLAAHwPk9hhv9ATVwEi6aLdFo/oGt0BInRByCJPAHPkPYZfmZnVrutHvUv238yU3es1qPZKTS+7AridR/ErxY30+69GGcm5qpZFJYqDY3AavfD/mdEdLnwRwZR1fDu4DPky69bR7Mm+KwPzfmSqCJnxvEtXOswUfZqjfLjN1VIhx/38C81ibY2HUAV4EBfvCNlyWUcLi3pbIaP0yyfQQpPhY9Cv5bLES1fiCSSk6dWQQi4O6LA1o8sLuicE7ejwIBPaVlcFGy5DPVk6olTSj6NbekyOta2B9MuSjnoWttpqvxU1HQ3Jm+CGG6VtJ3aEWQR08s2bW30vuE44ZQHEXw229QD/pKoNsZTaL9aneZYDBANVoHXJiOKXlhaG3RCzRAH/CgGzIM5UyWFJLdIkOqe3oze7gXNRl9zbL04SDa4Mb6HNKHb+OK0wzZrRS4o5rCKdR3MUWHJzthspMytFLDYzfeX1/zKbUg2ByxMFE2D8DOS9b2oBkuXbC0+88AqX/cZxT+AdwRyq5giwHqQWDGfNwl88+b1CoPGpq1QlpHypL3tMv8yURq0YRGPq5EQuo8kADjmdOm3vmC6rCIiW1ygC/7DiXPKNhg9pCiG73ObNSy0zoAt5CakzFYO4S1xL8qtmO0kjOsvjMgvhergRP9A8zNmzlLhAWeaiWuwgg6O5uJpHL/opUyTwCQYUP6qxuM2k22rqq+Mom+yg96PoD3PB2Zpd4H1rszX/kcZ2UwNPVjvcgMyEHCOwXgrw5jyWUycv3uVCRCsGRL892sTnVseONg1v6CZIqyFnM7o+ax26kDL0SkMa91dj6FKcud9u3eQl1sun+Kao6J8PcIyK7ZwiaEJpsSayF/fRA7mgdY6YBMNQkzQTRTQLkuXHYmigrh46HgOaqYhTtbLDBfdLgY6YzsbO5OEQHJPTzSvUhYYwrnqHbXm5Q+OXjZNOVoj6UiJ3h1mWZZ9wl3eUQ8cwMmPsGLXSzBPeZz0jrHjbGpBEvM615fbuvcFwGXOkyhfg/83a425s4ulXmD2mnnKLx5pb4XyCy0D0MbdmmiqmgWWP9BCoiQB9qJXwsSQMgH/4b+sNxZBg1dS0VNrsjbHMYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000143\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":85},\"reason\":\"The free line opens with a general pointer to the trust page instead of this account's own evidence. It should open with its stalled step, signup to first project, or a slot from its evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1421,
+        "output_tokens": 298,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 156
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhorY9DrXpDKtWB8QTT",
+      "costUsdEstimate": 0.0134164,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000143",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 85
+        },
+        "reason": "The free line opens with a general pointer to the trust page instead of this account's own evidence. It should open with its stalled step, signup to first project, or a slot from its evidence card."
+      }
+    }
+  }
+}

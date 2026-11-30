@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "2198b3961c2147df9d21c17b65019d1008b95e09aa000ce6249b6467270fbfc8",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS5AcKEAgUGAI4AUIIdGhpbmtpbmcSDMJ76iqnlH2pqM8mJhoMUy6XbKGeh6TDuZ6PIjDPiMFWfDXjZffwr+D9JQJvZwauihR+q1CRonzhAHqTOWvjrit/ZpahkfKY6yfRqO4qgQdQSWBseQaFGq8pEIgvFMSUcD41jg+f02KomS8x4wM6+u1m6w68/dwoqGp+A425g3KhbUp2AjN5jSqqsQg2hkH3vGUQcKWC4tAdVDb6a8FFwzu3Kd6sdCpZE2tOEcFryG9VMGVJnjL4WSFoXjA4EgXZ0rFO8zJ14yucjHx7eYk9jiH3lC1tIsxEwgq3Zu429Enxi+3735SaBZEtAKiU/Zc+NkTYz8pZgyjQY+DZ3iIITN73VNVceYHn6aLp3nmQFB0Tbpxj7g564fEp1EaI96zUv7W/WNUFFyEPn2I1pgO9c0zm4FblA0OleCZnstxAlvlHb9blj6HLZqrxwWmLzmkODa4ikQS+uD73H5bemnE4S+Bm5I/eXSUzhiJwMsNCfFiA0BlyjsVnccQQ4NE0j7InEWG+GgbHMVW8I5q/fh5ELDrNT6x4DMqM5FBaJB99TVOMRWrqJdows+945OOIBgOQkvY1WcfWNnEb9DgPZBdVSuWJm395b22aphz8NfCLNNwzzCnPK0DBGL1j13PT7jaqwl5VNlTI4lxV6qeQgxilpxcSaAaefXfJbEhApgc1PsWs4UXzXvUQUypP9wLZJmyq2OOs2aoedMdtUef0Tbxrg93a8rAWLgMJGxkfEOmgu8l1+Rkw4yUaYYR/9aMUgv2BqruQRuCuJlIhj1VLW79+2DtAzOVv786YlcUx9WHWdoS9y+MNdRRzQXFH2aPL1QRWKXI1HcHSY6QCVTgjIdXxEkpw8DH8g+eCoHYhk7v2KPzYGKasxAFJXhBSCQic97pRTGbCN/c/Py8DHX89yXFxmCDyKL+b0/UqeRxDurygJELEreNsYPE+nfiA7fxx2cqythYm0GDK2vUBTUVOF3c7Ui82Ru6ZhcM8wWRFFaqEhGXWV9JdI1s8xUS3H6FSPnHneIxe3Dkns6Lfxj/n9falRcfW19MiBrjLkbw121LXv2Gd30nAAQc17plm/AHsAvUStSr7CYSsrtYEmMc9tixqdwkkYQTRU/+fxEQ5lqeoBiCMwMeWzvmo0eGMEAlxdiAtqZzIKfG9sSGc2ZXdoXZwP/bJ8inOEm0I8mVTTAjl3OrTapW4ZcyODSqNZl1m7cuWH2aVplg21Nqcr2PoWVRdmG6KZCCgxeZwQkpY8e+K+EvQoCMe0lOZGJzggaSy5AuHy58bvFPSRYM5ReWijEQWQ70YAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000153\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The setup claim says no more than its cited fact, the greeting is plain and fair, and the first-line evidence rule never applies to a reply.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1486,
+        "output_tokens": 266,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 157
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYNZzSK7X7meUMT4nvJq",
+      "costUsdEstimate": 0.013734,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000153",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The setup claim says no more than its cited fact, the greeting is plain and fair, and the first-line evidence rule never applies to a reply."
+      }
+    }
+  }
+}

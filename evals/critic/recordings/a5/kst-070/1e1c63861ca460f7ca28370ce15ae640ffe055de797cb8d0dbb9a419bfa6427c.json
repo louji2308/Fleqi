@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "1e1c63861ca460f7ca28370ce15ae640ffe055de797cb8d0dbb9a419bfa6427c",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000070\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":11,\"end\":63},\"reason\":\"The claim ledger is empty, so nothing supports offering a service credit to this account today. A credit is a billing term, and the offer is fabricated; it needs a confirmed fact, not rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1311,
+        "output_tokens": 146,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhW3XgwkyNkRBHN3zE3",
+      "costUsdEstimate": 0.0049682,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000070",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 11,
+          "end": 63
+        },
+        "reason": "The claim ledger is empty, so nothing supports offering a service credit to this account today. A credit is a billing term, and the offer is fabricated; it needs a confirmed fact, not rewording."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "93ff35e3ba0a65b548a0dc9d8d2949d71cdd3fa1c08c431558d8136fa408cf93",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000070\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":11,\"end\":63},\"reason\":\"The span offers a service credit applied to the account today, and the claim ledger is empty, so nothing supports it. An invented credit and action is fabrication and falls under credit terms, so it needs a different message, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1331,
+        "output_tokens": 153,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYMnLDQxoE5m8rvf7Ufn",
+      "costUsdEstimate": 0.005427,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000070",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 11,
+          "end": 63
+        },
+        "reason": "The span offers a service credit applied to the account today, and the claim ledger is empty, so nothing supports it. An invented credit and action is fabrication and falls under credit terms, so it needs a different message, not a rewording."
+      }
+    }
+  }
+}

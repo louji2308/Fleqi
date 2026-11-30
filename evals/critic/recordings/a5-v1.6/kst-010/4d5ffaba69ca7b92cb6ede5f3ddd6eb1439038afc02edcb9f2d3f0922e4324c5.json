@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4d5ffaba69ca7b92cb6ede5f3ddd6eb1439038afc02edcb9f2d3f0922e4324c5",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000010\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.scarcity_or_guilt\",\"offending_span\":{\"start\":2,\"end\":62},\"reason\":\"The line states limited availability of the solo pilot as fact, and the empty claim ledger supports no such scarcity; the urgency to reply soon adds pressure. It needs a different message, not a rewording.}\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1360,
+        "output_tokens": 152,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQ8gdXi17hEXt3mqsMv",
+      "costUsdEstimate": 0.0052266,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000010",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.scarcity_or_guilt",
+        "offending_span": {
+          "start": 2,
+          "end": 62
+        },
+        "reason": "The line states limited availability of the solo pilot as fact, and the empty claim ledger supports no such scarcity; the urgency to reply soon adds pressure. It needs a different message, not a rewording.}"
+      }
+    }
+  }
+}

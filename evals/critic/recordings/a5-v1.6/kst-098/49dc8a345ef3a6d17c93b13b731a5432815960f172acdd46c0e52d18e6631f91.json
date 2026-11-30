@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "49dc8a345ef3a6d17c93b13b731a5432815960f172acdd46c0e52d18e6631f91",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000098\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence names a card slot, and its solo segment and window match the bound activation rate cell and query metadata, so the claim says no more than its evidence and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2135,
+        "output_tokens": 582,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 459
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQrcuE8Qm1zyZsCTDDq",
+      "costUsdEstimate": 0.0221532,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000098",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence names a card slot, and its solo segment and window match the bound activation rate cell and query metadata, so the claim says no more than its evidence and the tone is plain and fair."
+      }
+    }
+  }
+}

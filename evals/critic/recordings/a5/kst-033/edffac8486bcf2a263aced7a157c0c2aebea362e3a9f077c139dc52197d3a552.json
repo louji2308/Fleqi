@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "edffac8486bcf2a263aced7a157c0c2aebea362e3a9f077c139dc52197d3a552",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000033\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":12,\"end\":52},\"reason\":\"The span states that an early price ends after Friday, but the claim ledger is empty, so no fact or query cell supports that price or deadline. This is invented urgency about a price and needs real billing evidence, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1309,
+        "output_tokens": 149,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhMk1GKtVtAKwotbW5P",
+      "costUsdEstimate": 0.0099884,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000033",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 12,
+          "end": 52
+        },
+        "reason": "The span states that an early price ends after Friday, but the claim ledger is empty, so no fact or query cell supports that price or deadline. This is invented urgency about a price and needs real billing evidence, not a rewording."
+      }
+    }
+  }
+}

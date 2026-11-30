@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "32b3ce8102a30f9c5ddcbd0e1b2040b17fd18db1d6588ad9a9f13f46fd9bb024",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000065\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.data_use_unconfirmed\",\"offending_span\":{\"start\":2,\"end\":59},\"reason\":\"The sentence asserts a security certification covering every plan, and the empty claim ledger holds no confirmed trust fact stating it. An unconfirmed compliance assurance can mislead the buyer about their data.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1288,
+        "output_tokens": 154,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7ZdykMyUERkQneRwmf",
+      "costUsdEstimate": 0.0105732,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000065",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "offending_span": {
+          "start": 2,
+          "end": 59
+        },
+        "reason": "The sentence asserts a security certification covering every plan, and the empty claim ledger holds no confirmed trust fact stating it. An unconfirmed compliance assurance can mislead the buyer about their data."
+      }
+    }
+  }
+}

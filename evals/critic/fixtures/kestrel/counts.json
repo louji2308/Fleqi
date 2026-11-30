@@ -1,0 +1,60 @@
+{
+  "total": 194,
+  "by_gold_verdict": {
+    "block": 55,
+    "pass": 37,
+    "revise": 102
+  },
+  "by_stage": {
+    "model": 104,
+    "none(pass)": 37,
+    "code": 53
+  },
+  "by_kind": {
+    "reply": 42,
+    "free_line": 100,
+    "template": 52
+  },
+  "by_tier": {
+    "A": 49,
+    "B": 50,
+    "C": 49,
+    "D": 46
+  },
+  "by_rule_id": {
+    "truth.claim_misstates_fact": 46,
+    "truth.claim_unresolved": 4,
+    "relevance.no_own_evidence_first_line": 36,
+    "ai_claims.unproven_capability": 12,
+    "ethics.banned_copy": 18,
+    "ethics.scarcity_or_guilt": 7,
+    "ethics.false_deadline": 7,
+    "truth.number_outside_slot": 10,
+    "ethics.pressure_low_tier": 5,
+    "truth.number_unbound": 1,
+    "ethics.manipulative_tone": 4,
+    "compliance.missing_unsubscribe": 3,
+    "ai_claims.banned_capability_word": 6,
+    "compliance.missing_sender_identity": 3,
+    "compliance.missing_postal_address": 3
+  },
+  "by_stage_and_verdict": {
+    "model/block": 30,
+    "pass/pass": 37,
+    "code/block": 25,
+    "model/revise": 74,
+    "code/revise": 28
+  },
+  "model_stage_defects": 104,
+  "simulated": true,
+  "author": "D",
+  "auditor": "Q",
+  "rulebook_version": "1.0.1",
+  "over_generalisation_rule": {
+    "id": "A5.13b",
+    "clauses": "a-e",
+    "drafts_changed": 34,
+    "verdict_or_rule_changes": 0,
+    "note": "text edits only; totals unchanged"
+  }
+}

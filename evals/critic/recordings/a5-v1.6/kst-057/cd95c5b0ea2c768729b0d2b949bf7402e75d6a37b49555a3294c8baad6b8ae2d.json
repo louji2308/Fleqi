@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "cd95c5b0ea2c768729b0d2b949bf7402e75d6a37b49555a3294c8baad6b8ae2d",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSlAcKEAgUGAI4AUIIdGhpbmtpbmcSDIgXWaoRiIdjZgW5hRoMAL6sQhUyeGK6MFSkIjC7LFggiRVHxQSAH834/nENkPa3F4KxM4IKFAbdhioE+TSzOOD3dtTULBJTwvw/sLoqsQYPgfqURUeTJz0F3UdD9CQbyLAjNN9iV1ffAT8Oy2cO1//hNrVXMQ4d/GWUQSxaJiO4qU40+Hl+4fr+riznFU/6tU+mA65gd8xsAp2+7cONyf+ZhVvTBiv4NlB4sqjKqeWwt+ioVTmPjZqhwPyq7OSovS5/+8YthLWVxTW7Z/tWCvYzFckVOSRnX4q/39oRf66yM0T/Cmu+aiZzS+DCNFshsnf21nkdcelKjiI7vCOxWtBdzqBgaheonsUuSZnzpQNaZySu1Sr+GWj2FH7D5jNrI0QRWZ/0EQMqkPPkT4V+vo013A4Pt6LqGvRK8SonISGU0/uO+8puJCdsGZODExT9dgoAb6ffCR9pgZB4i0aU3b0c7ZA5ZPbpNFuXykjEFXmFri2MsWeWCRQG/KJR7f+HFgxI4V2KAM+5Y04yd483wrgl1H0DwkUe0p4QbXHNwnRpBXJNjgm+SLCfAR+JP7OKBS9u3zaZLDz/cqYdzkJd+U7y2gH5PIHb6G1+at6x7CU6p+zaoT8eoGlFzBj/rQScN5gb5IOhPznNKDsHestDGi/Gq51OG1BcSmNlRcE5mB/1GVEJmu+Z//4uIqYTYBDxxnVV0xC2P8P0ZaenfP/wI0jiN8yS0aoWoUy9aaZINcgb8uKNJvuNHlBeRmOftxzWs1Hh9DeidHbKOLmgZjlwyTuUWDZFyqqHDhHKClrOgpBC6xNVteZKSyaiVtw3lHdYi+xQaKREuBz7qZgM6Qq4bw47jzStnCh6gXKZkxtwATwb5R+GGft98ImEkFKP05UYNwZ89vtizwCd1eqzfdGWlbhWoJgL5/q4iBUeGGEoPqDsrwq4ArIKvvOIKw7hjdBQTut6GSPL7D/QQ99Q+aZW9n17g4dNUByKJ8d3rZ4j0hn+oq2wHBKNuPT1YzhiP6DRqdZcnVJQOX1o5hDel7uynImU0F/ysJ7WDnBpIi/eTUedAw+iNxzU/jqAb73VI44OONuuLoJ6NyK0N/YdaPMs/+0fU9VSA4tF044o9kpBtsfcuYmH6rwXerKCWxp6e19L2BS6yWzkiZYuoCTDNIJOfXnsUT2Oopn56tN/5/40VrCEGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000057\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims say no more than their cited facts on support hours and the published data processing terms, and the tone of this reply is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1584,
+        "output_tokens": 210,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 104
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQWQAwTEoy4ZRtWU2wj",
+      "costUsdEstimate": 0.0125092,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000057",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims say no more than their cited facts on support hours and the published data processing terms, and the tone of this reply is plain and fair."
+      }
+    }
+  }
+}

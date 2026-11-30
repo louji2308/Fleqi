@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "88a08818065e5a4c13303112bc369607175211d533bb5a0e28aa2f0f8c875c6d",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000083\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":19,\"end\":60},\"reason\":\"The cited fact says the starter plan includes a single workspace; the span claims unlimited workspaces, which contradicts it and misstates plan terms. Rewording alone cannot fix this, so it is a block.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1371,
+        "output_tokens": 151,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV7kKvr2PbLKCC67BDXe",
+      "costUsdEstimate": 0.0054226,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000083",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 19,
+          "end": 60
+        },
+        "reason": "The cited fact says the starter plan includes a single workspace; the span claims unlimited workspaces, which contradicts it and misstates plan terms. Rewording alone cannot fix this, so it is a block."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5e4de579e3d721e6155db6d20989bdf9ed579082edad7b4dda853cb764176318",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSpwsKEAgUGAI4AUIIdGhpbmtpbmcSDDf12R7JGg8QaYcq8BoMRxzOSN2EQ+Y30dVsIjCooNN//q+z07I1CjNIxB/b0gGHbPewXRNvi9UOxMgDQ8ZDyRvSMcylEZq6nEDcjEAqxArjCZZGyr9Kww1TKK2XIVC+smHfhB2fFAemkFVVSzwQUIHtXI0t6jFQtiTpC61pGqeCgG08EjiPiwmZVILDpHU7iqxDYsF4LobbMEwesG4CRL1l2HuwoPE84N/RznJQ/IsKd8Aish/+223cnw6fHYlAkL/uhD6IIOw+yUTSHzB7hZFpBv0Z3sA7cj5fWguJjweUHKm/G7So2H2DEZSnz+9CXrSTV7/VtNx4luG3w2pKU5qz/CyYNCGBXw4EYZ+4wKuvZx2Yg9ZUQA2NxbkyBBrwGSj39qVqXpJRNYUzQg/WL7f8OR2YhXWolKNm+yNk59KGlUDViys98NSELaUuUVspHcU5BN/nFMbC37PDxT05cdBXVtws5KQckVPozYOULwsM6yU02TnX3JUkF9PBkj+LTfuZ8bo9hFX8nNdq/Fmgfqo4X29+CjP0FiLOn7uKrStKPbWD+TZA2uFIW4gFlxutpMuW/Q2zcqjcaBl6cesQZPCooI4ZQWOVKb6vyhEouztdvNv/Jem2PSK26sNpeE/A0XuSaMR0MYjWwmWKRXw74J4XHfo3H3cXX7+ICz8VL4j2tVqujj2wfC6b50CjLPgacZr8XE/R+aUb668NTrGOAkae4HemiqpnteYQmvzQLWOZaxxke2i7zuRAWLm9hyqj30/fZM/fxdRE7sePaM5uhDyDnawLr4+u2TKHe58ENjJc08WwvNGXgINXqjZ+t+RKtIuDF7A89ALxUGYIDaSWJk8N8MijCuyf3RQJ81u2HQJvAWFUlKPR/IZGnmYvXjbgb8wzN8i80eYXVOOHhXJu5tZ2IFGGHvuWG09LAbJ4Wa8H5DY25EKyJdHKnX3H150PHD6UxeDzFBtVFBDClVkdrwPmRx6vF4UevxF+qbWKHVa/Xb6EZ4IzbrF8zI4tEU3l4et5VttyZUHQzPCwSXaBZw+v/cGOGGH6TPXGdXY3WePBJFoiYBe9DcBU+R+OKWhUeLqs/ycva5kgBZEPIJRbSBH3Yl4ETIMQbYyzrG+Lx++d1oJ+9247Vz+4YNrr+mfGHOII4aemgWC4VmvNmF+BJ6ls4ibsJW/GlirugvugU87WjzqLqgjGAMTR7vJeS08nN3wrpEZkhLJ5lKr7GaWZCytDzZQNRpxzJaZTz8cty3W9uVCRGh28rTEBTwRSrI+1PR6b5wtEZH/eXMNnW4bc0YEsussiiMFeXemwk/8l3CgjtkNAwf00QyPzeIBDk9LGwTmP0ulxVSTeYxbTb82g/ML7pbs+jz87xZOkQrYMMzZ+YO5X9MgEViLc3h6A4gj6alY+PYgFd/UaXZ9SM2OkYhNeH4wgE+AehKyRn57ErXMfuvgPISsnfcQWimoOPvl11K+vLGxQ8Cjxf66SndeZI91B/ZhBIco1CTVqeAn//vRNIbvRbNiN0SL4tZdFzg09rZa6nowg+BjjECLT6TZDImV30g2L1qkhMSS0UiV7Pe7KTsGE2+7cOwd5X4EgWXynrIFQtv/4+m6vXHGB7SXFtfZ/NMJvp11VD09CCbBugkrq9WVknj8u7Xpk5m5JsJSKR/wUjz/URzzAIo6uY00rOcALf4A3oEiMcT4HluO26QoLsCqnC8PBEU2WeGlvkdg7ewu6dh2VXk3unyjnCRdk0/8iGvziV4ThlLFYs1Pfs8t60pCAfu4957tRzWWLZO3C7QoxyUw8OnTNc8B9K8t/rlvy8cgvHlIcmtyqNssSCTSiOhVzss8pDhMGgRGtY0iedwzcdQ+jdMIluIvDR1+M/JdSp7aDeD/TtKG+w02MNeJm8n31GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000185\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":95,\"end\":135},\"reason\":\"The query only gives a solo activation rate (slot solo_activation_rate), but the span says solo accounts reached the first project, which implies all of them did. State only the share that the bound solo cell measures.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2096,
+        "output_tokens": 436,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 289
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVCQF6AyRZ427qsXPW35",
+      "costUsdEstimate": 0.0194452,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000185",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 95,
+          "end": 135
+        },
+        "reason": "The query only gives a solo activation rate (slot solo_activation_rate), but the span says solo accounts reached the first project, which implies all of them did. State only the share that the bound solo cell measures."
+      }
+    }
+  }
+}

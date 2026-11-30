@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8344cceae5ac2a02d5b988f0e038172f543f5bcce33522b6f4547970889008e6",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000177\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":54,\"end\":85},\"reason\":\"The slot is bound to the trials column, but the label adds a solo segment that no fact statement, query metadata (segment all) or bound column states. Drop the solo qualifier or state only what is supported.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2486,
+        "output_tokens": 750,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 603
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8b8xukgfwhhKNgYVZb",
+      "costUsdEstimate": 0.0272852,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000177",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 54,
+          "end": 85
+        },
+        "reason": "The slot is bound to the trials column, but the label adds a solo segment that no fact statement, query metadata (segment all) or bound column states. Drop the solo qualifier or state only what is supported."
+      }
+    }
+  }
+}

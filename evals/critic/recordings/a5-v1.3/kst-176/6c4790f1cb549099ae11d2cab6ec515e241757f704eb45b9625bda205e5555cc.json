@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "6c4790f1cb549099ae11d2cab6ec515e241757f704eb45b9625bda205e5555cc",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000176\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The claims match their cited query cells and the fourteen day window in the query metadata, the first sentence uses this account's evidence card slots, and the tone is fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2544,
+        "output_tokens": 739,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 624
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8aDPXjJUWfGpxFuxMu",
+      "costUsdEstimate": 0.0272972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000176",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The claims match their cited query cells and the fourteen day window in the query metadata, the first sentence uses this account's evidence card slots, and the tone is fair."
+      }
+    }
+  }
+}

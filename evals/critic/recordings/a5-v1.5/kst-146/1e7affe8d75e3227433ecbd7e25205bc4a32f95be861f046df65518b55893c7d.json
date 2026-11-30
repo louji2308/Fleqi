@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "1e7affe8d75e3227433ecbd7e25205bc4a32f95be861f046df65518b55893c7d",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSqQgKEAgUGAI4AUIIdGhpbmtpbmcSDNpvBuLV40e0pYJlSRoMPRbCbYS+uSqWfjsVIjCwhA7qnl99QMjTmcWv8dPqLWmHgH+P2yIWBQ3y9AcLpoaumQq4VRFmXIf0+6LJtAcqxgd6d7g1lqLiF/6DBZr+Q9mMCVulOo2SjHlRd34QKKwrvPhPFbj9s2J7l3weWo0zjIebsMwJ9lHMQ2PcpOvelhjA+Bei+cRqAYYGHOcIHUjA9JQWX6Kp//+Z28S/zJ9HLZ/dZn99Hf49Ngy+TFa5zDzxrEGrj4WCvFqlwB+2zfRGcJDqC5Va7P9dzuTNVHUFCE072wDYQcV4vrTL9dBtUI1zF5XziafFM2YzxYIBCLZHI0J9A0FbsJp/ZzeH3bvCyKrSSw4w5aXyfYEvRrPbLmI8eWyTbFblS+KqygyImTXnY8MO2f71VzYkUMiUOfRmAJxrC2QTo8ruKRhtz4+vE/EE4SXfcJHEiUY2VPKAn1X8MkZ5d6q7m5K71vrtA06yJdvndCnq4z8BnW12K/U0MViZIJC1VlZJGcyIsRVB6QutJreaotNBhGDjZYCtozs1ASW065oCG7qq5CiEMg9MHhGzkwwjRbcCiHjdhHWwC5R79cl666+2pptOlRPExqxuQAy0FkYClJiVHbCQH8VI2DM5F1Nrx1OzYvX08cEMjb5MBz1G3FJsTzJvvzoo4T2v9vmfpjtnPBl0zs+6y3ElEhWQQmo2cyHPDmb2EKFEWewdBgqgGQCp/RtLWCKE1e3FJZvbQzFRTER3nNJWmfy8gq9uoktq0TRIDiOy6U4Mbnzq9OH2NxwxYZCCzr720n9kYoc0seywHau+7LYyShG2mVaqJS6LU4qHUJoogLPcjrB3mNmJ/rY++mhWkkmJyNkAL4ug6cjCIpxuvCple1UbTb8BaI/fsuB4ILly9nd4Isz8CL+lyLqdGJxRE+3+OQf9tu2Uq7mR8ROVLVTIfASWaKlhE/oF2VAr3rxnJ9IJZZTF7WvV9kLjOHIkIqWQMed+ToAymP9ArxMZVJB52YxLqcE+JIZPl0bQuNXB3gZfqbkZZrhf1ShFOph7wMtxKJO5hu525XvgPK7HFDNJUsy5FLT6vjKXzB7PaNCXkrPC6rH/sLz4aKcCKeiwtrWnPkNNeeFWAQ14tupJRkvWLy5nq0rev4GjBy5gN3Xe5UnjhDyjMaA9WecQPOSEPMw/84YGRAG3eU4OmdLu5K/axD66kOnl+jB+vSHUFdksN6PCH7Bg6jcKqyLMeedqGjeLCiKCpIWcKkWtUh99mJ+sxZ0QsH2YZjX7CZE5ar5vV6x9hQJMZYtqGCSn55OwdUsgAZzlVhpQoPBe6VugVnUVoR/yk+PrZJgD9sBGkmtXfI7DW7ptRlqW/PZuj/on6eZQ+hB7AeIF5O18jjkYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000146\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The pointer to the data processing terms on the trust page matches its cited fact, the first-line evidence rule does not apply to a reply, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1508,
+        "output_tokens": 277,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 159
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYNWhorL6tyvAxAUwGBr",
+      "costUsdEstimate": 0.014042,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000146",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The pointer to the data processing terms on the trust page matches its cited fact, the first-line evidence rule does not apply to a reply, and the tone is plain and fair."
+      }
+    }
+  }
+}

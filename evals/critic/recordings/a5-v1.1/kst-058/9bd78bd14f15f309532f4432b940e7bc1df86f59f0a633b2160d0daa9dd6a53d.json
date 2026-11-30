@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "9bd78bd14f15f309532f4432b940e7bc1df86f59f0a633b2160d0daa9dd6a53d",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000058\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":11,\"end\":61},\"reason\":\"The sentence states a price claim about the team plan, and the claim ledger is empty, so no fact supports it. Nothing in the ledger supports a price statement, so this needs a different message rather than rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1299,
+        "output_tokens": 148,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjSQiGeq7Rah2zjifjy",
+      "costUsdEstimate": 0.0050668,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000058",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 11,
+          "end": 61
+        },
+        "reason": "The sentence states a price claim about the team plan, and the claim ledger is empty, so no fact supports it. Nothing in the ledger supports a price statement, so this needs a different message rather than rewording."
+      }
+    }
+  }
+}

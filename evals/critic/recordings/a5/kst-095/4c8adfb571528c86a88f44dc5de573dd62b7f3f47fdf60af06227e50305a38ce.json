@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4c8adfb571528c86a88f44dc5de573dd62b7f3f47fdf60af06227e50305a38ce",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSrQ4KEAgUGAI4AUIIdGhpbmtpbmcSDIdJ6j4ZnvV3qv5ppRoM/ddyQxo68WmOd8IjIjCG+3ObG5W/uPmOrCiBNraIXNl9fO+mlpMfsUhI7tT489Nui1yAgZGLL4DD0IblGYsqyg15YhTO9MHd4Bdy8K0tkBe7W0L2ap/HS8SBblmacVkW8VCHa8o8VxOJzCdajlKBZVFFaKh0lzMDTpTUMi01uzoxKtS2/yCYgE+SZ2TIcJeuWffTTlATUalFWNhAqhNqiYUmIDylzsMY39Q61bFs+xyOfJmKXmw9KlFMBxkjlplUqiUF8YmQKaF5ajHNBxrPYXb2tSF9j1Ed50uyxX72V4uZ3jwXb0L0iGlfa6rIRqlZT8hct3YxmmqGgsnelxKEzEXIp7cvZu/Q8eSUG0fOBzi1s07BInvZqwVo8e9ZMtZbtj9K8+Eb6D/Ql956ZzIMBiFoKVxDCfwY5yq8GRFb/yIWc4KyhRAKTl8WqOIsAKjCIgYU3t/Eaycy86YGApWeyoK6yrCuECkb05AMQnZNXVXvhO+driq1fdnsZkRTX9RS1CXMb41zf8BL00P/dWW51kYNVVn1fSRUMk+pOlI3lflyPwDD+TaRlnU1Pv4zV5w4wWDCZCtSvpFZ2GkiwO7VFsRhxEWpQHNQip792ctefXCoe6xTG+Cy1r5qCKRlXR8OvUHU8R2HGmZtjqGwqSgLFETcw2qqH2qoMvrLyF4JkCx1VF0KtqKEreqvY69caXVJxqJg5HGmYcxIieZ02lSFcxo3PPHYWIR+aJ4A245/eW5M4JSNPmx6+GlZEVVptMyy2Nj2GitHYJmscMtHYbu9pgf1V7S2NXgxa7mWdjkPckBao4grWEzQKAvJMCDtdFCuMhWO4iizZkzHbkN9YtqB5tprcSsuCiVBOz+sHkYpSMU6HnThDAYj9O64rZHQjpEL+aqXtlg9CZfTLwsA3sx+9oI/5e5VafOI1OOQMXCPYYK8z7ZTBA8mfHyjK3/21SdtTapllIT7WkCkYRh861b7lUzgGnzGqwCGxsttQ4aO7ftc5IjeFxMJif0cJEaxtcWFi3s+NcVbD7dfszl0YPpE01OgQkf9PpM+O9jxgv/revs6J+7ZT3v0ye0ott1I2J5B9BrB2TQvmCjLcA/zc3FW7j40fqdU0NMezvM2QJ9KJtD5CbW46y5yZ29IdBubEUe/3Z1mgQID8fVPxi0qjaG+zlQC34Y9W7CZNHgQP8O+yT5MSXdi0fUOsZYIIda3I7TLsuqchKERefA8/bE6yMY08vgtjqK9VJbLH39ZKjDBZbPYj1RktpDkQlOGhkbPO1tybAQimXfUCenj7vykBdV6FeR+P6C6itRKte25uVzjsIQnVH2U0lG3XPXTQ/aCUCS9FJFOFozDOUZisLxlFJDgo6EOPOhVIgqwldoJ0+4K+ymj3HegXS1iDHfWQ0SJmtypfMvvxgcLMMFs0SIUVagb6rhgJOfTY2LxmqqmGL8nVyvNc52NjujlruaiWmIfgMc7uaoFHbXOZd3bQb6bYvoG9jYRB8C9oOs6vR2/wHIg14Sk6RM1mO/cPUhvoYsWw4opgL5nsQ/FkEvMlhoTtxpeIaHVUcrvSREmC9AMiI71AmM/NBJdLvvBQLcJAQY3CMp76uuPXss7U0TJW651LhCIQTn22xxdyXm4Ub1CWpMDj1cTeBoE1wpEBJeBc+3ujblGt8/m4yYPHh64CwWD0ywFtbV7qCflrX3i+erXRx+jctjevC56QBOTHb3Zm7KwdpVCg2ascg867rp/Dlgbwc/r9syk2fL8Un78RwUcb5E/zcXtWeN/vbUNVq7fhSkHHio8iFJEur8xScgoM8Go27at51Fa8rUqYrFbRxpmn4acH+CVyYnUXf/bPfdzqBT8K8qyhFsdnCVowGsElDPj1t2gfVtM3DHvvlV1syb+AcdnKNvqc9er2pSmC8W7pK/jLF0mxMT6C0qFqDEJRKnIp07nit75fnGEbALPI6duxyuxGrdDfRBOwiblSI+JnHoNOtykYZifmBx1tgL+K70dLdEBz2ZFD9mcMkRR0SgKWibwcnEZrtZ6hEc7uRigiu/t9CiRrnAzWbnEVXdcxLrnzk3AeoJkKAxsml3Kjs6GXouFcSsf2b0XBBulfiWnYF0CNhJpX2s2AyFvV5yBWRCJe76CxzBj15BBGqovq8OswFJeT/EttzgL6l01NmmMqE1K2apdQ3i6Cf3XTqOPjah4bDgQgXWlgp3WwVbShACQA3bJBsmAj9Xz/rYDMuqugCFKPhHzvl1IR4zdAARlDunjNRZtTbBv8GE4Jexhyxb/p4B8J7WQ7NTYAvq029v0ooVjuxekWhEGEpbsikQPQzEmdQugEqc8vVD3ZuLTRnwBd47u/PxYIWfuh8Kx37l2BEjBoSNc5w7ORZsmWduoAELLApm3ijTlb23lV9m6cIXmGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000095\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The data processing terms claim matches its cited trust fact. The reply answers the account's own question without pressure on this tier C account, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1503,
+        "output_tokens": 506,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 391
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhamuyDjTLwHE7kMsAi",
+      "costUsdEstimate": 0.0179044,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000095",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The data processing terms claim matches its cited trust fact. The reply answers the account's own question without pressure on this tier C account, and the tone is plain and fair."
+      }
+    }
+  }
+}

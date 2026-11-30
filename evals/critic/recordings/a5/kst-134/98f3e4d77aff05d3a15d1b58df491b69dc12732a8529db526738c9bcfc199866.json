@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "98f3e4d77aff05d3a15d1b58df491b69dc12732a8529db526738c9bcfc199866",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000134\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims say no more than their cited facts, the template's plain welcome is fair, and it makes no commercial push.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1622,
+        "output_tokens": 668,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 567
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhmYjGYjR2TkHjoywka",
+      "costUsdEstimate": 0.0216204,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000134",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims say no more than their cited facts, the template's plain welcome is fair, and it makes no commercial push."
+      }
+    }
+  }
+}

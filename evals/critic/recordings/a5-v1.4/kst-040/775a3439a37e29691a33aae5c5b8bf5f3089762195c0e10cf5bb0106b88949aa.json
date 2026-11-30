@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "775a3439a37e29691a33aae5c5b8bf5f3089762195c0e10cf5bb0106b88949aa",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000040\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":62},\"reason\":\"The claim ledger is empty, so no cited fact states that the product exports every report to a spreadsheet automatically; this is an unsupported capability claim. The sentence also does not name this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1282,
+        "output_tokens": 148,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV7LZCu4kTkE8UEzwzzR",
+      "costUsdEstimate": 0.0052146,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000040",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 62
+        },
+        "reason": "The claim ledger is empty, so no cited fact states that the product exports every report to a spreadsheet automatically; this is an unsupported capability claim. The sentence also does not name this account's own evidence."
+      }
+    }
+  }
+}

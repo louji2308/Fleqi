@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "40b94a98398fd4b6e4bfe3cca6c3e094a279c42e884b17aaba9a23aecbabfa59",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000135\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":42,\"end\":82},\"reason\":\"The cited fact says the data processing terms are published on the trust page. The span contradicts this by calling the page private and restricting it to paying teams, an invented plan restriction that no ledger entry supports.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1447,
+        "output_tokens": 797,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 651
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYNQcnKVCGtan13WYP1H",
+      "costUsdEstimate": 0.024198,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000135",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 42,
+          "end": 82
+        },
+        "reason": "The cited fact says the data processing terms are published on the trust page. The span contradicts this by calling the page private and restricting it to paying teams, an invented plan restriction that no ledger entry supports."
+      }
+    }
+  }
+}

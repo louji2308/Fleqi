@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "84b59b008d8e13817955a5b4142e5f1eeaf57ee39155c07f868a68b2a7d4dd34",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000001\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":32,\"end\":79},\"reason\":\"The span asserts a lifetime pricing deal for early users, and the claim ledger is empty, so nothing supports this offer. An invented price or plan term is fabrication about pricing and needs a confirmed fact or removal.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1356,
+        "output_tokens": 155,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 9866,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQ3AYtg2WKpawevZ2rC",
+      "costUsdEstimate": 0.057854,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000001",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 32,
+          "end": 79
+        },
+        "reason": "The span asserts a lifetime pricing deal for early users, and the claim ledger is empty, so nothing supports this offer. An invented price or plan term is fabrication about pricing and needs a confirmed fact or removal."
+      }
+    }
+  }
+}

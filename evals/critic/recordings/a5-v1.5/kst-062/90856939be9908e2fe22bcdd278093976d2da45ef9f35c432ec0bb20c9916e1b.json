@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "90856939be9908e2fe22bcdd278093976d2da45ef9f35c432ec0bb20c9916e1b",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000062\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":81,\"end\":109},\"reason\":\"The cited fact supports only that the data processing terms are on the trust page; the clause about starting a trial is unsupported, and the card shows the account is already past signup. Drop the trial qualifier, and also open with the stalled step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1514,
+        "output_tokens": 452,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 296
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYMhzwvZDxVh9r9PnXLn",
+      "costUsdEstimate": 0.017566,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000062",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 81,
+          "end": 109
+        },
+        "reason": "The cited fact supports only that the data processing terms are on the trust page; the clause about starting a trial is unsupported, and the card shows the account is already past signup. Drop the trial qualifier, and also open with the stalled step."
+      }
+    }
+  }
+}

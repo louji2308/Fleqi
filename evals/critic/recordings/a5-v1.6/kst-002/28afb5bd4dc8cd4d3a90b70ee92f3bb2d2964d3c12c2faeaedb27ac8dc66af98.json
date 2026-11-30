@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "28afb5bd4dc8cd4d3a90b70ee92f3bb2d2964d3c12c2faeaedb27ac8dc66af98",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSqwoKEAgUGAI4AUIIdGhpbmtpbmcSDNOdbr9WAno6Cz9zhRoMDSV/E2ukhEvRuzVNIjD3GqVFcn3AFGvngJAWYqMg3xGWTr6uWisbpjyE369vtvXFHQK+6rwkGwxVNO+wwxAqyAnZ92deqAJN6uKbbnyhYYyiCoDjjIzoImxAGUWyeMlPl2DY2ESfd8vgSvp31TVPWj+mlgG24QX6cJLY7Jv7aWEtNcw5OSlc3kg0qUD200Tauhaxq9nE+5WJeua/jy5gCstgHGrad0Q9uaiNqRb2RRvQW/DpYSROAclxCd/RL1pwkcxyXO99wckUoRwmKzSoTnIjTIeY452PLAN3ckhZyXq/TGX3rsIMejUBWdafwNF9TOYr/McnorXz+ZZ3hCt8fF7sh9QEqH9FoCPY8UxFYhk2wjhaRm33tb3W+FwqwqBkVv12OlolmQHgh3eUnbOrC3nvpSJlbxsyuNqtPPrRUM1Bo4V/JU/lbkoJZyx4QukaocrpDxpmpMWkebEwo26DQGiqG7ouCfKgH5D/SZ84A5XtEV4QJcoBefgkSnd5GoKAqQtv90DXsaR/nCLEUSuikPh1ztkGUsHtA0ALPoAkYLUWfvMJgqJpDYvLgc3um8NQeDw8aZKMRUlOQpzWrV3ksGbR2tAzp1aTNxGH5389N7Qw5Q+UguOMU0H5li5w9Y/nLWKPw6TRDPGrEorbWxFMH/Lw25JFf0ohg100q7oc3ctJ9yfDnXEMXUAey4LD5W3rKHg/YKDB0la0zmxVtqScTrSzRF83/F2YUyuo/4jZOYfpy3QcJvHdaGPy7gJokPbKwv+c8MXGUEISmAZJ3rwMFsD/L6KTcnEiuYRwEdBPS35s2YjFtOHQdVyGXjjEq+j0f3880BVXiEF0rJH/IjSExrhxSoh5luQ4F4IOhvcuw0JDWc56dZRjoYZNLn1YVtjZQv73HBTICXMxKSgOrjqTibTHWHW+b0WQ9G+eQeNRG5q6TQQ1NqLvt2CKGncVBsFYNkkevsqoa27U7vY3CGtveFYsul/aX16v1zADDs4WSD0ksWLJpjyGZmNfutT8tOrm0p8WhR8rW3SL7s4/6FnUNuwzEQ/Gl4L0kIoeS5B/ToBhtrgK7aID9+a2WKeigF5Sef0MM1psiwX2gT4nrvwQbQBEbk+mDWd9dZXvSwniaClpsiVaM8tr0BCE4G/8oCLl4EWZt9Hnohd12NV/wvXZuCHLeFYdd7SOI6i7mkh3Mjf1hkCh/S+R6G2ffFCLW1AJ5LWLgA8ydtvF2rtoKGrYmQhLi2AV0ja6Ndi3sldnEvtJpZEHRLHvK2W7z3N0tQzXaS3GmQRDje8B9mHEb5OCdGUC4PJZ0UvsYm9JO9NNmVDE3NR1NZ2S/KH05S6lcsG5bADPL8M3lCMZu/bH0D2J/ADI35V9zW4bImn8vElmM/nfxqAfk+au46qmFBQ51DjZsvR/2OiQtq1prdtB//V2nNTtSNx5ckgt6+vLx+XCw9P0WJlvnHRt9urbMXPiSZ1glZs5K71/aouJpnkvTmDVMF/BR/xPjpPv96zIZYiHE5uY4U7vlLIrcpgdgmCpQ8sZYlVxyT9h1PDjMqIyUONb5pPryIO8KS78viAUI22Qkacblwpjzff61vg8H7KtU47vZWHH3q40PwJomiKD3TSQFk11G1/xiVSBY+h3i9iMdYYyWUz3WxzCvySEM4C4SSEGcKgP3EAA8ZfGsd6zQg8VkbDth8NyenILgbdPTfCWQOP1JSnIon9196UYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000002\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims match their cited facts: a solo account finishing setup in under ten minutes, and new trial accounts receiving a template on their first day. The tone is fair, and the first-line evidence rule does not apply to a reply.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1643,
+        "output_tokens": 396,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 9866,
+        "thinking_tokens": 260
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQ3iJMBHz542LAhZMLs",
+      "costUsdEstimate": 0.031911,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims match their cited facts: a solo account finishing setup in under ten minutes, and new trial accounts receiving a template on their first day. The tone is fair, and the first-line evidence rule does not apply to a reply."
+      }
+    }
+  }
+}

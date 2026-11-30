@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "20c4b3a2665f769dfa46c570e777be13fbcfcaf1efd1268cd2e69d64b51f0a62",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000035\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The span claims the product translates messages on its own into a stated set of languages. The claim ledger is empty, so no confirmed fact supports this capability.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1351,
+        "output_tokens": 507,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 377
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjMNG3U1KqdsiPJ9wvV",
+      "costUsdEstimate": 0.0175216,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000035",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The span claims the product translates messages on its own into a stated set of languages. The claim ledger is empty, so no confirmed fact supports this capability."
+      }
+    }
+  }
+}

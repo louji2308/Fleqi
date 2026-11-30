@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "60d643c7b15e908737dfa523f1fc34c957a15a35fa4eeacee6872d2bda44582e",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000079\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":10,\"end\":67},\"reason\":\"The claim ledger is empty, so nothing supports the statement that customers say Kestrel saved them weeks of setup work. It is also generic and not about this account's stalled step, so it needs new evidence or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1325,
+        "output_tokens": 152,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhY8tweNdGSuDLCDzGp",
+      "costUsdEstimate": 0.0050562,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000079",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 10,
+          "end": 67
+        },
+        "reason": "The claim ledger is empty, so nothing supports the statement that customers say Kestrel saved them weeks of setup work. It is also generic and not about this account's stalled step, so it needs new evidence or a different message."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e8eaba490867c200f8087ac4881b379f5084016448102bcd1ebff9a30ef509f4",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSuAcKEAgUGAI4AUIIdGhpbmtpbmcSDJmZ35FEDEMNBROL3hoMamvSUx2dIdC3YRnXIjCIcsYDPdFrOuREzJjtWLGf/ZGOmRLiTIT/I8KMP6AKXiu2sTzuyr7zBJzV1Egd574q1QZjH7OZuBdqbGAX7yO+v0d/BKrpKqzO0PkcOGWN1vFBMNr9EXIdLXCkiNDcYezBMgT6YbFtA7wWfbjkdEaee+w2cwhevxEKKsjvKsSVBIDmleVACMZ8szIfQrIGPVX58OKd8FH7A8N6pidH2vEjNYe4GEhL21u/ZZc2pEd8iyUwrvQBOowmpqhJdRN6tsCJVEjgqsr17D1u1Bfh9mSYQ9DU20tfvZRP/+yU3+FcFIaeEm668gyy0eGWL8M1hD0ZJZRsi+LnaqqyKO+BB69A2JJ9VH2zhY1y1rtrR8GeXNln6WOLxVg4LWbtFRyr8nHCNL1etk0wFYLoQjwZpUMH3tYWfbDzC+XReqieRVzrH94yXv66ySW6E8BBstqNoeujvvBodecMuMOTghB7gmlnFHOlBGw6TGDQsuXVQqwqyd2Ux645fGPVpGoWL127Y45KC7blowizGLFh9+aFPVrXZy5YvJsUkVR/SJSXveI/ctT7nXlPpG+lsTFr08jGqp56EKNrPemrBdiouK3cC2gH6GJBBjj+aD5YJm9UxvaTrkFRPKmH5S2upTOb2JcMf4G/lEF+kwvQDXDIKMZDQa8tqdpdzQoL1iIX2IcxEk+MTftdKWc7SCVcR2X1NgicsbU3d/EJyz9M/3TbZ2ePeSvkEaQQr7m4REi07SWsIsTYlMVhvIPwHWrcmE2V5Bxg0ydtgr4QuWEsNpPIKHxYVI8ZquO8RgsqLNpiuW6cbIRkCITOlw6NZl+djfFj7i3eMTdn0OhbxQ9XAdZm3Szl2KjJpjIdIRv7edUf3p+KJPe5zzAoKh+GobX6NkU62X5GymHiqz021ntaTl+q0jlXtw+2ETT92MX7iVRzmHV4+tFiySE7xO0ZzjphVZVDOOXJmlm9G/zRWTr9918MjJmKM1TJ239Ksv/+KBwKmRjcFTzEDU/UsX+1+teJFQvfJ/YFJo6vq3zqrnGstk8hW4cZ/l96S5/IpHWyyWvWxN2WQCQCqmHxQdEXglHC1eF0tVTj2l9KnJ65SPkjkKTucR3aRHAsSRushwFD30/4oVedNF3flAY4VzajcVcJ7CP3NpYRx8qmuTy4s/SaBgTaMzcp8OK4ZPfTlXeYs49oHnLx6Flyusm2ZPB2U7VpGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000153\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The setup claim says no more than its cited fact, the first-line evidence rule does not apply to a reply, and the greeting and tone are plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1450,
+        "output_tokens": 249,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 136
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8QTKfB8AZgkZfakgKq",
+      "costUsdEstimate": 0.0131212,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000153",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The setup claim says no more than its cited fact, the first-line evidence rule does not apply to a reply, and the greeting and tone are plain and fair."
+      }
+    }
+  }
+}

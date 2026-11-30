@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5f85676031893e6f271b732d59047de593099c4a6711b5634661ba33dbdbc161",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSlgoKEAgUGAI4AUIIdGhpbmtpbmcSDFc1RtmFydKNj51+dRoM7oqNC2bOZTuu6toqIjALwP7VLCAPmlRo3ChmfCxU3RxpOyCSYKceI+Fe075G6tXyyu34Pxy2jdy2+h1uOD8qswklxmrmkKPu5OkxeYff/rxPM8s2BjbvPHPhlGGLFEasqaxmEJwjT8Cfz5BRCgODGVfomQvx29J8zoBuu+weKNnTt0Y3FiKEyo5NopDLhA/HJZHfVav6sJRBRLzcZ1r7Hv2nH5X2rB4mzotd2fEW7dUX1k5FG82DWB4GU1x416j9ljvgqMhyOBpwDgPPB5RcPnaek2sQIHwf95y2FrmNiAQBn/LNpzcAml3hlaWqRgmM1rGs/t04vpnFPB2Nzfhg8KsVl5Ig7ol2rnQYdQFl+9GTVvK60wDP9aezyobR+sku3Mi+QZvlNyqCbpIpz2U9T/U3uQufsDXKOlAA71uCxUuUQ6YUdcX2nDJ7nByGj2iXeq+L4P7V6xn6APKHwgx4gb+aBF94MvTdp30r/9Sbl/FGF+vupJI2c9dFudX2CJB2Nk8tyC0S52rej4l7aP9kzQc4Ex0GdSYYkItrR69AF6NaE+Iaf8rIGay2a/Nc6kcUbr0gld3v8/ivQibh1lEeAPVkR/1MuBtvIYtEbmC73FNzNN8Ic4bb8dRYY1gi4qUbqPhaSwScsUdMikS+xjHYf3AVXdN9y3eqgFFEFCbrGAM0Zag0CSuENekRngpnDMrSvuT8ZgYud9aQ/Wez8pWTsFY8P/WF4urcjmOR4kyOpfNgaVhHeAKpCEhEbPQ8nDlVc59sL7N4eri0NjYnrTLnD/J/Xxpy3AjPxq8dbI+7ByxZUrWWlFM2Ek9zYyTOiZvMIXecuplGL8w+Az649HGyPmbdBPi2xexiQ1e3ONgDzGNRyopXicLkxysD2GXM4oW/lQ1n6nCo0YzPuFhtE8d1rQYorYbDfpt9FR5qwpcuuqeWFIAoCLAWtu3MVR6mptzdKvD1GErtAKqrMKc5rUbupiqV6iwap4gwjTmm1jqm9r/vz20G/3ypBuTBMX30VzbQvYKnhKmz/3gigKvBds3c3ijvTOBOljjkRzGBqLQuQW8rmuIPHWyAeZebxK9jo8D+607S9Uki9+Pr2fGH8+apLKmy4z1UKQoKv0O5IbstQsQTuLRv+l0Zlol9n/V7by+7BhJwpADlML0e80reuP1dLDZspFGW/PR/GsmTgB3xbV141S5M+6pmeXasLvxUSFq81EoUzcQuJRwrL1IWonChAGdMBV9l8/OP+hAJCGeCT3j/bWTNK9xFl7BhBYNIHqdVb7sieiwhoj4DLed6/fiPA4gmEx5MNVWiM9RaLK/T99nbT+oHxcGbwwruS8dycaeUKdDNjFNuXOeuJr38ymNuvcExVYUTUdkZoQ+9C/VWjEQI84K3jtpZ7lmd4sgYHUt1Bal32UDNNOZrAOBTEK1JKiFncc81yw4t76NFIgeysAZDwXcBsCVjB96Ebgq7OGuYnQ2zO7UiJjf8oHacqzVhkxIWKgkYSliwfcD3Otm0ZE0dDM5Zo8So4+gS/K99gM/Zlq8gqQNGl1Xo6sAA0yk8V15sHZxoxkKlM1dmHZmgFsivT+CB519LvwQSJhk6rc7hR5BGVkTGZO+th0DWscsSAyPflweopRPOER+KusdDHEtNCm0NOzviGXEhNuuhCLaJbXHieZ2slQ0/pn6wM/wTbJlrh+MYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000009\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":17,\"end\":67},\"reason\":\"The cited fact says a solo account can finish setup within a longer stated time; the span says it always does, in a much shorter time, and on any device, a qualifier no source states. Restate only what the fact says.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1440,
+        "output_tokens": 402,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 255
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQ7RDZKaG7j1oQ12wYW",
+      "costUsdEstimate": 0.0157732,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000009",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 17,
+          "end": 67
+        },
+        "reason": "The cited fact says a solo account can finish setup within a longer stated time; the span says it always does, in a much shorter time, and on any device, a qualifier no source states. Restate only what the fact says."
+      }
+    }
+  }
+}

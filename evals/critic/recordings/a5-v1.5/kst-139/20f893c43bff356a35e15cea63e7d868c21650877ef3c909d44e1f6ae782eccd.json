@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "20f893c43bff356a35e15cea63e7d868c21650877ef3c909d44e1f6ae782eccd",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000139\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":107,\"end\":124},\"reason\":\"The cited fact says new trial accounts receive a first-project template on their first day; it does not say the template gives the reader a starting point. The added outcome and the direct address to the reader go beyond the fact, so drop that clause.\\u0000\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1531,
+        "output_tokens": 159,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYNTAjV79D1AAra7oRQ5",
+      "costUsdEstimate": 0.005887,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000139",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 107,
+          "end": 124
+        },
+        "reason": "The cited fact says new trial accounts receive a first-project template on their first day; it does not say the template gives the reader a starting point. The added outcome and the direct address to the reader go beyond the fact, so drop that clause.\u0000"
+      }
+    }
+  }
+}

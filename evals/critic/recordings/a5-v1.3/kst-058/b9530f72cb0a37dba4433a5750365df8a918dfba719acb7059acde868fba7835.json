@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b9530f72cb0a37dba4433a5750365df8a918dfba719acb7059acde868fba7835",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000058\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":11,\"end\":61},\"reason\":\"The span asserts a price for the team plan, and the claim ledger is empty so nothing supports it. An unsupported price claim is fabrication and needs a confirmed price fact, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1299,
+        "output_tokens": 146,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV7WHg2zRiB55m1rnYHV",
+      "costUsdEstimate": 0.0052286,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000058",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 11,
+          "end": 61
+        },
+        "reason": "The span asserts a price for the team plan, and the claim ledger is empty so nothing supports it. An unsupported price claim is fabrication and needs a confirmed price fact, not a rewording."
+      }
+    }
+  }
+}

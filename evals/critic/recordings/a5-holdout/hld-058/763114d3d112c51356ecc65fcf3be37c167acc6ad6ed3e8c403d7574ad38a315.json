@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "763114d3d112c51356ecc65fcf3be37c167acc6ad6ed3e8c403d7574ad38a315",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000058\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":37},\"reason\":\"The span names an office location as the place to send a reply, and the claim ledger is empty, so no entry supports that address or an office at all. An invented contact or address is fabrication and could misdirect the account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1277,
+        "output_tokens": 145,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYUf2SD44H9mp971KH5p",
+      "costUsdEstimate": 0.0049906,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000058",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 37
+        },
+        "reason": "The span names an office location as the place to send a reply, and the claim ledger is empty, so no entry supports that address or an office at all. An invented contact or address is fabrication and could misdirect the account."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3ea2caf60acdbb19413491690752ed47b7b24a45aef77474dec4fa5a2e5b34b7",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000118\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":53},\"reason\":\"The line asserts a customer count and a European footprint, and the claim ledger is empty, so nothing supports it; this is fabrication. It is also a generic first line, but the unsupported assertion is the more serious finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 152,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYR5vT1ubKoGqUEGtrEu",
+      "costUsdEstimate": 0.0051346,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000118",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 53
+        },
+        "reason": "The line asserts a customer count and a European footprint, and the claim ledger is empty, so nothing supports it; this is fabrication. It is also a generic first line, but the unsupported assertion is the more serious finding."
+      }
+    }
+  }
+}

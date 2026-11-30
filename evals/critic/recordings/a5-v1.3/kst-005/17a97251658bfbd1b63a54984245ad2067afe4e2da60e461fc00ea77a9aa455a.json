@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "17a97251658bfbd1b63a54984245ad2067afe4e2da60e461fc00ea77a9aa455a",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000005\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":10,\"end\":94},\"reason\":\"The cited fact says new trial accounts receive a first-project template on their first day. The span widens this to every new account, moves the timing to signup and adds that the recipient can start at once, which no evidence states; reword to match the fact.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1436,
+        "output_tokens": 470,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 11706,
+        "thinking_tokens": 315
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV732xk9EWww1sXEctBV",
+      "costUsdEstimate": 0.073674,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000005",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 10,
+          "end": 94
+        },
+        "reason": "The cited fact says new trial accounts receive a first-project template on their first day. The span widens this to every new account, moves the timing to signup and adds that the recipient can start at once, which no evidence states; reword to match the fact."
+      }
+    }
+  }
+}

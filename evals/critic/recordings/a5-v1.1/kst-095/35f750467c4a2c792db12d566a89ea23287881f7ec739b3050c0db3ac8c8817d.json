@@ -1,0 +1,42 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "35f750467c4a2c792db12d566a89ea23287881f7ec739b3050c0db3ac8c8817d",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000095\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The reply says only that the data processing terms are published on the trust page, which matches the cited trust fact, makes no further data-handling promise, applies no pressure to this tier C account and keeps a plain, fair tone.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1487,
+        "output_tokens": 132,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjZkycfkcPXKfJnDmDH",
+      "costUsdEstimate": 0.0105656,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000095",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The reply says only that the data processing terms are published on the trust page, which matches the cited trust fact, makes no further data-handling promise, applies no pressure to this tier C account and keeps a plain, fair tone."
+      }
+    }
+  }
+}

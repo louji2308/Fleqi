@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "35b2bcf399be1c06f0b586941b1324f1ca25a2ce415f675e6a5831e7406219c9",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000188\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":83,\"end\":125},\"reason\":\"The query measures activation rate across all trials for the stated window, with no mention of where counting starts. The clause about starting from the first step after signup is an unstated qualifier, and the card's stalled step is signup to first project; drop it or state only what the metadata supports.}\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2108,
+        "output_tokens": 168,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYRhpJgiRpeSuwpNzeVe",
+      "costUsdEstimate": 0.0068826,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000188",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 83,
+          "end": 125
+        },
+        "reason": "The query measures activation rate across all trials for the stated window, with no mention of where counting starts. The clause about starting from the first step after signup is an unstated qualifier, and the card's stalled step is signup to first project; drop it or state only what the metadata supports.}"
+      }
+    }
+  }
+}

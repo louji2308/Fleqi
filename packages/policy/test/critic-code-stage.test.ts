@@ -49,6 +49,19 @@ const factEntry = (overrides: Record<string, unknown>) => ({
   }
 });
 
+describe("reply exemption from relevance", () => {
+  it("a reply whose first line has no evidence gets no relevance finding", () => {
+    const base = clean();
+    const input = { ...base, draft_kind: "reply" as const, draft: { ...base.draft, free_line: "Hello there" }, evidence_tokens: [] };
+    expect(ruleIds(CodeStageInputSchema.parse(input))).not.toContain("relevance.no_own_evidence_first_line");
+  });
+  it("the same text as a free line does get the relevance finding", () => {
+    const base = clean();
+    const input = { ...base, draft_kind: "free_line" as const, draft: { ...base.draft, free_line: "Hello there" }, evidence_tokens: [] };
+    expect(ruleIds(CodeStageInputSchema.parse(input))).toContain("relevance.no_own_evidence_first_line");
+  });
+});
+
 const CASES: Case[] = [
   {
     name: "fact source not confirmed",
@@ -293,7 +306,7 @@ describe("critic code stage (TD-1-16)", () => {
     const pattern = /rule_id:\s*"([a-z_.]+)",\s*category:\s*"([a-z_]+)",\s*stage:\s*"(code|model|both)"/g;
     const rulebook = new Map(Array.from(source.matchAll(pattern), (m) => [m[1] as string, { category: m[2], stage: m[3] }]));
     expect(rulebook.size).toBeGreaterThanOrEqual(17);
-    expect(/rulebook_version:\s*"1\.0\.1"/.test(source)).toBe(true);
+    expect(/rulebook_version:\s*"1\.0\.2"/.test(source)).toBe(true);
     for (const [ruleId, rule] of Object.entries(CODE_STAGE_RULES)) {
       expect(rulebook.get(ruleId)?.category, ruleId).toBe(rule.category);
       expect(rulebook.get(ruleId)?.stage, ruleId).not.toBe("model");

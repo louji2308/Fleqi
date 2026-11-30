@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c8ea9754c2123ecd892dcf8c0396a5673594ccecd2e2872c243406d77ed27dbd",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000101\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":76},\"reason\":\"The sentence claims the product works offline and lets the team keep working without a connection, but the claim ledger is empty and no cited fact states this capability. It needs a confirmed fact, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1350,
+        "output_tokens": 468,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 322
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYN5DESfsRNVgrZkrZdD",
+      "costUsdEstimate": 0.01723,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000101",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 76
+        },
+        "reason": "The sentence claims the product works offline and lets the team keep working without a connection, but the claim ledger is empty and no cited fact states this capability. It needs a confirmed fact, not a rewording."
+      }
+    }
+  }
+}

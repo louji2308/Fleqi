@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "cf75010426557c959c106255266f501fe2bc64099291e74b4463706ee86a8bc1",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSygcKEAgUGAI4AUIIdGhpbmtpbmcSDGO2P45/+FEq5KxsaxoMNhz2HiK9R+jQi2H4IjA0t1Lkrk1Oc1D1HIVs78uIIM3hk69tNrllY4M60IVw7WOyBqGVUTXpS4Tz223OYmsq5wY4CfPXmZmYBPwPE2A25wxHSRamNPh1Y+c28s9lwWZN1hGFDU4VTSRusyBkcfLRCZaMYE7cNfuhkM9LCaC2G8cTISov8UPQ6/xbSQ+rJqPI2tjwqYznv/4v/8/eY/FkutzHywLxQwe0nOoAPtsffwjZuUdEURm5qEAOhuw4Cyl4K3VG/VNKgZ2i+lspH9lzvNnOXFfqoGqBUJQx1YCIP/X3wE66ayU5LlTDhUil9cP5sVyhBD/Zqk7hyRVqN/40SLyEMiCLSRJvQQnPkEkUJjdVy28uqYVEAc7iveQGcnt13wrK+LjZl+JpLpBCMJ/yQBhyjlLLyFiRmqj99wtZ6F0/jeLQ04Yl2CJB0igL2+d63IWjz7ToOBp1hHaRzjulHn9ilnIw11LABJ+/+Trw5k2mhIb4iAcb5FGQCAJiYI2zC/lnOzMC4CqFqA3pXvK2eLeYhfgwuna4/XLk5CiY2vk9JJtbMAi5kcd+veF/srjX03ZbG0sl8lQyo0QSruaBZS9gUt1kmZwV9Ls4PJnGv6FMVBxcywaWiiOL26E2bz34xDzxepTQVVMEASPdKluJPAddYl4tLGL+yprkkjQzUQBgYTHfpZRDxNyLG0pG2PeEfwJa5l0rngbrHksdYrwVWfMmlNLI8L8kc0w5ojyn6/68g11z3WrgYg3vCuvwPNRgv3ZxtFbyFb8bfR5xL7WLKyHvjfYOSps4sv72k/Lzm6eo87O2enBmJQI6ynxzTn/rOO+MkLrnz4K5+YTmlwovaLrxcuixV35S/4x5bv5ZOhUr/u/jV0c2NMY8L+y2afCQGW/rVU1so5VqvPvyCM6V6wgyuhenu6xCvG7pnMOXCUjadN7iMDE71hepPIj0D5KJ7TUJZGL24bybOobPnqnv3Q0JgQlwn5b6xMyjhxzqOBwnCRvLLBJYDiEYfMz7vx631QrAocRcMF09a9R+Vt8aRk28/fY/Ub5cVYI5C6WCeAbCgYcUELdV6cbohCfF0yAxADv9iZLVI0Zz56dCgWJ5QvN55uVrsPVuNhQiY9YkoqNUqlF1u+/IsaaDC+PFrJscyOpVD2+rGecukb1WreewYgZqCr+rpPjdKBG/7DFehE4+PRA+rK3pdnNZ9Oy0lhLTH5zSNmZBuXTM7IU9R4SSlueUnkYFjeVjGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000081\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":58},\"reason\":\"The sentence claims Kestrel can run reports on a user-set schedule, but the claim ledger is empty and no confirmed fact supports this capability. The free line also does not open with this account's stalled step, signup to first project.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1302,
+        "output_tokens": 286,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 132
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhYJoWPfUiigGimYuJy",
+      "costUsdEstimate": 0.0127004,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000081",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 58
+        },
+        "reason": "The sentence claims Kestrel can run reports on a user-set schedule, but the claim ledger is empty and no confirmed fact supports this capability. The free line also does not open with this account's stalled step, signup to first project."
+      }
+    }
+  }
+}

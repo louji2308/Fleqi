@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4fbf2725fb8c6d21623e5f715c9248fea1b3175046c28d99ad6e3fc3448989c8",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS+w4KEAgUGAI4AUIIdGhpbmtpbmcSDNb5fo+JpBbg5/YIgBoMILwug5NKLbDloABAIjD40ElVVnWIlmPvLNLFSNF5fpcV14aJN/v+5TuGmI4WqPfE45qUOnR/hmLqP61ydqoqmA5wFhT8d7wdMgsrOT5vxJJw57ixywhmTk3tZi4fTMWeYdPGFGwQkGgCofhRj1ejmZsqyBsHUU67THJ3Z5M/g8YAS0tdgdRGY/OqHwMS5Ii8QnXoYsjsWh3tXBa6l4Ndu7x9/j+O75+2Tl4vdrgbfJrX+VsLOHXjvS7iU9/WnGoCjYeolTKm+mw+VtDFjJoWJjQFFmKXJFOKpaX4a2z5F/JbHy0TnJ5SaUIA2qySEwWm1znwGctpYt74IqbnjLgNPEi3WKjOrFkf6O188DSdO+yjbT+/DNLXOQ8Xul+8TR1Pn90JE4hkrQV64ufNEWvU20JDqf10ist6S3mukMewUU0iil40sQTjxZ/+xNMAhcqHyckOjtNlkwIGbcyjyANBRH+o1pES3AQ1/vOMvIzVi+UslMo1XUAdsYoIRUSp++tWQfwG9FKCVjtletcqeFaj6tbmOfrlE4AW5n1zxQkp6KC6gQ0oLQNykeTOdncrsO7JR7pKzaV/rSTLskzBFX0CXo0ehrRlmaBZzJZ3B3e3OQQIvL3k4GF2RAF+bag82lJX2w1Wz2fAVPbJSzNiii+1l/64i/h2Tk7ATl0NpKj76nlGDMJHsXS9X5eyatgE5S+LcdViav1pygYNbNeJ0IsuN5qgADihVtpANBpfF9sYbthK+r07CTBUmkTA822f3oTMBWvoynepQjlgT/WaS4vCtCqIFl1V33gLidT1WT+4uuWnTVFIexg9Jc9R+leXQrG3JPNnw1/nDPGSTTMdpdS7UqU9oI3HDO4NRIK97VdBJeY1mrjd0bl24GzZZhjFZv5SzlveU3Zj0/WLGOGQLoD7ucaW673Vwa4gEn5j00OQTYaUVE3rkdyOKI503FwjVXL4/IJZ3/+K3Dnsgq2tJMnmtZ4XR7VMr+3Pj8sLrN4vdx3jzg5i/cHBXRUR1L0RrcW3uaMRqA8OM2VzHWUz+22lHiZyOrX6OEiBfknAZkFI76MZJ3CcKMLVDl0PcsNGb9ma3L0zC0Oyl/a22l3B1+LqtNntNPhbqi2c7OpLTR/RddQ0rhf7ymuYaxYq+plc3OSNXaYgkM2jtlabSCysp4YCQsyXZ/bxd5kasadnIrlABKjmEysHXpTyWf0Ygaae+StrP3ajlBGJPiu2JPG2TTi55i8iclK5LDjgAxVcd4Ogxwzd1QFcvHHoYLJ7gkwWScZfUp+OI+0vr/1eqMkjpWA4SLSDMZ4MTPY2Iajtx8Ri+RuD9qFoPvElHDEJGoe5T/bNO5QMNhEqaAEQSPIJP3t4tYAxXoQ80enyP02UcyHUe5l6RW1zX+VXU1oQ/xViQxt4eepmeJnLQMo0NUPQIwR2K0mPnNkSZYdtnsdBgn3dJrb3V1bYtcHJ8KYp4pMfzeZEZM0ZY4V2ecuZ3T4K0jZJdowtPmhDW7QKryUYSgitlRybgynSF9XzXVl0pICiCuORy1qIzLy1rZxfTCzXm1SRf+cwQWa5lJMU1BSaR98fpn1YZG4JJco0nLmKNeyMidIDPvtt5NLXc5s0q5TyQaBpGpq4fxkStEXknWEZLgQtVwudPxQ8wThTjJweRb92/dv75E35nz7JfRLB0VuDIRHycHxgTvgaNvSjmOr/bkPyunGkrjRy9V9Gg1r1K0A6igsmpvt8bKJu5RgT4jWSNnT2sOvPvWNzzwk/NKymKe9UK5cdrGThUnA6qe0cjN8tgkwq7QxzFLEsdz809RApo9CFZrmn7a9xKlkGM7uvzeoquCS+5B6WtPY7O1oKGuV/a+gy2z17T/r3vLdsnyHmMPziz315mulIiV1fQHirOy1AOrr6FUJguh133QzWaz4J85FUfVub3tFou3GaUCMaAWb9qUIFYLv700TKoOk1YYIpAZWa4fvvDLrd5RBGLGcp0gi7PQQpy/f5OFcqpJJRi8n7rbCY23XUtEnHwTiyutCrE2FlLE3qmLgCngG+zSXpMReJxxgefzHteWiGl9QisVzhgCvrLij+c5jAdKF0mDmfGCGv5oURMW6J2rxuIxmcJf88RMtZvbNnRRc2GjeRqR5fBUU0ZWYiqn15KK0iH9Sji++G/IwHP9/53ToZ+Pyt3Yjz1/s2y/dLSlNbih879TSgNB5EE+26kRx8d4tWH8MaxCdr+B6qafyAKQqdPE2IBjuvGLaVI2f5SXLZ8goVuyPjm/nCsLa0BOAGNLqtADg/gHuhWx86PpU9hMlMiatG+yYGlYKhSCwOy15rWrHrGUwXTyf1e04jXL0/+tA2uFFxroJ9SY4wFfybf2om0T+wFiY7hQYJHpYMkKcZy7AfynZza6ONtzo0wFeqqioE8OqtDweWPOZ1i9g7vSIzl9WcbSyVtZLOtHdb1oFAbAsPRYQFzPoNX4QozYponqnUpbR+FTr8rFBh9qbQ+ceQIxwpooR/GC9joZl7+zIZGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000026\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":38},\"reason\":\"The sentence says the recipient tried Kestrel this week, but no ledger entry or query metadata states that time window or that trial activity. Drop the period or use only what the evidence card supports. The later claim that the workspace is ready also goes beyond the cited fact, which only says the starter plan includes a single workspace.}\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1535,
+        "output_tokens": 634,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 448
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYMPVimSK8oFubLmN62f",
+      "costUsdEstimate": 0.010645,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000026",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 38
+        },
+        "reason": "The sentence says the recipient tried Kestrel this week, but no ledger entry or query metadata states that time window or that trial activity. Drop the period or use only what the evidence card supports. The later claim that the workspace is ready also goes beyond the cited fact, which only says the starter plan includes a single workspace.}"
+      }
+    }
+  }
+}

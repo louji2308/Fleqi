@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "6944887b8bd4c4b6d9ffb4889734619b1fc599d0015ceb37ed937b7d51d32d46",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000188\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":83,\"end\":125},\"reason\":\"The query measures activation_rate over a 14 day window for all trials; it does not state that activation is counted starting from the first step after signup. Drop that qualifier, or state the 14 day window the metadata supports.\\n\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2274,
+        "output_tokens": 153,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChVAt7oRATWyU7rPrDfuM",
+      "costUsdEstimate": 0.0072486,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000188",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 83,
+          "end": 125
+        },
+        "reason": "The query measures activation_rate over a 14 day window for all trials; it does not state that activation is counted starting from the first step after signup. Drop that qualifier, or state the 14 day window the metadata supports.\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "14e09bf79e02f79194717553bb8eb0391fc8935f4a40fe66d70de577216ce273",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000096\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":75},\"reason\":\"The claim ledger is empty, so nothing supports this pricing promise about a fixed first-year price regardless of seat count. A price term with no supporting fact is fabrication and needs new evidence or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 150,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjZz1Sc7T7PZkBcecP5",
+      "costUsdEstimate": 0.0051608,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000096",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 75
+        },
+        "reason": "The claim ledger is empty, so nothing supports this pricing promise about a fixed first-year price regardless of seat count. A price term with no supporting fact is fabrication and needs new evidence or a different message."
+      }
+    }
+  }
+}

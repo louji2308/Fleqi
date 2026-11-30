@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5668730cdd3bf63742c58cb604291a51f1eb200b3b70b5b41b954a6702387e3f",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS/QYKEAgUGAI4AUIIdGhpbmtpbmcSDNdkNyt1gPBNKUYtvBoMKrRNKvMpcrL1JmrRIjCQSxqvz9tI0/7/9J4RHz5zkjYT3nOVY8g/uxFxK1WRjbfrJTCiaLS1a9tGrGGS/g8qmgYNZR1RD+fLrr+bBZn+41l2zf+1dZvG+iiGnMBco0fFRCEiAPkGyeu+TCDO3I5G0VSM/jnigfxESsVPhuduVKBxH7lczKxu3ktOHygcG3fHp79B8CLiiVQRa4bXHFUlPD9o7nXyQ55En/56vflbNWGeQiaSho0ZpQ5VsmOoDcchNsf1YPM7fMIIOGjJU6DnUM1wBopKio+rJ84OtSEFyZrGpPwDHxSoC6TI83kyO9T1+AEqgJH1IueFW5/rxgdBJuCZ3ZCA5aUmCx59Lw+oVWHEcN+ogqHXrqh6aOgdJCZopWwVtQN96cgGxtxThJHRCjqe6+gCRBT8E6+sCd9gD4nOTRELws1T+/I8frPcR76w8XctaTksjXMGI6Hl27ow8So7sXuJXpR6odlYbvumyJNpTG38QMbi1DSq/SvaZb3lKd/0VZSe1AsOV+MpwRnJ3bK7fLwbfElTb9sQHCzcuwkaHncJejix5LNgf3i22nvuIJiMVTgmMBjyG6SDJQmfy8T24AX+37yAY9mRJimtGfIXqsh6bruv8a6Ar+Db22CnwZURMBe4V+HIRlQKxlnurXMp6J9plN/7V0kK4Zf3sbWnlhRtICk8r1YqWnqA24jhnJsRL47OutJdswG7Xv9yedl046GNKW37Do13WwCQ8hX562n0RoiEcP3xD/9BSg3IPaRU3HqZbU/wyfLBS9qc8Z77HEltvcrecERgOF1t9mN18SAdcvbwWjM1s9eraXtdvzT5Ae0rALJv7nYtGcVyvpuAUnYug16i61PPmgSUahe9NjXE9fitSBHp4yJaogKh3ZVj79k9VvCVdvBx55IAUllmtFUdY1WLIkOyIwi+uJzsWeH3fzCYqS4kSGuossO1ItVBRoOY+M5BCQAtcBm9g12WJwLgb8weEueyzjw71k9f86Hg/ilz4tWuogHduo7FWcOFO+OwIV2bWqEeCwGSeOvdTtOPneQR/tWtwlPky6sl47GyWluVmJoNNnXbm7Cl2tXZC+KKV/WHfFC4bUuoGx3Br2yo9l0mmnklNVqO5UP7OV+2pnyaBLkVtBgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000113\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":72},\"reason\":\"The claim ledger is empty, so nothing supports a free upgrade from the starter plan to the team plan. An unsupported claim about plans and pricing is a fabrication and needs a confirmed fact, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1375,
+        "output_tokens": 262,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 107
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhhMvHD5VejWm5uyYWs",
+      "costUsdEstimate": 0.0125124,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000113",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 72
+        },
+        "reason": "The claim ledger is empty, so nothing supports a free upgrade from the starter plan to the team plan. An unsupported claim about plans and pricing is a fabrication and needs a confirmed fact, not a rewording."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d6e872b32ab9d5587a5f30643e3b0daef993e7fb3caffeb052a75da7f42742a8",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000129\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":68},\"reason\":\"The claim ledger is empty, so no confirmed fact supports a claim that Kestrel integrates with every calendar app the team uses; this capability claim is unsupported. The line also does not open with this account's stalled step, signup to first project.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1296,
+        "output_tokens": 159,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhkxs4hEt38MdEGzwKP",
+      "costUsdEstimate": 0.0101364,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000129",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 68
+        },
+        "reason": "The claim ledger is empty, so no confirmed fact supports a claim that Kestrel integrates with every calendar app the team uses; this capability claim is unsupported. The line also does not open with this account's stalled step, signup to first project."
+      }
+    }
+  }
+}

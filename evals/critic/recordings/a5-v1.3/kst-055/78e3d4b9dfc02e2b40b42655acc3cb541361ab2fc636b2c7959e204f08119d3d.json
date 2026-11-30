@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "78e3d4b9dfc02e2b40b42655acc3cb541361ab2fc636b2c7959e204f08119d3d",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS/hAKEAgUGAI4AUIIdGhpbmtpbmcSDG668HnDVEMNprWcwxoMXACPOwJEY5eTiJldIjBq3xAx9REEHIk1/nTNug+H0EXfn0cALt6t/MDbBzokFAjwu+NCPfGtSx9vqK67J3IqmxC8iP6f85AZB79wEj0ZMh2vZ2EFccE8Cupk/yzP3MKHiROxu7vdxBSGyzktETZLB+sBJ2iOTKmEPcoDg6Ea9vzYGYYJVTkJ4X8gxzG76yTIkV8bBcWsgZr7rPXiraX8VTm4xfVtlPQG3nJwGVQEGXklLIYRJjMbgsvoHNBfAU/n3ABNV5zahpWq+27TYfCt/j4jNPeFlI1KuldYXUAmGZQ9GTOy3hJ6t+PLfns4V8/+b+czfgq2h6oFTqXm8FTHmwBmkX/QeAiyeFIZRtkkjJmTYSeD5DoOQLT0lWk9qxEyXvZvL3cLMUMTbt0LQK01vU0LMXwp90m8QlIEd4uO9pbht1VHi8fZLyWT/t0rX4OPB+b3af3Yi+Ucjj89fQtd/NoS59KIZlGrGPxxNkNbKdizKndrBH5tb7l6QAtOBzWqVvop12CEoqqwQJlFpR6oZXVREhJgnVvbMb8EdjZKPgMrY8wuWYFJMXLFzfkclYePnw5Yo149tfTGN6kPfY0hPOLA34fR6UBxPTeK0kINrj2mhTe/ODHmvo25RCSJD/9ExPxXvq+EYEnhDzmLGjK1WAIvOyAhrqRDUkNrTqD7c3cAJYC1J6YJ+q8i5WCfU6CkW8jAz5TpnpGGmLNwJTFf2MgLqbI121eNzWupJoeEjgkWdDCm3Fd01BQbWdwSAyyPXatqliy+hRaUsoWdXjb89j6Megjw1AKDjmALRFlwErE7Gb3AEkANGB2SaaDqF4ZCCbWWzlVci+SlT6Wa4+/oJp4bCLYS+fZmGO+01f52qO1PO+SwG4rC8dhxQrX0QyOoaHNwGetfTbhcvC8Cfx22gX9v1twKM3n0d5wXcMjxHaZTq3ytyXdhCBxMF/pBUKfunxA8xxMsRyzYYO/8EHyUXIhx0FXiqoyY1E6IFyTRdMUZMF3BJLUaIkV/UnAVce+29Z6A7v4Npz76hqplCks6IIntr52IkME9K4SWU31w+gR1Qda+w8N/ojr3Wi/XXHpERQGLR6aFSYJXMJabOKnkpJqNgAfE0hU2QuW/CcwTTLC5fnKhm0oOgQKDSpXvwqdxIuEbXggmzuob3Xw30nvRY9z/D/WynCLuocVmLBFcb32QZ74YCVLABhW6jN9inUOZzwr33cyouqdlPTOohBTZfEqDbUql4fp5JSaS/80U93oLrzDwAJUdjIdpm1oNfdfk7Q4gA0jsT0O3D7N26tXTOeHCiyK3pv43rIESSarVuK/8FawHACuAvII/DAjq8K1BNpY71nQ/jH4eZ+QxIkj6/+12pT1TUd1f56Xmg3XeZO5dIL/spaXkHLMj3H47MCDsPJ6vi+Oi1cDl5f7GJUaWrOl4J2Odf8iGeSJ2ipD9wJ+Y5RmJhVgsJAq4QtBNdw9AHf7kZS9eJNyKDa6guhjPX4lsCVhJnvmVUNSc9bs+BeyWgyRzThOlMD9NN/74wRTsGwPHX7FZb22BFwEVXDzuTrGYnZ2RVSPjpAVoogWrQ5iLS5EebyYxkqA3n/bg4yWlQr6b54McTkQpqjGnkqWN9Xto8MPDIRs3Iv8iIRjehtM/oATtwIQ//Mc4s/zMymmx9Gq3nLCAeLESijOI36lrKSpLavtky0PliWfIWpEG2wVyY5z+WRAmqcWMuf4h1R7f1ncqSiv+qaP3vlS7ea615pGXjVKE5pnu+rmF3TKFN2oU7NW3iNYg2GFLQ6DLfpzw4FVU1okA0SmoMtsC0Pqo743n7fA+Ry1FqRsJgHIEk3nNp8Jmu4mMADpXc1RVgR/grcX9hBiFx6c5nwilraBP4CbB+ysoHgxBDA9oHWwzN0S+3xzRc8PsmabU4+qlAPiSGPqAKEyEAqVmu7S7bNVOxxrQjSgF+7+/Ey86sURIFdFjpT62LEchyCGDsRLotVpoXgQoZNW/lMS7TNOKk5VX+19e6Vxzp+K82f7DzHqErB81EaaulIPs1MOV9f2TK8lSbnB6BHNZiqzV1GZNfNELEq2q1fRlPFyc1WxmKnX11ZS/TLSa8jUKaLeLZB9mONPgLdlnN0b8/1+gbBsS/4M3s3ujFwrEGCniWtxJ3EiCFu0Yy3YAkJWeRLvseuxUZpaVHDKoI5iqa+KBs+yXQCsX0XRMzc91/rZXIRFyM8LblqzEjqwEYutvVGeENQG3ZsJQ9i1h4dbOHg5ZgpDlGsCH3ZPvfdBrlFYEsUU3xCkUsYa6p3nXhoU6qrsU7ossfGNoCsa72PkCoFwLZ7/PJN2xp+UM2BCosl/Zp/kVuY0T69R9fKy9/YrcaYql1NHfDmsW/9u6X35bxNSf1H3buu4RLjxywYCf0o5Y1hZZ3/r006Ua2dqj1xNui1kzdBRYHFUaO9cYs7W1Ftmgzf79HoMDFqAFMXNsnQyqSn4+hqCFSsAMWF9k8zJWR21X4R9JJCms4rR1TH0Yg+4tdUBx8XynBOh04+JaYV8rxc9Q/uX40x3ZB9gJwDYLJL71k/Hfb17n4H1P3fiDozpsDqGJTtYtctOIRhiGLnxe4Q1vr9mZPBIfAwObXR8CMVNAd/a7WbV8HH69vlA5QfXDxW3JeHvlgNNygmcOKfsUYEYNOxyLtIVmQRfjNWDEyXW1gusJoSZ+DleMqLylEBaWJHKQEaji9AwThoFtwdthJ2ml5aGcoy0C13ILXBZ2prp4gcdBQ9yzQ77b8JTn5nXvFbsAn6V2PppHuVQxPX4niIQ+Go918b67Nxf2JxjIjSDHvhFQytK3WgkBnbMWzlatPtMn2TnZdWj8zrRSkFKwYYUqdxgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000055\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":25},\"reason\":\"The query metadata gives the segment as all, and no fact statement, metadata field or bound column says the activation_rate and trials cells cover solo accounts. Drop the solo qualifier or state only the population the evidence supports.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2544,
+        "output_tokens": 719,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 564
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7U5CdVNrxjeuxiKmma",
+      "costUsdEstimate": 0.0268972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000055",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 25
+        },
+        "reason": "The query metadata gives the segment as all, and no fact statement, metadata field or bound column says the activation_rate and trials cells cover solo accounts. Drop the solo qualifier or state only the population the evidence supports."
+      }
+    }
+  }
+}

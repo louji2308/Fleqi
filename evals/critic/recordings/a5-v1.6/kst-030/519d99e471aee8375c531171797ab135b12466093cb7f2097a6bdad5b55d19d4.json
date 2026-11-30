@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "519d99e471aee8375c531171797ab135b12466093cb7f2097a6bdad5b55d19d4",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000030\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":88},\"reason\":\"The setup-time claim for solo accounts has no ledger support at all, and the cited fact says only that support answers messages on business days, not within the hour. Nothing in the ledger backs the timing claims, so they need new evidence.}\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1464,
+        "output_tokens": 157,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQGu9L4esr8U8iB4Jnt",
+      "costUsdEstimate": 0.0054846,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000030",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 88
+        },
+        "reason": "The setup-time claim for solo accounts has no ledger support at all, and the cited fact says only that support answers messages on business days, not within the hour. Nothing in the ledger backs the timing claims, so they need new evidence.}"
+      }
+    }
+  }
+}

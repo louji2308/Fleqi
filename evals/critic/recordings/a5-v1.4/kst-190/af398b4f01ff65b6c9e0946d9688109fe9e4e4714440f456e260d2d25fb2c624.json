@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "af398b4f01ff65b6c9e0946d9688109fe9e4e4714440f456e260d2d25fb2c624",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000190\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":91,\"end\":135},\"reason\":\"The solo claim has no number slot and says solo accounts reached the first project, but the query measures activation_rate for the solo segment, not a count or share reaching the first project. Use the solo slot and say what activation_rate measures, or drop the clause.\\\"}\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2297,
+        "output_tokens": 166,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChVAuV5cUWAomTVpESn79",
+      "costUsdEstimate": 0.0074246,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000190",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 91,
+          "end": 135
+        },
+        "reason": "The solo claim has no number slot and says solo accounts reached the first project, but the query measures activation_rate for the solo segment, not a count or share reaching the first project. Use the solo slot and say what activation_rate measures, or drop the clause.\"}"
+      }
+    }
+  }
+}

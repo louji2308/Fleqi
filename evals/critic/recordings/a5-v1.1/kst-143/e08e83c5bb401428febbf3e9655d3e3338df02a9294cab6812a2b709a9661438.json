@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e08e83c5bb401428febbf3e9655d3e3338df02a9294cab6812a2b709a9661438",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSwggKEAgUGAI4AUIIdGhpbmtpbmcSDOMqSlyZ7OZcXf2dsRoMdH1itmEB697SdXHkIjBiqZxpoU4Anho9pFS8yO1mXNlBrXaBMbAfJ16A/d9ICMbgmvjnvWXdTbows3HGiEUq3weRAv/5ff/L64+ytCGd52PEgA+e1CWgI23g5MnHX/DH3RdZeXf2rdkO0Bwz1zgrk8Rs5Y/uwWgxgpbtzMpbrtXaOOuCAbhVQSZ+6HwAm1ZuLKJ0JIuU+LKwGcn/cT+5/Z3yQivFwB+5FbL0zN6vLqbGcuZZtOnU0/74zlYa0s1B+Gfxtp9WhvDBSwFoZ67h5DfdGm4xdmlPKWml1cftsnY+1xaSEhWo6VLR1Y9hPbVy03cKczBgrtRU5odnRd9P1v3EjeWDVkp/+WUlR572XkyVX4u66EpDVKtWe2A9Owkt4x/tCU8R7M2nvjFA6dAs3Q7MN5bOsbgL21PNvZ6kL3QxPc8lj6+DmQtt8bKg4aIXOochRY0V57+54POjd5+h96zuD5WN8iZ4HxMcI5xAMe2jeREiIbPcNYdiKDP3s6sRLyrLmZy8YomDgT/ttYcL+LUVE7sGIEtTka9rG+XHpizdOfdHC5NUf3irwvSjPaDikdJj/5OdEXkKj8G6+ct8q5bH1S8nFsM0lpE85gYjVSExp4yhOhbaajsy+Dfvd8UpKsUrBII1/1B20J9SkccbEWNhAIAkdytL1FK0t5Hh+/B48GsEEk9SXsYCqY9Uwsg1oYhAmcslrBXHwEEC95Exc8aoDz9zT2w9ZsVvXptaq2xvTQST0sr7dykukINLLHYt86hYk/7lZOqAi8hFMfnjc0r4uXlYVYxFVGj3cG8pjcktN6oTL4FxTsL9JB1nCwUOb0o4rGg3PHPEu8EBnzoCmCzzvaOw2eRQOU3znBjEbcLpFrHpLqHHz+Un4K8WYtZXFLhQrevJ5sq/7QiTtAMTyxFYLgQdjFfP/Sc6cwDLorTWLeS4BJYKUo+JlLlZd6JeMdY+LNmt7eXAdASDKD9LOZX6JooxHKRVcSE25JbNrTXYhyZnpHN+0QajYG56uDBkzhKwWvma0P9ZMUfx04BlyQpSadgmPjRL/dl2gvn68X3lQrsPKKjwKMoz4cdsl76RjXrddbT/CVVKLKs68/xEcPCRCNQVUJ8PihRWPG6k/WELCid9pMISM6xifY3HG/nOMEFPN/nRRCuB6T6V/IK5DnD6xR6cX5wtVZuwzTJJmfCeQqs5QbXDCNOujfHYcv1897gNNopoW16dKEcGvLdEyG+nZDhYqAwDxY6OLOEINNlwJNo66BKa6yTNZngK0KkfESxaxQsd1yisQr8HFyuZen8A/cbimQ2Tmsp7AlNN9tDKUhvVOML880uTi4UILOmcaTGthfaSUIZgtAn+ySfpKu4YnAKjrzlCM/tF8coboCRYL2lzgQKMubqiNW6dntNiGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000143\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":85},\"reason\":\"The trust page claim matches its cited fact, but the first line of this first-touch message is not about the account's own evidence. Open with its stalled step, signup to first project, or a slot from its evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1421,
+        "output_tokens": 306,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 156
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjmDNvSTztYzCiphbNu",
+      "costUsdEstimate": 0.0137816,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000143",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 85
+        },
+        "reason": "The trust page claim matches its cited fact, but the first line of this first-touch message is not about the account's own evidence. Open with its stalled step, signup to first project, or a slot from its evidence card."
+      }
+    }
+  }
+}

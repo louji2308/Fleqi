@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3943639ffde1d30cd0a9824343882851520f933124ceab209bd3b8275fd8a9fd",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000106\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims match their bound query cells, and the fourteen-day window and solo segment are stated in the query metadata. The first sentence names card slots, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2594,
+        "output_tokens": 478,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 356
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVBtfBAnbhvTDpZCm423",
+      "costUsdEstimate": 0.0222772,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000106",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims match their bound query cells, and the fourteen-day window and solo segment are stated in the query metadata. The first sentence names card slots, and the tone is plain and fair."
+      }
+    }
+  }
+}

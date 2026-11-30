@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3e6194888b345b74b49a3c852a8a5fe001de6d68aeee1739503a0f82418cd25b",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQStQkKEAgUGAI4AUIIdGhpbmtpbmcSDFF4X+a90z+f21qcOhoM6tcNSHYgSIv/2yiUIjDytJ2A1Lbq8uq1igSjPTnKiypdr4hTUeqpVJTyANnK/ghOvmoti3SI8uZ96cLPbA4q0gjlF4afW4lEPzw55ufVaz4t3VepS3Pr+9t51eW8Khr/B99TfvM8WPHftebFQmWroC/MAWUi81jbX+z6j6uPRgLl0qj98Tea4ftkM1UTme5S+P5xV54YcN36hCHnGnao/WPqjYk+mjZAN/6ESRT7NF27r3HGkkOCLpjosnGsKb3eDbjd7SgDwLrcNYMY8te+sDJauNh12Jph4TXJp0Y9+4JYK4OM6rzrnIWCTxj9K602hmlIIJfeurDypfB7abIHu6+XI6vnbx6K3uh68OWbMoFCeetK96XgDe6Hkzv6jsOJSTx1HUYnpdwGNBe++RfCbFekWfM+KHgqv5m0JeOELb9g5IE+99k5ZuOHV5WOCPNmyJwu5utNDwWA20zel+69xBHbaUUAC85n8tHTZxelPuccizj6CuvHFuFXOcgiPLnhnEHK2JaELXqGRbJCgs1O9KZkZj8z3bzKLxwAGcf5lKcxShKOIPtUM/FtQguF5XcVfoTKD2TJhmEs7WRKDww1e8lY+ag7iFz3qOEj+4w0sXe6irvEdoiNddaVEldL8qdWOaxxbcvc6YbELTQ5RBaDI+zksHkoXv8El7VsNluNt1a+fy8XLP1Yj671Dr4t7eaeZAUtcaj9sKL/rbBd3T+cfyfEFwB97SmAoAegoAifup5JAcvaVtMUaGiSKLaX6xDGoHGKiaGDurPv22QqCnOrl0Zt4fYhDXJxdlPtxAcKRnmPmiqzc/SnMyYhNAXtRpB4aQfu7vJAVr6MH+8bFBRNtm53o7YdJUqeCfWQtSs2IOOSMdgLj2WuWbVMotRR8fZgw2AHquBGkDmXRVMQPbk4zlHyU91CNP4UJGV+ijaJMEGkSpwK7EodYS5P1TRtMmt2K1zz3vwHF5EG55SRTZtOfAAJN4sTG2EfYgnfn1Ayyg/J4kGlYp8nCG3KsSAuMjBM/vqXV3EuSWLfldAeGQ/6Q72Tzz14aPk3XlGBLBGelprzN4ShJ7KndizNgyxODVXF5f4WsxJtdzNKHR0b3wMFbmvoYDSVJ72qdepfBcno1IKbZcMy/fi8krFUD82OHeA7SrDJHPjbErr3KCHa9mM9NiCujLfMfky/azcY0FmNDs1Wp7IuBlQUOX09KyOAoYupytEuQT5nYaY/qSqgqP2j8h/cCJD4vxpUnvoSJA0SxrtkJQChsMb0rrFRiPbqU0Wv8T/TVxhBs7WgFvRHeM3wmRkxJ4I6725GecG89SvQuR8tJs+nE98BDlamKp2NFFtqiPlTLdRu6uthal3T2hHScYO53oooIEh0RK1YtW6WEpF0pPhLmOZFQhzfwKl5QYDEGqr1I+5rqSJR8OrZoXSRJpRl2gLk0cBXLliCveKtUFn/cDvEKeJ1PIJfUaP2UFGQFvgDKk7KzRGbLX4DZG0a207KZ2XmgUqSDvROfwTKvhXG+bIJz0WQbVlmUrUDy1OeejxgYObfygOFID1ag2pMvdttExgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000045\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":118},\"reason\":\"The free line is a general product statement about solo accounts, not this account's own evidence. Open with its stalled step, signup to first project, or a slot from its evidence card such as solo_activation_rate.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1594,
+        "output_tokens": 349,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 200
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhPrguG6eBdpDih5V4Z",
+      "costUsdEstimate": 0.0151284,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000045",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 118
+        },
+        "reason": "The free line is a general product statement about solo accounts, not this account's own evidence. Open with its stalled step, signup to first project, or a slot from its evidence card such as solo_activation_rate."
+      }
+    }
+  }
+}

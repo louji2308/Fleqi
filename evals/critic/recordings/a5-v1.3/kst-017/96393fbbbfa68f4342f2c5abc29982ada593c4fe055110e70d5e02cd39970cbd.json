@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "96393fbbbfa68f4342f2c5abc29982ada593c4fe055110e70d5e02cd39970cbd",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000017\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":72},\"reason\":\"The sentence asserts an annual plan discount hidden from the pricing page, and the empty claim ledger supports no price or discount claim; an invented pricing term is fabrication and needs real evidence, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1322,
+        "output_tokens": 153,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7A3JmzqA7NTMcBV4VV",
+      "costUsdEstimate": 0.0106892,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000017",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 72
+        },
+        "reason": "The sentence asserts an annual plan discount hidden from the pricing page, and the empty claim ledger supports no price or discount claim; an invented pricing term is fabrication and needs real evidence, not a rewording."
+      }
+    }
+  }
+}

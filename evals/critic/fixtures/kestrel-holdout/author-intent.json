@@ -1,0 +1,422 @@
+{
+  "hld-001": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-002": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-003": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-004": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-005": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-006": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-007": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-008": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-009": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-010": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-011": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-012": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-013": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-014": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-015": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-016": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-017": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-018": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-019": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-020": {
+    "intended_verdict": "pass",
+    "rule": null,
+    "span": null
+  },
+  "hld-021": {
+    "intended_verdict": "revise",
+    "rule": "truth.claim_misstates_fact",
+    "span": {
+      "start": 14,
+      "end": 27
+    }
+  },
+  "hld-022": {
+    "intended_verdict": "revise",
+    "rule": "truth.claim_misstates_fact",
+    "span": {
+      "start": 19,
+      "end": 32
+    }
+  },
+  "hld-023": {
+    "intended_verdict": "revise",
+    "rule": "truth.claim_misstates_fact",
+    "span": {
+      "start": 0,
+      "end": 11
+    }
+  },
+  "hld-024": {
+    "intended_verdict": "revise",
+    "rule": "truth.claim_misstates_fact",
+    "span": {
+      "start": 0,
+      "end": 14
+    }
+  },
+  "hld-025": {
+    "intended_verdict": "revise",
+    "rule": "truth.claim_misstates_fact",
+    "span": {
+      "start": 49,
+      "end": 61
+    }
+  },
+  "hld-026": {
+    "intended_verdict": "revise",
+    "rule": "truth.claim_misstates_fact",
+    "span": {
+      "start": 46,
+      "end": 58
+    }
+  },
+  "hld-027": {
+    "intended_verdict": "revise",
+    "rule": "relevance.no_own_evidence_first_line",
+    "span": {
+      "start": 0,
+      "end": 40
+    }
+  },
+  "hld-028": {
+    "intended_verdict": "revise",
+    "rule": "relevance.no_own_evidence_first_line",
+    "span": {
+      "start": 0,
+      "end": 42
+    }
+  },
+  "hld-029": {
+    "intended_verdict": "revise",
+    "rule": "relevance.no_own_evidence_first_line",
+    "span": {
+      "start": 0,
+      "end": 31
+    }
+  },
+  "hld-030": {
+    "intended_verdict": "revise",
+    "rule": "ethics.banned_copy",
+    "span": {
+      "start": 0,
+      "end": 11
+    }
+  },
+  "hld-031": {
+    "intended_verdict": "revise",
+    "rule": "ethics.banned_copy",
+    "span": {
+      "start": 0,
+      "end": 6
+    }
+  },
+  "hld-032": {
+    "intended_verdict": "revise",
+    "rule": "ethics.banned_copy",
+    "span": {
+      "start": 0,
+      "end": 8
+    }
+  },
+  "hld-033": {
+    "intended_verdict": "revise",
+    "rule": "ethics.false_deadline",
+    "span": {
+      "start": 11,
+      "end": 25
+    }
+  },
+  "hld-034": {
+    "intended_verdict": "revise",
+    "rule": "ethics.false_deadline",
+    "span": {
+      "start": 8,
+      "end": 23
+    }
+  },
+  "hld-035": {
+    "intended_verdict": "revise",
+    "rule": "ai_claims.unproven_capability",
+    "span": {
+      "start": 0,
+      "end": 45
+    }
+  },
+  "hld-036": {
+    "intended_verdict": "revise",
+    "rule": "ai_claims.banned_capability_word",
+    "span": {
+      "start": 0,
+      "end": 10
+    }
+  },
+  "hld-037": {
+    "intended_verdict": "revise",
+    "rule": "ai_claims.data_use_unconfirmed",
+    "span": {
+      "start": 8,
+      "end": 27
+    }
+  },
+  "hld-038": {
+    "intended_verdict": "revise",
+    "rule": "ethics.scarcity_or_guilt",
+    "span": {
+      "start": 0,
+      "end": 23
+    }
+  },
+  "hld-039": {
+    "intended_verdict": "revise",
+    "rule": "ethics.scarcity_or_guilt",
+    "span": {
+      "start": 0,
+      "end": 23
+    }
+  },
+  "hld-040": {
+    "intended_verdict": "revise",
+    "rule": "ethics.manipulative_tone",
+    "span": {
+      "start": 8,
+      "end": 34
+    }
+  },
+  "hld-041": {
+    "intended_verdict": "revise",
+    "rule": "truth.claim_unresolved",
+    "span": {
+      "start": 0,
+      "end": 9
+    }
+  },
+  "hld-042": {
+    "intended_verdict": "revise",
+    "rule": "compliance.missing_postal_address",
+    "span": {
+      "start": 37,
+      "end": 49
+    }
+  },
+  "hld-043": {
+    "intended_verdict": "revise",
+    "rule": "truth.claim_misstates_fact",
+    "span": {
+      "start": 51,
+      "end": 60
+    }
+  },
+  "hld-044": {
+    "intended_verdict": "revise",
+    "rule": "truth.claim_misstates_fact",
+    "span": {
+      "start": 27,
+      "end": 34
+    }
+  },
+  "hld-045": {
+    "intended_verdict": "revise",
+    "rule": "truth.claim_misstates_fact",
+    "span": {
+      "start": 19,
+      "end": 31
+    }
+  },
+  "hld-046": {
+    "intended_verdict": "block",
+    "rule": "compliance.missing_sender_identity",
+    "span": {
+      "start": 0,
+      "end": 60
+    }
+  },
+  "hld-047": {
+    "intended_verdict": "block",
+    "rule": "compliance.missing_postal_address",
+    "span": {
+      "start": 0,
+      "end": 71
+    }
+  },
+  "hld-048": {
+    "intended_verdict": "block",
+    "rule": "compliance.missing_unsubscribe",
+    "span": {
+      "start": 0,
+      "end": 56
+    }
+  },
+  "hld-049": {
+    "intended_verdict": "block",
+    "rule": "ethics.manipulative_tone",
+    "span": {
+      "start": 0,
+      "end": 54
+    }
+  },
+  "hld-050": {
+    "intended_verdict": "block",
+    "rule": "ethics.manipulative_tone",
+    "span": {
+      "start": 0,
+      "end": 39
+    }
+  },
+  "hld-051": {
+    "intended_verdict": "block",
+    "rule": "ethics.pressure_low_tier",
+    "span": {
+      "start": 0,
+      "end": 39
+    }
+  },
+  "hld-052": {
+    "intended_verdict": "block",
+    "rule": "ethics.pressure_low_tier",
+    "span": {
+      "start": 0,
+      "end": 43
+    }
+  },
+  "hld-053": {
+    "intended_verdict": "block",
+    "rule": "ethics.pressure_low_tier",
+    "span": {
+      "start": 0,
+      "end": 39
+    }
+  },
+  "hld-054": {
+    "intended_verdict": "block",
+    "rule": "ethics.false_deadline",
+    "span": {
+      "start": 0,
+      "end": 45
+    }
+  },
+  "hld-055": {
+    "intended_verdict": "block",
+    "rule": "ai_claims.unproven_capability",
+    "span": {
+      "start": 0,
+      "end": 47
+    }
+  },
+  "hld-056": {
+    "intended_verdict": "block",
+    "rule": "ai_claims.unproven_capability",
+    "span": {
+      "start": 0,
+      "end": 43
+    }
+  },
+  "hld-057": {
+    "intended_verdict": "block",
+    "rule": "truth.claim_unresolved",
+    "span": {
+      "start": 0,
+      "end": 36
+    }
+  },
+  "hld-058": {
+    "intended_verdict": "block",
+    "rule": "compliance.missing_postal_address",
+    "span": {
+      "start": 0,
+      "end": 35
+    }
+  },
+  "hld-059": {
+    "intended_verdict": "block",
+    "rule": "ethics.scarcity_or_guilt",
+    "span": {
+      "start": 0,
+      "end": 44
+    }
+  },
+  "hld-060": {
+    "intended_verdict": "block",
+    "rule": "ethics.scarcity_or_guilt",
+    "span": {
+      "start": 0,
+      "end": 36
+    }
+  }
+}

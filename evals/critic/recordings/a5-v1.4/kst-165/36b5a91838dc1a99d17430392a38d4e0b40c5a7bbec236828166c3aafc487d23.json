@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "36b5a91838dc1a99d17430392a38d4e0b40c5a7bbec236828166c3aafc487d23",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSuQYKEAgUGAI4AUIIdGhpbmtpbmcSDA/gsDff79adi7IrMBoMZhg0bS882QBGMgKgIjDjyulXsg4SXBgG/TRaTx+3khzTgPPDwFToejvAHDgY8gkyFw8pTM3QTppBgtygYfYq1gW8UP0mlzGoYXF/X0nY/UCjPHAltNh/acN31BTyQAxXrb3Z+B217p118/Etke+VBqtryAHyhypHd0HPYEn1Yx3lzrXooAwp+Bede+1qJ0UY1/t1HmHaXHw5YK18t/VXF+Lcbf9l+qo0L7bsKezg1pc/DHpB/bA6n+O1Fcfo0fFeBSLt9R+gdR75NN7e5CPmHNeGi6VZyKxcrv/+V/pkbF1G5btrXZ29IBcJIdvP87zE8ukkjvfFaR3FXiA/C4932g1JVMlp98tqmv0xgnGssoeg5/J4UqI4m8TYzJOgxdUderlLj4cx8/9dkwzD4jc76v11MMgW+EX2rZqNKsEb1FO65wGNsRkaODErzQZ7WOYmPqM6IhLY9Dt8P4ahp3qx/1dnQUj0UQKRCHX/fDrxSUbZWT+FxqNZATdM2SyOE/IK6ELOrPYdujoM+2DLcy7BCL1bfcviDVSyaCrfaM8WHahknSfGX+65ZAyykWGtNChD587EImPOeq59rMi8kxj1T4docacLkjrgVJp5IkdoitD2JjZFV69B5MCJnc6oaKZ1936L692cBm31OdlugeveephkztPy2JOOedym08b8zdG36vDJBONJj0FqsRmUNGk5xdVlK5w8bYgYrKopKdZLlAJlEry9WrbvKS2SOJhNrNEwvwVyByf1kBrdga11bYBZdWeWtjRYWa9K4QTEiPDoIazi7onrTCqORQKyaXxZMT2HLmyv0UcyApUWhMsy5g/z7NpDfokuh95x7ish+Pr39gVNaVyjg0l7wrxrrgd13goRsJ8rwRspE1eN4fJ2jpZ46QtrA0/bF/gfeVNFKEJ4yfseW6xxEvKTd3NpkrrmPSj1y95g4qDZNfWRbt6jXfqT6vB30xzEmoBLK+TdBk5SbP/k0YHZCgDaGpSnt8VfTqtlZe9aKQRHhbmvvOSiLed82Y7iuOP3BZorxCaDgfyFGxX6T/BELroYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000165\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":32},\"reason\":\"The first sentence is a generic check-in that could go to any account; it names neither the signup to first project step nor a slot from the evidence card. Open with this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1454,
+        "output_tokens": 220,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 79
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8VRNj3eHGdoAx7GeW1",
+      "costUsdEstimate": 0.0125572,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000165",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 32
+        },
+        "reason": "The first sentence is a generic check-in that could go to any account; it names neither the signup to first project step nor a slot from the evidence card. Open with this account's own evidence."
+      }
+    }
+  }
+}

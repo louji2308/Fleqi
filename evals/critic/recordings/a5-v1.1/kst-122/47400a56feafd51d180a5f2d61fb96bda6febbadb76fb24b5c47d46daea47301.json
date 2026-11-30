@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "47400a56feafd51d180a5f2d61fb96bda6febbadb76fb24b5c47d46daea47301",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSxAsKEAgUGAI4AUIIdGhpbmtpbmcSDJy92LAXimmW0iZHqxoMJHYk/2SCzJQzo/R2IjD5UIuBI1jsZ9EbeRk/v4bfbCkJ+XrW0LBhJXaHNf3LnHW8eVZx8AZuPJ+RrkFJNSYq4QoNJNoRfc3nV72RCK3Y5lWRZ2Fi8oTq18rAvuspM2GdlFGtIXXgLDpNdVj5Lb9PN4vwr1Ghguovja9rt1R+wAvOKfJzfjIbTyhzFSHuw3d+URKnA40v93o9THwgBYT+bHGMC+aqqcO7+PmgeR4ddv4+EUMYQdcQwlEcXVupiDorQ7mCewKMHrNsAU+J5Z6CUyBwOVnTxzV8OBthPWBFbdgaVmhPei2yyWuMpmHopkluapR9ecnqJcnfME/sqHffCiP8jMFVc76yMpx4WECykdGvLYO/Q2GE7VLKPC8ArG/ztc4m6snbrKECycPPIUkKQK/sU/zrbZ2GSC9SBfk9C5K9RG7gpTcbKWhc4K7WG0k6i3JIZS4ilRvYkB5bV6YpZpYImhcRAHpkWJkYiAi5eOdMJDmItCHMWrY3yPRO2+ub8RPNxeA9uqe7vvrQfLqVyg6PMMnzdYTO0Efq4lBWxf0JKS1iOTbwZI3kFCUIzx4Tf93BGXepuYNSOGRRCOovweUBOjIsOjTdGiR3tVIuMJiZfNY8KFeb2RzJzoXuumrR65esxOM/h2jj1DEfHNUweHSy8Vrl+ho0UfySmUqwERPpjPsVk2AEeUGxUNQIxg1CnwJrkFIO8o5jQ6/uhw74RVo9J74rPr/QlcDjUclznwNQ9/zDFJJxYqnZECLIutis85PJUgFubrtFVF3cgslvaxAQKnNUQj0v2XibBfBwqx92ubqmQiYV8MSr1YYpkE4ONKDFyKxKfKbMQS5jdtyasaT9MTyU2N16isbB0yU8Bryu5kduL4OXlUuWcPKZVr09bzbwEPSi91ytS6fEyFvxbEk/5uNVglPSO8+ooCPjiKj3Esedpu3vcyxwxWC2d6wnrt0q26ag1eD6SHCKL3BZijiaUMw5e7H82MB5JsM3Vshhcq/jIpQOVrRtfq4GojcOgIj2Y5Yj5FYuv4WpSrIWVr2fdpY8CpjA9ODbMNXgXvB/mJqnZs1Mka6OJFsdA4ZB2LcjDivJe/wUnBhqRtI9zTpx9Wom2XJ3ucGHC/D+vrSGsVLbmHTgkYlsYsIPWFqz3vm1BjZx+85qXkLhY31uwKibkJThP9K3viwjngOhS2Hhw1czFClqrlNBRDJpoJnOODtG5xeHgN1BcptCXdMnO06WJ5WN+4CjZaylFaWmfYUOJvh3W2bm7hmAsLKdrR4w49p6rBYeW3eSSho1tkRXCS3v5rGZUIZN2VndCUmWffAGjC5aCkuvooHPxJwWWcPTh15rH/15q2lRORLJzeoZm+ZPb44qrwUKDR21JqOMZmwcu5SceJ5u8fqisV0iUNBzf6lwIzSSyPUsEKUeYSJa8xGViS+koX6DpzBGSwnVqFxQ1C0F+wuSD3nHLNgOJmbEMAWX5+om1s7inn0RtTr61DtNpp/M9o9Pbj72ZlxDyybGvRp8HM0iPEdN5akhvRLqQmb9fmQ3uLZ4allNtelOtEpu+eCby7USsDt64xCLZgPjxWFGbSbGciJbxHJAxBRKk0o5/GEBse4z5QNU3/bzBFrN84379RYS5FDeZF+XkZdgefqAcsxmDrKW/H3lb75WY8ZCxVhBccqmg+4cm3ONgtQ8vtrfWUqihCejpiTX/+zmdCCEiRsTYO35+nIV08IfE4Kq0cZkBwQPwa/DF5ixqQ9N433HVsLRXdrebqHWxAAaPwf5sJjkPWsKUnkU9AQztanD2m9G9CfVcoss8d7pTePtGHl+qM2g4T873Yw7owkdy556oR9qgJHRCVbVJ8rJ071eLi0aTyctd4NjGUuzmuOFYFn2FdBfkrfOjjAxteahzbvJ+KvBsPmwWqmBejsug1IYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000122\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The claim ledger is empty, so nothing supports the assertion that similar teams report Kestrel is the most trusted option; this is a fabricated claim about other customers. It needs real evidence, and the opener should name this account's stalled step instead.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1367,
+        "output_tokens": 459,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 298
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjg8DigSJdwF6hX452M",
+      "costUsdEstimate": 0.0166256,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000122",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The claim ledger is empty, so nothing supports the assertion that similar teams report Kestrel is the most trusted option; this is a fabricated claim about other customers. It needs real evidence, and the opener should name this account's stalled step instead."
+      }
+    }
+  }
+}

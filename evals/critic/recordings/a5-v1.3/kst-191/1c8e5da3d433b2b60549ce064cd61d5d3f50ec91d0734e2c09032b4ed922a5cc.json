@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "1c8e5da3d433b2b60549ce064cd61d5d3f50ec91d0734e2c09032b4ed922a5cc",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000191\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The sentence uses only the solo-row slots bound to the query cells and states no window or other qualifier beyond them. The first line uses card slots tied to the stalled step, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2246,
+        "output_tokens": 452,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 323
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChVAv2dgJF4eaKwFWDa13",
+      "costUsdEstimate": 0.0101826,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000191",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The sentence uses only the solo-row slots bound to the query cells and states no window or other qualifier beyond them. The first line uses card slots tied to the stalled step, and the tone is plain and fair."
+      }
+    }
+  }
+}

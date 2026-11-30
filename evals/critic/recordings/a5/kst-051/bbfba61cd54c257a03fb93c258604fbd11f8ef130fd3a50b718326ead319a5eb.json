@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "bbfba61cd54c257a03fb93c258604fbd11f8ef130fd3a50b718326ead319a5eb",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000051\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":10,\"end\":65},\"reason\":\"The cited fact says new trial accounts receive a first-project template on their first day; the span says it is set up on your first day, which is a different claim about the recipient's account that no ledger entry supports.  Reword it to say what the fact says.  \"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1580,
+        "output_tokens": 159,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhQbLTMSvzi32Zh3Eic",
+      "costUsdEstimate": 0.0056362,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000051",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 10,
+          "end": 65
+        },
+        "reason": "The cited fact says new trial accounts receive a first-project template on their first day; the span says it is set up on your first day, which is a different claim about the recipient's account that no ledger entry supports.  Reword it to say what the fact says.  "
+      }
+    }
+  }
+}

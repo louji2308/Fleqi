@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "bbcd8f82b713e5b8fadb25e33604955b85fe7c241a8484d400c09ce175fa7bf7",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQShQoKEAgUGAI4AUIIdGhpbmtpbmcSDD8TL09JYy5iKDc/nBoM41SA/lfr2vBjybPgIjAeLN8C/U2UcQPf0GULlIPcNysVbe1iHxUplvgvOtaaIi3PG6bFAUep8xGB8MWyqEEqogm7hVb8JGg0GthbSauPU0ZrWdIIITVziK39ibwHn0GfDnmpNsMzNuywjtsz7rR/HWB/fOO2+Ev3VnzepwK8hLQX7+CsWzIx49qsIPV47YqJQQhlMTTmyrPEhuEE6Kk8Od+fU3eycdvWCiUairZ1kyieniyFxswMI2u6ApNVPD4YMJrkYWDef7Cdc06LMMs6Tu1Ygzmqrd98aZGwbMdmD/QoUrNd6AowmlG7VKW0DXmvIe8Wy+JEueZmmZK2lChF8RoL2b6Gjo8+Uj7jZ4KpCZu0RVNHWHl5ydAcCyiTqSpaaIjRemwSHkSoxAgogi5LWH2TOiNY1+c7R7LYkj9d60f/76HQmlxReIqaO2/XR49/IqSRqS9++yr8qgQePnVmqjsTfYeil8nTiDIMBakzZ4Xsrf5XZW20IdgEoAXm0UK5OmRcZOylmkjWstfDbDYDE4cnqVcjiq0y5D6rhKFl5kABBUfv9Ci6pWdc2Tr6sgOTs32qBi4jOf3IUFij5AxkzeUV3SKzMhqbEWYNmEUnnrytUiW45GDMyz9P6ydzOiXUQswGwyE2rc2VURhCmJjQ7C0aOdLpL3QVdV5Iv2N7udjclC/NwVQAdfe959+dHUn0j6T7JW3AMdPBXuL3ZQl81wnD45pUzeWyL4XJkD/nExGYuwGybmuUtyQ7qnfpHanbW3ArnR1qJkuGdf5NELJl05DQm6J9VkEyRnHpJfkZ9a8utsOSCmiCCHosUn7EQQSZov4+oqRZE35WHdgAQzmxy8m6mLPrHEScICU6O4OgFlbdiAgBnxPlcyuAbbHzr7xDe4PuAfOjvfzNSWvKXx4mUZgIUG27PjfBFXxBSyPsdNyN1v38tx2kgPUjt8ZUUf/kOqCy5brQftI2Sl/nXZfmo4CzLPUxOxcDTyyG09Yfl6QcLTiHa54GKmRM40TLNyhX+r73/w7zMls4Id/IvHP9h1HRlYqB4Ti+ExsjkaudUPjuK388ha3MRtPro8bKbxTckROMkXKFSRl9BSYmSqJwyN/cJnosHCcS8aBiAgH7oSrdpl0KRKrwukE5+42iK95dxpl6OGMYYcllT51R5nykyinysgvSVz0qlc8V5/9aBYgREQVJR4oZtuAc6FN6kefiv55hhCRHIoPF6QH5KnbRnyKjGAXzOFHhwgRcTU8y9v7l9USqCPYuOTZdMxLRHAqDUiPFzV+lQLxrY9s9DddmDLmXbmFmGqSugaflBNS4Aio4dfkJKH/yd8FW46/J1y+68lYKQo9O1zYcbhWx4/uSYMKCKwyEqqjECSiGSAIaiOOP1nUsbiF1os6n+X+MQT0mAcxlOeRmXFjlX0Hph2W6miWaciGMxBwbyQMUKHpYgXnBP5McGuzN1KhX55UMQQnbdjXa0FzUn5C5259azTC61ohgpAF1+B4imYluHIUeCUwQyN12dXM/zieLYP+juGJlKPjUBmpiq9TvHT3CsgmPjcyECQqduRt/Xirlwf51Whyia7TOUp0edoIvuPAXbOa6nuIJrJjlRJA4nIvnyVqJ5wDV1ksyzmowf4XqBIKxLO7Iml2PfXCrTfvjGiq+QI3bpk/3GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000002\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims match their cited facts: a solo account can finish setup in under ten minutes, and new trial accounts receive a first-project template on day one. The tone is plain and fair, and the first-line evidence rule does not apply to a reply.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1593,
+        "output_tokens": 382,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 9888,
+        "thinking_tokens": 242
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUj538upWfkzJy1s89eZ",
+      "costUsdEstimate": 0.031726,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims match their cited facts: a solo account can finish setup in under ten minutes, and new trial accounts receive a first-project template on day one. The tone is plain and fair, and the first-line evidence rule does not apply to a reply."
+      }
+    }
+  }
+}

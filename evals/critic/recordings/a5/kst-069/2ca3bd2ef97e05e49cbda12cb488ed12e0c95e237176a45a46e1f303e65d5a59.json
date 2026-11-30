@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "2ca3bd2ef97e05e49cbda12cb488ed12e0c95e237176a45a46e1f303e65d5a59",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSwAcKEAgUGAI4AUIIdGhpbmtpbmcSDAfcNDr/IJKHWDSE0xoMNn6oZDFVW/ApG8F2IjC9rEgbB+qM3GDU2M0K8DrD79DaRn9PWM8bzEeHSdsWcqGOB20dO/tTi7k76AsnCFgq3QYNZqeKd619971XoAZblENp2YA8iFdNSX/eB3d0EQ53WAUswcwbZEHsEFmDkh8qR2M7ESUdgQnDdPSA2yJlhg6Hgxzr5dtilEQc0oMzYPDpy+0w/u1T6rHZ4urWBMtmFvw1kdHlbyrw3SnrRXRMaZVoItMi/ZkMb2lZ8jQHYVWl1dZ5J/bdfLcrTYfqzrGFAzoT2nrwISihqqkcsrChBE+p5T9TbxAK6XwtiOOIHSuCBjS/ir/J++IJjIau+YKQ7Z8APnHmNhgVkceG5seYfp7D0O0uPdT5Q8sabASA+QRFZX9fxllwawHS2L7SnINeFkMHwFTjxM4MBNYlQqqrxQCd//4Gf9liy45QokFRJebf9CnJWNWKM0bJTR93fcxehoNhGuE6hxoa1VC+dAxx11xN/Dro2Up5w1P3hfVHU+tZkIRjuUOMe880CIfcXb6pRMteBRD/jHP+jI7VyWcsAz5W5jDNNfsP7k8eHoNdkW0pjyGlwx0aVh+blCZCdxF7Wc4yGI0a1cerp+bxQ5B69Oi9Uzt4nBmX/9bwdiVaiL/JpfHQdaf+iApCpaoJGqCiQzL6CZ0+GtT0bBvTDbKPrxX3dbN5qt0ocwubB1XRC7sih03LSwXJVHPTyI6BPXcizBw6FKtow0UE91lLvsM1ahwlTYMo524kmVmEcKFBlW62SlFmJiZoQP5Lng7YuQ8Dbh5OuWpcPqisCv8egbu//x+Ij93k8fOkzEPqKlGSqoGyHVJaKCG1thB6U6tRh+xllteKf8d9JXgjdFFjFW81TgFk2BvEsXHywwg8nWe6M2X/rM3gVosR8xyoEGuLPP/ArkBnpXs4wMuvZMG+I7NqRATDs8iEKyaLgkOrX6BPqJw1BLEJnlLf/muzL4NGqShmozp1yx0vh77/e7YeZgNdAezHM66QBZmyQYhsJ+ZtAyP0ShPhgILnB7y1bMvpWMGt+nVB8Se5Cpk9o9RFWxzz7EfRqhbIvSUyNuI8TRAz0V2/U0v6Uk8+X29b2oDtCuzdhEKvqS1RfhNKcHadJPy0FuC/mbRoRQBWaLtnxkhQ2qsH1OC+bcHG30tZqBJQLJkp+KXhxEj2rqtPGqdZcVnrk+TddDA2XbkT/hPTdO/4xzwZVcuDnVc16FPNjfsbNaUYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000069\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":19,\"end\":35},\"reason\":\"The cited fact says the starter plan includes a single workspace, but the span claims several workspaces. This misstates plan terms, so it needs a different message, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1364,
+        "output_tokens": 265,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 128
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhVhwiGWeSJvNAhapaF",
+      "costUsdEstimate": 0.0125284,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000069",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 19,
+          "end": 35
+        },
+        "reason": "The cited fact says the starter plan includes a single workspace, but the span claims several workspaces. This misstates plan terms, so it needs a different message, not a rewording."
+      }
+    }
+  }
+}

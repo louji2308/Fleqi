@@ -1,0 +1,14 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "count-a7fbfc70c25aefddbb9429a1af707d211a9385125cf5de71b13258b87d719c3a",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "inputTokens": 11452,
+      "modelId": "claude-sonnet-5-5"
+    }
+  }
+}

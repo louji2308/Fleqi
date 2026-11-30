@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "eca3a44e83883596bb42699c1a362ed398f90910c1d7def62b882ed54bdaf800",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000039\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":52},\"reason\":\"The first line is a generic statement about support hours; it does not name this account's stalled step (signup to first project) or use a slot from the evidence card. The claim itself matches its fact, so open with the account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1341,
+        "output_tokens": 154,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjMyFxgPqgHxmCWrV4m",
+      "costUsdEstimate": 0.0052108,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000039",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 52
+        },
+        "reason": "The first line is a generic statement about support hours; it does not name this account's stalled step (signup to first project) or use a slot from the evidence card. The claim itself matches its fact, so open with the account's own evidence."
+      }
+    }
+  }
+}

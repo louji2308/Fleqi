@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4d075cedeb3d8139f2d2d77cde6ae04f8470e49708b813e302740ed5965ea942",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSkQcKEAgUGAI4AUIIdGhpbmtpbmcSDLGIXR28VRTWcygEuxoMjuQ6tfQZPvTrHRcSIjCmLaQsU54fLH179slPq+P89o9RmnMP1QYSeZkz0EGSRf2SUzCaBFdZSSfVt8Zs6l8qrgZlxTnOiRXaWHHDPHPQHhOSB2oVZ9hEdYcwe3xitIR8YYj5CowS8gN0FgM7HsU2GI5yt9eoickoLB1222thrfkandp2mXkNvz5TkpSutbI3DbwifDrRryRQOrsf4wsmnf9bF8NL3leDDNdHHnc6mpKCTRkk2lcsKce05z0D49R35PffwxTHs8tjzGeIsXNMTQwMUtQMJrRA+3HqwC0yTk5K8IJFLN/UWIwnuBSXJ1vy0kEMtrj1sOpFEDu2G++NmFc7XO0Pr2zNGGluAaoi71zch8ZnfzqPH/swI8WkWKuI5r289HQttLOz8x4ofIL6ZKHV7DMo8UmJlsDwuAhezcmZ3CFUuITecbGfbnWcKqNhMNimYxpDuYg2fJHaevbed+lMnYbAbMCgKYhVDx0/+8FiNDCr6yZ2kyPdivQN+p4vPduq6qKUrTgGA0bwhv7Vs17RArh0ktG3banAoLRXAMjlTkLu8YTiiqkCQwyuIC0LIF6hEnaSiJmopnPNahSQw/Ss2wRAu/ztmths6rMvDdLwyXJBAsyht+/6k+QKGuRKJwHGXLCKuQB/XBV5xZHHeW9X1GK06yhw48cqLaR8RXEr+ZdDjRLKBbdBPR2xjFJ7OObLRvujV8wf2979wxbA2FtfAQYh2AM37L3lp6o7/oTKRcPNpb751GBJ3fGBM+IhfaYZdlBz1QfaxC/Nw60d3Khlhc8U+lSTjz9yPju2e4SpnZjC13Hq1lmzVrTcKi6rd7X831fxGIGGHDTG2fYmHLM4aTF02xMoUUjZ42Ve42ADY/0e/rL3Eydf1SRojo7iwN+7pBxK9Z7OcChTvkN4qQ95t15AgcoJ2yV3l2aIkcwEbbfYdCXrHNNQMD3gU5iChb4rDcFEgHl5BDkBbTHBJsucqKTwdaWBZJjguZK8F3fTmC8PVklPmSXiIKcx48jypp82FovXljn9uw38aC5NW5e97/Vxii+azmEDv4JqKgQM+9x0UZmA5B3CGrSKz1elCcgJRvuD3B6yKGm6xJ9lW1E/eHsQRdzmbHDgBwTiA8pSrx++uTldZQeXFMkpFxGEdbvciOBMzZaVeSz6+tVkGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000089\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims say no more than their cited facts, the first-line evidence rule does not apply to a reply, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1641,
+        "output_tokens": 218,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 110
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQmkbwEt2txmLn6oLGB",
+      "costUsdEstimate": 0.0128972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000089",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims say no more than their cited facts, the first-line evidence rule does not apply to a reply, and the tone is plain and fair."
+      }
+    }
+  }
+}

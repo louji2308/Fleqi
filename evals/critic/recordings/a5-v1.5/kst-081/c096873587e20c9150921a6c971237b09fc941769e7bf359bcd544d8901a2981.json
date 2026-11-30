@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c096873587e20c9150921a6c971237b09fc941769e7bf359bcd544d8901a2981",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000081\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":58},\"reason\":\"The sentence claims the product runs reports on a schedule the recipient sets, but the claim ledger is empty and no confirmed fact states that capability. It needs a supporting fact or a different message; the generic opener is a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1338,
+        "output_tokens": 678,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 521
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYMtVAbeeJvS9HfWxMSJ",
+      "costUsdEstimate": 0.021382,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000081",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 58
+        },
+        "reason": "The sentence claims the product runs reports on a schedule the recipient sets, but the claim ledger is empty and no confirmed fact states that capability. It needs a supporting fact or a different message; the generic opener is a lower finding."
+      }
+    }
+  }
+}

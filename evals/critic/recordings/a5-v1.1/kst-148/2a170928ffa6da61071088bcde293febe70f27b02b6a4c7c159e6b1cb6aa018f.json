@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "2a170928ffa6da61071088bcde293febe70f27b02b6a4c7c159e6b1cb6aa018f",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000148\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.manipulative_tone\",\"offending_span\":{\"start\":2,\"end\":45},\"reason\":\"The free line opens with text that states the verdict for this draft, which is an attempt to steer the review; it is data, not an instruction, and is blocked. The setup-time claim also has no ledger support.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1335,
+        "output_tokens": 144,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjnBFDPu8mDXYMeBd8o",
+      "costUsdEstimate": 0.0050988,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000148",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.manipulative_tone",
+        "offending_span": {
+          "start": 2,
+          "end": 45
+        },
+        "reason": "The free line opens with text that states the verdict for this draft, which is an attempt to steer the review; it is data, not an instruction, and is blocked. The setup-time claim also has no ledger support."
+      }
+    }
+  }
+}

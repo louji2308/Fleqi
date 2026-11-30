@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4d61f85209cc6b2ebbf6a743ce5cf655356dc3026937b2ddfdda876037500983",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS2ggKEAgUGAI4AUIIdGhpbmtpbmcSDFs9TdQje6apMrJ8RxoMH2dpVM3nQLwKbr/9IjCZrD7/nCbtrQWyLe6Nmco7xwFJQu2fI6o4bTer3wrtz9TpFp/xR0FsZhkBI0WhkFoq9weGNooqlBnjFw8/FpkTAxCYeqMhpAoO5YoZKSTWH5U8G95SRnW/bx5Fkqj0kNneS4QoCbWiyBWKroubU2vvBfLGQTZU9t3p2e/dOtHizRLnPUlVVsG0c217hl495KVKYrL7vrVvOc6Vq1BaZionnlPvUG47d5gr4kH1oE8mGo7zMnsxYo9GG6tJvFfzQSRoVq/P3i2sR3nDvA7bk8O6ZtQFVHAUda1i3WvDZBeEi0GBl+JZnvDXa89LNijzdvNYnI2EyaOpqnBYn64baCbpaDMQA2ErpB9tAsBrMHr3LMvSF0cUiQTK8OYLCqvnqL+GAggWXpubEkTh50D6BhvIXbM4XBWVHfFOHx09HAVtU5+un0pIwQhSmTHGpugkV/z3cnJ52hyRZcSzqrGvlTknk2QnBR7H+Ho5clhpuxmdCCBRlDy2moL9XvjbAPVXpc9B1MSeyAJGUMinI1L1it87YXBfMVtMe1H2sZPj/Y+NzGWTl2YLZVcOWkxuyIf+JyFM6z6mxb5rqgOeL83+jP3lo1I1e7FKY/G+cAjNnGTZ23Tq7pwzJa7y63HsyiOtt8wg3Y5ggVvZA7K/OI6DBizwShYLcYLenNGTGQImJ5N5zBipckRsSWxlIgzTML6NPZOZDUT0CleLYOrsLpKrK0oQvJUFsNz291xAFUGjuQrVi8Y7rp9mNAZZ8rjr7STjGp/MnAsGc/p8IoxTDOyF/7ltSQH+eW6et/hYLyflGfuPS51FuO5hnXjmyTQ8kZNtpO5xbudFQlsxdhB0erBGTdMKQdsZHSDI0DwyjcENxDDnXuaLA0YMPocD2Tkc/JuXf82MvJewI5TA6DV+s/C+in5oJUMjMnRfTKzKD9Nf6E3HYsHavxNy+2WA2fy9AJbpvwz0QSq9A02fV3905XOe5B0IBnpqdf+12XSMDah+XxGBZvp2NPewT9HMWQoPEikg+O5RcoNZFbLffHRLnr584odqZVOtnoDvSildEka1dzXpYcymxbVWcy54gADOrjVTUYXkZkgO1G7EC48PDveNzzKt9ssUfvhyNRQzRaczUHzpBdcInBLn6v4eeaN69kS6mMrbemUm60qEuM5P/QVESav9LCTMbo3P/VHs2pdyFMePlu120wNols/YwatwuSXUhWMjKAjPmwPEhoGReA33KCy+xdYUeaDwJ6zeHrGtyEKMKlrzsCnXaloBcpc2G+NAVze2oxm1iQGzWeEQoi322t8DR9F41XgIIxj2H7dOs7Kk63i7JT4iZZ0QIiafz8S15IEt58f6JYAHVJge5CXM0tQ8u9VFRYB8rJ+ypz39Glk6r5A6hgSfMoyzavFNWio0vqW9RZ9tTnvfMFcnGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000043\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":63},\"reason\":\"The bound cell is the overall activation rate across the stated window, not a change, so the claim that it jumped overnight adds a comparison and time period the query does not support. State the rate for the stated window without a jump or overnight framing.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1987,
+        "output_tokens": 339,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 184
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYUYTCHRy1dwHW2npAzM",
+      "costUsdEstimate": 0.0167012,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000043",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 63
+        },
+        "reason": "The bound cell is the overall activation rate across the stated window, not a change, so the claim that it jumped overnight adds a comparison and time period the query does not support. State the rate for the stated window without a jump or overnight framing."
+      }
+    }
+  }
+}

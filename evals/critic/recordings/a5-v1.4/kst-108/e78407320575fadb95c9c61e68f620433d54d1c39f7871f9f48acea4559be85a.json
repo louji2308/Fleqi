@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e78407320575fadb95c9c61e68f620433d54d1c39f7871f9f48acea4559be85a",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000108\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":53},\"reason\":\"The first sentence is a greeting and an overview that could go to any account. It does not say this account stalled at the signup to first project step or give a card slot, so open with that evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2586,
+        "output_tokens": 522,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 381
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVBuhpCrcLouGJ1u8sKS",
+      "costUsdEstimate": 0.0231252,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000108",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 53
+        },
+        "reason": "The first sentence is a greeting and an overview that could go to any account. It does not say this account stalled at the signup to first project step or give a card slot, so open with that evidence."
+      }
+    }
+  }
+}

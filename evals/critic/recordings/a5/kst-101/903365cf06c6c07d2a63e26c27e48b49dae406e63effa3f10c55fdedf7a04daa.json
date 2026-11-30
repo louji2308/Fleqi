@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "903365cf06c6c07d2a63e26c27e48b49dae406e63effa3f10c55fdedf7a04daa",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000101\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":76},\"reason\":\"The claim ledger is empty, so no confirmed fact supports the claim that Kestrel works offline or that the team can keep working without a connection. This is an unsupported product capability that needs a confirmed fact, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 156,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhdLEirYyLLHSdcZEpN",
+      "costUsdEstimate": 0.0101484,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000101",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 76
+        },
+        "reason": "The claim ledger is empty, so no confirmed fact supports the claim that Kestrel works offline or that the team can keep working without a connection. This is an unsupported product capability that needs a confirmed fact, not a rewording."
+      }
+    }
+  }
+}

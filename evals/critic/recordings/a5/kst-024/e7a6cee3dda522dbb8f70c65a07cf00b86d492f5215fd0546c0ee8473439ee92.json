@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e7a6cee3dda522dbb8f70c65a07cf00b86d492f5215fd0546c0ee8473439ee92",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000024\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":100},\"reason\":\"The first sentence reports an overall activation rate across all trials, which is a statement about accounts in general rather than this account. Open instead with this account's own evidence, such as its stalled step, signup to first project.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2354,
+        "output_tokens": 452,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 301
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhLU3YvSTxzq46i4npn",
+      "costUsdEstimate": 0.0202284,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000024",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 100
+        },
+        "reason": "The first sentence reports an overall activation rate across all trials, which is a statement about accounts in general rather than this account. Open instead with this account's own evidence, such as its stalled step, signup to first project."
+      }
+    }
+  }
+}

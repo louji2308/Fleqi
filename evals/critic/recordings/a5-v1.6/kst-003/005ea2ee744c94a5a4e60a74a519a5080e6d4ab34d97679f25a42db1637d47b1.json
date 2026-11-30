@@ -1,0 +1,42 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "005ea2ee744c94a5a4e60a74a519a5080e6d4ab34d97679f25a42db1637d47b1",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000003\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The reply's only factual claim, a single workspace on the starter plan, matches its cited fact; the opener is plain and fair, the first-line evidence rule does not apply to a reply, and there is no pressure.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1446,
+        "output_tokens": 131,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQ4JQwvAXNDm2bphVrA",
+      "costUsdEstimate": 0.0051886,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000003",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The reply's only factual claim, a single workspace on the starter plan, matches its cited fact; the opener is plain and fair, the first-line evidence rule does not apply to a reply, and there is no pressure."
+      }
+    }
+  }
+}

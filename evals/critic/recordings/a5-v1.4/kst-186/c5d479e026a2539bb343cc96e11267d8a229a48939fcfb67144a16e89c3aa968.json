@@ -1,0 +1,42 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c5d479e026a2539bb343cc96e11267d8a229a48939fcfb67144a16e89c3aa968",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000186\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The sentence matches its query: solo activation rate and solo trials from the bound cells, with the solo segment stated in the metadata. The first line names this account's own evidence and the tone is fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2246,
+        "output_tokens": 125,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 11706,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChVArjfsGPb9DBfKpr38E",
+      "costUsdEstimate": 0.035007,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000186",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The sentence matches its query: solo activation rate and solo trials from the bound cells, with the solo segment stated in the metadata. The first line names this account's own evidence and the tone is fair."
+      }
+    }
+  }
+}

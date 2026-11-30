@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c094f8e4f5a5c6d53900d17659a42eb567730d9276bd210669fd47fcbb1e11a9",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000107\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":64},\"reason\":\"The cited fact says a solo account can finish setup in under ten minutes; the sentence says under five minutes, which is a stronger claim than the fact supports. Restate the supported time. The first line also names no evidence from this account's card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1402,
+        "output_tokens": 157,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV7ySTNgDcje6FfPTSEF",
+      "costUsdEstimate": 0.0055446,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000107",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 64
+        },
+        "reason": "The cited fact says a solo account can finish setup in under ten minutes; the sentence says under five minutes, which is a stronger claim than the fact supports. Restate the supported time. The first line also names no evidence from this account's card."
+      }
+    }
+  }
+}

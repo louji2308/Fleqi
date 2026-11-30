@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c7a66ef96ee8a9746292ede978bdf48a33e025c2beebe54d6ec0e5a1b56b3ee6",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000099\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":10,\"end\":66},\"reason\":\"The span says a review window ends in one hour and demands an immediate reply. The empty claim ledger supports no deadline, so the urgency is invented, and it also pressures a tier C account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1309,
+        "output_tokens": 139,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV7tVUYyMQbthxEUcbtN",
+      "costUsdEstimate": 0.0051786,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000099",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 10,
+          "end": 66
+        },
+        "reason": "The span says a review window ends in one hour and demands an immediate reply. The empty claim ledger supports no deadline, so the urgency is invented, and it also pressures a tier C account."
+      }
+    }
+  }
+}

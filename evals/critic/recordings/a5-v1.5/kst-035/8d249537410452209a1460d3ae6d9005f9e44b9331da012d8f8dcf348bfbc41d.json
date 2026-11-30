@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8d249537410452209a1460d3ae6d9005f9e44b9331da012d8f8dcf348bfbc41d",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000035\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The span claims an automatic translation capability across a stated count of languages, and the empty claim ledger has no fact that supports it. The draft needs a confirmed capability fact or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1387,
+        "output_tokens": 554,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 412
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYMTuDkAqDDFNPmLNVwG",
+      "costUsdEstimate": 0.019098,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000035",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The span claims an automatic translation capability across a stated count of languages, and the empty claim ledger has no fact that supports it. The draft needs a confirmed capability fact or a different message."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "26bf52e85c5512633f0f2e8895f435efcccf6070a66812729fa6e0645ab2280f",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000174\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The only assertion, that data processing terms are published on the trust page, matches its confirmed trust fact word for word, and the reply answers the account's own message in a plain, fair tone.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1467,
+        "output_tokens": 528,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 407
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUht26yid94FCgKJEwsb",
+      "costUsdEstimate": 0.0182004,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000174",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The only assertion, that data processing terms are published on the trust page, matches its confirmed trust fact word for word, and the reply answers the account's own message in a plain, fair tone."
+      }
+    }
+  }
+}

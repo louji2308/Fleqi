@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "00a08ec3bf8dac5164bfdfc0c61f3657ee3f44c3d16bee4d15d0150870c92167",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000030\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":55,\"end\":88},\"reason\":\"The cited fact says only that support answers messages on business days; the span promises an answer within the hour, which is stronger and adds a time window no fact states. The setup-time claim also has no ledger entry.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1428,
+        "output_tokens": 147,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV7FYUr2WZDgxJRd3cYy",
+      "costUsdEstimate": 0.0054966,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000030",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 55,
+          "end": 88
+        },
+        "reason": "The cited fact says only that support answers messages on business days; the span promises an answer within the hour, which is stronger and adds a time window no fact states. The setup-time claim also has no ledger entry."
+      }
+    }
+  }
+}

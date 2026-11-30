@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7c295ab694b64f752516ae5c4f0f83937529ba9ca5ebc1d967e957452edb9719",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000024\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence uses the card's overall_trials and overall_activation_rate slots, and its claim says no more than the bound query cells; the tone is plain and fair, with no pressure on this tier D account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2462,
+        "output_tokens": 577,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 448
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7D31WKb4ZrveBiaUaw",
+      "costUsdEstimate": 0.0237292,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000024",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence uses the card's overall_trials and overall_activation_rate slots, and its claim says no more than the bound query cells; the tone is plain and fair, with no pressure on this tier D account."
+      }
+    }
+  }
+}

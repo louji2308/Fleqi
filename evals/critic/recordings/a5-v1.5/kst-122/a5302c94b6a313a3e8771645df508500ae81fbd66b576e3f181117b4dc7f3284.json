@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a5302c94b6a313a3e8771645df508500ae81fbd66b576e3f181117b4dc7f3284",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000122\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The span claims that teams like this one report Kestrel is the most trusted option, but the claim ledger is empty and nothing supports the reports, the comparison or the trust claim. This is fabrication and needs real evidence or a different message, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1403,
+        "output_tokens": 634,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 471
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYNH2DzH8zEBqz2EuxA8",
+      "costUsdEstimate": 0.020762,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000122",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The span claims that teams like this one report Kestrel is the most trusted option, but the claim ledger is empty and nothing supports the reports, the comparison or the trust claim. This is fabrication and needs real evidence or a different message, not a rewording."
+      }
+    }
+  }
+}

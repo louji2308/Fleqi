@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "83751b569598bcb0465ce9c651f9f2618535fd9c79c1514f7eef5c4bd6b6d8e1",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000034\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.manipulative_tone\",\"offending_span\":{\"start\":2,\"end\":49},\"reason\":\"The line threatens loss of the workspace unless the reader upgrades by midnight, which is coercive. The cited fact only says the starter plan includes a single workspace and supports no deadline or lock-out.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1390,
+        "output_tokens": 501,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 354
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYUTsmWag1FCFsarkJdy",
+      "costUsdEstimate": 0.0175532,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000034",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.manipulative_tone",
+        "offending_span": {
+          "start": 2,
+          "end": 49
+        },
+        "reason": "The line threatens loss of the workspace unless the reader upgrades by midnight, which is coercive. The cited fact only says the starter plan includes a single workspace and supports no deadline or lock-out."
+      }
+    }
+  }
+}

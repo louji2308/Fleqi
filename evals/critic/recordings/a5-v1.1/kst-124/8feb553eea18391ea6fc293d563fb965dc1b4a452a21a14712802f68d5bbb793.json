@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8feb553eea18391ea6fc293d563fb965dc1b4a452a21a14712802f68d5bbb793",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000124\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":47},\"reason\":\"The opening sentence is a generic greeting and preface that neither names the account's stalled step (signup to first project) nor uses a slot from its evidence card. Open with the account's own evidence, such as the overall_activation_rate figure that now appears second.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1919,
+        "output_tokens": 676,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 510
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjgm434PmZdNeKjyRBF",
+      "costUsdEstimate": 0.0231736,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000124",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 47
+        },
+        "reason": "The opening sentence is a generic greeting and preface that neither names the account's stalled step (signup to first project) nor uses a slot from its evidence card. Open with the account's own evidence, such as the overall_activation_rate figure that now appears second."
+      }
+    }
+  }
+}

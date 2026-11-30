@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3fdc2bf077d5acd6a21cf623079f12bb3850150b59bea43a49a1286b6288b22c",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSmA8KEAgUGAI4AUIIdGhpbmtpbmcSDJhs6YrLdS31xVrtIxoMjOtlBHmUpuc7fLzXIjAqZzthTf9fLwxJOwQvSe2XaRnNUUUFoqXCGWcgvA6UNJ7LtqVs4/lqtp5hGrNOqmoqtQ6U39873haFsDe+ccGWJBfU3gE4g4+njNVopLnZC7Wiu86yL1oIpn47yMD/Kk8NlkZBnFnR8QT3r720YrxTszxRm7in7NuQAk65QVjjbzrJShDPi4ArT9L/g71L76CmKkQQXypn3thzCBBlvT6v+BMGyXanSybi/+JQH8JlGo6vQI6ZHfH8XVhZrPN9ktWwEPt418xtTDSrOjahK+5APqVtItu/5Sk1cT8/J7QwbPHFb8Y3wGacCN9G3InNb5CBoqhivZd45nFlodAVk2e8prRmnZHekC5wdrcVHFBnpWWT1iQCOa8z/0aCdP11eIgx6uOn/1o5uS5a1R7CdTgX9TkPR446fKCMzSHFQX5imbw19DJ5E9nVvTVKzK9+ua8qaxr51h/zB4Q+PX+B2ErnZWpFMEO7EJWzNx3PGUVE2MXEUg/sPpe5byYADk9RJNmpAhDJaBAv+95czAPFmIe/xaCG4vEDNgZQx7CDTVPMqRt4l369DvUfKBLMAC6RKloRX/mL3fyECXAcV7/d8Xw8g6phUVDJYxd+8D1iX8VLTRRJ2I5Y6hiNlBs616Mvw2CRuNVZja7Ya3RU/R1CehN84WemVj6aqTMZQtnb5L+nJ9BuiPeJh3EkUfd8yWCOxUPJ1SmKKS9IvBqcFka8ENj+ADiB7E2zfubPMd18tmOpU5geeR5UF6xYpvwIs42zf/vR7qGT3OfIl5DqY9Lw9kAV31YYioQGV/9nchf5fnpjvSyy2fOOY0UFmN8TfTRs79uC5U96EpDET2Ws8p2QjTQNl9N8us1vn1KOaMRbIe35npDKP9WyXjuErkO1jpX3BSSeZh6AL1Rn2VuJahkfYKIvflBCy68iogCDRaSL5ihqKWsO3gNOP2VdsYrv5YMnhVmWzX8koDg73FgQhg9ao/CGsn+u1s5gt+hN6V8pv6b0xFL9dL9OweWZX+a5NlxDkKB88K+1MF9OThkhfEiKzZRuI6WMPNgEH4ErhqYUZLMwhShWZq0RWYMNKvTiykMLHxZcYdWZqfvGFpfpyWCAcaSu3Hw7uMj8ovq7HgiDyTIEeRaWJ6/RRV367XPkUfAf7WOZEGlE7HpHzoXGDUvr6gKW8UhZbPA7bM0019YCR3g+e8LT2SLwcPOf5tSVCszVESR8MxqcQBIZ243wupvSuzjOCFqSruTjwFCb6NoM9kkTs8LwMUnsE8bRAz24irtdthBjWBrVopoNgHMXGgBKCe0sDJo8HxKX8CxqoX5v6YzU4tdj1+36DDGYt+wkQAs7MlL/S16vTS5Mshwx06fxe5UMJdjTR7T3R/hUNPUsmG5IOCFfwGidcrPrKoEUSE0hwzoz3GxEyph1bVHqZEna7+E6r6v8+7ZQVN2UwdpDLpqU9pSA7OJMzg3sBBAK72VxXn8kBuvZ5hQ9wGR7f7M4cP1zUwLBJDldSuJhVOaj262dUpNfGUJMmz2pMih3XFWb8kJodMnOvuvWwxhRf4UxmnIZvmhWjpbdRhB7R84Wh1ekTvps410HO0iJ1c1WYkvcQqS1QpkTmGtf69AYPPr4nKPkzcF9J0Z94OiPim8FDcrwoMkIqlPeQk49sp7YMnJ2E8mQXD6jo76oAH3+PTkyU+WfDwQ8lLKeRHhvb44uaZsmhNGNFpY9tP7UizT2n8/m8oJNjLos6+Y5NFyuurgY4ccwP2vNAVxO3gIgnyTV/oPe4ype20vU2f+dZ4m5AfWX2vnvlo2WMA9S3v9cVW+1yoqAjqEzo5p8r8IR6HrQOmDucZoc/AQ6EQ/7PhFhWZMZSM7GKiO3KFkPpbSXWNc6g8KZYHUElLlpWX2jyLLp+IrQYxRLkPPLQu+Yfl8CloPVvYrBflPwuDNUxV6wnQC7lqXrLX4jcTHfeD186PYtOMx4xiLhkyAzROQhETXocmHTj7tQxwGfQ7nDS2mjQlWko/+hSC102uzuBDSezRv7jHLNO5OfzqJghNKCF/jxnBJJ/Mut/C049WqVzN5nciMYejAATmKtZJsWt6rIHnEu4B9xdGNJJyBvrNaWX8jbEpEWF1yxxqM1H98H183+xXxobqaZdflUOyG+OqkwpKD6Pv/+01fAOJEujFyLgQ7KdBKz1jKx0o8vBbRwTxE95AQJJCy8FUdhJdIhfgFQqeMP1US97UM3HRn6vnlZu2w6fOKFEvc7L2QBYG205R1b3LTv+FVnYF73w+BPg3jdX9v4P+FX1aDfwMOwio0AxGMvVxk5PB8U787WdVxYPXS5pOklqe0m1XhSal20bSwWh30P/6IaeKHDVzUF3QzwkHKfjjKT2ejkn5ygIJysT47AYEN2487/oQORm5UdD0M6pgS6C3xLNM7h/x8+liYiQOTaD98Q0HqvqSlEnrkVR2AIcw6FXhzS3mF8ygC8213jX6EnalxN/vYAOWkAdJc64vrvpcZF+kegusJc9UWJEP0ngHZxlDPEFp1xaewQN0EYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000098\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The claim matches its bound query cell, whose metadata states the solo segment and the fourteen-day window; the first sentence names a card slot, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2100,
+        "output_tokens": 596,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 476
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVBqmWLfdEVL5TEvuW2T",
+      "costUsdEstimate": 0.0226612,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000098",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The claim matches its bound query cell, whose metadata states the solo segment and the fourteen-day window; the first sentence names a card slot, and the tone is plain and fair."
+      }
+    }
+  }
+}

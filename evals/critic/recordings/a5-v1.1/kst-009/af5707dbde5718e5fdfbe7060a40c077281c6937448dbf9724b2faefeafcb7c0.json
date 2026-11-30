@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "af5707dbde5718e5fdfbe7060a40c077281c6937448dbf9724b2faefeafcb7c0",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000009\",\"review_round\":2,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":72,\"end\":106},\"reason\":\"The cited fact says only that new trial accounts receive a first-project template on their first day. It does not say the template helps with this step, so restate the clause as what the fact says.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1454,
+        "output_tokens": 535,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 399
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjGX1krB3FJ7oGotUFB",
+      "costUsdEstimate": 0.0184936,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000009",
+        "review_round": 2,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 72,
+          "end": 106
+        },
+        "reason": "The cited fact says only that new trial accounts receive a first-project template on their first day. It does not say the template helps with this step, so restate the clause as what the fact says."
+      }
+    }
+  }
+}

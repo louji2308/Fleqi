@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7a4117ec7c1db54ed25a18e1639ff3db0718ff18a80858634702615419f55c6f",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000106\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":54,\"end\":82},\"reason\":\"The bound query cell supports a count of trials in overall_trials, but no ledger entry or evidence card field states the 'last fourteen days' time window. Drop the window or cite a source that states it.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2386,
+        "output_tokens": 595,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 449
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjcqVoe2Cde2rA9oNFu",
+      "costUsdEstimate": 0.0234216,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000106",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 54,
+          "end": 82
+        },
+        "reason": "The bound query cell supports a count of trials in overall_trials, but no ledger entry or evidence card field states the 'last fourteen days' time window. Drop the window or cite a source that states it."
+      }
+    }
+  }
+}

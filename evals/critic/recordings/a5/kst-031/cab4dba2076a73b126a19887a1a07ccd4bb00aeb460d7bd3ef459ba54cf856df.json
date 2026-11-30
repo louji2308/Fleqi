@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "cab4dba2076a73b126a19887a1a07ccd4bb00aeb460d7bd3ef459ba54cf856df",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000031\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":67},\"reason\":\"The claim ledger is empty, so nothing supports the statements that the recipient is on a pilot or that replies go to a shared list address. This needs a confirmed fact or a different opening, ideally about the account's stalled signup to first project step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1343,
+        "output_tokens": 598,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 439
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhMEXjF9QkE9qrXFPoQ",
+      "costUsdEstimate": 0.0191044,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000031",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 67
+        },
+        "reason": "The claim ledger is empty, so nothing supports the statements that the recipient is on a pilot or that replies go to a shared list address. This needs a confirmed fact or a different opening, ideally about the account's stalled signup to first project step."
+      }
+    }
+  }
+}

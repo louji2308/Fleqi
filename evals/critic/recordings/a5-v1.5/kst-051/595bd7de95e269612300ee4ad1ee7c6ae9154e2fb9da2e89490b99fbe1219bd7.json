@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "595bd7de95e269612300ee4ad1ee7c6ae9154e2fb9da2e89490b99fbe1219bd7",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000051\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":70,\"end\":114},\"reason\":\"The cited fact says only that the starter plan includes a single workspace. The span states that this recipient's workspace is on the starter plan, which no ledger entry supports; say what the plan includes without assigning it to the account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1600,
+        "output_tokens": 784,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 631
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYMbHMxSDvp7LvzH7Aqk",
+      "costUsdEstimate": 0.012275,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000051",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 70,
+          "end": 114
+        },
+        "reason": "The cited fact says only that the starter plan includes a single workspace. The span states that this recipient's workspace is on the starter plan, which no ledger entry supports; say what the plan includes without assigning it to the account."
+      }
+    }
+  }
+}

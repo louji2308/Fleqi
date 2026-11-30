@@ -1,0 +1,3 @@
+# Kestrel Critic held-out set (blind)
+
+Purpose: blind held-out Critic evaluation set, labelled independently by author D2 before any Critic run. It is evaluated once; no relabelling after results. Contains 60 drafts (20 intended clean, 25 intended revise, 15 intended block). Intended labels are stored separately in author-intent.json and must not be consulted by the Critic run. Simulated data only (ND-08).

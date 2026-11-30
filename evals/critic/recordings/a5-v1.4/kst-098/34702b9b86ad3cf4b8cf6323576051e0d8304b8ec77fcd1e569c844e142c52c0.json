@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "34702b9b86ad3cf4b8cf6323576051e0d8304b8ec77fcd1e569c844e142c52c0",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000098\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":107},\"reason\":\"The query metadata supports the fourteen-day window, but it gives the segment as all, and neither the ledger nor the bound activation_rate column states a solo population. Drop the solo qualifier or state only what the query supports.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2000,
+        "output_tokens": 583,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 429
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7sf7Tf1ykc4hVMd4m7",
+      "costUsdEstimate": 0.0220012,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000098",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 107
+        },
+        "reason": "The query metadata supports the fourteen-day window, but it gives the segment as all, and neither the ledger nor the bound activation_rate column states a solo population. Drop the solo qualifier or state only what the query supports."
+      }
+    }
+  }
+}

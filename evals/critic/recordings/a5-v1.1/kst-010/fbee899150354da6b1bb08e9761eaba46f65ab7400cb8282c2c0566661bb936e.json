@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "fbee899150354da6b1bb08e9761eaba46f65ab7400cb8282c2c0566661bb936e",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000010\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.scarcity_or_guilt\",\"offending_span\":{\"start\":2,\"end\":62},\"reason\":\"The line claims only a few spots are left for the solo pilot and urges a quick reply; the ledger is empty, so this scarcity is stated as fact with no support. It also ignores the account's own evidence, the stalled signup to first project step.\\n\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1324,
+        "output_tokens": 164,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUjHYrfRYmkkD38Sy7sC",
+      "costUsdEstimate": 0.0052768,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000010",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.scarcity_or_guilt",
+        "offending_span": {
+          "start": 2,
+          "end": 62
+        },
+        "reason": "The line claims only a few spots are left for the solo pilot and urges a quick reply; the ledger is empty, so this scarcity is stated as fact with no support. It also ignores the account's own evidence, the stalled signup to first project step.\n"
+      }
+    }
+  }
+}

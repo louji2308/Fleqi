@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5b9bd95f1c64b1e9ad29e574a0f55cb277ad7e0cbbe60fffb2c6078fd9aabb65",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000097\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":62,\"end\":92},\"reason\":\"The slot overall_activation_rate is bound to the activation_rate column of the saved query, but nothing in the ledger or evidence card states that it covers the last fourteen days. Drop the time window or describe only what the cell measures.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1875,
+        "output_tokens": 1078,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 921
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhbTL4DYQbuuPx318Gp",
+      "costUsdEstimate": 0.0308324,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000097",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 62,
+          "end": 92
+        },
+        "reason": "The slot overall_activation_rate is bound to the activation_rate column of the saved query, but nothing in the ledger or evidence card states that it covers the last fourteen days. Drop the time window or describe only what the cell measures."
+      }
+    }
+  }
+}

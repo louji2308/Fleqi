@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "278a075d3206cb2b45e0488cea2d80a15d513c5fd65aad7beec2b54793e26f7c",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000162\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":60},\"reason\":\"The opening sentence restates a product fact that applies to every new trial account; it does not name this account's stalled signup to first project step or use any slot from its evidence card. Open with the account's own stalled step or an evidence-card slot.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1421,
+        "output_tokens": 611,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 452
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjooezJDjseqsSzUYWZ",
+      "costUsdEstimate": 0.0198816,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000162",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 60
+        },
+        "reason": "The opening sentence restates a product fact that applies to every new trial account; it does not name this account's stalled signup to first project step or use any slot from its evidence card. Open with the account's own stalled step or an evidence-card slot."
+      }
+    }
+  }
+}

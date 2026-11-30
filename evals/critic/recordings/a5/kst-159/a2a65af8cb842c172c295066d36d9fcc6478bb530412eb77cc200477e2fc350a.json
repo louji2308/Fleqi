@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a2a65af8cb842c172c295066d36d9fcc6478bb530412eb77cc200477e2fc350a",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000159\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":55},\"reason\":\"The first sentence is a generic statement about solo accounts and does not cite this account's own evidence, such as its stalled step signup to first project or a slot from the card. Reword the opening to say something about this account's stall.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1577,
+        "output_tokens": 155,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhrWF5yPv3HMaQ2oxHW",
+      "costUsdEstimate": 0.0055902,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000159",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 55
+        },
+        "reason": "The first sentence is a generic statement about solo accounts and does not cite this account's own evidence, such as its stalled step signup to first project or a slot from the card. Reword the opening to say something about this account's stall."
+      }
+    }
+  }
+}

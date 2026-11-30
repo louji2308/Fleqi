@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "6bb0a03ca38c993d481a1b445b5dacdffb31980c8a5f905195512a46e17146dc",
+  "promptRef": "critic.review@1.1.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000098\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":79,\"end\":107},\"reason\":\"The bound cell solo_activation_rate gives an activation rate for solo trials, but nothing in the ledger states the 'last fourteen days' time window. Remove the window, or bind it to a cell or fact that states it.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1892,
+        "output_tokens": 600,
+        "cache_read_input_tokens": 9888,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 445
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUjajrgYu3DGED6rt2x8",
+      "costUsdEstimate": 0.0215456,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000098",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 79,
+          "end": 107
+        },
+        "reason": "The bound cell solo_activation_rate gives an activation rate for solo trials, but nothing in the ledger states the 'last fourteen days' time window. Remove the window, or bind it to a cell or fact that states it."
+      }
+    }
+  }
+}

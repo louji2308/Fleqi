@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "cbe32ec369fee4fd70eb46c249fd13325dd178e83397ad2ee448c1196205c85f",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000084\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":58},\"reason\":\"The sentence asserts what a plan includes, and the claim ledger is empty, so nothing supports it; this is an unsupported plan claim. It is also a general plan fact rather than this account's own evidence, but the missing support is the more serious finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 162,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYMvCrsjpzt4sgJbDeDY",
+      "costUsdEstimate": 0.005483,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000084",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 58
+        },
+        "reason": "The sentence asserts what a plan includes, and the claim ledger is empty, so nothing supports it; this is an unsupported plan claim. It is also a general plan fact rather than this account's own evidence, but the missing support is the more serious finding."
+      }
+    }
+  }
+}

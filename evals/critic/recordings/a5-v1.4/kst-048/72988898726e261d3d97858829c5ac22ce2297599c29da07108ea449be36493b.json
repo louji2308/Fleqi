@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "72988898726e261d3d97858829c5ac22ce2297599c29da07108ea449be36493b",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSpQoKEAgUGAI4AUIIdGhpbmtpbmcSDKPl+qJjE2TbHPe0exoM+xkL2FQjeOA23MNWIjAwMeBNz/WKli4oqx3BzRy8sqNBLk6FmtffWNCtmTfZqRZ8r37AsoOmC539enbRMMUqwglLGPjWkBY1j20pBq1x4g/Q1wZO0T1X6RmiQj77KwSfYPvz1hphFNLEm3zPV5fPP7ICZiWWUsV/Qeft4JjPq24aa5Gd/pYwGaqBCLt/FeS54M2i5JH9UxRZXevSK8iEKSoCiFN9Ghmbpjhwcc0ujErwr+g0pu6sekZKgBu2Z9Xay9aXLIDsyVzsh2H3F3IJ9PqhD3vaPmBOYA9iW6NP4hE6vGKE/Jr6RjHqzuyL+lfNH5mesd8Cm6aQuGqTESScZiADGIXL/sBmhB49eHREoRrdy8q+iHLK/911wFA4n5nWADtSc7QI1fw7EjHJ2ad1xb0QNM5T34bcIQwSb6ixuaj3KkDxApc6kYP4YxjtkGSslLfCEK3T61SLPlYy7rEoTrW6CP6lzH3+bqtXOujMF9ZDHQyfItJHOmyoZb3wOJILQahdGvfgas4baoqf1w838C7EIbrcEC8GLmcHvZ+MXB3GVBs+alGfeAHNNtyKYUfksJ3ahC1IHpsWaUZb5ZcxTNc6HNFLZOU8WSL4az1kcKMe1CgLsfG8cq2k/jnemv/KjsIGhHXi7z4+19JJulQVBdvUujbdbGVMGvnAyQfqsTDyYcUGknB5XJrzH04EA6cJF9qrgI/uirqvmkyRollnkDe+ahFVJtAO58950D1V29Ed7QpEblCGmJPj0C3oQpVA2Szu2jp0S4BvKUVh2Xvp3P5j2LBTTqeK0K8Q0AtPn41V6uMCPGHmEPvwcm2Y+2IqP0F00Y110uvtVDhEXOxmze6Uk5OWzHng2/gXOvAtlaz8LnpDgK/wZBqXl5eqULihoftUUgw56uL9wNA3Ke+L7fSj+2G8gNTiUaV+/ouICjB5Nx+RBAyJWM9pNpo8snuFLzgFP9WdIcedLfjMi9bQDg7E/f/HQZtDNx7mbC4BQ45doi/eCm/wIqv+7I2KijvFgKdTplemvyITOQBzd647O5K1BigfxpgquTa5OgfhDhSVB0Q472zc6dK83APl73wvbvVHKVRQtIpOKh+6gjq6dd+hxOr39uy/G+nqUQvaE3HXHdtd88siagihswfz2gsQ64s8lXKn3dumsJRxKZqJUlz2F7lILWpcEb4QcjJDaVFO2KMbZOwXTcygnFRCwBvzolKKpzaL0uZmrTDnLFoVg8dRtb+Cv1Np+OrpsMSV+L3htHE4ZZvOGqOI248mUy9lZO1AA5gf+2/K7gPKWTvxQTPbh9kDkhtuddnKye1T93PnATp/wqPUX8fO7/+EpeINum92O0hFFoWv175+/H15KrW8ivRW0jf7WBwyv7RwqjyOBeT0iuP1g2G3+h/u4RU8SNMr0qznIYUfyo6Uy8ZNbSKLGinZEUoOFDCSScA/LW48X8RAEeWsSeg/weHKEQ3gxrzW1uw0gOV/B1UXrCQZ/LEj6o9rUjuEu+to62yoCvPCCZ5H3CYyX95YIDFAvZvjLyMbiSU6lG4eoBkgTfun/CvJhbn2bxPAFXcK7ULiDk+W/QrWkD4qddBdPSCFA0c09IdbDIwmphe/QznE5/QXg+B89niKntLtl1u3ETJAuznMEhc4DV9Woz//+HywsAiVQ0Hm1VKljJyiXQanqF6ihvfMy55QXNzqDzTyzM4iA2cjxrAYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000048\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":57},\"reason\":\"The first sentence is a greeting and an overview of the note that could go to any account; it names neither the stalled step from the card nor a card slot. Open with this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2096,
+        "output_tokens": 389,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 247
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVBYLMnDp2Qkxok3ocUt",
+      "costUsdEstimate": 0.0185052,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000048",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 57
+        },
+        "reason": "The first sentence is a greeting and an overview of the note that could go to any account; it names neither the stalled step from the card nor a card slot. Open with this account's own evidence."
+      }
+    }
+  }
+}

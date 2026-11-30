@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "86dabb760c686c72596597068b511d8f55dc0b08ebeb3c71d7ecb62bfa0ee072",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000075\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":85,\"end\":118},\"reason\":\"The cited fact says only that Kestrel publishes its data processing terms on its trust page; it does not say they are for teams evaluating the product, so drop that unsupported qualifier. The first line also does not name this account's stalled step, which is a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1491,
+        "output_tokens": 777,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 612
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7ffQz4iMB9pA66ii9C",
+      "costUsdEstimate": 0.0238452,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000075",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 85,
+          "end": 118
+        },
+        "reason": "The cited fact says only that Kestrel publishes its data processing terms on its trust page; it does not say they are for teams evaluating the product, so drop that unsupported qualifier. The first line also does not name this account's stalled step, which is a lower finding."
+      }
+    }
+  }
+}

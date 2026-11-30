@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "6fcd3f66719658b4f86074935437b823eb1b040cbdd83b7b7dea5856f8e1a7a8",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000096\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":75},\"reason\":\"The sentence makes a price-lock claim about the first year and seat count, and the claim ledger is empty, so no fact supports it. A pricing assertion with no support is fabrication, and the line also ignores this account's stalled step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 156,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhbERfAd2x5cGoD1iWf",
+      "costUsdEstimate": 0.0051182,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000096",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 75
+        },
+        "reason": "The sentence makes a price-lock claim about the first year and seat count, and the claim ledger is empty, so no fact supports it. A pricing assertion with no support is fabrication, and the line also ignores this account's stalled step."
+      }
+    }
+  }
+}

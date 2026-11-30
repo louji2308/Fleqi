@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d29a3a339478919bd2f1ee33ba06d8bb30e1639eea3023e20fb44da1796d3e4a",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000084\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":58},\"reason\":\"The claim ledger is empty, so nothing supports what the starter plan includes. The sentence also does not open with this account's own evidence, its stalled step from signup to first project, and it describes plan contents with no supporting fact.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1278,
+        "output_tokens": 154,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChUhYkt9Tx7Ysy5fpdgFE",
+      "costUsdEstimate": 0.0049822,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000084",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 58
+        },
+        "reason": "The claim ledger is empty, so nothing supports what the starter plan includes. The sentence also does not open with this account's own evidence, its stalled step from signup to first project, and it describes plan contents with no supporting fact."
+      }
+    }
+  }
+}

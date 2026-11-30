@@ -1,7 +1,7 @@
-import { AGENT_DEFINITIONS, placeholderPrompt, type PromptDefinition } from "@fleqi/prompts";
+import { AGENT_DEFINITIONS } from "@fleqi/prompts";
 import { createRegistry, type LlmRequest, type RegistryConfig } from "@fleqi/llm";
 import { FakeLlm, type FakeStep } from "@fleqi/llm/testing";
-import { RULEBOOK_V1, rulebookPolicyView } from "@fleqi/critic-prompts";
+import { CRITIC_REVIEW_PROMPT, RULEBOOK_V1, rulebookPolicyView } from "@fleqi/critic-prompts";
 import { err } from "../src/agents/runtime/errors.js";
 import {
   FixedClock,
@@ -63,16 +63,7 @@ export function fakeRegistryConfig(overrides: Partial<Record<"critic" | "critic-
   };
 }
 
-export const CRITIC_PLACEHOLDER: PromptDefinition = placeholderPrompt({
-  id: "critic.review",
-  owner: "critic",
-  alias: "critic-strong",
-  effort: "medium",
-  maxTokens: 1024,
-  toolLoop: null
-});
-
-export const ref = (id: string): PromptRef => `${id}@0.1.0` as PromptRef;
+export const ref = (id: string): PromptRef => (id === "critic.review" ? `${id}@${CRITIC_REVIEW_PROMPT.version}` : `${id}@0.1.0`) as PromptRef;
 
 const page = <T>(items: T[]) => ({ items, total: items.length, next_cursor: null });
 
@@ -231,7 +222,8 @@ export function defaultContext(): Record<string, ContextFixture> {
         draft_text: "You must act now, before your setup window closes."
       }
     }),
-    critic_code_stage: () => ({ text: "code stage facts", data: codeStageData() })
+    critic_code_stage: () => ({ text: "code stage facts", data: codeStageData() }),
+    critic_query_metadata: () => ({ text: "query metadata", data: [] })
   };
 }
 
@@ -282,7 +274,7 @@ export function harness(
     context,
     clock,
     ids,
-    prompts: promptResolver([CRITIC_PLACEHOLDER]),
+    prompts: promptResolver([CRITIC_REVIEW_PROMPT]),
     buildId: "test-build",
     live: options.live ?? false,
     batchPoll: { intervalMs: 10, maxPolls: 3 }
@@ -427,6 +419,7 @@ export const INPUTS = {
       evidence_card_id: EC1,
       writer_alias: "small",
       writer_model_id: "fake:small",
+      draft_kind: "free_line",
       is_template: false,
       has_trust_pricing_or_credit_claim: false,
       account_tier: "B"

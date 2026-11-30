@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "df4e0104fd8ed00ab1d1ac4a2fa9df7001c34513d8af295ee660097864324982",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000099\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":10,\"end\":45},\"reason\":\"The span says a review window ends in one hour, but the claim ledger is empty and nothing supports that deadline, so it is an invented countdown. Remove the deadline and the urgency; a different message is needed.\\n\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1345,
+        "output_tokens": 148,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYN49QinuW2hMf2qH7eR",
+      "costUsdEstimate": 0.005405,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000099",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 10,
+          "end": 45
+        },
+        "reason": "The span says a review window ends in one hour, but the claim ledger is empty and nothing supports that deadline, so it is an invented countdown. Remove the deadline and the urgency; a different message is needed.\n"
+      }
+    }
+  }
+}

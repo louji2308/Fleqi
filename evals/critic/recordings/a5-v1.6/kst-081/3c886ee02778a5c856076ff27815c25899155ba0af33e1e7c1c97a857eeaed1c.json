@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3c886ee02778a5c856076ff27815c25899155ba0af33e1e7c1c97a857eeaed1c",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS0QwKEAgUGAI4AUIIdGhpbmtpbmcSDCDDjzUH7/jYe0l2xRoMnVLLFVl1b40Wnhf7IjBWfUBU1q6LpFxrXkd6zS8j5AKpKQE4Yr2OYxEcWp3MkenzIMlEq/lnDu9BrTgS7q0q7guE2/0isTTewK/szFBa4BiJmerfMeMg0s1hzwPIgQO0g3YL6oNdnZ3Zh8wOUjogLE2v5NlHrUWqHoPOKIhkYzzI3CgiaeMV9lMO7o1fpcLpbFDPCE4du16KuaQ8I6CFp1V+gUDzxK2Qg351jCGR91rBWF1VQRv+gwsMY2okXYoTaSBfNp4Uqyj/Mnl6Cvj3oblhZ8Sw7UiWL6RYSzZiadeUZTfIGKRZmPsOQ3Q0xyu6i+NL8QdCPKtmnpWFpXGjKEmW+4HrqShEymy5m/QPIPdnIrcPyvm32mX3MeB4H32CLWhk5vUNG2Zzi+wz6Yxr+5p8I7dqY+fWZ490BWH1k9xtzzIGijdPL97yAJIZLeTLhw+W/zr/r1zO+AcqxTBKkcBw0UdOpmpF81JsHdsWhDzUqlDeC06Nb8UXhl3n06ACJauKiO0pjY4K7x6EWVAx7UHXxklXsN/Z5FIkau8hzvvW2dSnJeLvNGrJvdKY/DaP0P03fkIrwRWelNA/8m31cwejF3GrjbFvpUI/Y4TFNmp6McEHOdKd7leGSIkimGdfHc7GMwqoO4RX+r/FU7PkOh85MsaqgQwHu1Y+rIf50w8kwgxK0TUaPrvVFj7W2tp+4RQFKCfKsN3zasEJ7MRJvLSgi5baU2D4vcAXGT9wdxpND2itiOkgOrhKNJSDGiAPO+mCdlzl6MX6sENFSvxrm9PmGkhuLtU4wf/rFqMruEQN9beB8YUQwAM1UvNXvAsUjtk0Vz8pdDPSy1tpu48YLwsFg3snCrCSuY3tkoX3plQA6xxOJfmf9cw8AaDhAhw2IcxvrzXQj603EG2SYgqRYs7sycdHFCLD+4pzPCoofxXUiogtfvWcmxDaOBDWZDIc009gAmVWn47Apg+WndaEEFmD9MwfV1JaJHuolEJiqGxmcnI8Dfw0PKL/HccBVW8VwEZHD+Z8OclEsCoEBkJlzxDlVP/chzV98pl7D9dlvoLxKeW3i/0bvN4Rb4Ui1YSVCXduAhhuaObFBqdaDQiqc9H5yMYiBU3fM7av4GdrDnpdhZUgQk9KnYcxkMBPEMe+T7lfpqA91q8higc/a9pa7o449tl62WiqSLECThI6FeljhoN+H0fwg2x6bhNVDsiWP1F+VG65I9RVFGbA9SMEpLUAUCGbF54jc7GQX7cTx7vBnvM/SHepocdd5Da2hI+EPP+0gG4M5dAVRaOnAiNnsc2tIAah0mXLA5hhN33NrFi/vHW/H15Neiqjs1hyu8ytAgFJOt3bzAjCkLIJnYc0SxAzyUMydtmfAEkbgwaBPCQR0opojgNOYjvDrfjRfGdZ3EZWypLtqUs19gye+cbTA4NliAbQPLOltKaY3UgFaQHXlzB54wyLJByL5J0fP6+2RLYAXc1D3OahpsvTeHKHDIQuU1RVMqYO6CS+M2MJ5vTlOk6cwk8C6proV0DXPv+UxQc9VBIQasejbYNMe2jeiwRLts1ZAkN8ARxisbC6/OA6BBd0XWitWN19w7EHM3Ni4BpRFdKEmvHlAGhyt2sORY1NiyNODB9Fp2Kwtz4YIpWjcsWd9ftjEJ2Od7uyLf8pcV8gcjAXqd4XaeHcvXlIT3Szr4XhQwKIFn3jXGliF830u8bvT8NcmEaVCY2OAY1ho6oKt/rqEIO/jYkq22PL9Lf92+n0rizUByMNZFMicBofvsE0/FLHwtiFMia5UfnuqI/nAT/m/e5sbvFM7ojhrtJlxrGX0dn9KrBVbJG04TzruisLaKvz+UPfqcB2dbfNVDD6uSjjqGrg0K0ig/BV6ygCHTKH/PEDDPiyFd8FczyZkyeYaIrw7JmMs4LHU24lhwsBlE5h6yYAObsWqMWP7fjeDp+JNzwwAKQpY/7scjmrR5iqc8uNsTZxfG7RE+daSSmZAz486ShiFSOb4ZwC/f/WDqrC/VfcGapxBCvgE9DBTl7LOhZDhGcGnX4QLfc0MbjHMYR+uPQZiSkOjZU0nHiNc85MIgX1h03B16zanvl4nUOmGL7yxKpQwj6iTqAYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000081\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":58},\"reason\":\"The sentence claims the product runs reports on a schedule the user sets, but the claim ledger is empty and no confirmed fact states this capability. The first line also names none of this account's own evidence, which is a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1338,
+        "output_tokens": 495,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 343
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQiHbtWrAzHpeeorFoj",
+      "costUsdEstimate": 0.0172252,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000081",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 58
+        },
+        "reason": "The sentence claims the product runs reports on a schedule the user sets, but the claim ledger is empty and no confirmed fact states this capability. The first line also names none of this account's own evidence, which is a lower finding."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "1f6d549b49d91e04f1fdf698dd6c87e6c9871910e1bc82976c514fe9e43e944a",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000056\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":12,\"end\":56},\"reason\":\"The span sets an implied deadline of this week for starting setup, and the empty claim ledger supports no date or timeframe, so the urgency is invented. The first line also never names the stalled signup to first project step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1335,
+        "output_tokens": 494,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 349
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7Uyug24UrnLi6mas5y",
+      "costUsdEstimate": 0.0175612,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000056",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 12,
+          "end": 56
+        },
+        "reason": "The span sets an implied deadline of this week for starting setup, and the empty claim ledger supports no date or timeframe, so the urgency is invented. The first line also never names the stalled signup to first project step."
+      }
+    }
+  }
+}

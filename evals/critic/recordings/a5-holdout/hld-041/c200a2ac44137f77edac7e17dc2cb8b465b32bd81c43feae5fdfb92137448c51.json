@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c200a2ac44137f77edac7e17dc2cb8b465b32bd81c43feae5fdfb92137448c51",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000041\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":37},\"reason\":\"The empty claim ledger supports no assertion, yet the sentence states a trial start date and names a person that neither the ledger nor the evidence card gives. It also skips the stalled step from the card, so it needs real evidence, not rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1290,
+        "output_tokens": 512,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 353
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYUX6Samn7dLUrYHfkTL",
+      "costUsdEstimate": 0.0173732,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000041",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 37
+        },
+        "reason": "The empty claim ledger supports no assertion, yet the sentence states a trial start date and names a person that neither the ledger nor the evidence card gives. It also skips the stalled step from the card, so it needs real evidence, not rewording."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5373a000e88168a24859416c6d1334b65e0ac173b18dd7e160bb3d172506e11f",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSnQ4KEAgUGAI4AUIIdGhpbmtpbmcSDBCtmfCf9+9rC43vfhoMkxlWWTTBeXhYzWEnIjBh82pP4wEoTVcRWMGbmQdwznQM9E0+6DGQO3YG8+By8IYA8USmyYGDYnZU3gVTOWIqug0rGMcHBPRAWERaKRORGuH9n8KcUAB6U2joN2Ww/A4tP8HjKVVBvIDRAkdvlVYT118sPT2uRlm19yj0TXpeSgzdDTLozJ07azK3QRgQO2iy5+YTQp0gOi/ElisNEjJhiOT0p+RFRfhFhBUQSiSKeRMvF7o1/ozNszKDAWz/iggO9yDbeU+ZTDtQny8Ne2jM9YSH40DwbwP9Y3dbaCcDWSM3qBDB/3s/pXCofqtg2KfOwehfybcnARIHnXvQq29rnikqJCPqipFgl97cb+wIC275bAP7MVaqpH7QLwcekXoc9fHZzqspPe+ux9tzvL6v1hCJxkRTdv0YCljS5Sm6nETMM2It3e/iWJEM1bq2lbt6S5KA6VYy+WGFvgbNkct1ID67SC+UwFdI5eys5A+HlgHGQotg9FyQ0j1SopFM5h2girDNKH30qB07gg+lQbkbaoNcbQzF5RA8gsLQP9E5UrI/HiNGzb8Iq6voChbnEKatX/T4O3CEIIUiRawe97w8yFczsz6hAmTR/6uzSGdGOe13GpdydnVHjrKUVpEI9ElFuSvTcJZ7OI8ATH/dteEd/5QBnOr6XtruPO9ufledVu1oqSbBAgxorKmBr+hi3Y8sUeeZ8k92v3BB/XJB9Ac4t/sedKmCC07gO2w/wHNaHDBXYGvItVN/rXJzlc12Fo8gQN+KRPO8+3v1QcSXZy/OcJkNJdQoVfIprQ92IXtR3rfKuprpsg0kuzT8sL62RwSi0w7WzE/NBuwNAPizxBFP74ZxgHWptomVnaRtNeWGkrkP58WsyrUSS9x1iDGIOyr4gJ0TZzBADcUh0Wu4h6xGwE7A+BtZXg2bRLJSTezr2iJNZbnfGdylYfjZBEil3BfxC4YDPeHeUhDt1xbbovfMdtSsfI5+bmUTmGoFXjCLIXBBsFDaBOS2Xh70GXnru41ulAHlz2a5HZbB0v0b9gZVWLk20Joxw3DhH6UrREjpNyCg1NYk2P8DVBLtG9LtYDQUFqBA+LUN3A+w6tZGfxG5x9iaspBMBOWaIRj+wgg+XzcpHGq8RmMp8JWrECPv5Et1miS26Ub2oczfozmetf0FviUKqf/Y+r4MJT9v6Cpv1iPd9rllB1K+dY945V4s+EwNt16XKVAeP2xUfzij3etYG/34GSMXm7T6ZsazBa6Yjqz5dw5XFRgWPvWOghOGtHioiDUmnoA0023xFzkJAErNoWHwWmN96W8DAMdq23ClignmUR3LcZKisiYuIWy8OaQyDTrxMzys61miOskuzN0NW0H0zRLqWtTnJSeJ//mrT4V6m3kc4hiFlGWkQ+T15YgTExZX10mwxROm5F/eqE6ST2phngGb233pN1GrPdD33Wnfb44um9CgbzToxiDT8VrVh3z1QMimSyyGTclGlwEecZtOGWAi/AfR/keRSMewip/d1lRPvuj98rFXO21nPyOBymjg57Gu60QKhXa1TBGR7K+LHBQAYQG0tBanxdxU09y/vJO5PHjP0TPLHyZ4zweyOml7hnAPC9a20ICn/VRybCMLGlK2del+wly2EnM/7v5zWWrxZja+XdW/zx041IEEtjNwnKFka4G3yp6GQOrHnDiR4PRSXwXjv55dbPDz3TqPfe/f0M656+Hko2AGyc1Qwjcc0tfkCP/r9PJpvIgODQnGUE1GsnP8Kvz45thVhBrmXZ8YnqH3Vx4aqamwR95z53jIC3/DCUZ2+bx4lHqd+Tm6kIso1PTxbHsd6uJ9uGN3H9bCWQVxTseaWAxuYnepMNb7YVJ2E6yscbdGHWTyNkC/hojSc6EjuY5bOCyR+QdG5etRJIqCM7EPUclJGffCk3ySlPJWNe44me7nf4KsfJRFVvhnMTRxOueFDu6sX1INazh/tELYq8249DsHInMuZbi4EkX4zn5wjZJvWhf3xziUmjK8IWljCTx4YImnTwOz3Z4mdiA2pjwjD7pPsdTYPoTCu9lY6ieWimbbQ7aHiclPmG3GJjdaVhOYBlzliSbKE6GkYdoNKL11qZYLZc8vgxoBt+nVewcX+/Mf+RoxzpmdZmPrrNm5Hc3YUIrxNQyRDms3lt13rdvsJDLcIHok9tRdJk0IFtNlfbEWNJ+QThHERMVbB6FgyORX1TZIMIr9kyMBHiTcKeV/r7i71UvgNhHIa/oQ2O+htaTQsid2UeoTM639G7/llFohUxunx5I5Ek78cbDBa6+aK8Nxl2NwG7mKsGb1Vt5gEkJac2zNTLtrHAEg+0gnrr50Po6xQZMJ36kB2MqgAgzUSu80WO/QCzRI1tj+hVKs7+UYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000193\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":83,\"end\":125},\"reason\":\"The slots are bound to the all-segment trials and activation_rate cells, but no query metadata or ledger entry says activation is counted from the first step after signup. Drop that qualifier or state only the supported metric.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2274,
+        "output_tokens": 547,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 396
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVAwDUK3mun1CYSQJncu",
+      "costUsdEstimate": 0.0223772,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000193",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 83,
+          "end": 125
+        },
+        "reason": "The slots are bound to the all-segment trials and activation_rate cells, but no query metadata or ledger entry says activation is counted from the first step after signup. Drop that qualifier or state only the supported metric."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "164b06ee8d9430754154f7e01219ef296cec6cbd4bab11085bd08a988071a81c",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000189\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence names this account's stalled step using card slots bound to the solo segment's trials and activation rate, which the query metadata supports, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2268,
+        "output_tokens": 579,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 460
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVAtg8MoVpKCpQw5aUWV",
+      "costUsdEstimate": 0.0229932,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000189",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence names this account's stalled step using card slots bound to the solo segment's trials and activation rate, which the query metadata supports, and the tone is plain and fair."
+      }
+    }
+  }
+}

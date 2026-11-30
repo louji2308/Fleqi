@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "87df86f5856039b0204be9bc6b5fef744fa6aa05cfcafb3ea57f05555767d357",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000016\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":12,\"end\":79},\"reason\":\"The span sets a this-week deadline tied to a welcome credit, and the empty claim ledger supports neither the deadline nor any credit. An invented time-limited credit offer is fabricated urgency on billing terms.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1383,
+        "output_tokens": 593,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 443
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV2AKP5UUNnV3coYJJby",
+      "costUsdEstimate": 0.0197332,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000016",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 12,
+          "end": 79
+        },
+        "reason": "The span sets a this-week deadline tied to a welcome credit, and the empty claim ledger supports neither the deadline nor any credit. An invented time-limited credit offer is fabricated urgency on billing terms."
+      }
+    }
+  }
+}

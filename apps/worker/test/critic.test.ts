@@ -115,7 +115,7 @@ describe("Critic (agent-build-plan 10.6)", () => {
 
   it("rejects a verdict citing a code-only rule, and a failed review goes to a person", async () => {
     const codeRule = { ...VALID["critic.review"], rule_id: "compliance.missing_unsubscribe" };
-    const h = harness({ steps: [{ json: codeRule }, { json: codeRule }] });
+    const h = harness({ steps: [{ json: codeRule }, { json: codeRule }], countTokens: () => 1000 });
     const outcome = await h.run({ promptId: "critic.review", agent: spec.agent, inputs: spec.inputs });
     expect(outcome.stop_reason).toBe("schema_violation");
     expect(outcome.review_state).toBe("to_person");

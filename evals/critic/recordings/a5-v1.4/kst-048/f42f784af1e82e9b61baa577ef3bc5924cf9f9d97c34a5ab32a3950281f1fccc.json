@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f42f784af1e82e9b61baa577ef3bc5924cf9f9d97c34a5ab32a3950281f1fccc",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000048\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":58,\"end\":112},\"reason\":\"The slot binds the activation_rate column of a query whose metadata gives segment all, but the sentence adds a solo accounts population that no metadata, column or fact statement supports. Drop the qualifier or state only what the query measures.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1996,
+        "output_tokens": 557,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 400
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7PzkdSw4rR2EP7ueYz",
+      "costUsdEstimate": 0.0214652,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000048",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 58,
+          "end": 112
+        },
+        "reason": "The slot binds the activation_rate column of a query whose metadata gives segment all, but the sentence adds a solo accounts population that no metadata, column or fact statement supports. Drop the qualifier or state only what the query measures."
+      }
+    }
+  }
+}

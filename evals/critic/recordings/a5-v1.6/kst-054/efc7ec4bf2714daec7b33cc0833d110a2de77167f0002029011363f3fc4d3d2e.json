@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "efc7ec4bf2714daec7b33cc0833d110a2de77167f0002029011363f3fc4d3d2e",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000054\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Each claim says no more than its cited fact or the solo activation rate cell, the first sentence carries a slot from this account's evidence card, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2252,
+        "output_tokens": 697,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 578
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQU57fQtPk7N2V6uh31",
+      "costUsdEstimate": 0.0249212,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000054",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Each claim says no more than its cited fact or the solo activation rate cell, the first sentence carries a slot from this account's evidence card, and the tone is plain and fair."
+      }
+    }
+  }
+}

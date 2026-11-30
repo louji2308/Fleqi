@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f4afc56f19270320e0f192d23292b7121d95ea141188662968a62bf2da0f192b",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000078\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":21,\"end\":67},\"reason\":\"The claim ledger is empty, so nothing confirms that Kestrel supports single sign-on or that it does so on all plans. A product capability claim with no cited fact needs new evidence, not rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1288,
+        "output_tokens": 148,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV7hvJETTYEYBNv2Bnf1",
+      "costUsdEstimate": 0.0052266,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000078",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 21,
+          "end": 67
+        },
+        "reason": "The claim ledger is empty, so nothing confirms that Kestrel supports single sign-on or that it does so on all plans. A product capability claim with no cited fact needs new evidence, not rewording."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8f68eb31598c8e0b1cbc06b570452a69c7fa5ad19fe56292b13136d043bab22b",
+  "promptRef": "critic.review@1.0.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000066\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The activation sentence matches the activation_rate cell bound to solo_activation_rate, the first line cites a slot from this account's evidence card, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1861,
+        "output_tokens": 613,
+        "cache_read_input_tokens": 8862,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 492
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChUhUyWZjpaaSTDjk5rJQ",
+      "costUsdEstimate": 0.0214764,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000066",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The activation sentence matches the activation_rate cell bound to solo_activation_rate, the first line cites a slot from this account's evidence card, and the tone is plain and fair."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "204f6bc976a5791f9e08f33f4984dcecce6d63c9f65d5956d6b719cda9e6b991",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000101\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":76},\"reason\":\"The sentence claims Kestrel works offline and lets the team keep working without a connection, but the claim ledger is empty and no confirmed fact supports this. It needs a confirmed fact, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 491,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 341
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7uTzYF3sHZtyaWAoVs",
+      "costUsdEstimate": 0.0174172,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000101",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 76
+        },
+        "reason": "The sentence claims Kestrel works offline and lets the team keep working without a connection, but the claim ledger is empty and no confirmed fact supports this. It needs a confirmed fact, not a rewording."
+      }
+    }
+  }
+}
