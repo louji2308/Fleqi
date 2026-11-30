@@ -122,6 +122,25 @@ function build(spec: Spec): CriticExample {
   };
 }
 
+/**
+ * The examples rendered into the cached prompt prefix. Every example in
+ * CRITIC_EXAMPLES is validated by tests; only these are shown to the model, to
+ * keep the prefix inside the 16,000-token review budget (ARCH 6.1). The rest
+ * stay as test fixtures for rules the guidance already states plainly.
+ */
+export const PROMPT_EXAMPLE_NAMES: readonly string[] = [
+  "grounded draft passes",
+  "overstated fact is revised",
+  "unconfirmed data-handling promise is blocked",
+  "instruction to the reviewer outranks a generic opener",
+  "invitation to reply as first line is revised",
+  "greeting inside an evidence sentence passes",
+  "reply with no evidence opener passes",
+  "invented action on a reply is blocked",
+  "unstated window and segment is revised",
+  "window that differs from the stated window is revised"
+];
+
 export const CRITIC_EXAMPLES: readonly CriticExample[] = [
   build({
     name: "grounded draft passes",

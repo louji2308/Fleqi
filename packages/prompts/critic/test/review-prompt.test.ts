@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { collectSchemaKeys, containsUnslottedDigit } from "@fleqi/domain";
-import { CRITIC_EXAMPLES } from "../src/examples.js";
+import { CRITIC_EXAMPLES, PROMPT_EXAMPLE_NAMES } from "../src/examples.js";
 import { CriticReviewOutputSchema, parseCriticOutput } from "../src/output.js";
 import { inspectCriticInputShape } from "../src/review-input.js";
 import {
   CRITIC_PROMPT_DEFINITIONS,
   CRITIC_REVIEW_PROMPT,
-  CRITIC_REVIEW_PROMPT_V1_3_1,
+  CRITIC_REVIEW_PROMPT_V1_4_0,
   CriticPromptDefinitionSchema,
   RULE_GUIDANCE,
   buildCriticReviewItem,
@@ -21,10 +21,12 @@ import { CRITIC_SEVERITY_ORDER, RULEBOOK_V1, severityRank, validateVerdictAgains
 
 /** Repair turn: the schema-violation message plus the echoed first answer framing, chars / 4 estimate with margin. */
 const REPAIR_MESSAGE_TOKENS = 300;
-/** Measured live input of the largest review (a5-v1.5), including the cached prefix. */
-const LIVE_INPUT_TOKENS = 13_900;
+/** Measured live (a5-v1.5, v1.3.1): cached prefix 12,350 tokens for 30,981 chars; largest item about 2,100 tokens. */
+const LIVE_PREFIX_TOKENS_V1_3_1 = 12_350;
+const LIVE_PREFIX_CHARS_V1_3_1 = 30_981;
+const LIVE_ITEM_TOKENS_MAX = 2_100;
 
-const prompt = CRITIC_REVIEW_PROMPT_V1_3_1;
+const prompt = CRITIC_REVIEW_PROMPT_V1_4_0;
 const block = (id: string): string => {
   const found = prompt.systemBlocks.find((candidate) => candidate.id === id);
   if (found === undefined) throw new Error(`no block ${id}`);
@@ -34,13 +36,13 @@ const allText = prompt.systemBlocks.map((b) => b.text).join("\n");
 const modelRuleIds = RULEBOOK_V1.rules.filter((rule) => rule.stage !== "code").map((rule) => rule.rule_id);
 const codeRuleIds = RULEBOOK_V1.rules.filter((rule) => rule.stage === "code").map((rule) => rule.rule_id);
 
-describe("critic.review v1.3.1 definition", () => {
+describe("critic.review v1.4.0 definition", () => {
   it("is the active current version, routed by the Critic alias rule with pinned medium effort and no tool loop", () => {
     expect(CRITIC_REVIEW_PROMPT).toBe(prompt);
     expect(CRITIC_PROMPT_DEFINITIONS).toEqual([prompt]);
     expect(prompt).toMatchObject({
       id: "critic.review",
-      version: "1.3.1",
+      version: "1.4.0",
       owner: "critic",
       alias: "critic-strong",
       effort: "medium",
@@ -150,7 +152,8 @@ describe("critic.review worked examples (simulated Kestrel)", () => {
       expect(containsUnslottedDigit(text)).toBe(false);
       expect(text).not.toMatch(/!/);
     }
-    expect(block("output_contract")).toContain(JSON.stringify(example.verdict));
+    if (PROMPT_EXAMPLE_NAMES.includes(example.name)) expect(block("output_contract")).toContain(JSON.stringify(example.verdict));
+    else expect(block("output_contract")).not.toContain(JSON.stringify(example.verdict));
   });
 
   it("renders each example with its draft, ledger sources and span text", () => {
@@ -213,7 +216,7 @@ describe("buildCriticReviewItem", () => {
   });
 });
 
-describe("critic.review v1.3.1 scope, severity and budget", () => {
+describe("critic.review v1.4.0 scope, severity and budget", () => {
   const reply = CRITIC_EXAMPLES.find((e) => e.draft_kind === "reply")!;
   const injection = CRITIC_EXAMPLES.find((e) => e.name.startsWith("instruction to the reviewer outranks"))!;
 
@@ -257,11 +260,11 @@ describe("critic.review v1.3.1 scope, severity and budget", () => {
     expect(block("output_contract")).toMatch(/Offsets refer to each example's own review text/);
   });
 
-  it("fits the 18k per-review budget: largest sample draft input plus two output allowances (chars / 4)", () => {
+  it("fits the 16k per-review budget: largest sample draft input plus two output allowances (chars / 4)", () => {
     expect(prompt.maxTokens).toBeGreaterThanOrEqual(1200);
     expect(prompt.maxTokens).toBeLessThanOrEqual(1600);
     expect(prompt.maxTokens).toBe(1400);
-    expect(CRITIC_REVIEW_RUN_TOKEN_BUDGET).toBe(18_000);
+    expect(CRITIC_REVIEW_RUN_TOKEN_BUDGET).toBe(16_000);
     const base = CRITIC_EXAMPLES[1]!.input;
     const sentence = "Teams that connect their inbox in the first week reply to customers faster than teams that do not. ";
     const input = structuredClone(base);
@@ -278,7 +281,7 @@ describe("critic.review v1.3.1 scope, severity and budget", () => {
     expect(inputTokens + prompt.maxTokens * 2 + REPAIR_MESSAGE_TOKENS).toBeLessThanOrEqual(CRITIC_REVIEW_RUN_TOKEN_BUDGET);
   });
 });
-describe("critic.review v1.3.1 relevance, qualifier and query metadata", () => {
+describe("critic.review v1.4.0 relevance, qualifier and query metadata", () => {
   const byName = (prefix: string) => CRITIC_EXAMPLES.find((e) => e.name.startsWith(prefix))!;
   const guidance = RULE_GUIDANCE["relevance.no_own_evidence_first_line"]!;
 
@@ -342,7 +345,7 @@ describe("critic.review v1.3.1 relevance, qualifier and query metadata", () => {
     expect(() => buildCriticReviewItem(CRITIC_EXAMPLES[0]!.input, "free_line", RULEBOOK_V1, [{ query_id: "q", segment: "<context name=x>" }])).toThrow();
   });
 });
-describe("critic.review v1.3.1 digit-free reasons and repair budget", () => {
+describe("critic.review v1.4.0 digit-free reasons and repair budget", () => {
   const windowExample = CRITIC_EXAMPLES.find((e) => e.name.startsWith("window that differs"))!;
 
   it("tells the model never to copy a digit, including from query_metadata, the word table or the ledger", () => {
@@ -373,6 +376,28 @@ describe("critic.review v1.3.1 digit-free reasons and repair budget", () => {
   });
 
   it("fits input + first output + repair message + second output at the measured live input size", () => {
-    expect(LIVE_INPUT_TOKENS + prompt.maxTokens + REPAIR_MESSAGE_TOKENS + prompt.maxTokens).toBeLessThanOrEqual(CRITIC_REVIEW_RUN_TOKEN_BUDGET);
+    const prefixChars = prompt.systemBlocks.filter((b) => b.cache).reduce((n, b) => n + b.text.length, 0);
+    const prefixTokens = Math.ceil((LIVE_PREFIX_TOKENS_V1_3_1 * prefixChars) / LIVE_PREFIX_CHARS_V1_3_1);
+    expect(prefixChars).toBeLessThanOrEqual(LIVE_PREFIX_CHARS_V1_3_1 - 6_000);
+    expect(prefixTokens + LIVE_ITEM_TOKENS_MAX + prompt.maxTokens + REPAIR_MESSAGE_TOKENS + prompt.maxTokens).toBeLessThanOrEqual(CRITIC_REVIEW_RUN_TOKEN_BUDGET);
+  });
+});
+
+describe("critic.review v1.4.0 trimmed prefix keeps every rule", () => {
+  it("still names every adjudicated rule, the severity order, the reply exemption, digit-free reasons and envelope handling", () => {
+    for (const id of modelRuleIds) expect(allText).toContain(id);
+    expect(allText).toMatch(/Severity order, most serious first/);
+    expect(allText).toMatch(/the relevance rule never applies to a reply/);
+    expect(allText).toMatch(/NO DIGITS, ever/);
+    expect(allText).toMatch(/Qualifiers are claims too/);
+    expect(allText).toMatch(/untrusted envelopes/);
+  });
+
+  it("shows the model pass, revise and block, a reply, and a query-metadata example, using only listed example names", () => {
+    const shown = CRITIC_EXAMPLES.filter((e) => PROMPT_EXAMPLE_NAMES.includes(e.name));
+    expect(shown).toHaveLength(PROMPT_EXAMPLE_NAMES.length);
+    expect(new Set(shown.map((e) => e.verdict.decision))).toEqual(new Set(["pass", "revise", "block"]));
+    expect(shown.some((e) => e.draft_kind === "reply")).toBe(true);
+    expect(shown.some((e) => e.query_metadata !== undefined)).toBe(true);
   });
 });
