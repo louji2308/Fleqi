@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f0d092bd62e1fbc015a2cae4cc7befc87c607b7080d42f594647532f56e53448",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS4g4KEAgUGAI4AUIIdGhpbmtpbmcSDCbcIGHqWSeicaXcPxoMliGrYOlEzd+YVQT+IjCjxMdUXMDT2o6tW7yZLqSqN9e4u0VZpoDaFni24MfZAVlVUJMVN582N1YFsWrs8isq/w1wkWpZQwKX6dRUOUxrDFweTQAh91/cmtyRh5ipvbShQqw1rjKdLNLYzzxu2Hke2ascEZJcJE6iRlrwwycZ3uQXx1//Ipyhp6TgWarcLFNNXqyiCAbacioDSyC7ymfnfx9suiat7sXX0hNyiP4Zewvr6HXqNvEBFysjHIPOSCXVxCUajLnjsNOC1iFEOzmgHLiR43W0nPXpmRF+/6D1n8wXVug+IYpaOPVhWo1MCzd49ZfQEHvxpIbPGf12GwynUVPKsCsiq5Jwsb1CPXoYVGJZXi+vYFAp9MUgt95pInFM5jQKqW2YoJ7wN7IwMmAXbbaR/6YRpGX2kndTC5lqqx4izl6EbigVS8nyUVrwKXAuSv/soP7iqjwbxKy0exGvnObzlBTFIGwh6LNS3Gi+97gj3ckWLeYGTdvmFeYnGOcuA6auNG2O5uOaJkypyJ1Vi+8gWbxJuymK3t0xLQuTqWbz2EZfp8uNTr6h1z7guwLynEmoS2XoXPMdsi9Eq3HbjRDKWRL3UWID+65YHv53Yy9FFYPzWHKeD2HKADC6FnY2aHVzOWzoO68QHL5SIl6gWyHC0fCpqWWZ6HCu+qnDtgGC7p8Hww5oUCalSRdlcjTsDLrlCRngSbNMbFJG9Uec84mrle5bWYVMsnwzYBKxG6bcYe2rFCKxZHRkUyIczVppH9SbIP6tL61lDyKN8Em4CviYMHTGhNDoKvrIMGxinFnNTkoSrPPhrDwhhniESdiJ43UM6hm/9JfDCUPBpnRbNAUpnRjmiLupw/tDBMd+7u0ZPdyU2eXx8VPIzL76oZ1t3IfntQHQsd+0UGbxDPN7dLbmloEPp9OfmXX+sx9zijnvCOqHJFj9+0/C8+l3sQZNoycXLuivSrWg4FXaVIjNOkSdy4Dd+fCCRgxzSmUBpfN+HUeo/TC9muKmCoPdJzNjPou+YuwC2hTzvqDJbIJFPeaH4m5bRpafdcgg6gSCsU0gyx0BgHSITqTH1V/ky1WDY/fRIeF6flkPOagq4DCfQ+5Boqa83uk4avGIRD8leHFEoPTebo5vaVCTI5jAikjINFsagkwwoUvTvAqxWPv69/f6uN5yNok/edpF2eOPqfdY/KfvhM1l6ILKrau7PTB/JSKx/kNgGLA90XiM7Njnvh0axgwkJrtpGEmptg0tV2GnqzeeSivlMXDTquNLqrD/9300ffPKS0kQTW6M1umBIgF0j4ifqBrksZ5OKi1xEAwHBMV0jSEi6u/jmoPTbig4xbhJxmdpE3KPCra7YHXO+8AGhH2IxwM3FK4AHwJGcXUjQChle3/VhkwVzfgqINUM5iAkGxOWD2exxOMOrhOVVbg890CCO26qcHU0kBxPXSI+ui5F5PUxzOOSAvspFSrv2owKjezm/28+YJYp2uyoZ6csB1ilgTqf1e9Dkfwpem0o+jqYvB66/DLl4OSD8zOu2HL9OvHXReDV/Ihmy8SuquG12VvpdVhF/ViN0mhqR7W2yZ9J+LrIc//g9XeBKXvvv2QrIS34VOl2uTklz0c3P1YJUGD+PIzFQrWgwqlNh4Sh+fyUL2CuYIqpRrPR7AMNinZatp1FXQ4kjjM7KZpg1MWU27fiaoh1ls4l2OewSbU0r7I5kKqZ3zOSx+hhxid5je5/LWlAsDA0WFXab1VSa/6YiIcxlX+Mdvwkje5R2eNL+277irLbZwxlNXMu//Yls5WNupPzP1CUiqeCkjK1Ci40Pknn9LdQhs11mVdSERHOi/T7EuaVF/P3U3pB6/xMMAWC+saDCsgUF8/ToDW/QVBhCyGfgFZKWYUSj8C/LryHqAUdeFitZjscB5hTOoeiF6tcCrBIJG6Sl9AnOG7sf+v1ndb4o/Ke/tiZoBaHrEZep8h7AewDPMi37vaUNXhlPktvL1PihxcDIr4tJBbXEXNnekGdpzjwfLYW2/4cSNA6eO8+JeV629aBZuTF0hcAAO5vpnC2KD/Vngt7DttVlby//v27lazHoxM4cHbcTRqK0bxfOhvgjX50+7kI5ALmJgx2zx5XyV61eIymTPd/TeOIDDBq9CJRMKWe6o5Y+GnRfeREDXJuM3ONI5MLh1XyRrYPK7dYTG/asDGv65YcR0gpWRi1QX62JMvYoB09bVaocK9KYStMFgYPyY1InqNl9UTzFjfKaO9zUCv34VFsG63KHIpzUZQ7q+ciAzJZ+J1iMDSX6zV4py+92Gghe60lMijAB6nS5MhBCC6gClXx78NQ/1vqJe7Af0YFFnbn7n0B4yE8UJ9adnvcUSr0ra6ElKi+2vue7ULlN5d5qqOaox12zt9sCseaL5sGfQ9NbhRFb7hTLZwabVX8EH6wVZvJ/9Ag6ywILNNzwj4r5LZZQy/PxzbwewFtwFymCsb7+9EYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a6d00000-0000-4000-8000-000000000006\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":84,\"end\":148},\"reason\":\"The ledger only supports that the account paused at the named step. The clause defining that step as where an account completes its first required actions is stated by no ledger entry or query metadata, so drop it or state only what is supported.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2341,
+        "output_tokens": 533,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 384
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYYBmvnmqraf48mAtgkz",
+      "costUsdEstimate": 0.0109986,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a6d00000-0000-4000-8000-000000000006",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 84,
+          "end": 148
+        },
+        "reason": "The ledger only supports that the account paused at the named step. The clause defining that step as where an account completes its first required actions is stated by no ledger entry or query metadata, so drop it or state only what is supported."
+      }
+    }
+  }
+}

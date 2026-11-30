@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "76a51a92212bda8603b35e251d864fbe8dff71b52f8255514d07798e89b19b1d",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a6d00000-0000-4000-8000-000000000006\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":168,\"end\":251},\"reason\":\"The sentence says Kestrel drafts follow-up messages for sales teams from the notes they keep, and no ledger entry supports that product claim; it is unsupported, so it needs a fact that exists or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2748,
+        "output_tokens": 152,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYXV5c1zk5dSbCe5XT2D",
+      "costUsdEstimate": 0.0080026,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a6d00000-0000-4000-8000-000000000006",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 168,
+          "end": 251
+        },
+        "reason": "The sentence says Kestrel drafts follow-up messages for sales teams from the notes they keep, and no ledger entry supports that product claim; it is unsupported, so it needs a fact that exists or a different message."
+      }
+    }
+  }
+}

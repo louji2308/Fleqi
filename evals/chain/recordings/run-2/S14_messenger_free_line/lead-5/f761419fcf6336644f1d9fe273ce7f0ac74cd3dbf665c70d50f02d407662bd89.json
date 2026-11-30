@@ -1,0 +1,52 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f761419fcf6336644f1d9fe273ce7f0ac74cd3dbf665c70d50f02d407662bd89",
+  "promptRef": "messenger.free_line@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"free_line\":\"Your setup paused at the Activated within the window step, where accounts count as activated once they complete a set number of product actions in time.\",\"claims\":[{\"claim_text\":\"Your setup paused at the Activated within the window step\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\"},{\"claim_text\":\"where accounts count as activated once they complete a set number of product actions in time\",\"fact_version_id\":\"2c104f58-0000-4000-8000-000000000009\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 764,
+        "output_tokens": 913,
+        "cache_read_input_tokens": 4215,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 724
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYYaAkLxpYZwe9WUTXhi",
+      "costUsdEstimate": 0.00057505,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "free_line": "Your setup paused at the Activated within the window step, where accounts count as activated once they complete a set number of product actions in time.",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the Activated within the window step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "where accounts count as activated once they complete a set number of product actions in time",
+            "fact_version_id": "2c104f58-0000-4000-8000-000000000009"
+          }
+        ]
+      }
+    }
+  }
+}

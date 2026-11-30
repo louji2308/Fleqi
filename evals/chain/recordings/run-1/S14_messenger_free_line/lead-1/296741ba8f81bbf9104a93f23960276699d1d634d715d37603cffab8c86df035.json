@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "296741ba8f81bbf9104a93f23960276699d1d634d715d37603cffab8c86df035",
+  "promptRef": "messenger.free_line@1.1.0",
+  "alias": "mid",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"free_line\":\"Your setup paused at the Activated within the window step, which counts completed product actions after signup.\",\"claims\":[{\"claim_text\":\"Your setup paused at the Activated within the window step\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\"},{\"claim_text\":\"which counts completed product actions after signup\",\"fact_version_id\":\"688d2988-0000-4000-8000-000000000009\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 759,
+        "output_tokens": 168,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4210,
+        "thinking_tokens": 0
+      },
+      "alias": "mid",
+      "effort": "low",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYY14uCVMhQuojLotEcH",
+      "costUsdEstimate": 0.013723,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "free_line": "Your setup paused at the Activated within the window step, which counts completed product actions after signup.",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the Activated within the window step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "which counts completed product actions after signup",
+            "fact_version_id": "688d2988-0000-4000-8000-000000000009"
+          }
+        ]
+      }
+    }
+  }
+}

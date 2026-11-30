@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f0cfac44b6f2424901d6707576a1978ca55fb69063d2ab6aa66ced11adb92c94",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSnAkKEAgUGAI4AUIIdGhpbmtpbmcSDA/kriEPYYzUnonlOBoMTZe4otAbtGVA28+VIjBbNZa2zUmY7bIl0EzUvY4CSt8kHf4D8meq0yx33wgEgJmlYuZAD81yQkOhYWFDhBIquQiK/J8FEDMv9NL+32lcnrxXq9S/wQ9qBcwX4r+awB3KByeKfcSrfZDEeoLU9izCKjHhARmEYwOvmVYnrH/PtDqflauIUGcL/vqOqHqfIEQe4naGW5fX+DQQhe8g+SoKj6j8txLfMPLjWPGZUnyKNQ4WcBDVAfB6kOZAAyvUjeYL7SYzJO36SJuzT4Q4WLULjhMV7bObkupw1/hELgjzL8s4fgiWxzdpt263ZwAR+TAc7UtgQV7m2NdQzpO5+8HY5c0eUR/9TKSpckkEXV3rm+R0lPUCBjJJT54PkfCsjBKnBDspZVuugsLvPryQPQ/MYnxPQZNJO24wE37I3k1E6vKZUY7HttuJ9Y4pfWQgPYg1o6fB/GYfi2nCTGRtPzI3lFv0B89t1SyiLzw1F9VI4O5VJRIlZ6y86SGPiQdgRrCmCbLvQv3lFhyjnLdefnIaVnzPEwStb6NyHYZW9pNfIV98t5B9OyQvVyjMds55wUdn9++Tn/qiYtJwHqnlDJBXAscwZ/MgXenfy+LHKDryt29++/9N4iaVJjSyA0ngRMQm1rdQ+QWbCg0DeG06UtRJeXYt0D7CNNDSUnWAY6+8WbuDbYfcnOBkMmZUSE/D0D0EsGrRq01ospjBAgqMp6B1MKnTvtot+3olBcSJzIjTYBRBj+9CMKjkdkbNgr7YllYEEJaZncylgqMemER5PnKF3UOvqBhKL+RRmVB872lMDU2g8iMYZflHbLV2enLpTo/aAm02ahwB8jgvBJ8NrieeL391BxR3S00gsuZn2FvmOZe5vGURtEMqGIFVrS0YNteKXAmsAYxdWbataL5DFqjqE4OBYxzsb1cI42mhrGzo6kN1CvFzQTgix968TFBKgpBxHMaWFvQpZ311n8CzXqlVBk9mzI01NTHhC6H8tkOAv/Hbt3J4eYoo21Ix4LBf5GyHVOadY9ck1KvGurXv3nixAIqpaWSrvGEQE/X3vQMcLAISMACi9TOWAIbfQEqh0XtO2n1xH5XEukrCTQMZ5LdaeLicFfICFbi+KkCMKcOduft3M9dkHZzLp300EY+akG8cWaRNuqPnPKIg6BkV0PoSVGDrL/F7gAKp8NXGtNt1kKB9tRWO62BG2VvVmZIR/8UYnJlwAPiTpl2JwxPkmbGeM8scpHrgS7ADhnah1H3kw2rY+mMSI3CzQ2hk1vw0/1RRONxz6yQxJMWu/fcBUrhOH9hQ24G9j4HMZ9uiFlJJiUFBfxADqJ1SlJXIQxfIY9nLLps1a+vVFO89DjuNmB3rPnhInvOALXoVFrAnWoEgfFWnRbXTK5vptmumboa+qPr3zo28uv+ApT01eLioad7YnjmhTi27YntAQw0H2oD1KtK28RfOfjgxwJYorEWfNZpS89/5Nmj+st5buT9jmjkY9AQPJDbWqrxPO8KbaRGBnZ+CHaERHmuokzcOGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a6d00000-0000-4000-8000-000000000001\",\"review_round\":2,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence names this account's stalled step from its evidence card, each claim says no more than its cited query or fact, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2439,
+        "output_tokens": 286,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 175
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYYdCsBKh2seVM9BF2Ho",
+      "costUsdEstimate": 0.0174492,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a6d00000-0000-4000-8000-000000000001",
+        "review_round": 2,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence names this account's stalled step from its evidence card, each claim says no more than its cited query or fact, and the tone is plain and fair."
+      }
+    }
+  }
+}

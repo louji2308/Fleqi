@@ -1,0 +1,43 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "fa1aaaf342b2954c5f9259c71ad8971f4715f19c4661024018d6a01d405d48f9",
+  "promptRef": "messenger.free_line@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"free_line\":\"Your setup paused at the Activated within the window step, the point where accounts like yours tend to stall.\",\"claims\":[{\"claim_text\":\"Your setup paused at the Activated within the window step\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 809,
+        "output_tokens": 123,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4210,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYXPNCW9EpT2avFUxKVm",
+      "costUsdEstimate": 0.00066865,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "free_line": "Your setup paused at the Activated within the window step, the point where accounts like yours tend to stall.",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the Activated within the window step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          }
+        ]
+      }
+    }
+  }
+}

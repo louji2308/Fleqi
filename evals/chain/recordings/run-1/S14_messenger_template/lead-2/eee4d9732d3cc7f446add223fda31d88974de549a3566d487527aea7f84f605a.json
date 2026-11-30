@@ -1,0 +1,56 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "eee4d9732d3cc7f446add223fda31d88974de549a3566d487527aea7f84f605a",
+  "promptRef": "messenger.template@1.0.1",
+  "alias": "mid",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"play_id\":\"activation_nudge\",\"step_id\":\"s1\",\"subject\":\"Your next step in Kestrel\",\"blocks\":[{\"kind\":\"fixed\",\"text\":\"Hi there,\"},{\"kind\":\"free_line\"},{\"kind\":\"fixed\",\"text\":\"Kestrel drafts follow-up messages for sales teams from the notes they already keep. Once a draft is ready, you can export it as plain text with the Export button on the draft screen.\"},{\"kind\":\"fixed\",\"text\":\"If something is getting in the way, reply to this email and tell us what it is.\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 859,
+        "output_tokens": 184,
+        "cache_read_input_tokens": 4897,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "mid",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYWhvkhve4CavEnfumCr",
+      "costUsdEstimate": 0.0040477,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "play_id": "activation_nudge",
+        "step_id": "s1",
+        "subject": "Your next step in Kestrel",
+        "blocks": [
+          {
+            "kind": "fixed",
+            "text": "Hi there,"
+          },
+          {
+            "kind": "free_line"
+          },
+          {
+            "kind": "fixed",
+            "text": "Kestrel drafts follow-up messages for sales teams from the notes they already keep. Once a draft is ready, you can export it as plain text with the Export button on the draft screen."
+          },
+          {
+            "kind": "fixed",
+            "text": "If something is getting in the way, reply to this email and tell us what it is."
+          }
+        ]
+      }
+    }
+  }
+}

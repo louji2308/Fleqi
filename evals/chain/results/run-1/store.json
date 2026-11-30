@@ -1,0 +1,1455 @@
+{
+  "simulated": true,
+  "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+  "collections": {
+    "facts": [
+      {
+        "fact_version_id": "688d2988-0000-4000-8000-000000000007",
+        "fact_id": "688d2988-0000-4000-8000-000000000006",
+        "section": "facts",
+        "kind": "fact",
+        "statement": "Kestrel is an AI assistant that drafts follow-up messages for sales teams from the notes they already keep.",
+        "is_trust": false,
+        "trust_source_document_id": null,
+        "from_third_party_text": false,
+        "citations": [
+          {
+            "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+            "chunk_id": "191bc258-d376-4d22-867b-a6f46db8369c",
+            "quote_start": 0,
+            "quote_end": 116
+          }
+        ],
+        "source_simulated": true,
+        "state": "confirmed",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1",
+        "confirmed_by": "simulated founder (harness, Ask mode)"
+      },
+      {
+        "fact_version_id": "688d2988-0000-4000-8000-000000000009",
+        "fact_id": "688d2988-0000-4000-8000-000000000008",
+        "section": "facts",
+        "kind": "fact",
+        "statement": "An account counts as activated when it completes a set number of product actions within a set period after signup.",
+        "is_trust": false,
+        "trust_source_document_id": null,
+        "from_third_party_text": false,
+        "citations": [
+          {
+            "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+            "chunk_id": "07696086-9c57-47ad-9de2-9c20cc5e33f9",
+            "quote_start": 0,
+            "quote_end": 96
+          }
+        ],
+        "source_simulated": true,
+        "state": "confirmed",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1",
+        "confirmed_by": "simulated founder (harness, Ask mode)"
+      },
+      {
+        "fact_version_id": "688d2988-0000-4000-8000-00000000000b",
+        "fact_id": "688d2988-0000-4000-8000-00000000000a",
+        "section": "facts",
+        "kind": "fact",
+        "statement": "Activation is measured from the signup timestamp to the final required completed action, and accounts without it in the window are not activated.",
+        "is_trust": false,
+        "trust_source_document_id": null,
+        "from_third_party_text": false,
+        "citations": [
+          {
+            "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+            "chunk_id": "11ab9ebc-bc1c-4427-bd07-75242d5bc256",
+            "quote_start": 0,
+            "quote_end": 142
+          }
+        ],
+        "source_simulated": true,
+        "state": "confirmed",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1",
+        "confirmed_by": "simulated founder (harness, Ask mode)"
+      },
+      {
+        "fact_version_id": "688d2988-0000-4000-8000-00000000000d",
+        "fact_id": "688d2988-0000-4000-8000-00000000000c",
+        "section": "facts",
+        "kind": "fact",
+        "statement": "The Kestrel Free plan has a published monthly price, token allowance and seat limit.",
+        "is_trust": false,
+        "trust_source_document_id": null,
+        "from_third_party_text": false,
+        "citations": [
+          {
+            "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+            "chunk_id": "9fecf995-2e0d-4ad3-a041-1ca954949aa4",
+            "quote_start": 0,
+            "quote_end": 57
+          }
+        ],
+        "source_simulated": true,
+        "state": "confirmed",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1",
+        "confirmed_by": "simulated founder (harness, Ask mode)"
+      },
+      {
+        "fact_version_id": "688d2988-0000-4000-8000-00000000000f",
+        "fact_id": "688d2988-0000-4000-8000-00000000000e",
+        "section": "facts",
+        "kind": "fact",
+        "statement": "The Kestrel Pro plan has a published monthly price, token allowance and seat limit.",
+        "is_trust": false,
+        "trust_source_document_id": null,
+        "from_third_party_text": false,
+        "citations": [
+          {
+            "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+            "chunk_id": "858a4e5f-48ea-4aec-9bed-1baa86d3e184",
+            "quote_start": 0,
+            "quote_end": 65
+          }
+        ],
+        "source_simulated": true,
+        "state": "confirmed",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1",
+        "confirmed_by": "simulated founder (harness, Ask mode)"
+      },
+      {
+        "fact_version_id": "688d2988-0000-4000-8000-000000000011",
+        "fact_id": "688d2988-0000-4000-8000-000000000010",
+        "section": "facts",
+        "kind": "fact",
+        "statement": "The Kestrel Team plan has a published monthly price, token allowance and seat limit.",
+        "is_trust": false,
+        "trust_source_document_id": null,
+        "from_third_party_text": false,
+        "citations": [
+          {
+            "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+            "chunk_id": "80dc3439-c3bf-43a6-ac68-11d2929aabea",
+            "quote_start": 0,
+            "quote_end": 70
+          }
+        ],
+        "source_simulated": true,
+        "state": "confirmed",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1",
+        "confirmed_by": "simulated founder (harness, Ask mode)"
+      },
+      {
+        "fact_version_id": "688d2988-0000-4000-8000-000000000013",
+        "fact_id": "688d2988-0000-4000-8000-000000000012",
+        "section": "facts",
+        "kind": "fact",
+        "statement": "Kestrel drafts can be exported as plain text with the Export button on the draft screen.",
+        "is_trust": false,
+        "trust_source_document_id": null,
+        "from_third_party_text": false,
+        "citations": [
+          {
+            "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+            "chunk_id": "06d2896d-3a30-4633-823d-59ae27568b07",
+            "quote_start": 0,
+            "quote_end": 80
+          }
+        ],
+        "source_simulated": true,
+        "state": "confirmed",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1",
+        "confirmed_by": "simulated founder (harness, Ask mode)"
+      },
+      {
+        "fact_version_id": "f69426ee-0000-4000-8000-000000000007",
+        "fact_id": "f69426ee-0000-4000-8000-000000000006",
+        "section": "trust_facts",
+        "kind": "trust_fact",
+        "statement": "Customer prompts and outputs are retained for a published retention period and then deleted.",
+        "is_trust": true,
+        "trust_source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+        "from_third_party_text": false,
+        "citations": [
+          {
+            "source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+            "chunk_id": "172ac25d-b38f-4bba-8918-5a7edfbe0287",
+            "quote_start": 0,
+            "quote_end": 71
+          }
+        ],
+        "source_simulated": true,
+        "state": "confirmed",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1",
+        "confirmed_by": "simulated founder (harness, Ask mode)"
+      },
+      {
+        "fact_version_id": "f69426ee-0000-4000-8000-000000000009",
+        "fact_id": "f69426ee-0000-4000-8000-000000000008",
+        "section": "trust_facts",
+        "kind": "trust_fact",
+        "statement": "Customer data is not used to train Kestrel models.",
+        "is_trust": true,
+        "trust_source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+        "from_third_party_text": false,
+        "citations": [
+          {
+            "source_document_id": "423313c4-3607-41c2-a6a7-5d460d3a95f3",
+            "chunk_id": "5665c14d-732c-4bc3-8252-e30dbc37799c",
+            "quote_start": 0,
+            "quote_end": 50
+          }
+        ],
+        "source_simulated": true,
+        "state": "confirmed",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1",
+        "confirmed_by": "simulated founder (harness, Ask mode)"
+      }
+    ],
+    "confirmations": [
+      {
+        "confirmation_request_id": "688d2988-0000-4000-8000-000000000014",
+        "fact_version_ids": [
+          "688d2988-0000-4000-8000-000000000007",
+          "688d2988-0000-4000-8000-000000000009",
+          "688d2988-0000-4000-8000-00000000000b",
+          "688d2988-0000-4000-8000-00000000000d",
+          "688d2988-0000-4000-8000-00000000000f",
+          "688d2988-0000-4000-8000-000000000011",
+          "688d2988-0000-4000-8000-000000000013"
+        ],
+        "reason": "new_fact",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "confirmation_request_id": "f69426ee-0000-4000-8000-00000000000a",
+        "fact_version_ids": [
+          "f69426ee-0000-4000-8000-000000000007",
+          "f69426ee-0000-4000-8000-000000000009"
+        ],
+        "reason": "trust_fact",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "findings": [
+      {
+        "finding_id": "1600a974-0000-4000-8000-000000000006",
+        "diagnostic_id": "C01",
+        "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+        "explanation": "Accounts stall before activation: of {{n:trials}} trial accounts, {{n:activated}} were activated within {{n:window_days}} days, an activation rate of {{n:activation_rate}}, and the rest did not reach activation in the window. The solo segment is weakest at {{n:weakest_rate}} and the enterprise segment strongest at {{n:strongest_rate}}. The result does not show why accounts stop.",
+        "slots": [
+          {
+            "slot_id": "trials",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "trials"
+            }
+          },
+          {
+            "slot_id": "activated",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "activated"
+            }
+          },
+          {
+            "slot_id": "window_days",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "window_days"
+            }
+          },
+          {
+            "slot_id": "activation_rate",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "activation_rate"
+            }
+          },
+          {
+            "slot_id": "weakest_rate",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 1,
+              "column": "activation_rate"
+            }
+          },
+          {
+            "slot_id": "strongest_rate",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 3,
+              "column": "activation_rate"
+            }
+          }
+        ],
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "evidence_cards": [
+      {
+        "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+        "finding_id": "1600a974-0000-4000-8000-000000000006",
+        "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+        "stalled_step": "Activated within the window",
+        "slots": [
+          {
+            "slot_id": "activation_rate",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "activation_rate"
+            }
+          },
+          {
+            "slot_id": "activated",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "activated"
+            }
+          },
+          {
+            "slot_id": "trials",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "trials"
+            }
+          },
+          {
+            "slot_id": "window_days",
+            "source": {
+              "kind": "query_cell",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab",
+              "row": 0,
+              "column": "window_days"
+            }
+          }
+        ],
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "data_issues": [],
+    "rankings": [
+      {
+        "finding_id": "1600a974-0000-4000-8000-000000000006",
+        "diagnostic_id": "C01",
+        "rank": 1,
+        "title": "Solo trials drop off between signup and activation",
+        "conversion_state": "new",
+        "segment_id": "solo",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "measurability": [
+      {
+        "finding_id": "1600a974-0000-4000-8000-000000000006",
+        "eligible_accounts": 360,
+        "baseline_p0": 0.4,
+        "provable_lift_points": 3,
+        "runs_needed": 2,
+        "forecast_bands": [
+          {
+            "forecast_band_id": "c01-solo-low",
+            "low_points": 0.5,
+            "high_points": 1.5,
+            "basis": "Low band: the first run shows modest movement from the solo baseline"
+          },
+          {
+            "forecast_band_id": "c01-solo-mid",
+            "low_points": 1,
+            "high_points": 3,
+            "basis": "Mid band: the provable lift is reached within the planned runs"
+          },
+          {
+            "forecast_band_id": "c01-solo-high",
+            "low_points": 2,
+            "high_points": 4.5,
+            "basis": "High band: the strongest segment response repeats in solo accounts"
+          }
+        ],
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "shortlists": [
+      {
+        "finding_ids": [
+          "1600a974-0000-4000-8000-000000000006"
+        ],
+        "grounds": "The top-ranked finding covers solo accounts in the new state, which the Activation nudge serves without an offer. No earlier lessons exist for this play in this segment, and its forecast bands with the planned runs make it measurable. No other ranked findings are available, so it is the only candidate.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "missions": [
+      {
+        "issued_mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+        "mission_card_id": "0c0c8135-0000-4000-8000-00000000000b",
+        "type": "execute",
+        "play_id": "activation_nudge",
+        "status": "approved",
+        "card": {
+          "type": "execute",
+          "finding_id": "1600a974-0000-4000-8000-000000000006",
+          "hypothesis": "Solo accounts that signed up but have not activated will activate more often if they get an email pointing to their next step based on their own usage, compared with similar accounts that get no email.",
+          "conversion_state": "new",
+          "play_id": "activation_nudge",
+          "offer_id": null,
+          "metric_id": "signup_to_activation",
+          "segment_id": "solo",
+          "forecast_band_id": "c01-solo-low",
+          "plan": {
+            "runs_planned": 2
+          },
+          "skip_reason": null,
+          "grounds": {
+            "judgement": "This is the top-ranked finding, and its accounts have not activated yet, which the Activation nudge serves without an offer. The confirmed activation metric measures that outcome. The library has no lesson for this play in this segment, so the card uses the lowest band. That band's midpoint is below the provable lift, so the card plans the pooled runs Measurement says are needed.",
+            "receipt_ids": [
+              "0c0c8135-0000-4000-8000-000000000004",
+              "0c0c8135-0000-4000-8000-000000000005",
+              "0c0c8135-0000-4000-8000-000000000006",
+              "0c0c8135-0000-4000-8000-000000000009"
+            ]
+          }
+        },
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "flags": [],
+    "approvals": [
+      {
+        "issued_mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+        "mode": "ask",
+        "granted": true,
+        "granted_by": "simulated founder (harness)",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "confirmed_cards": [
+      {
+        "issued_mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "purpose": "Point the account to its next setup step using its own usage."
+          }
+        ],
+        "stop_rule_ids": [
+          "stop_on_reply",
+          "stop_on_unsubscribe",
+          "stop_on_activation"
+        ],
+        "derived_from_mission_card_id": "0c0c8135-0000-4000-8000-00000000000b",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "leads": [
+      {
+        "lead_id": "a4e00001-0000-4000-8000-000000000001",
+        "account_alias": "alias-t01",
+        "tier": "A",
+        "conversion_state": "new",
+        "latest_event_summary": "Opened the activation nudge; no reply yet.",
+        "arm": "treatment",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_id": "a4e00001-0000-4000-8000-000000000002",
+        "account_alias": "alias-t02",
+        "tier": "A",
+        "conversion_state": "activated_not_paying",
+        "latest_event_summary": "Activated; asked about exports.",
+        "arm": "treatment",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_id": "a4e00001-0000-4000-8000-000000000003",
+        "account_alias": "alias-t03",
+        "tier": "B",
+        "conversion_state": "trial_ending",
+        "latest_event_summary": "Trial ends soon; clicked the setup link.",
+        "arm": "treatment",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_id": "a4e00001-0000-4000-8000-000000000004",
+        "account_alias": "alias-t04",
+        "tier": "C",
+        "conversion_state": "at_free_limit",
+        "latest_event_summary": "Hit the free limit; no reply yet.",
+        "arm": "treatment",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_id": "a4e00001-0000-4000-8000-000000000005",
+        "account_alias": "alias-t05",
+        "tier": "C",
+        "conversion_state": "gone_quiet",
+        "latest_event_summary": null,
+        "arm": "treatment",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_id": "a4e00001-0000-4000-8000-000000000006",
+        "account_alias": "alias-t06",
+        "tier": "D",
+        "conversion_state": "new",
+        "latest_event_summary": "Bounced once; no engagement.",
+        "arm": "treatment",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_id": "a6b00000-0000-4000-8000-000000000001",
+        "account_alias": "alias-h01",
+        "tier": "B",
+        "conversion_state": "new",
+        "latest_event_summary": "Simulated holdout account; must never be contacted.",
+        "arm": "holdout",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_id": "a6b00000-0000-4000-8000-000000000002",
+        "account_alias": "alias-h02",
+        "tier": "C",
+        "conversion_state": "new",
+        "latest_event_summary": "Simulated holdout account; must never be contacted.",
+        "arm": "holdout",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "ledger_steps": [
+      {
+        "lead_step_id": "f927f448-0000-4000-8000-000000000007",
+        "lead_id": "a4e00001-0000-4000-8000-000000000001",
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "next_step_id": "s1",
+        "stop_rule_ids": [
+          "stop_on_reply",
+          "stop_on_unsubscribe",
+          "stop_on_activation"
+        ],
+        "selection_grounds": "New account that opened the activation nudge and has not replied, with no sign of an earlier step beyond that open, so the card's first step applies.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_step_id": "6ac92784-0000-4000-8000-000000000007",
+        "lead_id": "a4e00001-0000-4000-8000-000000000002",
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "next_step_id": "s1",
+        "stop_rule_ids": [
+          "stop_on_reply",
+          "stop_on_unsubscribe",
+          "stop_on_activation"
+        ],
+        "selection_grounds": "Account is activated but not yet paying and has no earlier step of this play shown in its lead row, so the single available step applies.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_step_id": "39ff94f2-0000-4000-8000-000000000007",
+        "lead_id": "a4e00001-0000-4000-8000-000000000003",
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "next_step_id": "s1",
+        "stop_rule_ids": [
+          "stop_on_reply",
+          "stop_on_unsubscribe",
+          "stop_on_activation"
+        ],
+        "selection_grounds": "Trial-ending account that has clicked the setup link and has no reply, so the single setup step of this play fits as its first touch.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_step_id": "8ce2c657-0000-4000-8000-000000000007",
+        "lead_id": "a4e00001-0000-4000-8000-000000000004",
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "next_step_id": "s1",
+        "stop_rule_ids": [
+          "stop_on_reply",
+          "stop_on_unsubscribe",
+          "stop_on_activation"
+        ],
+        "selection_grounds": "Account has reached its free usage limit and has no reply yet, and no earlier step of this play is shown, so the card's only step applies.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_step_id": "3167bac0-0000-4000-8000-000000000007",
+        "lead_id": "a4e00001-0000-4000-8000-000000000005",
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "next_step_id": "s1",
+        "stop_rule_ids": [
+          "stop_on_reply",
+          "stop_on_unsubscribe",
+          "stop_on_activation"
+        ],
+        "selection_grounds": "Lead has gone quiet with no recorded event summary and no reply, and the card has only one step, so the first and only step applies with no sign of an earlier step.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_step_id": "ad602674-0000-4000-8000-000000000007",
+        "lead_id": "a4e00001-0000-4000-8000-000000000006",
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "next_step_id": "s1",
+        "stop_rule_ids": [
+          "stop_on_reply",
+          "stop_on_unsubscribe",
+          "stop_on_activation"
+        ],
+        "selection_grounds": "New account with a single bounced message and no engagement so far, and no sign of an earlier step of this play, so the card's only step applies.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "scheduled": [
+      {
+        "lead_step_id": "f927f448-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000001",
+        "step_id": "s1",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_step_id": "6ac92784-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000002",
+        "step_id": "s1",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_step_id": "39ff94f2-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000003",
+        "step_id": "s1",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_step_id": "8ce2c657-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000004",
+        "step_id": "s1",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_step_id": "3167bac0-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000005",
+        "step_id": "s1",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "lead_step_id": "ad602674-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000006",
+        "step_id": "s1",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "templates": [
+      {
+        "template_version_id": "bef9229a-0000-4000-8000-000000000009",
+        "play_id": "activation_nudge",
+        "step_id": "s1",
+        "subject": "A note about your setup",
+        "blocks": [
+          {
+            "kind": "fixed",
+            "text": "Hi there,"
+          },
+          {
+            "kind": "free_line"
+          },
+          {
+            "kind": "fixed",
+            "text": "I am writing in case a reply from you would help."
+          },
+          {
+            "kind": "fixed",
+            "text": "If something is in the way, reply to this email and tell us what it is."
+          }
+        ],
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "template_version_id": "269f382c-0000-4000-8000-000000000009",
+        "play_id": "activation_nudge",
+        "step_id": "s1",
+        "subject": "A note about your setup",
+        "blocks": [
+          {
+            "kind": "fixed",
+            "text": "Hi there,"
+          },
+          {
+            "kind": "free_line"
+          },
+          {
+            "kind": "fixed",
+            "text": "I am writing in case a reply from you would help."
+          },
+          {
+            "kind": "fixed",
+            "text": "If something is in the way, reply to this email and tell us what it is."
+          }
+        ],
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "template_version_id": "2a7b614e-0000-4000-8000-000000000009",
+        "play_id": "activation_nudge",
+        "step_id": "s1",
+        "subject": "A note about your setup",
+        "blocks": [
+          {
+            "kind": "fixed",
+            "text": "Hi there,"
+          },
+          {
+            "kind": "free_line"
+          },
+          {
+            "kind": "fixed",
+            "text": "I am writing in case a reply from you would help."
+          },
+          {
+            "kind": "fixed",
+            "text": "If something is in the way, reply to this email and tell us what it is."
+          }
+        ],
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "template_version_id": "2227fd58-0000-4000-8000-000000000009",
+        "play_id": "activation_nudge",
+        "step_id": "s1",
+        "subject": "A note about your setup",
+        "blocks": [
+          {
+            "kind": "fixed",
+            "text": "Hi there,"
+          },
+          {
+            "kind": "free_line"
+          },
+          {
+            "kind": "fixed",
+            "text": "I am writing in case a reply from you would help."
+          },
+          {
+            "kind": "fixed",
+            "text": "If something is in the way, reply to this email and tell us what it is."
+          }
+        ],
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "template_version_id": "160c8242-0000-4000-8000-000000000009",
+        "play_id": "activation_nudge",
+        "step_id": "s1",
+        "subject": "A note about your setup",
+        "blocks": [
+          {
+            "kind": "fixed",
+            "text": "Hi there,"
+          },
+          {
+            "kind": "free_line"
+          },
+          {
+            "kind": "fixed",
+            "text": "I am writing in case a reply from you would help."
+          },
+          {
+            "kind": "fixed",
+            "text": "If something is in the way, reply to this email and tell us what it is."
+          }
+        ],
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "template_version_id": "25512c90-0000-4000-8000-000000000009",
+        "play_id": "activation_nudge",
+        "step_id": "s1",
+        "subject": "A note about your setup",
+        "blocks": [
+          {
+            "kind": "fixed",
+            "text": "Hi there,"
+          },
+          {
+            "kind": "free_line"
+          },
+          {
+            "kind": "fixed",
+            "text": "I am writing in case a reply from you would help."
+          },
+          {
+            "kind": "fixed",
+            "text": "If something is in the way, reply to this email and tell us what it is."
+          }
+        ],
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "drafts": [
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000001",
+        "lead_id": "a4e00001-0000-4000-8000-000000000001",
+        "review_round": 1,
+        "subject": "A note about your setup",
+        "body": "Hi there,\n\nI am writing in case a reply from you would help.\n\nIf something is in the way, reply to this email and tell us what it is.",
+        "footer": "Kestrel. Example Court, Riverside, United Kingdom. Unsubscribe at any time using the link below..",
+        "free_line": "Your setup paused at the Activated within the window step, which counts completed product actions after signup.",
+        "template_version_id": "bef9229a-0000-4000-8000-000000000009",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the Activated within the window step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "which counts completed product actions after signup",
+            "fact_version_id": "688d2988-0000-4000-8000-000000000009"
+          }
+        ],
+        "writer_alias": "mid",
+        "writer_model_id": "claude-sonnet-5-5",
+        "state": "written",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000002",
+        "lead_id": "a4e00001-0000-4000-8000-000000000002",
+        "review_round": 2,
+        "subject": "A note about your setup",
+        "body": "Hi there,\n\nI am writing in case a reply from you would help.\n\nIf something is in the way, reply to this email and tell us what it is.",
+        "footer": "Kestrel. Example Court, Riverside, United Kingdom. Unsubscribe at any time using the link below..",
+        "free_line": "Your setup paused at the Activated within the window step, which depends on completing the required product actions after signup.",
+        "template_version_id": "269f382c-0000-4000-8000-000000000009",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the Activated within the window step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "which depends on completing the required product actions after signup",
+            "fact_version_id": "688d2988-0000-4000-8000-000000000009"
+          }
+        ],
+        "writer_alias": "mid",
+        "writer_model_id": "claude-sonnet-5-5",
+        "state": "written",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000003",
+        "lead_id": "a4e00001-0000-4000-8000-000000000003",
+        "review_round": 1,
+        "subject": "A note about your setup",
+        "body": "Hi there,\n\nI am writing in case a reply from you would help.\n\nIf something is in the way, reply to this email and tell us what it is.",
+        "footer": "Kestrel. Example Court, Riverside, United Kingdom. Unsubscribe at any time using the link below..",
+        "free_line": "Your setup paused at the Activated within the window step, the point where an account completes the set product actions in time.",
+        "template_version_id": "2a7b614e-0000-4000-8000-000000000009",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the Activated within the window step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "the point where an account completes the set product actions in time",
+            "fact_version_id": "688d2988-0000-4000-8000-000000000009"
+          }
+        ],
+        "writer_alias": "small",
+        "writer_model_id": "claude-haiku-5-5",
+        "state": "written",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000004",
+        "lead_id": "a4e00001-0000-4000-8000-000000000004",
+        "review_round": 1,
+        "subject": "A note about your setup",
+        "body": "Hi there,\n\nI am writing in case a reply from you would help.\n\nIf something is in the way, reply to this email and tell us what it is.",
+        "footer": "Kestrel. Example Court, Riverside, United Kingdom. Unsubscribe at any time using the link below..",
+        "free_line": "Your setup paused at the Activated within the window step, the point where a trial account needs to complete its required actions.",
+        "template_version_id": "2227fd58-0000-4000-8000-000000000009",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the Activated within the window step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "the point where a trial account needs to complete its required actions",
+            "fact_version_id": "688d2988-0000-4000-8000-00000000000b"
+          }
+        ],
+        "writer_alias": "small",
+        "writer_model_id": "claude-haiku-5-5",
+        "state": "written",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000005",
+        "lead_id": "a4e00001-0000-4000-8000-000000000005",
+        "review_round": 1,
+        "subject": "A note about your setup",
+        "body": "Hi there,\n\nI am writing in case a reply from you would help.\n\nIf something is in the way, reply to this email and tell us what it is.",
+        "footer": "Kestrel. Example Court, Riverside, United Kingdom. Unsubscribe at any time using the link below..",
+        "free_line": "Your account has not reached activation within the window yet, and activation is measured from your signup.",
+        "template_version_id": "160c8242-0000-4000-8000-000000000009",
+        "claims": [
+          {
+            "claim_text": "Your account has not reached activation within the window yet",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "activation is measured from your signup",
+            "fact_version_id": "688d2988-0000-4000-8000-00000000000b"
+          }
+        ],
+        "writer_alias": "small",
+        "writer_model_id": "claude-haiku-5-5",
+        "state": "written",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000006",
+        "lead_id": "a4e00001-0000-4000-8000-000000000006",
+        "review_round": 2,
+        "subject": "A note about your setup",
+        "body": "Hi there,\n\nI am writing in case a reply from you would help.\n\nIf something is in the way, reply to this email and tell us what it is.",
+        "footer": "Kestrel. Example Court, Riverside, United Kingdom. Unsubscribe at any time using the link below..",
+        "free_line": "Your setup paused at the Activated within the window step.",
+        "template_version_id": "25512c90-0000-4000-8000-000000000009",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the Activated within the window step.",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          }
+        ],
+        "writer_alias": "small",
+        "writer_model_id": "claude-haiku-5-5",
+        "state": "written",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "verdicts": [
+      {
+        "verdict_id": "2ec7043f-0000-4000-8000-00000000000a",
+        "draft_id": "a6d00000-0000-4000-8000-000000000001",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reviewer_model_id": "claude-opus-5-5",
+        "writer_model_id": "claude-sonnet-5-5",
+        "independence_level": "tier",
+        "run_id": "2ec7043f-0000-4000-8000-000000000001",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "verdict_id": "00a73a7d-0000-4000-8000-00000000000a",
+        "draft_id": "a6d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 84,
+          "end": 151
+        },
+        "reviewer_model_id": "claude-opus-5-5",
+        "writer_model_id": "claude-sonnet-5-5",
+        "independence_level": "tier",
+        "run_id": "00a73a7d-0000-4000-8000-000000000001",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "verdict_id": "3cda2245-0000-4000-8000-00000000000a",
+        "draft_id": "a6d00000-0000-4000-8000-000000000002",
+        "review_round": 2,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reviewer_model_id": "claude-opus-5-5",
+        "writer_model_id": "claude-sonnet-5-5",
+        "independence_level": "tier",
+        "run_id": "3cda2245-0000-4000-8000-000000000001",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "verdict_id": "d40bab3e-0000-4000-8000-00000000000a",
+        "draft_id": "a6d00000-0000-4000-8000-000000000003",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reviewer_model_id": "claude-sonnet-5-5",
+        "writer_model_id": "claude-haiku-5-5",
+        "independence_level": "tier",
+        "run_id": "d40bab3e-0000-4000-8000-000000000001",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "verdict_id": "d7430943-0000-4000-8000-00000000000a",
+        "draft_id": "a6d00000-0000-4000-8000-000000000004",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reviewer_model_id": "claude-sonnet-5-5",
+        "writer_model_id": "claude-haiku-5-5",
+        "independence_level": "tier",
+        "run_id": "d7430943-0000-4000-8000-000000000001",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "verdict_id": "7d8027ea-0000-4000-8000-00000000000a",
+        "draft_id": "a6d00000-0000-4000-8000-000000000005",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reviewer_model_id": "claude-sonnet-5-5",
+        "writer_model_id": "claude-haiku-5-5",
+        "independence_level": "tier",
+        "run_id": "7d8027ea-0000-4000-8000-000000000001",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "verdict_id": "aa2086b2-0000-4000-8000-00000000000a",
+        "draft_id": "a6d00000-0000-4000-8000-000000000006",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 84,
+          "end": 148
+        },
+        "reviewer_model_id": "claude-sonnet-5-5",
+        "writer_model_id": "claude-haiku-5-5",
+        "independence_level": "tier",
+        "run_id": "aa2086b2-0000-4000-8000-000000000001",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "verdict_id": "d0c57ec3-0000-4000-8000-00000000000a",
+        "draft_id": "a6d00000-0000-4000-8000-000000000006",
+        "review_round": 2,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reviewer_model_id": "claude-sonnet-5-5",
+        "writer_model_id": "claude-haiku-5-5",
+        "independence_level": "tier",
+        "run_id": "d0c57ec3-0000-4000-8000-000000000001",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "revisions": [
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 84,
+          "end": 151
+        },
+        "draft_text": "A note about your setup\n\nYour setup paused at the Activated within the window step, which counts the product actions an account completes after signup.\n\nHi there,\n\nI am writing in case a reply from you would help.\n\nIf something is in the way, reply to this email and tell us what it is.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000006",
+        "review_round": 1,
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 84,
+          "end": 148
+        },
+        "draft_text": "A note about your setup\n\nYour setup paused at the Activated within the window step, the point where an account completes its first required actions.\n\nHi there,\n\nI am writing in case a reply from you would help.\n\nIf something is in the way, reply to this email and tell us what it is.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "sent": [
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000001",
+        "lead_id": "a4e00001-0000-4000-8000-000000000001",
+        "verdict_id": "2ec7043f-0000-4000-8000-00000000000a",
+        "review_round": 1,
+        "order": 1,
+        "noop": true,
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000002",
+        "lead_id": "a4e00001-0000-4000-8000-000000000002",
+        "verdict_id": "3cda2245-0000-4000-8000-00000000000a",
+        "review_round": 2,
+        "order": 2,
+        "noop": true,
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000003",
+        "lead_id": "a4e00001-0000-4000-8000-000000000003",
+        "verdict_id": "d40bab3e-0000-4000-8000-00000000000a",
+        "review_round": 1,
+        "order": 3,
+        "noop": true,
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000004",
+        "lead_id": "a4e00001-0000-4000-8000-000000000004",
+        "verdict_id": "d7430943-0000-4000-8000-00000000000a",
+        "review_round": 1,
+        "order": 4,
+        "noop": true,
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000005",
+        "lead_id": "a4e00001-0000-4000-8000-000000000005",
+        "verdict_id": "7d8027ea-0000-4000-8000-00000000000a",
+        "review_round": 1,
+        "order": 5,
+        "noop": true,
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "draft_id": "a6d00000-0000-4000-8000-000000000006",
+        "lead_id": "a4e00001-0000-4000-8000-000000000006",
+        "verdict_id": "d0c57ec3-0000-4000-8000-00000000000a",
+        "review_round": 2,
+        "order": 6,
+        "noop": true,
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "replies": [
+      {
+        "reply_id": "a4a00001-0000-4000-8000-000000000001",
+        "lead_id": "a4e00001-0000-4000-8000-000000000001",
+        "received_at": "2026-11-23T08:12:00Z",
+        "body": "Yes, this is useful. Could you send a short walkthrough for our solo setup? I'd like to try it this week.",
+        "thread_summary": null,
+        "lead_alias": "alias-t01",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "reply_id": "a4a00001-0000-4000-8000-000000000004",
+        "lead_id": "a4e00001-0000-4000-8000-000000000002",
+        "received_at": "2026-11-23T16:22:00Z",
+        "body": "How long does the setup take? Does it connect to our existing project folder?",
+        "thread_summary": null,
+        "lead_alias": "alias-t02",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "reply_id": "a4a00001-0000-4000-8000-000000000002",
+        "lead_id": "a4e00001-0000-4000-8000-000000000003",
+        "received_at": "2026-11-23T10:40:00Z",
+        "body": "Sounds good. Please book me a call on Thursday morning if you have time.",
+        "thread_summary": null,
+        "lead_alias": "alias-t03",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "reply_id": "a4a00001-0000-4000-8000-000000000005",
+        "lead_id": "a4e00001-0000-4000-8000-000000000004",
+        "received_at": "2026-11-24T07:50:00Z",
+        "body": "Does Kestrel keep our project data inside the European Union?",
+        "thread_summary": null,
+        "lead_alias": "alias-t04",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "reply_id": "a4a00001-0000-4000-8000-000000000003",
+        "lead_id": "a4e00001-0000-4000-8000-000000000005",
+        "received_at": "2026-11-23T14:05:00Z",
+        "body": "Interested. Let's go ahead and set this up, and we can talk next week.",
+        "thread_summary": "Earlier nudge opened, no prior reply.",
+        "lead_alias": "alias-t05",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "reply_id": "a4a00001-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000006",
+        "received_at": "2026-11-24T13:45:00Z",
+        "body": "We already use another tool for this, so I'm not sure we need a second one.",
+        "thread_summary": null,
+        "lead_alias": "alias-t06",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "outcomes": [],
+    "owner_tasks": [
+      {
+        "owner_task_id": "da328a16-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000001",
+        "kind": "hand_raise",
+        "note": "Says the product is useful and asks for a short walkthrough for a solo setup, with plans to try it soon.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "owner_task_id": "979d9647-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000002",
+        "kind": "question",
+        "note": "Asks how long setup takes and whether the product can connect to their existing project folder.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "owner_task_id": "1153e187-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000003",
+        "kind": "hand_raise",
+        "note": "Says the proposal sounds good and asks for a call early in the week. Someone should arrange a time with them.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "owner_task_id": "aa377408-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000004",
+        "kind": "question",
+        "note": "Asks whether project data is kept inside the European Union. A person needs to answer this data residency question.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "owner_task_id": "0aae6241-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000005",
+        "kind": "hand_raise",
+        "note": "Says they are interested and wants to go ahead and set things up, with a conversation planned for later. Asks for follow-up on setting up the account.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      },
+      {
+        "owner_task_id": "1ff247fc-0000-4000-8000-000000000008",
+        "lead_id": "a4e00001-0000-4000-8000-000000000006",
+        "kind": "review",
+        "note": "Says they already use another tool for this and are unsure they need a second one. Gives no closing of the door.",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "brain_tags": [
+      {
+        "reply_id": "a4a00001-0000-4000-8000-000000000008",
+        "objection_keys": [
+          "already_have_tool"
+        ],
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "library": [
+      {
+        "library_entry_id": "376b216e-0000-4000-8000-00000000000a",
+        "lesson_mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+        "play_id": "activation_nudge",
+        "segment_id": "solo",
+        "label": "pending",
+        "forecast_hit": null,
+        "lesson": "The Activation nudge mission with solo accounts is labelled pending at the open stage, and the forecast was not scored. No lesson about the effect can be drawn yet. The next mission with this play and segment should wait for this mission to be measured before choosing a band or changing the plan.",
+        "mission_card_id": "0c0c8135-0000-4000-8000-00000000000b",
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "mission_results": [
+      {
+        "issued_mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+        "label": "pending",
+        "stage": "open",
+        "forecast_band_id": "c01-solo-low",
+        "forecast_hit": null,
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ],
+    "founder": [
+      {
+        "mode": "ask",
+        "decision": "confirm",
+        "confirmed_fact_version_ids": [
+          "688d2988-0000-4000-8000-000000000007",
+          "688d2988-0000-4000-8000-000000000009",
+          "688d2988-0000-4000-8000-00000000000b",
+          "688d2988-0000-4000-8000-00000000000d",
+          "688d2988-0000-4000-8000-00000000000f",
+          "688d2988-0000-4000-8000-000000000011",
+          "688d2988-0000-4000-8000-000000000013",
+          "f69426ee-0000-4000-8000-000000000007",
+          "f69426ee-0000-4000-8000-000000000009"
+        ],
+        "rejected_fact_version_ids": [],
+        "metric_contract_confirmed": true,
+        "simulated": true,
+        "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+        "chain_run_id": "run-1"
+      }
+    ]
+  }
+}

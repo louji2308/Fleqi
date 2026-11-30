@@ -1,0 +1,49 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f300fbb6bda5e4770b4df28862526e344635430751da2b7a050f8c027db2ada8",
+  "promptRef": "followup.reply@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSgQgKEAgUGAI4AUIIdGhpbmtpbmcSDIXUcypvXA9sC+/AfRoM8vUGfF2Xe4LvzAvOIjD6vMvVkRz+8EIn3+bC9wj4ya7oV3MxvT+ojKQpwhBJ9XydnOl7sNcTQaNd/g6W7igqngcOMtUx+OESlS1Xr+loUpVo6TqJpLiHkeBmXQfm1XizpG2ATeT2pwtZv/kFsbUafBIFVIy4nh6Yi4TVajODx6GNfyqzv1E6oan/CXhyslyHNOcGlFiKu+9/UIZ94+9y7LGmQ57a34XF5Jp/SFkvlF3jcCayxVBe0WHCGEIG02VANDfpz8n/yE2rZFIJP6fgZZZOZZf+Rv2wyirARtzeTwkIzeu73o04WUxI+ZuSc4YKv79DU/ICX34H3H6liUu2AqJuQcpqq2m3cssxL4Yej873PdnjdjkI65+QofUblcBjOvw3uHBmOOxr36G5hXwueeLuuF3EtpvtD4DAPUCGUOWp6zPEBWSyc0VfVMmPsIYUE+ZhlagaHAS9PRZam4o6Q1FA5kMJq3EGaMJMLbefDJG9LPee86IkJzDboXjVaJsy7FMPBM9OQJb6bxFksh33k0sXKGIfwNg5w3o6GtFzbMG7NFd7ho75IDGgC9otws/JMyv8ZDKFTT7p4EE4DRGqRl0ZD+JoDUQVG+2V4mAgyFtOAK0Bjv6Gxs0+4ae/EVTcTfV83xLh+OjlymvbcP7JoCizg2XmDYxmBqORShEjf9xNefVmSaj50UqBluxm8eTw+QR30C9E9A6u2SGblX2x2oIFZXR4ghbOyD43/q9Cvd55iQySda2mLdDANrzj38PuqKzOtmrS0WpwYGIW+Ijtba5txLHlpBT7q7vEdqO9MFVDa8gFabdg4GJn2tcI0g3r+cPRAa1VlLfK1POTjMkJy06pxQaQo4/oh82yDAlrXotr2Sf0ey4FEATswDL7DyQHO2x9H9pm3oTZSwR+q/1U9GZ5ND1KqlOALot7TG+aGlTsk3zeUfdDcBW5YB8L1mUvP4Nt22bFIamo3Np0MMmmnD0AzDD6cL617o/iP9Q6HmfsqmXzssjNz5lcXfnRZocJpCuDpv4iMxsyRiqHn6NwcqrAfxxYvZilXkrPz3O8kgqsnpjVK71PNa04XoTqjwpqApQ9YVoBuXFNyM6vuO76nc815SEQXGTeWLRb3nDtrYmlUdkHarkTNO5vvS8V2OQJuDK0/9RDwAnE7m3eaAuIVbBdkYvtWbIc8mPvndpDZm08uTlo9xrpeWXXEdACKMnn6YAhtE6/nFOhs1Ds4EsRebYc9iu0y7s3OoO43/r89zs1js9H24hZtnR5/Y4ST/phY70Z4drjBWtmnNQMKymH0T2uNFAMriHSSkBu7lHoohgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000003\",\"category\":\"hand_raise\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"hand_raise\",\"note\":\"Says they are interested and want to go ahead and set the account up. Also asks to arrange a conversation at a later point.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 462,
+        "output_tokens": 265,
+        "cache_read_input_tokens": 4537,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 147
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYYiSpTQoGgvshPUYtGg",
+      "costUsdEstimate": 0.00022407,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000003",
+        "category": "hand_raise",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "hand_raise",
+          "note": "Says they are interested and want to go ahead and set the account up. Also asks to arrange a conversation at a later point."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}
