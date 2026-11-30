@@ -7,7 +7,7 @@ import { buildReviewText, reviewWords } from "./review-text.js";
 import { RULEBOOK_V1, ruleAppliesTo, type Rule, type Rulebook } from "./rulebook.js";
 
 /**
- * `critic.review` v1.3.0 (author C, LN-06; DL-102/DL-103; agent-build-plan
+ * `critic.review` v1.3.1 (author C, LN-06; DL-102/DL-103; agent-build-plan
  * A10.6). Written from the public contracts only: the verdict submission
  * schema, the critic input contract, the rulebook and the slot syntax.
  *
@@ -16,7 +16,10 @@ import { RULEBOOK_V1, ruleAppliesTo, type Rule, type Rulebook } from "./rulebook
  * has the shape of the `@fleqi/prompts` PromptDefinition; this package depends
  * on `@fleqi/domain` and zod only, so the shape is mirrored and checked here.
  */
-export const CRITIC_REVIEW_PROMPT_VERSION = "1.3.0" as const;
+export const CRITIC_REVIEW_PROMPT_VERSION = "1.3.1" as const;
+
+/** Per-review run token budget this definition is sized for (lead DL: raised from 16,000). The runtime owner sets the agent definition to match. */
+export const CRITIC_REVIEW_RUN_TOKEN_BUDGET = 18_000 as const;
 
 const BLOCK_ID = /^[a-z][a-z0-9_]*$/;
 const LAYERS = ["global", "workspace", "segment", "item"] as const;
@@ -220,13 +223,13 @@ const REVIEW_TASK_BLOCK = [
 /* Definition                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export const CRITIC_REVIEW_PROMPT_V1_3_0: CriticPromptDefinition = CriticPromptDefinitionSchema.parse({
+export const CRITIC_REVIEW_PROMPT_V1_3_1: CriticPromptDefinition = CriticPromptDefinitionSchema.parse({
   id: CRITIC_REVIEW_PROMPT_ID,
   version: CRITIC_REVIEW_PROMPT_VERSION,
   owner: "critic",
   alias: "critic-strong",
   effort: "medium",
-  maxTokens: 800,
+  maxTokens: 1400,
   systemBlocks: [
     { id: "rulebook", layer: "global", text: rulebookBlock(RULEBOOK_V1), cache: true },
     { id: "role", layer: "global", text: ROLE_BLOCK, cache: true },
@@ -239,10 +242,10 @@ export const CRITIC_REVIEW_PROMPT_V1_3_0: CriticPromptDefinition = CriticPromptD
 });
 
 /** Every `critic.review` version of this package, current and superseded. */
-export const CRITIC_PROMPT_DEFINITIONS: readonly CriticPromptDefinition[] = [CRITIC_REVIEW_PROMPT_V1_3_0];
+export const CRITIC_PROMPT_DEFINITIONS: readonly CriticPromptDefinition[] = [CRITIC_REVIEW_PROMPT_V1_3_1];
 
 /** The current `critic.review` definition. */
-export const CRITIC_REVIEW_PROMPT: CriticPromptDefinition = CRITIC_REVIEW_PROMPT_V1_3_0;
+export const CRITIC_REVIEW_PROMPT: CriticPromptDefinition = CRITIC_REVIEW_PROMPT_V1_3_1;
 
 /* -------------------------------------------------------------------------- */
 /* Item parts                                                                  */
