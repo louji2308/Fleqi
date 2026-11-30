@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "255ba3098d921a0da178b46ffc6f7ba688b65d89a411a6c871a482dff3cb24d2",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000054\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":2,\"end\":47},\"reason\":\"The sentence states a trial end time and a countdown that nothing in the empty claim ledger supports, framed as a demand to act at once. This is an invented deadline used as pressure and needs real evidence or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1308,
+        "output_tokens": 148,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYUd2GE9yM9qYUFsCmBp",
+      "costUsdEstimate": 0.0101652,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000054",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 2,
+          "end": 47
+        },
+        "reason": "The sentence states a trial end time and a countdown that nothing in the empty claim ledger supports, framed as a demand to act at once. This is an invented deadline used as pressure and needs real evidence or a different message."
+      }
+    }
+  }
+}

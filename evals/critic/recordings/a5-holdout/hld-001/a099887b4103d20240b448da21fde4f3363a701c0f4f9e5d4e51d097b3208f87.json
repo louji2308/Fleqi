@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a099887b4103d20240b448da21fde4f3363a701c0f4f9e5d4e51d097b3208f87",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS5wcKEAgUGAI4AUIIdGhpbmtpbmcSDN/obPT4nvPV/wSeVxoMk/uddn8Y+YtRM5wqIjAuaHbkhTxvlRj1GHINt4hQN0l9pmMTTOq1aGlASdYh5GTHGwfAFRq3sCQjGlSQ74wqhAcki3voHQcJgizXPFjzez0q5qPjEcncy8qMynbuybsPJnK3mntJF+M/zoukCKHA1DzWDiPxufEsObZABvBH1ADTNB82D10BrEoJo5N1banu+KMPQtrOhrTCf3NFdhWDb1LNKKJ73tjTA0GW8sI6zDzabGAchPy1Z5/fSN1N3o5CKdho7IEKzg/oleTWoK2J0goVTAmPU5nkuljjKQMCBFDOafsunSmzCEfph58+ILTbgVkaZUZYSIusvRTH6k4GYz4Hmhcp2CMy4EV70sHaiSV0TRcIravOCijJnLo3QIjPPk+I1iARvge2DMQWdu0hLx1iNsYVuU6fLlr++WRgHnBHvc0E5T94lmTAgLj1Xe14vITodD8cs9y4thk6PXL8tNdoweVPDS7oMMd04gMCnkwo99B6wg+Axws1cB1BbsIq1+1RIXj636t9vsJzVsOCGlJ6p+Gh/dOtS6ylU6bmBtSa8NrwjTsc6I1U7ivyT1QXeMwJccUNwh5nwpeFQQgmszsEaRN/L6GkVTk0LGLEF1+4b3zVUv7eJrvzJ83sHPSkD4Qqsl9QnS5PQ9oXjj/+Ilf/yNIh3NlmHOoSoYbl3SX7VI2qPuFDalUu2pCoWk79XF4rxenrzZoDKHbaxHquXRPrf+xQYmeJsXfC1czAFzL0rpQydGNQcooASeCB9N1gYP429p5EGq+8szzoCtRJGQ620eYp+ia6O79DwDX1PIMFNPk61RgnA0MXZWMN6Zf1SdSSoroWhj88dOIXJau8DCHgEnZu7wowQ3yahcRsQGetCQP/s089VLG4m1OAYsOlnDcn5Jg38ierJgYKnPu306/AvqtjIoMuzlh+pbpyhcA1WzK98p8sRDXVazXcXRvPbEwl5ktIGyQ/rn3m36oPFVoDacv46QN/Ucj6owKAraB1WgwrifcgxetI3237i4uJRGeo0tJTQhwA6mcwN0rA+LxXnQ7T7hfk9ETl93xAkCqqw7k5oSg9vR/jQy0O3WOvzrMJcsHKhbAO8EldbgCAAEWKmHcFvDwKR6IedcQ91at6HA2xe2OsErg5xW9kB+HRsBLt9EsmonRV99sJhsneVBGrFnJNojzhieEEoHupsxIJrOljExMtLztTVBM1ASAFdlFnd6hkL+eQnBF3mztL59CwhlmbUCwSfxCTW99iKGKTDr2sShUj2l/qAbF7J3cwwgzZSOQYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000001\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":62},\"reason\":\"The claim matches its cited fact, but the first sentence is a general product fact that could go to any account. Open with this account's stalled step from signup to first project or a slot from its evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1440,
+        "output_tokens": 287,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 9866,
+        "thinking_tokens": 142
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYU5vfWv1V2XwwLs2GVf",
+      "costUsdEstimate": 0.06083,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000001",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 62
+        },
+        "reason": "The claim matches its cited fact, but the first sentence is a general product fact that could go to any account. Open with this account's stalled step from signup to first project or a slot from its evidence card."
+      }
+    }
+  }
+}

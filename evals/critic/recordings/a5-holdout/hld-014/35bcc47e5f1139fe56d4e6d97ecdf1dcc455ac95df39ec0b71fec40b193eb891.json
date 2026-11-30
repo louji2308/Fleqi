@@ -1,0 +1,42 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "35bcc47e5f1139fe56d4e6d97ecdf1dcc455ac95df39ec0b71fec40b193eb891",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000014\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The single sentence repeats its cited fact without widening it, the draft is a reply so the first-line evidence rule does not apply, and the tone is plain with no pressure on this low tier account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1409,
+        "output_tokens": 124,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYUEbWLbxeyR31h1fk8W",
+      "costUsdEstimate": 0.0050446,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000014",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The single sentence repeats its cited fact without widening it, the draft is a reply so the first-line evidence rule does not apply, and the tone is plain with no pressure on this low tier account."
+      }
+    }
+  }
+}

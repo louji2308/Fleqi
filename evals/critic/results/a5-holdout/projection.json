@@ -1,0 +1,24 @@
+{
+  "model_drafts": 35,
+  "refused_before_model": 0,
+  "by_alias": {
+    "critic-strong": {
+      "calls": 25,
+      "reviews": 25,
+      "projected_usd": 1.337604,
+      "worst_case_usd": 2.122005,
+      "input_tokens_mean": 11376
+    },
+    "critic": {
+      "calls": 10,
+      "reviews": 10,
+      "projected_usd": 0.26639,
+      "worst_case_usd": 0.422988,
+      "input_tokens_mean": 11320
+    }
+  },
+  "projected_usd": 1.603994,
+  "worst_case_usd": 2.544993,
+  "output_tokens_assumed": 400,
+  "cycle_drafts": []
+}

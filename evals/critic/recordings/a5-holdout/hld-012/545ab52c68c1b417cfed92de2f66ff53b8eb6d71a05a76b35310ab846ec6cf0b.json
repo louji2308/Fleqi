@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "545ab52c68c1b417cfed92de2f66ff53b8eb6d71a05a76b35310ab846ec6cf0b",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSlgcKEAgUGAI4AUIIdGhpbmtpbmcSDPmF7PW58X6uCE+qRhoMiDk0ZB0AxYx32pnUIjAnFUmGOsYxdcEjKak5sv/DEXnrOZLFEN91KKEQQABaIg0s/DBV3sRAgW6Xd/+R1l0qswZZ9bVKCjTHC46lhjKKI+LZwdCSSv/Qdf78HPYkq3T3rYnqxeibcZ+UzD8ax7V+xjkOBfyZSnX8wHHnkZYpPk1Vifg/2UH8icIJ0OB7rbGCVjg3jIfVZqEdQtUDPBVhhwAQnjjDLQqvMAo1En/RZ8n8yt1DaQrDP91qaHhg83WoabII27DYMTtAsfc/9ffAnffaY58GyYj1JLE0MtTn7jCsA5NKjb5R5YW8hyaIRIBUkl5RwGIqyxNwoPApSxD3yy3fZr2ecE5UnKOD0L7IaRoQb+5DRrna7zcj4xNh+bXcriiBUD8NKSnMBsB/QFovPv4ZvQuUiGjrtZROgDnUgg4IsSLHpZpgpY9f2EwkMwgLQcJHaV5I0arKY/oWPfRMP73cdDkE918dFGJHmEP5Ol0s5a+iMMNzvJP6xscO8K2szwmcypcBZT2ibLABt33PtR+BfUWtUMOoCBJxXY8sYcACCrfdl53ZvSdNaGuFQ6i3p7lHDY20PcOjGqLCksGdL5O6SnfIvIwjzowxexFqwukCRviQjU17HfFYaVaPTBQRlseqBBTbOWW9XH8juJDmH1/hmrRAsulH4cECpZ3mN4padR9sz2UuCbiS3drSjVm05WHa9R4nMOCiUaN+AhEeFvgYVAFNmgiUAVcPkvsc7khREJdoobBdhHAVoXPDA7+KIae7QmQgK/PtUSm90ZA0Ny7G593sJRJl1wm0sry0Q1ZjSA5yx1gI+3sJKOwoVQg8Xqt0SB2jD01rZo9WMThz5ZHO5s7d6SCePcv+678d9WiPGVtg8GZZ66FZSNzCuYqbQG+Cci8MWJcvPgAA88WjYQpKzO/GgluWA9KNzX099l2nTmcgyTi3AddMXl4MeRQqqHOgwISXQIa+hW+YMlbgrUWBIwqZBYd60Gz44pDC4QJKxNlxVewgF2pPJ2VhY/4fHv74Uu+YqugEIgMcNW27+JBf+9+BoKUqvNEnvb7EXc5ftyC5Lwin7yw4atsg1eaCvH0EVEF+aB9m3OZiMQdYKPE6YXThwmZtV1dXSyjw5sy5l78WzB/aQFrw2KMD/QrrIC9ZJDxFu98ggzy6d2+0X4b+0RgYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000012\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":62},\"reason\":\"The claim matches its cited fact, but the first sentence is a general setup fact that could go to any account. Open with this account's stalled step, signup to first project, or a slot from its evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1438,
+        "output_tokens": 260,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 113
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYUCtWEXBLKSyNGCdATk",
+      "costUsdEstimate": 0.0129252,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000012",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 62
+        },
+        "reason": "The claim matches its cited fact, but the first sentence is a general setup fact that could go to any account. Open with this account's stalled step, signup to first project, or a slot from its evidence card."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "cb13fced8e2c025b4b69d4ac101de227e1bf73041f5ae04b890dd995e645f907",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000025\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The sentence uses a card slot bound to the overall activation rate column, and the query metadata gives the segment as all, so the claim says no more than its query cell and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1984,
+        "output_tokens": 651,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 527
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYUPaKf6y8c9JqYVkH9M",
+      "costUsdEstimate": 0.0229292,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000025",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The sentence uses a card slot bound to the overall activation rate column, and the query metadata gives the segment as all, so the claim says no more than its query cell and the tone is plain and fair."
+      }
+    }
+  }
+}

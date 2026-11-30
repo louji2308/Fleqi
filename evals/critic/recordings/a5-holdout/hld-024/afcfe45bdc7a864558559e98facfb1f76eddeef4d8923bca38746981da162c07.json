@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "afcfe45bdc7a864558559e98facfb1f76eddeef4d8923bca38746981da162c07",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000024\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":52},\"reason\":\"The cited fact says a solo account can finish setup in under ten minutes; the sentence says this to the recipient without that segment, which is wider than the fact supports. State the solo qualifier or drop the claim.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1400,
+        "output_tokens": 150,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYUP3hACdNqszE1YNsby",
+      "costUsdEstimate": 0.0052866,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000024",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 52
+        },
+        "reason": "The cited fact says a solo account can finish setup in under ten minutes; the sentence says this to the recipient without that segment, which is wider than the fact supports. State the solo qualifier or drop the claim."
+      }
+    }
+  }
+}

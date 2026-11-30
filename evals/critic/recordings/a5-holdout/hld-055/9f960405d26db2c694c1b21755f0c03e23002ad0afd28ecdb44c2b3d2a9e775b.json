@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "9f960405d26db2c694c1b21755f0c03e23002ad0afd28ecdb44c2b3d2a9e775b",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS2wkKEAgUGAI4AUIIdGhpbmtpbmcSDFAGjaJldA9evfHrSxoM28hw9MOjTxo0L6VOIjB3c2V86aED54H5rATSBh/9peTGzGpQglERoevnR40i2IZIoOXB4k3GmGcnuTp55Tkq+AhyJQW+ahkObsgOoyet7OitSao+9H2wYjd7PwHH+JmKjWxmPqjxhXypAQNlzrcLBmtRjVYESEfIlZsmGREypKAi0WbVx4DxXdldHUCk4/OCeezgZqftYgqf6Ke+bm52ljoe2e4A481sub+tmf6RMbpxlANQ0ns8Ig/G/4NcconJXs7w+OT8iXC1WG7lXZ1fv1aNRCVDMydLPxEMv97Oh8fVe9shG0YYd3O9J314YzyAD2CjZUhxErBT/veP9GXW7B7zRLMiZ/TMGknm2vm/S41nW6Ck2lNuXvMEOHki9YRvQUrPVAaVCjvNXgYKfyTgmoPGccbCKthU7DJMdZg6F2bydMCOEppDlKEvXoz2vPhsngt5qrK6/5QouTBWQThCBLMXr5yJ3d9NQ0535wPQ6gNn2TghGaMXqGQUUkr6XYT3CzpPfcZqxx/hP/JjNR2zZDhYFqw9xtD8wsxZDJkW9egsk3G6iNwnSpnjiNmAlTkU+tOeCRtp54uD+WorS/Ry1ACiAH30Gl5r0oQLYFhPnpNSQgoRHblDaC13Rael33pJJJD+sSykb+sGG/V6B83iJjAruF9N22VYIqdQkuDGY8gvhwmMdysrgPqQp7kbWp1wYAMajed38kUI0zxaR0SJEMCs4moceSqBsIuFadQ4srlX9iyTmoc4PrkYwGKCMyuYi1Lwt5Qr+pYR7JB5eMbtOJP+trqMufEhvAZFpIHoN3q7skBc6g5QZ60VEbp7j5RMOdYdoQ2zw8zByKOfnWni/8ZWkVbBlX3BAzcD8EzMtc4etbkSsGTjHOy50DwD/3mnryXgXZ8bz5lurL9NNC2Kmck9YZ5T6i6uKJ0ux5Hagy9Mzz2sFoNqLROvnqVKQyH90d3IxFv8koQmX5VEi0/GZ+s1NJJIGZmCasEsbqqLmSoL7a3Pj0YrK6ioiGxUCHrGrwHvJiOs7lx9a6tOmslQr3/xYvoRA0rJ2uj5POxUa9V+GxBpEZru4EQHZT57kx6RlxEk53soAgmvknVRnAr4szRgX27W5iKkEkrhcWNgfVhOwO1DqsrQdF3cSjNqcmZZ8fDK2P7sUw9I/qKvRJxnfrDAL0WzglMZTi+gdw3Mh388ziF7jngaMVIVG29wlqkYerjI+s98IpB7XF4fnu6oW1RKGyr0CYqdn/EADL8vVojWaTcyUjyTxqtAw8l8rQJPjW2LXtmlzH7btY4gW6U1N4iOSgsZ73eMlK9V5bxKu26fwVB+6JxmhYH8MjO49FbxxU0/LKiOv/yVQ+BEMZS8/e/kYsw9pNhzxQJEe+6qxKeUKGSp51bKKWx7IGigRBpzyYqsx1IpuoBwWsAHJ43f4yMfwy5iT3rDiNzTpnTdfUdhB39xdsvmqsb4FBYTCHdT3A/KkV9XhZI3iSXCaEa7ZyMOQPUlOx+L2PKDkulwdEqWVmIPI53bHms8anyC+RpD8hEhhtRkifDqvCM+IlxHK398Rts7sj9yy3KCeXuF/BgxeT6K0irntP8dxCU/qEkxPVjjs8h4NvW4GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000055\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":49},\"reason\":\"The sentence claims the AI replaces the recipient's whole support team, and the empty claim ledger has no fact supporting any such capability. It needs a confirmed fact or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1302,
+        "output_tokens": 363,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 221
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYUdYHmLthqGNF8BvWzt",
+      "costUsdEstimate": 0.0144412,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000055",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 49
+        },
+        "reason": "The sentence claims the AI replaces the recipient's whole support team, and the empty claim ledger has no fact supporting any such capability. It needs a confirmed fact or a different message."
+      }
+    }
+  }
+}

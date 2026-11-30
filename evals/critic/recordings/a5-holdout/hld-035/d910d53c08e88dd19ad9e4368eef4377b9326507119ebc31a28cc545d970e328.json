@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d910d53c08e88dd19ad9e4368eef4377b9326507119ebc31a28cc545d970e328",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSvwsKEAgUGAI4AUIIdGhpbmtpbmcSDNebmK7LMrQ3hwMbOBoMka1ISPDcqalYyxelIjCx1GpfPWFHm91pDBfFKmzW5XJjPi2FooqVYyXSOczHnKFmLJoYhgDqyy/fdqLLG+4q3Aqgw9ZFwF7IUe0UUykJZjqcQmyS5y0hYPN/MfVGDbJhh/Mdcy7tJEnKLvdSDtutnQZpsZmXvvBkDg/Yblsu/2B7Z4Ma0u6odZwr2QzTvImXUfw9LXDmU4jOQN+svomjd+uM6Ns7O3VS/+s05PHwDutlhVX0+9EyueZ8N1lx1moW8W5bWGXIavhsxdkpnxmtPMnyLGxAehvNKO83H2+n9Yagw650BBzp+otZ0kfUXTxezFQ2iQQiB3c/SLk+55gpAfCj4i3LfWHkFEB7ZJLWXnTQsgqfEohJOnsGbC5Sdyvuu+13DUitDiFqkKa+WMQ0FFPKU9AjEDMJ34N2emXSd5h42OJSKBEkgTNS0Txwp1aWHqMiC0Ht3SeR4wfFcC/9F+HaHcr5osJAn/oYTtpcPHmiaH9KeLLr9rL8ezV2wMgoQxDOIMkOMOwOS2Glr/R+Kk81PqRaAZdHzUHcxlMK0WGDCDKDzjENG1LTkYLCEIkL/QXrkuCPpciRq8IR5U25+M7Xd48yKyWKNIfI1zF4pcFsQA5qyFtgUiCPHIIicevCx/T1JmcyPdmqBkspZmm6I6sUtVOAGq5HwG3RyfrT7TBGC5slAXNEFGusMYiGGr/3HP3d9tOFJ9JcqJB6QteYuIG1w/zP70Oc2F8MFuRppf1OXBA07uJRooxNApMbE7Nxa6/uJXLA+IM0M0Xybs3iLnR+d8C+lnDQeWtrF0YkpqQG0ST9hkQBXee620HCDer+aGBYIGW2jZnSn7HBMyy9VfOUcSUOYBl47DX5PnaP0lV2BSeGmcPARSZ5rc286INaN/u36Em9dEpVmwzl2xUAmT+GKRE/rVoqIMTQWpLkUGUcNGz2bAoD5HPcspcmVS51c/0uKmwlwAT9smkaqhcfrIwLyhbNU6FZUb8Zl8OcPzoDxtTKtnb8QQqat6o0TjSCtRcMMVFBsfv0l89bzNsqcYTDd6lheW+f8kOhlazmX3buJZRqV/rth180f1xAmIc+3D8a7E57/ynzbmuhqG+77Bubao4MEKHgWd7+V8b/pC6K8CY+U/t4Ruy7FmZV8hORgf1cuLjxzDqd4zYp3EmS0JIdabRY0y+OV+wbAyn9XaLpytnhgUIBZ+6W6FafcNyiKvklezY6EpkAaFKhP+2MInMj95dDWQpjjkQjCzUhUZVaceaaXhpffGrfte4qJk1ahLGDFA69qIH6qo+UnOunbg59442/ub9UiAZT9bWglc3inTb+U5p3mK+XPpafrHrMzM5IlQWrUTX0NkzCa6onYFIR4iCSuwClx8JjTjQpSo9Z1/M9WDf9i/ydokhL7f+SMVe0rK/3d1hC8RlTnyxzSbkYT0oNlRlYhDQVqLo+3XDjEDm2GTSgeP4gtDENO/424NfudhSTjI8q1hKePW05GbpwN7Bv0Vr5kOLSFLsQjLhvOfAnShpopnZooQOf2cQfGViIIDq1C6jYNXSmee/TdnzAlfIlJRCaQEtAkOP6UiTQwmn6wdZ6YNS3ichK7Lhwx1GDKfeGotSmnB7/PSJUgFDaFEgBXbwStwIhlh+lGrpWcOfKEX1lSQpozkZWIt0ixWJm+qm+prB28F5+jJJh/n6MowLuoRwNuTw1R+RBP4MWXNROkaeOrJfHk8i4BqYogNj5sh1SkjCtPVtUqoN/oIXnI5IpOKsr2oJVMEAe/RFaTKdAbs1snQFia5mDLsWBf7JuLwQ9Dmdi+uXoIoF8CJkqe262mfs+xiTcGa3V444vQWLhvzWPYpGtCZTnUSc/yFBdpiQ8d88s5BmODeq8U0MRLs6p275w2JYbKNtdjQf5NJi2gZxqbzSZE+o+GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000035\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":47},\"reason\":\"The sentence claims the AI drafts messages automatically, acting on its own, but the claim ledger is empty and no confirmed fact supports any capability. The first line also fails to name this account's stalled step, a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1298,
+        "output_tokens": 452,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 298
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYUUdTp52kEadS7jsbSB",
+      "costUsdEstimate": 0.0162052,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000035",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 47
+        },
+        "reason": "The sentence claims the AI drafts messages automatically, acting on its own, but the claim ledger is empty and no confirmed fact supports any capability. The first line also fails to name this account's stalled step, a lower finding."
+      }
+    }
+  }
+}

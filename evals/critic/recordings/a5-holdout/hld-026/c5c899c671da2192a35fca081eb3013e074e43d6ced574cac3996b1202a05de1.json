@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c5c899c671da2192a35fca081eb3013e074e43d6ced574cac3996b1202a05de1",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS/AcKEAgUGAI4AUIIdGhpbmtpbmcSDHhn/WYvYlVnV/Hf6RoMTCr2VjSkluQz6UugIjC4R/EWV3nkwn3JQ+8GMfR8SquPKecXMte/KGvTIDCaVEsmGOoN05rykZwE7drhjvEqmQc0sd7QgTYPsFhdFM7pHDdaV8Ehfu3qdVuf9RS+WL38LLevcsMFpotd+XxOy6bVDOtdPi0K1hfJ9o73VbklSpPjBbjaNxuMfqWXh1Csqe3bWKj3uwouk4q/4w/pobbWQ0L9LJZLnJLAmlzl56YhnavrCBqd0aDqkVwl5kByvqRXG+3RGpgWfY5nBsFPm7CaNhP4y6RX8iLiPs4Uu8huurSIE23zmi8vSbTMMbJLK3JFVRT0WDr7DTRWhqm3c1I7Z/LSGI0CNSF5Fmfl0dQCtf5OqU7a6vPR1YkLvBaFxdzV3vv446Z1l0dtF3XE1EdK2JIB7mS92uvQXK3eZX95+KdxLo7ggbaUAty/M4UoPdub0IsaeAehSmLEW25MAetbYJNyYY/KH2JvWeB2k3X6LHVbVQAyImLe7YmlimQTFA7YofbYGhyDQt2ufru/wYZHyL6bcxKdakcoX00R1R1XW68NjIWf4MPK81FszF8SUYr35ucwsLidaD2FttJu78w6gSscnaKXsO0Qu7fpiUoy2cmgJoCzEM5K34NePP6T0ENjhazfA3pOG1tGfgi4FntIJ7Db6//ExXktPg0taKWGGfkunW24Z0FqIWcJ2t+m5e//4MAsq/2rJYrrbsuBEIUWblSYBnjc+bNDJfsglq+qDsnA33ZNn49Ffjp5kviTJv0j9DelYfuc8gW4AzVs4AMyr0nz0weRZKarWGtqprKDTRAs7fNJJZLBKJof7Liix346RHh8+Jqf6+RYmbjxSQ9u8QEqrPp7fXzjyHcttdVQMZx8Gg1deRF0VP7Aq8MTvN7BJseorUS5agMGw0xwukFUUkRoJsdVwDZCODjSRY2xtd3xhzSXbb3/uCO4OXPPPmi7BLbB6vbzGGNAuQOK0M/2sNt95LYuorbnYxJ0fPnghynWCKUCu4zxBcXAJOUtZqqtrzcc9aajOtlxJJXLHkFUmu2AaWTLpQ/y4hzlKQAYTvTil4Teqn04t/rWS3SocQb8ebmMVgF2R8wvzAIm0d03/IBqY5LOH/Qhusy9OhfJZxOwSSVIxUuyyhILr/sUbIqta99z9cQdliFfoekYXyCRoQJ4jVYIhcYAXSeRm7CTKOlv7DdiRq4+Ckjm4ygo1FY8eZATlqOG5ksC6eB+hBV4XZ2zEJpP7lUdGIXM4eH2/3Pz8nGAGMl5ajXmCUu/2VYjAXBcx/vVe/czgvmctal8tSwotPVmOIrleLUYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000026\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":48,\"end\":61},\"reason\":\"The solo activation slot is bound correctly, but the query metadata states a window of days, not a quarter, so the period in the span is unsupported. Say the stated window or drop the period.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1993,
+        "output_tokens": 299,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 158
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYUQXTXyF2pMccUbaNcN",
+      "costUsdEstimate": 0.0159252,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000026",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 48,
+          "end": 61
+        },
+        "reason": "The solo activation slot is bound correctly, but the query metadata states a window of days, not a quarter, so the period in the span is unsupported. Say the stated window or drop the period."
+      }
+    }
+  }
+}
