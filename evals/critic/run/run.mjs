@@ -112,7 +112,7 @@ function probe(real, sink) {
     async countTokens(req) {
       let result;
       for (const wait of [700, 10000, 30000, 60000]) {
-        await new Promise((resolve) => setTimeout(resolve, wait));
+        if (!REPLAY) await new Promise((resolve) => setTimeout(resolve, wait));
         result = await real.countTokens(req);
         if (result.ok || !result.error?.retryable) break;
       }
@@ -437,7 +437,7 @@ async function main() {
   const cycles = [];
   for (const [index, draft] of corpus.drafts.entries()) {
     if (capState.stopped) break;
-    if (index > 0) await sleep(4000);
+    if (!REPLAY && index > 0) await sleep(4000);
     const dir = join(RECORDINGS, draft.id);
     const port = REPLAY ? llm.createReplayAdapter({ mode: "replay", dir }) : resumable(llm, dir, capped(real, guard, ledgerBefore, CAP_USD, capState));
     const cycle = cycleIds.includes(draft.id);
@@ -448,7 +448,7 @@ async function main() {
       if (outcome?.error?.code !== "E_RATE_LIMITED") break;
       const delay = [15000, 30000, 60000][attempt] ?? 60000;
       console.log(`${draft.id}: rate limited, waiting ${delay}ms (attempt ${attempt + 1})`);
-      await sleep(delay);
+      if (!REPLAY) await sleep(delay);
     }
     const verdict = firstVerdict(result.env);
     const outcome = result.outcomes[0];
@@ -573,7 +573,7 @@ async function project(stack, corpus, real, decidedByModel, cycleIds, modelIdFor
     const criticRef = `critic.review@${stack.critic.CRITIC_REVIEW_PROMPT.version}`;
     let out = await callAgent(stack, env, deps, "critic", criticRef, criticInputsFor(state, corpus, modelIdFor));
     if (sink.last === undefined) {
-      await new Promise((r) => setTimeout(r, 5000));
+      if (!REPLAY) await new Promise((r) => setTimeout(r, 5000));
       out = await callAgent(stack, env, deps, "critic", criticRef, criticInputsFor(state, corpus, modelIdFor));
     }
     if (sink.last === undefined) throw new Error(`projection: no token count for ${draft.id} (${out.stop_reason})`);

@@ -49,6 +49,19 @@ const factEntry = (overrides: Record<string, unknown>) => ({
   }
 });
 
+describe("reply exemption from relevance", () => {
+  it("a reply whose first line has no evidence gets no relevance finding", () => {
+    const base = clean();
+    const input = { ...base, draft_kind: "reply" as const, draft: { ...base.draft, free_line: "Hello there" }, evidence_tokens: [] };
+    expect(ruleIds(CodeStageInputSchema.parse(input))).not.toContain("relevance.no_own_evidence_first_line");
+  });
+  it("the same text as a free line does get the relevance finding", () => {
+    const base = clean();
+    const input = { ...base, draft_kind: "free_line" as const, draft: { ...base.draft, free_line: "Hello there" }, evidence_tokens: [] };
+    expect(ruleIds(CodeStageInputSchema.parse(input))).toContain("relevance.no_own_evidence_first_line");
+  });
+});
+
 const CASES: Case[] = [
   {
     name: "fact source not confirmed",
