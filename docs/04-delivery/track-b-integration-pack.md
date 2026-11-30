@@ -54,7 +54,7 @@ Requested by name with IDs only (INV-34). Schema refs in `packages/prompts` (con
 - Messenger free_line (1.1.0, maxTokens 1,800): one call fits the 12k ARCH budget on alias small (about 7.1k; the call completed in both live chain runs). A repair fits only if the first exchange is not re-counted (about 9.1k by the prompt test arithmetic); the worker re-counts the first call, giving about 13k, so a repair on small would exceed 12k and fail closed. Repair path not measured live.
 - Template fixed text carries no claims (messenger.template 1.1.0).
 - Effort sweep: critic pinned medium; orchestrator low passed n=3 but ARCH high kept.
-- packages/tool-gateway is a Track B target, not yet built.
+- packages/tool-gateway is merged as a development-only ToolGatewayPort adapter under TD-1-17/DL-124; DB-backed adapters and EX-02 are still open.
 - DL-117...DL-119.
 
 ## 7. Acceptance checklist for LN-02
@@ -65,3 +65,5 @@ Requested by name with IDs only (INV-34). Schema refs in `packages/prompts` (con
 - [ ] Ask-mode approval points enforced.
 - [ ] Spend guard + ledger rows present.
 - [ ] Recorded fallback label survives rendering (DOD-04).
+
+**TD-1-17 evidence (DL-124).** Merge `5c3a22a` implements and locally verifies the `ToolGatewayPort` row only: 21/21 targeted tasks, 11/11 gateway tests, uncached forced run 33/33 tasks and 854/854 tests; independent LN-05 replay and finding recheck PASS (session `ses_dd4537960ffeKhwUEEEvlRAQAe`). The suite covers token refusal, grants/scopes, strict I/O, idempotency, holdout-free read output and SHA-256-only receipts. Remaining port adapters and the Critic, Ask-mode, spend and fallback rows are not verified by this item, so the checklist stays open; the in-memory store is development-only and closes no gate.

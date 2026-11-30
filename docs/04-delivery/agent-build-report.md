@@ -122,7 +122,7 @@ Build-time models (not the product's runtime): Opus for writer prompts and the C
 | `messenger.free_line` wording | Still mentions the old template block in passing (cosmetic) | AI (W) |
 | Lane note | `evals/critic/run/run.mjs` received sweep flags from the A6.8 tooling author (LN-06 path) | Lead |
 | Deferred prompts | Four prompts deferred to optional A7 (DL-105) | User decision |
-| Tool gateway | `packages/tool-gateway` is the Track B target, not yet built | Backend |
+| Tool gateway | `packages/tool-gateway` is merged as a development-only `ToolGatewayPort` adapter under TD-1-17/DL-124; 11 contract-kit tests pass. Production DB, cloud probes and EX-02 remain open | Backend |
 
 ---
 
