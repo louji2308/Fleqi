@@ -210,7 +210,9 @@ describe("ten writer prompts", () => {
       expect(def.version, def.id).toBe(
         a3.includes(def.id) || def.id.startsWith("orchestrator.") || def.id === "followup.reply"
           ? "1.1.0"
-          : def.id.startsWith("messenger.")
+          : def.id === "messenger.free_line"
+            ? "1.1.0"
+            : def.id.startsWith("messenger.")
             ? "1.0.1"
             : "1.0.0"
       );
@@ -230,6 +232,7 @@ describe("ten writer prompts", () => {
       "followup.reply@0.1.0",
       "followup.reply@1.0.0",
       "messenger.free_line@0.1.0",
+      "messenger.free_line@1.0.1",
       "messenger.template@0.1.0",
       "orchestrator.decide@0.1.0",
       "orchestrator.decide@1.0.0",

@@ -69,9 +69,9 @@ const A4 = [
 type A4Id = (typeof A4)[number];
 
 const def = (id: A4Id): PromptDefinition => PROMPTS.require(id);
-/** A4.2b changed the Messenger text (1.0.1); A4.4 changed the Orchestrator prompts and followup.reply (1.1.0). */
+/** A4.2b changed the Messenger text (1.0.1); A6.4 slimmed messenger.free_line (1.1.0); A4.4 changed the Orchestrator prompts and followup.reply (1.1.0). */
 const version = (id: A4Id): string =>
-  id.startsWith("messenger.") ? "1.0.1" : id.startsWith("orchestrator.") || id === "followup.reply" ? "1.1.0" : "1.0.0";
+  id === "messenger.free_line" ? "1.1.0" : id.startsWith("messenger.") ? "1.0.1" : id.startsWith("orchestrator.") || id === "followup.reply" ? "1.1.0" : "1.0.0";
 const roughTokens = (text: string) => Math.floor(text.length / 4);
 
 const block = (prompt: PromptDefinition, id: string): string => {
@@ -145,7 +145,6 @@ describe("A4.2 prompts are real, active and layered", () => {
     expect(block(def("orchestrator.shortlist"), "role")).toBe(block(def("orchestrator.decide"), "role"));
     expect(block(def("orchestrator.decide"), "role")).toBe(block(def("orchestrator.lesson"), "role"));
     expect(block(def("followup.plan"), "role")).toBe(block(def("followup.reply"), "role"));
-    expect(block(def("messenger.template"), "role")).toBe(block(def("messenger.free_line"), "role"));
   });
 
   it("gives the real-time Orchestrator prompts the eight-read loop and the lesson none", () => {
@@ -606,5 +605,42 @@ describe("code-built context sections declare their schema (A4.2b)", () => {
     expect(validateAgentOutput("messenger.template", slotBlock, { allowedIds: base }).ok).toBe(false);
     // A template with no slot block needs no catalogue.
     expect(validateAgentOutput("messenger.template", MESSENGER_TEMPLATE_EXAMPLE_OUTPUT, { allowedIds: base }).ok).toBe(true);
+  });
+});
+
+/* ------------------------------------------------ A6.4 free-line budget */
+
+describe("messenger.free_line fits the 12k per-draft budget (ARCH 6.1)", () => {
+  const MEASURED_INPUT_V1_0_1 = 5840; // evals/chain run-1 S14 lead-4: 6,864 used = this input + 1,024 output
+  const BUDGET = AGENT_DEFINITIONS.conversion_messenger.runTokenBudget.tokens;
+  const REPAIR_MESSAGE = 150; // "Your previous output failed validation..." plus a few issue lines
+  const stableChars = (p: PromptDefinition) => p.systemBlocks.filter((b) => b.layer !== "item").reduce((n, b) => n + b.text.length, 0);
+  const old = PROMPTS.require("messenger.free_line", "1.0.1");
+  const now = def("messenger.free_line");
+  // Same context, a smaller cached prefix: the measured input minus the prefix saved (chars/4, conservative low).
+  const input = MEASURED_INPUT_V1_0_1 - Math.floor((stableChars(old) - stableChars(now)) / 4);
+
+  it("keeps effort low (ARCH 6.1) and raises the output cap above the measured 1,024 cut-off", () => {
+    expect(BUDGET).toBe(12_000);
+    expect(now.effort).toBe("low");
+    expect(now.maxTokens).toBe(1800);
+    expect(old.maxTokens).toBe(1024);
+  });
+
+  it("shrinks the cached prefix without dropping a rule", () => {
+    expect(stableChars(now)).toBeLessThan(stableChars(old) - 1500);
+    const text = now.systemBlocks.map((b) => b.text).join("\n");
+    for (const phrase of MESSENGER_BANNED_PHRASES) expect(text, phrase).toContain(`"${phrase}"`);
+    for (const rule of [/No exclamation marks, emoji/, /No pressure, urgency or scarcity/, /No digits and no quantities in words/, /A trust claim/, /Never both, never neither/, /never the earlier draft/, /160 characters/]) {
+      expect(text).toMatch(rule);
+    }
+    expect(roughTokens(now.systemBlocks.filter((b) => b.layer !== "item").map((b) => b.text).join("\n"))).toBeGreaterThanOrEqual(512);
+  });
+
+  it("one call always completes inside the budget, and a repair fits by the brief's arithmetic (input + cap + repair + cap)", () => {
+    expect(input + now.maxTokens).toBeLessThanOrEqual(BUDGET);
+    expect(input + now.maxTokens + REPAIR_MESSAGE + now.maxTokens).toBeLessThanOrEqual(BUDGET);
+    // The v1.0.1 cap, measured: one call used 6,864 and the second needed the same again.
+    expect(MEASURED_INPUT_V1_0_1 + old.maxTokens).toBe(6864);
   });
 });
