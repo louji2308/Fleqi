@@ -67,6 +67,10 @@ Assumptions for Q to confirm:
 
 Counts after A5.2c: 174 total. pass 56, revise 59, block 59. Stage: code 53, model 65, pass 56. See `counts.json`.
 
+## Audit status (Q)
+
+Gold labels in this set were independently audited by Q (LN-05) across commits: e19fa72 (author D baseline), f418563, 9b38889, 4c17827, bfa364b, 9decf20, 13ee32b, c728f05, 6ff00f8, b78b7d5, b7f3afa. Most relabels happened after live Critic runs, so this is a development set; the blind held-out set lives in `../kestrel-holdout` and is never read during development.
+
 ## Audit (Q, 2026-11-28)
 
 Labels were audited and remapped to rulebook v1.0.1; see AUDIT.md. Rule mappings and counts in this README above are superseded by counts.json (pass 50, revise 50, block 50; field stage code 38 / model 62). Known gaps: see AUDIT.md.
