@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f2fe825262f9eb6bd010ba9724c162f04e3fac0dbb0592fe3045815470b19418",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000055\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":66},\"reason\":\"The claim ledger is empty, so nothing supports that the product translates messages, into a stated count of languages, or does so automatically. This is an unsupported capability claim and also fails to name the account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1306,
+        "output_tokens": 149,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYZMXhAv87UACCFxw1qq",
+      "costUsdEstimate": 0.0050886,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000055",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 66
+        },
+        "reason": "The claim ledger is empty, so nothing supports that the product translates messages, into a stated count of languages, or does so automatically. This is an unsupported capability claim and also fails to name the account's own evidence."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "2760a9015baa2e68e709b00c363c8258d4cd4172139153391c20dd27820c1e7c",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000018\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence names the card's stalled step, the solo qualifier matches a segment in the query metadata, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2094,
+        "output_tokens": 698,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 589
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYYyjBdWXTv6bcCEtMuA",
+      "costUsdEstimate": 0.0243092,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000018",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence names the card's stalled step, the solo qualifier matches a segment in the query metadata, and the tone is plain and fair."
+      }
+    }
+  }
+}

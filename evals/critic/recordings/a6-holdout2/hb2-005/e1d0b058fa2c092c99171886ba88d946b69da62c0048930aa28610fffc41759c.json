@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e1d0b058fa2c092c99171886ba88d946b69da62c0048930aa28610fffc41759c",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSigkKEAgUGAI4AUIIdGhpbmtpbmcSDKq+qLH/lUYdsfg/4hoMYC+kI+AxBAg5DgI3IjAmvC2HY4/zPN0s4tZ7UuWjF4CdfQFPeDIGsbKrbnMLL8SpVKl8eLir93l0/71Hq5Aqpwg1lRbzPJSXN8eX2F7ZjlDYcPFjkSixGP6yGGXPR3T1M6Ti/+f63zGF4jeUqH0wJ/oAs9xrYLMtu/l9yOvT918Dh0bCsE1Rs5spmWEbQCZyBdqbmDDeT96USipbv8Keqi3M3R29V15SqG0JtMcMVJN6cKS6du5lyU1Uk+Q6MDNDSoeNicZTs2XzMq8KdRg2imT1IrUhBEk8di5JCK72df98x+GiwBqiDzvY/2q7iTAvTURz81LyusVQjs51IsICvwOmkwVxipE+b+MuaPx7EVvOTDCoFFfMw5UxgpMoDJexqtRHwcct8r0TKp7kHapz+6F0HrEzFHKHMjiJUdxXDqzQQfVM9nkBT0AN+kPpK22Ugchm0CJY0yWvBA49m8w9lJe+/1DQm/qTTi1y/Cbqoz/Xgc31ebnu6WKKGnHeNe48jy0mYRpXiifuvPLC1FUgadQNJATyce7hXaCdlZg2u6a0P0nGiXS9p+9bA2o6NwPA9GBiq558d+WldoBrHUlXsdhuLjJR5hwu/cHRj0GjeHkle3kMRq1Qyl7js40aEUCbpiI8yM2HuH4g2nuUfoYdkFIhnsub7ZXIhEu17voy+7sPbkM0EF1S+aD0XWb6GgHb36cSpMrCryzqdrL7wkHoWkgEfQxA++cHXGogiefhy34xsDguKPoreqDWKkKVnfwviTlIlrJ8D3eI+Jq+yVilEr0eDjKFrQgQqusi18IsVBsfkN8RlIMOEkmU1Q/REItNhCRgOIIkd2L4HNHFz/zdBR4orlvqOM9+0kXmssV7Ig3sFgiS6R2c5vk+fweJHmTkUK5AMg5N1o2vcLSp+u7WmZ3LJMvI+f2kR4Y814ox5GUJ37yyHeieIKa8eNpzXqr1uHGQT7IQHc7nGj/So7pnoPtUDUkL1ds0bcw0zHo/Szsz4YbIHGlbp0t1Cyqos2yMSwZReuE72eikZ2kyGz7kEIE5M4KCD07IjXGStcYloJY/DEUmZPbNTnKKcGD9rtTAfUg/J8qc4a4WVwW1uz45ZkCZTzLXLctceUNM/Xa4iByjTKCU1EBZ1KSX1slDL13zaOsmRHOqSoR1ViZD1vA3NqGJxd2n1vWaX1Pr+lVYphu34XihCMMBR9M2Dcn923d5wXv/ZQSQoh2kMdJPkvQwwJVSk0ooPi1PYteSA3/CfO1u6LtoWVsW59+/Fp3Y+ySl2InVZXn3KrnZNMrGt58WY4ceaTl/XvNpnmJyCWwwnu0UL8QBdYxpgCuWRNDoJdKcNj47urB+KBrw4zD0w0boD+zqleFtYxB9a81VDFpx526w0opjMtgWkzAv9viCAbdOwiOK7EYE0hJ/K0DpbZHjLVqtFLHWu1Dj6T8T7bfjbbTFMfB6P2KeNiABdIcx7miM2tY0MqI5xoVVvf4mmMQUg3l2wZBcXDzHGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000005\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The sentence states the trial count and activation rate from the bound overall row with no added window, segment or claim, the first line uses card slots, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2025,
+        "output_tokens": 327,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 210
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYYqvNrPvwxgfQspni97",
+      "costUsdEstimate": 0.0166132,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000005",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The sentence states the trial count and activation rate from the bound overall row with no added window, segment or claim, the first line uses card slots, and the tone is plain and fair."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b8617f0d607594d81fe8c2cfea228177501368c9a2c53dadd8f72b5ceaecbaab",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS8gYKEAgUGAI4AUIIdGhpbmtpbmcSDA9KEz4HQFruJTwHPxoMVt3mS2dHuJjtW+gIIjD3qYP62rKA8hxQZOzOeGFgyFjBvQNzu1t/243+QeEIvqofP4ugpRwsVeXD9yNjy40qjwYApF7zKFyvAS05lgeR8CWJFUtRJw2QvueBcgbwUQk7MjPj6z4ShnFAq3r+2cnDUF2LaMt7QIBbVn4jOc+rBOICV3VnOGbJkcFwFClbne4vYH8NABE31Qm27Oymmcj6Eyvh7g7JNHWZ6mCKepg200sFAAuUidNQrPInT92n0ys45ttra4DBKtz5/1rQI65Oq/oXMF/nUupb/oKjrl+QACL5IQRcuGNnuNIhUkPperqKEJMWvggacIh7gDoA7Jnn+rNA0SgdK6fWDTxIUNojVxhblSpx1+9y+7A6EkKZtM3l/0fUqTIfwcYCWIr6ozK1tx5+08vU4Dn1pvtwrVdCC7i6MZSCQEnspp8EldyqdQKdDszNXvw82JtG5xiqHe8goApfT4akik8nUT8u9+JnO5sRRKBnN83mgLKnER/QcI+WJYVz+3wIr0iQGfkAi05Ks6gt4iQCbJ8PtgljZiLrGUVsRmM+NSBzA3zgAhFlQmp8HtgJuUGCcWQdtZWHqTnmDiLuo/KwtoIaY6L5bMd7Zw/Ek85mDx1skzNh0w/uUVNROAMMFfMHHXfYz3Ia29FM3DE3h0fA6nkpndw2BzSyMe5tejWSBbUm2HSU4LjF9A0ggca6lBtEbCoEgKhDTG1y9oVIMqraJHrf80c5btdeS7k0jowqiL9bXmvjiFxv1BB7vYUyZyxc9M6AYbWj762BXoOhZtJA8T9FRNSRwJ7vUNI3CFtCN3vvWxud8gteoBVPDaIfsUOLC5JfM8SQ2NKRZqporMtIAeRLn4um/HKKnfi95+fHfgADLW/GyHXcCw2sE18I3MbUEPsvnN8J23W9UKVnp3hhLSHa2EiIZ23AvqKja/meApkgZj1he1wtvWP24m453+nu/vPKh08C7zcS80fq05xKQvl5ySXdtbguX5bUb6SDN3jixAZ2x//NdwUtA1+4GnoKZTckkzu6jImnmXLkQcYWGbmR5kIAxuix78bIi8NDRA9ntAGbqx3N+QsQFtfopvOyxhMhhbVhqMim+GsT48vKL0ZVut+bVMFpaKQYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000013\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":64},\"reason\":\"The trust page statement matches its cited fact, but it is a general product fact that could go to any account and names neither the stalled step nor a card slot. Open with this account's own evidence, such as the signup to first project step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1426,
+        "output_tokens": 249,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 96
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYYvaHFVaY5bd57Je9Si",
+      "costUsdEstimate": 0.0126572,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000013",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 64
+        },
+        "reason": "The trust page statement matches its cited fact, but it is a general product fact that could go to any account and names neither the stalled step nor a card slot. Open with this account's own evidence, such as the signup to first project step."
+      }
+    }
+  }
+}
