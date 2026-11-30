@@ -21,7 +21,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fleqi/domain": "workspace:*"
+    "@fleqi/domain": "workspace:*",
+    "@fleqi/worker": "workspace:*",
+    "zod": "^3.24.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

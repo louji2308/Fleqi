@@ -94,6 +94,12 @@ importers:
       '@fleqi/domain':
         specifier: workspace:*
         version: link:../domain
+      '@fleqi/worker':
+        specifier: workspace:*
+        version: link:../../apps/worker
+      zod:
+        specifier: ^3.24.1
+        version: 3.25.76
     devDependencies:
       '@types/node':
         specifier: ^22.10.0
