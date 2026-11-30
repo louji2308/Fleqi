@@ -19,3 +19,5 @@ export * from "./seed.js";
 export * from "./assignment.js";
 export * from "./run-ledger/store.js";
 export * from "./run-ledger/adapter.js";
+export * from "./usage-sink/store.js";
+export * from "./usage-sink/adapter.js";
