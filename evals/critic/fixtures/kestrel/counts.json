@@ -49,5 +49,12 @@
   "simulated": true,
   "author": "D",
   "auditor": "Q",
-  "rulebook_version": "1.0.1"
+  "rulebook_version": "1.0.1",
+  "over_generalisation_rule": {
+    "id": "A5.13b",
+    "clauses": "a-e",
+    "drafts_changed": 34,
+    "verdict_or_rule_changes": 0,
+    "note": "text edits only; totals unchanged"
+  }
 }

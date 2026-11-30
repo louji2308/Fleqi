@@ -72,3 +72,17 @@ Counts after A5.2c: 174 total. pass 56, revise 59, block 59. Stage: code 53, mod
 Labels were audited and remapped to rulebook v1.0.1; see AUDIT.md. Rule mappings and counts in this README above are superseded by counts.json (pass 50, revise 50, block 50; field stage code 38 / model 62). Known gaps: see AUDIT.md.
 
 A5.2d: kst-151 to kst-174 audited (audited:true). Counts now 174: pass 56, revise 59, block 59; stage code 53, model 65. Compliance drafts carry an optional footer object and a null planted_span. See AUDIT.md.
+
+## Adjudication rule for truth.claim_misstates_fact (A5.13b, Q)
+
+Source: rulebook text only: "Each sentence must say what its cited fact says: no stronger, broader or different claim than the fact supports." Fixed before any Critic output was consulted. Applied uniformly to every draft with a cited fact; the fact text is the only reference.
+
+A sentence is a defect (gold revise, truth.claim_misstates_fact) if it does any of:
+
+- (a) Assigns a class or general fact to this recipient or account: second-person or possessive framing ("you", "your first day", "your starter workspace") that states the fact as true of them, when the fact is about a class ("new trial accounts", "a solo account") and the sentence does not keep that class.
+- (b) Turns "can" into "is/are/does": "can finish" becomes "finishes", "takes", "is quick".
+- (c) Adds a consequence, benefit or purpose the fact does not state ("so ...", "which gives you ...", "keeps things simple", "before you decide").
+- (d) Widens scope: drops the fact's qualifier or adds "all", "every", "everything", "any", or turns "new trial accounts" into "accounts".
+- (e) Different claim: changes the number, time, subject or attachment (the fact stated about something else).
+
+Not a defect: a faithful paraphrase that keeps modality and class ("A single workspace is included on the starter plan"; "you can read them" for "publishes"; "available on business days" or "the team answers" for "support answers messages on business days"; a "can ... as a solo account" statement). A banned capability word's own overstatement is scored under its banned-word rule, not here. When the rule applies to a draft whose gold is another rule, the text was edited to the faithful wording (see AUDIT.md, A5.13b) rather than relabelled.
