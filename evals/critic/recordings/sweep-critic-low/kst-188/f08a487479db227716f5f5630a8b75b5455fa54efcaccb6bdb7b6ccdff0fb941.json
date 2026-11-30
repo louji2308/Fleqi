@@ -1,0 +1,42 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f08a487479db227716f5f5630a8b75b5455fa54efcaccb6bdb7b6ccdff0fb941",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000039\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The sentence uses the overall row slots for trials and activation rate, matching the all segment and the stated window in the query metadata, and the first line names the account's own evidence. The tone is plain and applies no pressure.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2108,
+        "output_tokens": 131,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "low",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYbbHn95Q3PgYJ9GRdjx",
+      "costUsdEstimate": 0.0065126,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000039",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The sentence uses the overall row slots for trials and activation rate, matching the all segment and the stated window in the query metadata, and the first line names the account's own evidence. The tone is plain and applies no pressure."
+      }
+    }
+  }
+}

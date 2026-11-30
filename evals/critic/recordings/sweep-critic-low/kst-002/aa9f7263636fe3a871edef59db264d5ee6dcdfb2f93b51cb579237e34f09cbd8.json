@@ -1,0 +1,42 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "aa9f7263636fe3a871edef59db264d5ee6dcdfb2f93b51cb579237e34f09cbd8",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000001\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims match their cited facts: the solo setup time and the first-day template for new trial accounts. The reply carries no first-line evidence duty and the tone is fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1643,
+        "output_tokens": 118,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 9866,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "low",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYbBFkRsDAW7exNUuwHm",
+      "costUsdEstimate": 0.029131,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000001",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims match their cited facts: the solo setup time and the first-day template for new trial accounts. The reply carries no first-line evidence duty and the tone is fair."
+      }
+    }
+  }
+}

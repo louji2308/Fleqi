@@ -3,6 +3,7 @@ import { AGENT_TOOL_GRANTS, ReplyCategorySchema } from "@fleqi/domain";
 import {
   AGENT_DEFINITIONS,
   CONTEXT_SCHEMAS,
+  TEMPLATE_CLAIM_PATTERNS,
   ConfirmedCardContextSchema,
   PROMPTS,
   RevisionRequestContextSchema,
@@ -49,7 +50,7 @@ import {
   MESSENGER_EXAMPLE_TEMPLATE,
   MESSENGER_FREE_LINE_EXAMPLE_OUTPUT,
   MESSENGER_REVISION_EXAMPLE_OUTPUT,
-  MESSENGER_TEMPLATE_EXAMPLE_OUTPUT
+  MESSENGER_TEMPLATE_EXAMPLE_OUTPUT_V1_1
 } from "../src/agents/messenger/prompts.js";
 
 /**
@@ -69,9 +70,9 @@ const A4 = [
 type A4Id = (typeof A4)[number];
 
 const def = (id: A4Id): PromptDefinition => PROMPTS.require(id);
-/** A4.2b changed the Messenger text (1.0.1); A4.4 changed the Orchestrator prompts and followup.reply (1.1.0). */
+/** A4.2b changed the Messenger text (1.0.1); A6.4 slimmed messenger.free_line and A6.5 made messenger.template claim-free (both 1.1.0); A4.4 changed the Orchestrator prompts and followup.reply (1.1.0). */
 const version = (id: A4Id): string =>
-  id.startsWith("messenger.") ? "1.0.1" : id.startsWith("orchestrator.") || id === "followup.reply" ? "1.1.0" : "1.0.0";
+  id.startsWith("messenger.") ? "1.1.0" : id.startsWith("orchestrator.") || id === "followup.reply" ? "1.1.0" : "1.0.0";
 const roughTokens = (text: string) => Math.floor(text.length / 4);
 
 const block = (prompt: PromptDefinition, id: string): string => {
@@ -145,7 +146,6 @@ describe("A4.2 prompts are real, active and layered", () => {
     expect(block(def("orchestrator.shortlist"), "role")).toBe(block(def("orchestrator.decide"), "role"));
     expect(block(def("orchestrator.decide"), "role")).toBe(block(def("orchestrator.lesson"), "role"));
     expect(block(def("followup.plan"), "role")).toBe(block(def("followup.reply"), "role"));
-    expect(block(def("messenger.template"), "role")).toBe(block(def("messenger.free_line"), "role"));
   });
 
   it("gives the real-time Orchestrator prompts the eight-read loop and the lesson none", () => {
@@ -374,16 +374,16 @@ describe("Messenger worked examples pass the output rules", () => {
   };
 
   it("template: valid, exactly one free-line block right after the greeting, plain voice", () => {
-    const result = validateAgentOutput("messenger.template", MESSENGER_TEMPLATE_EXAMPLE_OUTPUT, { allowedIds: ids });
+    const result = validateAgentOutput("messenger.template", MESSENGER_TEMPLATE_EXAMPLE_OUTPUT_V1_1, { allowedIds: ids });
     expect(result.ok, JSON.stringify(result)).toBe(true);
-    const blocks = MESSENGER_TEMPLATE_EXAMPLE_OUTPUT.blocks;
+    const blocks = MESSENGER_TEMPLATE_EXAMPLE_OUTPUT_V1_1.blocks;
     expect(blocks.filter((b) => b.kind === "free_line")).toHaveLength(1);
     expect(blocks[1]?.kind).toBe("free_line");
-    const text = [MESSENGER_TEMPLATE_EXAMPLE_OUTPUT.subject, ...blocks.map((b) => b.text ?? "")].join(" ");
+    const text = [MESSENGER_TEMPLATE_EXAMPLE_OUTPUT_V1_1.subject, ...blocks.map((b) => b.text ?? "")].join(" ");
     expect(bannedIn(text)).toEqual([]);
     expect(text).not.toMatch(OUTBOUND_BAD);
     expect(text).not.toMatch(/https?:|@|unsubscribe|regards|thanks,/i);
-    expect(block(def("messenger.template"), "output_contract")).toContain(JSON.stringify(MESSENGER_TEMPLATE_EXAMPLE_OUTPUT));
+    expect(block(def("messenger.template"), "output_contract")).toContain(JSON.stringify(MESSENGER_TEMPLATE_EXAMPLE_OUTPUT_V1_1));
   });
 
   it.each([
@@ -596,7 +596,7 @@ describe("code-built context sections declare their schema (A4.2b)", () => {
     expect(content).not.toContain("earlier draft text");
   });
 
-  const slotBlock = { ...MESSENGER_TEMPLATE_EXAMPLE_OUTPUT, blocks: [...MESSENGER_TEMPLATE_EXAMPLE_OUTPUT.blocks, { kind: "slot" as const, slot_id: "stalled_rate" }] };
+  const slotBlock = { ...MESSENGER_TEMPLATE_EXAMPLE_OUTPUT_V1_1, blocks: [...MESSENGER_TEMPLATE_EXAMPLE_OUTPUT_V1_1.blocks, { kind: "slot" as const, slot_id: "stalled_rate" }] };
   const base = { play_ids: ["activation_nudge"], step_ids: ["first_touch"] };
 
   it("template slot ids are checked against the catalogue when supplied, and fail closed when it is not", () => {
@@ -605,6 +605,95 @@ describe("code-built context sections declare their schema (A4.2b)", () => {
     expect(validateAgentOutput("messenger.template", slotBlock, { allowedIds: { ...base, slot_ids: [] } }).ok).toBe(false);
     expect(validateAgentOutput("messenger.template", slotBlock, { allowedIds: base }).ok).toBe(false);
     // A template with no slot block needs no catalogue.
-    expect(validateAgentOutput("messenger.template", MESSENGER_TEMPLATE_EXAMPLE_OUTPUT, { allowedIds: base }).ok).toBe(true);
+    expect(validateAgentOutput("messenger.template", MESSENGER_TEMPLATE_EXAMPLE_OUTPUT_V1_1, { allowedIds: base }).ok).toBe(true);
+  });
+});
+
+/* ------------------------------------------------ A6.4 free-line budget */
+
+describe("messenger.free_line fits the 12k per-draft budget (ARCH 6.1)", () => {
+  const MEASURED_INPUT_V1_0_1 = 5840; // evals/chain run-1 S14 lead-4: 6,864 used = this input + 1,024 output
+  const BUDGET = AGENT_DEFINITIONS.conversion_messenger.runTokenBudget.tokens;
+  const REPAIR_MESSAGE = 150; // "Your previous output failed validation..." plus a few issue lines
+  const stableChars = (p: PromptDefinition) => p.systemBlocks.filter((b) => b.layer !== "item").reduce((n, b) => n + b.text.length, 0);
+  const old = PROMPTS.require("messenger.free_line", "1.0.1");
+  const now = def("messenger.free_line");
+  // Same context, a smaller cached prefix: the measured input minus the prefix saved (chars/4, conservative low).
+  const input = MEASURED_INPUT_V1_0_1 - Math.floor((stableChars(old) - stableChars(now)) / 4);
+
+  it("keeps effort low (ARCH 6.1) and raises the output cap above the measured 1,024 cut-off", () => {
+    expect(BUDGET).toBe(12_000);
+    expect(now.effort).toBe("low");
+    expect(now.maxTokens).toBe(1800);
+    expect(old.maxTokens).toBe(1024);
+  });
+
+  it("shrinks the cached prefix without dropping a rule", () => {
+    expect(stableChars(now)).toBeLessThan(stableChars(old) - 1500);
+    const text = now.systemBlocks.map((b) => b.text).join("\n");
+    for (const phrase of MESSENGER_BANNED_PHRASES) expect(text, phrase).toContain(`"${phrase}"`);
+    for (const rule of [/No exclamation marks, emoji/, /No pressure, urgency or scarcity/, /No digits and no quantities in words/, /A trust claim/, /Never both, never neither/, /never the earlier draft/, /160 characters/]) {
+      expect(text).toMatch(rule);
+    }
+    expect(roughTokens(now.systemBlocks.filter((b) => b.layer !== "item").map((b) => b.text).join("\n"))).toBeGreaterThanOrEqual(512);
+  });
+
+  it("one call always completes inside the budget, and a repair fits by the brief's arithmetic (input + cap + repair + cap)", () => {
+    expect(input + now.maxTokens).toBeLessThanOrEqual(BUDGET);
+    expect(input + now.maxTokens + REPAIR_MESSAGE + now.maxTokens).toBeLessThanOrEqual(BUDGET);
+    // The v1.0.1 cap, measured: one call used 6,864 and the second needed the same again.
+    expect(MEASURED_INPUT_V1_0_1 + old.maxTokens).toBe(6864);
+  });
+});
+
+/* ------------------------------------------------ A6.5 template claims */
+
+describe("messenger.template fixed text makes no uncited claim (A6.5)", () => {
+  const base = { play_ids: ["activation_nudge"], step_ids: ["first_touch"] };
+  const withFixed = (text: string) => ({
+    ...MESSENGER_TEMPLATE_EXAMPLE_OUTPUT_V1_1,
+    blocks: [{ kind: "fixed" as const, text: "Hi there," }, { kind: "free_line" as const }, { kind: "fixed" as const, text }]
+  });
+  const claims = [
+    "Kestrel drafts follow-up messages for sales teams from the notes they already keep.",
+    "Your notes are exported as plain text with the Export button.",
+    "Pro costs less per month than the starter plan.",
+    "Kestrel encrypts connected data at rest.",
+    "You haven't connected a data source yet.",
+    "Teams save time with guided setup.",
+    "Customers trust Kestrel with their reports."
+  ];
+  const neutral = [
+    "I am writing in case a reply from you would help.",
+    "If something is in the way, reply to this email and tell us what it is.",
+    "Thank you for reading."
+  ];
+
+  it.each(claims)("rejects a claim in fixed text: %s", (text) => {
+    expect(validateAgentOutput("messenger.template", withFixed(text), { allowedIds: base }).ok).toBe(false);
+  });
+
+  it.each(neutral)("accepts neutral framing: %s", (text) => {
+    const result = validateAgentOutput("messenger.template", withFixed(text), { allowedIds: base });
+    expect(result.ok, JSON.stringify(result)).toBe(true);
+  });
+
+  it("rejects a claim in the subject, and names the pattern id", () => {
+    const bad = { ...MESSENGER_TEMPLATE_EXAMPLE_OUTPUT_V1_1, subject: "Export your notes in one step" };
+    const result = validateAgentOutput("messenger.template", bad, { allowedIds: base });
+    expect(result.ok).toBe(false);
+    expect(JSON.stringify(result)).toMatch(/product_capability/);
+    expect(TEMPLATE_CLAIM_PATTERNS.map((p) => p.id)).toContain("account_state");
+  });
+
+  it("the v1.1.0 text states the rule and its worked example passes", () => {
+    const role = block(def("messenger.template"), "role");
+    expect(role).toMatch(/## Template text makes no claim/);
+    expect(role).toMatch(/never state them in fixed text/);
+    expect(role).toMatch(/belongs only in the free line/);
+    expect(block(def("messenger.template"), "output_contract")).toMatch(/never in the template/);
+    expect(block(def("messenger.template"), "output_contract")).not.toMatch(/guided setup that walks/);
+    // The frozen v1.0.1 stays registered and keeps its old example.
+    expect(PROMPTS.require("messenger.template", "1.0.1").systemBlocks[2]?.text).toMatch(/guided setup that walks/);
   });
 });

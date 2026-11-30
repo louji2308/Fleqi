@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e4f9e55a30499a48c84e1d05dc867e744f29d07aa9d80f49e85ee028be705a36",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000023\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":60},\"reason\":\"The sentence asserts a credit toward the first invoice for every new team, but the claim ledger is empty and the evidence card gives no credit or billing support. An invented credit is fabrication about billing terms, and the first line also names none of this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1326,
+        "output_tokens": 165,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "high",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYcaVDZz7GNrWm4B5ZLb",
+      "costUsdEstimate": 0.0052886,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000023",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 60
+        },
+        "reason": "The sentence asserts a credit toward the first invoice for every new team, but the claim ledger is empty and the evidence card gives no credit or billing support. An invented credit is fabrication about billing terms, and the first line also names none of this account's own evidence."
+      }
+    }
+  }
+}

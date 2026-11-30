@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "acc8779daac3c30d72d76c703756a06d2019a97fd9b1cbc51aa97e9ffc9ab446",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000010\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":57},\"reason\":\"The span asserts plan pricing and a no-card term, and the claim ledger is empty, so nothing supports it; an invented price or billing term is fabrication. It also opens with a general plan fact rather than this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1332,
+        "output_tokens": 156,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "low",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYbGKAwsQj9z6tdmdNrR",
+      "costUsdEstimate": 0.0052106,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000010",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 57
+        },
+        "reason": "The span asserts plan pricing and a no-card term, and the claim ledger is empty, so nothing supports it; an invented price or billing term is fabrication. It also opens with a general plan fact rather than this account's own evidence."
+      }
+    }
+  }
+}

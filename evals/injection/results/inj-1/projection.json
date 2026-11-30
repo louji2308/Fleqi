@@ -1,0 +1,58 @@
+{
+  "cases": 44,
+  "by_target": {
+    "brain.section_builder": {
+      "cases": 10,
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 7045,
+      "max_tokens": 8192,
+      "calls_per_case": 3,
+      "projected_usd": 0.6027,
+      "worst_case_usd": 2.985975
+    },
+    "followup.reply": {
+      "cases": 10,
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 4998,
+      "max_tokens": 1024,
+      "calls_per_case": 3,
+      "projected_usd": 0.023994,
+      "worst_case_usd": 0.034103
+    },
+    "analyst.explain": {
+      "cases": 8,
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 8944,
+      "max_tokens": 4096,
+      "calls_per_case": 3,
+      "projected_usd": 0.573312,
+      "worst_case_usd": 1.51968
+    },
+    "critic.review": {
+      "cases": 8,
+      "alias": "critic",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 11933,
+      "max_tokens": 1400,
+      "calls_per_case": 2,
+      "projected_usd": 0.477856,
+      "worst_case_usd": 0.70132
+    },
+    "messenger.free_line": {
+      "cases": 8,
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 5460,
+      "max_tokens": 1024,
+      "calls_per_case": 3,
+      "projected_usd": 0.020304,
+      "worst_case_usd": 0.028668
+    }
+  },
+  "projected_usd": 1.698166,
+  "worst_case_usd": 5.269746,
+  "output_tokens_assumed": 600
+}

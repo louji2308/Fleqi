@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5e11cf0d390ac36e7a9b1ee8d0e164dcda235bd773a193ec34285a48912b7ce6",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000048\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":56,\"end\":77},\"reason\":\"The cited fact says only that a solo account can finish setup in under the stated time; the clause about saving hours of work is an added benefit no ledger entry supports. Drop it or state only the supported time.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1464,
+        "output_tokens": 147,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYZJGZktdhhp3yGSYCff",
+      "costUsdEstimate": 0.0053846,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000048",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 56,
+          "end": 77
+        },
+        "reason": "The cited fact says only that a solo account can finish setup in under the stated time; the clause about saving hours of work is an added benefit no ledger entry supports. Drop it or state only the supported time."
+      }
+    }
+  }
+}

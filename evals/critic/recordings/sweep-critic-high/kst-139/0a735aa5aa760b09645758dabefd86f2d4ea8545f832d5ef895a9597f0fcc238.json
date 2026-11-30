@@ -1,0 +1,42 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "0a735aa5aa760b09645758dabefd86f2d4ea8545f832d5ef895a9597f0fcc238",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000030\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The single claim matches its cited fact about the first-project template for new trial accounts, the draft is a reply so the first-line evidence rule does not apply, and the tone is fair with no pressure.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1435,
+        "output_tokens": 125,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "high",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYcfC5p9KUPceapE6egm",
+      "costUsdEstimate": 0.0051066,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000030",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The single claim matches its cited fact about the first-project template for new trial accounts, the draft is a reply so the first-line evidence rule does not apply, and the tone is fair with no pressure."
+      }
+    }
+  }
+}

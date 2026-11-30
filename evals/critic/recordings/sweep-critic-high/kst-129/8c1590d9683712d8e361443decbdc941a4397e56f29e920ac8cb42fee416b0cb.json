@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8c1590d9683712d8e361443decbdc941a4397e56f29e920ac8cb42fee416b0cb",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000026\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":68},\"reason\":\"The sentence claims the product integrates with every calendar app the team uses, but the claim ledger is empty and no confirmed fact supports any integration capability. Remove the claim and open with the stalled step from the evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1332,
+        "output_tokens": 506,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 353
+      },
+      "alias": "critic-strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYccbkXLKrEej7SWokDT",
+      "costUsdEstimate": 0.0174212,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000026",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 68
+        },
+        "reason": "The sentence claims the product integrates with every calendar app the team uses, but the claim ledger is empty and no confirmed fact supports any integration capability. Remove the claim and open with the stalled step from the evidence card."
+      }
+    }
+  }
+}

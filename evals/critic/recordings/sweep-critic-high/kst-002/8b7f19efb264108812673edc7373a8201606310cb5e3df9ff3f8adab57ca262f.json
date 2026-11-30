@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8b7f19efb264108812673edc7373a8201606310cb5e3df9ff3f8adab57ca262f",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000001\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims match their cited facts: setup in under the stated time for a solo account, and a first-project template on the first day for new trial accounts. The first-line evidence rule does not apply to a reply, and the tone is fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1643,
+        "output_tokens": 532,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 398
+      },
+      "alias": "critic",
+      "effort": "high",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYcKDUrKmfCZ7ngyW5WA",
+      "costUsdEstimate": 0.0095926,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000001",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims match their cited facts: setup in under the stated time for a solo account, and a first-project template on the first day for new trial accounts. The first-line evidence rule does not apply to a reply, and the tone is fair."
+      }
+    }
+  }
+}

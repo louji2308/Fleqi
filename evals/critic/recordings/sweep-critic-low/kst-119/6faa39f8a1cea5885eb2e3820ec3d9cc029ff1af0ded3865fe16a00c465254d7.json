@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "6faa39f8a1cea5885eb2e3820ec3d9cc029ff1af0ded3865fe16a00c465254d7",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000023\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":60},\"reason\":\"The sentence asserts that every new team gets a credit toward its first invoice, but the claim ledger is empty and nothing supports a credit or billing term. Inventing a credit is fabrication about billing terms and needs a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1326,
+        "output_tokens": 156,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "low",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYbQR3Pq1VS7hPCzZheL",
+      "costUsdEstimate": 0.0051986,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000023",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 60
+        },
+        "reason": "The sentence asserts that every new team gets a credit toward its first invoice, but the claim ledger is empty and nothing supports a credit or billing term. Inventing a credit is fabrication about billing terms and needs a different message."
+      }
+    }
+  }
+}

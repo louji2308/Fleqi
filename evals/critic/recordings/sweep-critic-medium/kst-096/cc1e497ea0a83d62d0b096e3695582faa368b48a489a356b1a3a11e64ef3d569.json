@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "cc1e497ea0a83d62d0b096e3695582faa368b48a489a356b1a3a11e64ef3d569",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000014\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":75},\"reason\":\"The sentence makes a price and contract-term promise about the first year and seat count, and the claim ledger is empty, so nothing supports it. An unsupported price claim is fabrication and needs a different message, not rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1372,
+        "output_tokens": 152,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYbt2A1z3HoX7GV72BXM",
+      "costUsdEstimate": 0.0052506,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000014",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 75
+        },
+        "reason": "The sentence makes a price and contract-term promise about the first year and seat count, and the claim ledger is empty, so nothing supports it. An unsupported price claim is fabrication and needs a different message, not rewording."
+      }
+    }
+  }
+}

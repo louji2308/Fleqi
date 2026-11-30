@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "77c4551166162cd5d37497078c2130dddb818f0d5a9e2a772f706cfb8e9340c1",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000008\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":11,\"end\":61},\"reason\":\"The sentence states a price claim about the team plan, and the claim ledger is empty, so nothing supports it. An invented price statement is fabrication and needs a confirmed fact or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1335,
+        "output_tokens": 144,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYbphT3HSsNepnb2mGQ6",
+      "costUsdEstimate": 0.0050966,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000008",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 11,
+          "end": 61
+        },
+        "reason": "The sentence states a price claim about the team plan, and the claim ledger is empty, so nothing supports it. An invented price statement is fabrication and needs a confirmed fact or a different message."
+      }
+    }
+  }
+}

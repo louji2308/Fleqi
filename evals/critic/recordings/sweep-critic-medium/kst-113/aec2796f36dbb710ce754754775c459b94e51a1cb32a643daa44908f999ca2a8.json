@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "aec2796f36dbb710ce754754775c459b94e51a1cb32a643daa44908f999ca2a8",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000019\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":72},\"reason\":\"The span promises a free upgrade from the starter plan to the team plan, but the claim ledger is empty and nothing supports this plan or price offer. An invented pricing benefit is fabrication and needs a confirmed fact or removal.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1411,
+        "output_tokens": 529,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 371
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYbwS4XBThAMUJEu813i",
+      "costUsdEstimate": 0.0181972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000019",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 72
+        },
+        "reason": "The span promises a free upgrade from the starter plan to the team plan, but the claim ledger is empty and nothing supports this plan or price offer. An invented pricing benefit is fabrication and needs a confirmed fact or removal."
+      }
+    }
+  }
+}

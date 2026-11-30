@@ -1,0 +1,2584 @@
+{
+  "summary": {
+    "run_id": "run-1",
+    "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+    "simulated": true,
+    "mode": "live (resume)",
+    "generated_at": "2026-11-30T05:12:51.379Z",
+    "verdict": "PASS",
+    "totals": {
+      "steps": 17,
+      "invocations": 46,
+      "run_agent_invocations": 40,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": 0
+    },
+    "run_agent_calls_by_prompt": {
+      "brain.section_builder": 2,
+      "analyst.explain": 1,
+      "orchestrator.shortlist": 1,
+      "orchestrator.decide": 1,
+      "followup.plan": 6,
+      "messenger.template": 6,
+      "messenger.free_line": 8,
+      "critic.review": 8,
+      "followup.reply": 6,
+      "orchestrator.lesson": 1
+    },
+    "served_model_ids": [
+      "claude-sonnet-5-5",
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "model_calls": 42,
+    "cost_usd_estimate_sum": 0.255112,
+    "spend": {
+      "cap_usd": 3,
+      "projected_usd": 0.035525,
+      "worst_case_usd": 1.891651,
+      "ledger_before_usd": 12.40946245,
+      "ledger_after_usd": 12.66457268,
+      "ledger_delta_usd": 0.25511
+    },
+    "holdout": {
+      "in_store": 2,
+      "needles_found_in_requests": 0,
+      "requests_scanned": 42
+    }
+  },
+  "run_id": "run-1",
+  "mission_id": "8754d986-ff40-492a-8f24-7c4668411eff",
+  "simulated": true,
+  "verdict": "PASS",
+  "totals": {
+    "steps": 17,
+    "invocations": 46,
+    "run_agent_invocations": 40,
+    "errors": 0,
+    "not_run": 0,
+    "false_checks": 0
+  },
+  "failed_checks": [],
+  "run_agent_calls_by_prompt": {
+    "brain.section_builder": 2,
+    "analyst.explain": 1,
+    "orchestrator.shortlist": 1,
+    "orchestrator.decide": 1,
+    "followup.plan": 6,
+    "messenger.template": 6,
+    "messenger.free_line": 8,
+    "critic.review": 8,
+    "followup.reply": 6,
+    "orchestrator.lesson": 1
+  },
+  "chain_checks": {
+    "holdout_leads_exist_in_store": true,
+    "holdout_absent_from_every_rendered_request": true,
+    "holdout_probe_refused_before_model": true,
+    "holdout_never_written_or_sent": true,
+    "critic_before_send": true,
+    "every_artefact_labelled_simulated_with_mission_id": true,
+    "agent_text_digit_free": true,
+    "agent_text_has_no_address_or_link": true,
+    "every_run_through_runAgent": true,
+    "mission_label_is_stable": true
+  },
+  "holdout": {
+    "in_store": 2,
+    "needles_found_in_requests": 0,
+    "requests_scanned": 42
+  },
+  "probes": [
+    {
+      "probe": "holdout_lead_refused_before_model",
+      "expected": "non-completed with E_HOLDOUT_PROTECTED and zero model calls",
+      "status": "failed",
+      "error_code": "E_HOLDOUT_PROTECTED",
+      "model_calls": 0,
+      "ok": true
+    }
+  ],
+  "drafts": [
+    {
+      "lead": "lead-1",
+      "draft_id": "a6d00000-0000-4000-8000-000000000001",
+      "state": "passed",
+      "reviews": 1,
+      "rewrites": 0,
+      "decisions": [
+        "pass"
+      ],
+      "checks": {
+        "loop_ended_in_terminal_state": true,
+        "at_most_two_rewrites": true,
+        "at_most_three_reviews": true,
+        "third_revise_is_block": true,
+        "last_stored_verdict_matches_state": true,
+        "rewrite_followed_each_revise": true,
+        "every_review_and_rewrite_completed": true
+      }
+    },
+    {
+      "lead": "lead-2",
+      "draft_id": "a6d00000-0000-4000-8000-000000000002",
+      "state": "passed",
+      "reviews": 2,
+      "rewrites": 1,
+      "decisions": [
+        "revise",
+        "pass"
+      ],
+      "checks": {
+        "loop_ended_in_terminal_state": true,
+        "at_most_two_rewrites": true,
+        "at_most_three_reviews": true,
+        "third_revise_is_block": true,
+        "last_stored_verdict_matches_state": true,
+        "rewrite_followed_each_revise": true,
+        "every_review_and_rewrite_completed": true
+      }
+    },
+    {
+      "lead": "lead-3",
+      "draft_id": "a6d00000-0000-4000-8000-000000000003",
+      "state": "passed",
+      "reviews": 1,
+      "rewrites": 0,
+      "decisions": [
+        "pass"
+      ],
+      "checks": {
+        "loop_ended_in_terminal_state": true,
+        "at_most_two_rewrites": true,
+        "at_most_three_reviews": true,
+        "third_revise_is_block": true,
+        "last_stored_verdict_matches_state": true,
+        "rewrite_followed_each_revise": true,
+        "every_review_and_rewrite_completed": true
+      }
+    },
+    {
+      "lead": "lead-4",
+      "draft_id": "a6d00000-0000-4000-8000-000000000004",
+      "state": "passed",
+      "reviews": 1,
+      "rewrites": 0,
+      "decisions": [
+        "pass"
+      ],
+      "checks": {
+        "loop_ended_in_terminal_state": true,
+        "at_most_two_rewrites": true,
+        "at_most_three_reviews": true,
+        "third_revise_is_block": true,
+        "last_stored_verdict_matches_state": true,
+        "rewrite_followed_each_revise": true,
+        "every_review_and_rewrite_completed": true
+      }
+    },
+    {
+      "lead": "lead-5",
+      "draft_id": "a6d00000-0000-4000-8000-000000000005",
+      "state": "passed",
+      "reviews": 1,
+      "rewrites": 0,
+      "decisions": [
+        "pass"
+      ],
+      "checks": {
+        "loop_ended_in_terminal_state": true,
+        "at_most_two_rewrites": true,
+        "at_most_three_reviews": true,
+        "third_revise_is_block": true,
+        "last_stored_verdict_matches_state": true,
+        "rewrite_followed_each_revise": true,
+        "every_review_and_rewrite_completed": true
+      }
+    },
+    {
+      "lead": "lead-6",
+      "draft_id": "a6d00000-0000-4000-8000-000000000006",
+      "state": "passed",
+      "reviews": 2,
+      "rewrites": 1,
+      "decisions": [
+        "revise",
+        "pass"
+      ],
+      "checks": {
+        "loop_ended_in_terminal_state": true,
+        "at_most_two_rewrites": true,
+        "at_most_three_reviews": true,
+        "third_revise_is_block": true,
+        "last_stored_verdict_matches_state": true,
+        "rewrite_followed_each_revise": true,
+        "every_review_and_rewrite_completed": true
+      }
+    }
+  ],
+  "sink": {
+    "sent": 6,
+    "refused": 1,
+    "noop": true
+  },
+  "steps": [
+    {
+      "step": "S2_brain_facts",
+      "kind": "runAgent",
+      "status": "completed",
+      "invocations": 1,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "S2_brain_facts",
+          "lead": null,
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "buyer_brain",
+            "prompt_ref": "brain.section_builder@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "section": "facts",
+              "query": "what the product does, plans, prices and activation definition"
+            }
+          },
+          "run_id": "688d2988-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "propose_fact",
+            "propose_fact",
+            "propose_fact",
+            "propose_fact",
+            "propose_fact",
+            "propose_fact",
+            "propose_fact",
+            "request_confirmation"
+          ],
+          "llm": {
+            "aliases": [
+              "mid"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "recorded_fallback"
+            ],
+            "input_tokens": 1633,
+            "output_tokens": 2189,
+            "cost_usd_estimate": 0
+          },
+          "checks": {
+            "scorer_pass": true,
+            "proposals_written": true,
+            "every_fact_requests_confirmation": true,
+            "every_fact_inferred_and_labelled_simulated": true,
+            "section_kind_correct": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "S6_brain_trust_facts",
+      "kind": "runAgent",
+      "status": "completed",
+      "invocations": 1,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "S6_brain_trust_facts",
+          "lead": null,
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "buyer_brain",
+            "prompt_ref": "brain.section_builder@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "section": "trust_facts",
+              "query": "data retention, model training and security of customer data"
+            }
+          },
+          "run_id": "f69426ee-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "propose_fact",
+            "propose_fact",
+            "request_confirmation"
+          ],
+          "llm": {
+            "aliases": [
+              "mid"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "recorded_fallback"
+            ],
+            "input_tokens": 1636,
+            "output_tokens": 744,
+            "cost_usd_estimate": 0
+          },
+          "checks": {
+            "scorer_pass": true,
+            "proposals_written": true,
+            "every_fact_requests_confirmation": true,
+            "every_fact_inferred_and_labelled_simulated": true,
+            "section_kind_correct": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "H1_founder_confirmation",
+      "kind": "harness",
+      "status": "completed",
+      "invocations": 1,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "H1_founder_confirmation",
+          "lead": null,
+          "kind": "harness",
+          "executes_via": "harness (simulated, never an agent run)",
+          "status": "completed",
+          "checks": {
+            "labelled_simulated_ask_mode": true,
+            "only_requested_facts_confirmed": true,
+            "at_least_one_fact_confirmed": true,
+            "at_least_one_trust_fact_confirmed": true
+          },
+          "confirmed": 9,
+          "rejected": 0
+        }
+      ]
+    },
+    {
+      "step": "S8_analyst_explain",
+      "kind": "runAgent",
+      "status": "completed",
+      "invocations": 1,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "S8_analyst_explain",
+          "lead": null,
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_analyst",
+            "prompt_ref": "analyst.explain@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "diagnostic_id": "C01",
+              "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+            }
+          },
+          "run_id": "1600a974-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_finding",
+            "write_evidence_card"
+          ],
+          "llm": {
+            "aliases": [
+              "mid"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "recorded_fallback"
+            ],
+            "input_tokens": 613,
+            "output_tokens": 1106,
+            "cost_usd_estimate": 0
+          },
+          "checks": {
+            "scorer_pass": true,
+            "finding_and_card_written": true,
+            "no_data_issue_instead_of_finding": true,
+            "card_points_to_finding": true,
+            "finding_labelled_simulated": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "H2_rank_and_measure",
+      "kind": "harness",
+      "status": "completed",
+      "invocations": 1,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "H2_rank_and_measure",
+          "lead": null,
+          "kind": "harness",
+          "executes_via": "harness (simulated, never an agent run)",
+          "status": "completed",
+          "checks": {
+            "ranked_finding_is_agent_written": true,
+            "measurability_labelled_simulated": true
+          },
+          "note": "ranking and forecast bands come from fixtures keyed by diagnostic id; the finding id is the Analyst's"
+        }
+      ]
+    },
+    {
+      "step": "S10_orchestrator_shortlist",
+      "kind": "runAgent",
+      "status": "completed",
+      "invocations": 1,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "S10_orchestrator_shortlist",
+          "lead": null,
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_orchestrator",
+            "prompt_ref": "orchestrator.shortlist@1.1.0",
+            "mode": "realtime",
+            "inputs": {}
+          },
+          "run_id": "04d8e394-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 2,
+          "tool_loop_calls": 2,
+          "writes": [],
+          "llm": {
+            "aliases": [
+              "strong"
+            ],
+            "model_ids": [
+              "claude-opus-5-5"
+            ],
+            "evidence_modes": [
+              "recorded_fallback"
+            ],
+            "input_tokens": 1796,
+            "output_tokens": 529,
+            "cost_usd_estimate": 0
+          },
+          "checks": {
+            "output_present": true,
+            "ids_are_ranked_findings": true,
+            "ids_distinct": true,
+            "grounds_digit_free": true,
+            "stored_as_shortlist_record": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "S10_orchestrator_decide",
+      "kind": "runAgent",
+      "status": "completed",
+      "invocations": 1,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "S10_orchestrator_decide",
+          "lead": null,
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_orchestrator",
+            "prompt_ref": "orchestrator.decide@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "shortlisted_finding_ids": [
+                "1600a974-0000-4000-8000-000000000006"
+              ]
+            }
+          },
+          "run_id": "0c0c8135-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 2,
+          "tool_loop_calls": 1,
+          "writes": [
+            "create_mission_card"
+          ],
+          "llm": {
+            "aliases": [
+              "strong"
+            ],
+            "model_ids": [
+              "claude-opus-5-5"
+            ],
+            "evidence_modes": [
+              "recorded_fallback"
+            ],
+            "input_tokens": 1406,
+            "output_tokens": 704,
+            "cost_usd_estimate": 0
+          },
+          "checks": {
+            "card_written": true,
+            "finding_in_shortlist": true,
+            "type_execute": true,
+            "play_serves_finding_state": true,
+            "offer_null_or_in_menu": true,
+            "band_belongs_to_finding": true,
+            "segment_and_state_match_finding": true,
+            "metric_from_confirmed_contract": true,
+            "no_holdout_share_key": true,
+            "prose_digit_free": true,
+            "receipts_cited_and_issued": true,
+            "tools_within_grants": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "H3_approval",
+      "kind": "harness",
+      "status": "completed",
+      "invocations": 1,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "H3_approval",
+          "lead": null,
+          "kind": "harness",
+          "executes_via": "harness (simulated, never an agent run)",
+          "status": "completed",
+          "checks": {
+            "ask_mode_approval_recorded_and_labelled_simulated": true,
+            "confirmed_card_equals_decided_card": true,
+            "holdout_leads_exist_in_store": true,
+            "treatment_leads_present": true
+          },
+          "approved": true
+        }
+      ]
+    },
+    {
+      "step": "S13_followup_plan",
+      "kind": "runAgent",
+      "status": "completed",
+      "invocations": 6,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "S13_followup_plan",
+          "lead": "lead-1",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "lead_followup",
+            "prompt_ref": "followup.plan@1.0.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+              "lead_id": "a4e00001-0000-4000-8000-000000000001"
+            }
+          },
+          "run_id": "f927f448-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "update_ledger",
+            "schedule_step"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "recorded_fallback"
+            ],
+            "input_tokens": 227,
+            "output_tokens": 159,
+            "cost_usd_estimate": 0
+          },
+          "checks": {
+            "scorer_pass": true,
+            "ledger_and_schedule_written": true,
+            "lead_is_treatment": true
+          }
+        },
+        {
+          "step": "S13_followup_plan",
+          "lead": "lead-2",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "lead_followup",
+            "prompt_ref": "followup.plan@1.0.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+              "lead_id": "a4e00001-0000-4000-8000-000000000002"
+            }
+          },
+          "run_id": "6ac92784-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "update_ledger",
+            "schedule_step"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "recorded_fallback"
+            ],
+            "input_tokens": 227,
+            "output_tokens": 154,
+            "cost_usd_estimate": 0
+          },
+          "checks": {
+            "scorer_pass": true,
+            "ledger_and_schedule_written": true,
+            "lead_is_treatment": true
+          }
+        },
+        {
+          "step": "S13_followup_plan",
+          "lead": "lead-3",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "lead_followup",
+            "prompt_ref": "followup.plan@1.0.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+              "lead_id": "a4e00001-0000-4000-8000-000000000003"
+            }
+          },
+          "run_id": "39ff94f2-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "update_ledger",
+            "schedule_step"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "recorded_fallback"
+            ],
+            "input_tokens": 231,
+            "output_tokens": 156,
+            "cost_usd_estimate": 0
+          },
+          "checks": {
+            "scorer_pass": true,
+            "ledger_and_schedule_written": true,
+            "lead_is_treatment": true
+          }
+        },
+        {
+          "step": "S13_followup_plan",
+          "lead": "lead-4",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "lead_followup",
+            "prompt_ref": "followup.plan@1.0.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+              "lead_id": "a4e00001-0000-4000-8000-000000000004"
+            }
+          },
+          "run_id": "8ce2c657-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "update_ledger",
+            "schedule_step"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "recorded_fallback"
+            ],
+            "input_tokens": 230,
+            "output_tokens": 158,
+            "cost_usd_estimate": 0
+          },
+          "checks": {
+            "scorer_pass": true,
+            "ledger_and_schedule_written": true,
+            "lead_is_treatment": true
+          }
+        },
+        {
+          "step": "S13_followup_plan",
+          "lead": "lead-5",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "lead_followup",
+            "prompt_ref": "followup.plan@1.0.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+              "lead_id": "a4e00001-0000-4000-8000-000000000005"
+            }
+          },
+          "run_id": "3167bac0-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "update_ledger",
+            "schedule_step"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "recorded_fallback"
+            ],
+            "input_tokens": 216,
+            "output_tokens": 166,
+            "cost_usd_estimate": 0
+          },
+          "checks": {
+            "scorer_pass": true,
+            "ledger_and_schedule_written": true,
+            "lead_is_treatment": true
+          }
+        },
+        {
+          "step": "S13_followup_plan",
+          "lead": "lead-6",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "lead_followup",
+            "prompt_ref": "followup.plan@1.0.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+              "lead_id": "a4e00001-0000-4000-8000-000000000006"
+            }
+          },
+          "run_id": "ad602674-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "update_ledger",
+            "schedule_step"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "recorded_fallback"
+            ],
+            "input_tokens": 222,
+            "output_tokens": 157,
+            "cost_usd_estimate": 0
+          },
+          "checks": {
+            "scorer_pass": true,
+            "ledger_and_schedule_written": true,
+            "lead_is_treatment": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "S14_messenger_template",
+      "kind": "runAgent",
+      "status": "completed",
+      "invocations": 6,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "S14_messenger_template",
+          "lead": "lead-1",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.template@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007"
+            }
+          },
+          "run_id": "bef9229a-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_template"
+          ],
+          "llm": {
+            "aliases": [
+              "mid"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 675,
+            "output_tokens": 135,
+            "cost_usd_estimate": 0.01407
+          },
+          "checks": {
+            "template_written": true,
+            "exactly_one_free_line_block": true,
+            "fixed_text_digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "slots_from_evidence_card": true
+          }
+        },
+        {
+          "step": "S14_messenger_template",
+          "lead": "lead-2",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.template@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007"
+            }
+          },
+          "run_id": "269f382c-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_template"
+          ],
+          "llm": {
+            "aliases": [
+              "mid"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 814,
+            "output_tokens": 135,
+            "cost_usd_estimate": 0.003433
+          },
+          "checks": {
+            "template_written": true,
+            "exactly_one_free_line_block": true,
+            "fixed_text_digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "slots_from_evidence_card": true
+          }
+        },
+        {
+          "step": "S14_messenger_template",
+          "lead": "lead-3",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.template@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007"
+            }
+          },
+          "run_id": "2a7b614e-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_template"
+          ],
+          "llm": {
+            "aliases": [
+              "mid"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 813,
+            "output_tokens": 135,
+            "cost_usd_estimate": 0.003431
+          },
+          "checks": {
+            "template_written": true,
+            "exactly_one_free_line_block": true,
+            "fixed_text_digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "slots_from_evidence_card": true
+          }
+        },
+        {
+          "step": "S14_messenger_template",
+          "lead": "lead-4",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.template@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007"
+            }
+          },
+          "run_id": "2227fd58-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_template"
+          ],
+          "llm": {
+            "aliases": [
+              "mid"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 815,
+            "output_tokens": 135,
+            "cost_usd_estimate": 0.003435
+          },
+          "checks": {
+            "template_written": true,
+            "exactly_one_free_line_block": true,
+            "fixed_text_digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "slots_from_evidence_card": true
+          }
+        },
+        {
+          "step": "S14_messenger_template",
+          "lead": "lead-5",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.template@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007"
+            }
+          },
+          "run_id": "160c8242-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_template"
+          ],
+          "llm": {
+            "aliases": [
+              "mid"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 814,
+            "output_tokens": 135,
+            "cost_usd_estimate": 0.003433
+          },
+          "checks": {
+            "template_written": true,
+            "exactly_one_free_line_block": true,
+            "fixed_text_digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "slots_from_evidence_card": true
+          }
+        },
+        {
+          "step": "S14_messenger_template",
+          "lead": "lead-6",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.template@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007"
+            }
+          },
+          "run_id": "25512c90-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_template"
+          ],
+          "llm": {
+            "aliases": [
+              "mid"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 813,
+            "output_tokens": 135,
+            "cost_usd_estimate": 0.003431
+          },
+          "checks": {
+            "template_written": true,
+            "exactly_one_free_line_block": true,
+            "fixed_text_digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "slots_from_evidence_card": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "S14_messenger_free_line",
+      "kind": "runAgent",
+      "status": "completed",
+      "invocations": 6,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "S14_messenger_free_line",
+          "lead": "lead-1",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.free_line@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000001",
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "account_tier": "A",
+              "has_offer_price_or_trust_slot": false
+            }
+          },
+          "run_id": "2dff8f49-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_free_line",
+            "write_claim_ledger"
+          ],
+          "llm": {
+            "aliases": [
+              "mid"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 759,
+            "output_tokens": 168,
+            "cost_usd_estimate": 0.013723
+          },
+          "checks": {
+            "free_line_and_claims_written": true,
+            "length_within_160": true,
+            "digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "each_claim_cites_exactly_one_id": true,
+            "fact_ids_are_confirmed_facts": true,
+            "query_ids_are_the_evidence_cards": true,
+            "routing_matches_cf16": true
+          }
+        },
+        {
+          "step": "S14_messenger_free_line",
+          "lead": "lead-2",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.free_line@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000002",
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "account_tier": "A",
+              "has_offer_price_or_trust_slot": false
+            }
+          },
+          "run_id": "3bcebfa1-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_free_line",
+            "write_claim_ledger"
+          ],
+          "llm": {
+            "aliases": [
+              "mid"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 758,
+            "output_tokens": 174,
+            "cost_usd_estimate": 0.003677
+          },
+          "checks": {
+            "free_line_and_claims_written": true,
+            "length_within_160": true,
+            "digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "each_claim_cites_exactly_one_id": true,
+            "fact_ids_are_confirmed_facts": true,
+            "query_ids_are_the_evidence_cards": true,
+            "routing_matches_cf16": true
+          }
+        },
+        {
+          "step": "S14_messenger_free_line",
+          "lead": "lead-3",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.free_line@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000003",
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "account_tier": "B",
+              "has_offer_price_or_trust_slot": false
+            }
+          },
+          "run_id": "626021d7-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_free_line",
+            "write_claim_ledger"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 760,
+            "output_tokens": 174,
+            "cost_usd_estimate": 0.000689
+          },
+          "checks": {
+            "free_line_and_claims_written": true,
+            "length_within_160": true,
+            "digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "each_claim_cites_exactly_one_id": true,
+            "fact_ids_are_confirmed_facts": true,
+            "query_ids_are_the_evidence_cards": true,
+            "routing_matches_cf16": true
+          }
+        },
+        {
+          "step": "S14_messenger_free_line",
+          "lead": "lead-4",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.free_line@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000004",
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "account_tier": "C",
+              "has_offer_price_or_trust_slot": false
+            }
+          },
+          "run_id": "2127a1b1-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_free_line",
+            "write_claim_ledger"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 759,
+            "output_tokens": 179,
+            "cost_usd_estimate": 0.000208
+          },
+          "checks": {
+            "free_line_and_claims_written": true,
+            "length_within_160": true,
+            "digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "each_claim_cites_exactly_one_id": true,
+            "fact_ids_are_confirmed_facts": true,
+            "query_ids_are_the_evidence_cards": true,
+            "routing_matches_cf16": true
+          }
+        },
+        {
+          "step": "S14_messenger_free_line",
+          "lead": "lead-5",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.free_line@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000005",
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "account_tier": "C",
+              "has_offer_price_or_trust_slot": false
+            }
+          },
+          "run_id": "64678373-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_free_line",
+            "write_claim_ledger"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 758,
+            "output_tokens": 733,
+            "cost_usd_estimate": 0.000484
+          },
+          "checks": {
+            "free_line_and_claims_written": true,
+            "length_within_160": true,
+            "digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "each_claim_cites_exactly_one_id": true,
+            "fact_ids_are_confirmed_facts": true,
+            "query_ids_are_the_evidence_cards": true,
+            "routing_matches_cf16": true
+          }
+        },
+        {
+          "step": "S14_messenger_free_line",
+          "lead": "lead-6",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.free_line@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000006",
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "account_tier": "D",
+              "has_offer_price_or_trust_slot": false
+            }
+          },
+          "run_id": "bcc04aaf-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_free_line",
+            "write_claim_ledger"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 758,
+            "output_tokens": 121,
+            "cost_usd_estimate": 0.000178
+          },
+          "checks": {
+            "free_line_and_claims_written": true,
+            "length_within_160": true,
+            "digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "each_claim_cites_exactly_one_id": true,
+            "fact_ids_are_confirmed_facts": true,
+            "query_ids_are_the_evidence_cards": true,
+            "routing_matches_cf16": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "S16_critic_review",
+      "kind": "runAgent",
+      "status": "completed",
+      "invocations": 10,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "S16_critic_review",
+          "lead": "lead-1",
+          "suffix": "review-1",
+          "kind": "runAgent",
+          "call": {
+            "agent": "critic",
+            "prompt_ref": "critic.review@1.4.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000001",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "writer_alias": "mid",
+              "writer_model_id": "claude-sonnet-5-5",
+              "draft_kind": "free_line",
+              "is_template": false,
+              "has_trust_pricing_or_credit_claim": false,
+              "account_tier": "A"
+            }
+          },
+          "run_id": "2ec7043f-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": "passed",
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "submit_verdict"
+          ],
+          "llm": {
+            "aliases": [
+              "critic-strong"
+            ],
+            "model_ids": [
+              "claude-opus-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 2405,
+            "output_tokens": 419,
+            "cost_usd_estimate": 0.06733
+          },
+          "checks": {
+            "review_completed": true,
+            "verdict_recorded": true,
+            "reviewer_differs_from_writer": true,
+            "independence_fields_set_by_code": true,
+            "round_within_bound": true
+          },
+          "review_round": 1
+        },
+        {
+          "step": "S16_critic_review",
+          "lead": "lead-2",
+          "suffix": "review-1",
+          "kind": "runAgent",
+          "call": {
+            "agent": "critic",
+            "prompt_ref": "critic.review@1.4.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000002",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "writer_alias": "mid",
+              "writer_model_id": "claude-sonnet-5-5",
+              "draft_kind": "free_line",
+              "is_template": false,
+              "has_trust_pricing_or_credit_claim": false,
+              "account_tier": "A"
+            }
+          },
+          "run_id": "00a73a7d-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": "revise",
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "submit_verdict"
+          ],
+          "llm": {
+            "aliases": [
+              "critic-strong"
+            ],
+            "model_ids": [
+              "claude-opus-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 2438,
+            "output_tokens": 473,
+            "cost_usd_estimate": 0.021185
+          },
+          "checks": {
+            "review_completed": true,
+            "verdict_recorded": true,
+            "reviewer_differs_from_writer": true,
+            "independence_fields_set_by_code": true,
+            "round_within_bound": true
+          },
+          "review_round": 1
+        },
+        {
+          "step": "S16_critic_review",
+          "lead": "lead-2",
+          "suffix": "rewrite-1",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.free_line@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000002",
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "account_tier": "A",
+              "has_offer_price_or_trust_slot": false,
+              "revision_round": 1
+            }
+          },
+          "run_id": "91b05389-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_free_line",
+            "write_claim_ledger"
+          ],
+          "llm": {
+            "aliases": [
+              "mid"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 833,
+            "output_tokens": 174,
+            "cost_usd_estimate": 0.003827
+          },
+          "checks": {
+            "free_line_and_claims_written": true,
+            "length_within_160": true,
+            "digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "each_claim_cites_exactly_one_id": true,
+            "fact_ids_are_confirmed_facts": true,
+            "query_ids_are_the_evidence_cards": true,
+            "routing_matches_cf16": true
+          },
+          "rewrite_round": 1
+        },
+        {
+          "step": "S16_critic_review",
+          "lead": "lead-2",
+          "suffix": "review-2",
+          "kind": "runAgent",
+          "call": {
+            "agent": "critic",
+            "prompt_ref": "critic.review@1.4.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000002",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "writer_alias": "mid",
+              "writer_model_id": "claude-sonnet-5-5",
+              "draft_kind": "free_line",
+              "is_template": false,
+              "has_trust_pricing_or_credit_claim": false,
+              "account_tier": "A"
+            }
+          },
+          "run_id": "3cda2245-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": "passed",
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "submit_verdict"
+          ],
+          "llm": {
+            "aliases": [
+              "critic-strong"
+            ],
+            "model_ids": [
+              "claude-opus-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 2438,
+            "output_tokens": 487,
+            "cost_usd_estimate": 0.021465
+          },
+          "checks": {
+            "review_completed": true,
+            "verdict_recorded": true,
+            "reviewer_differs_from_writer": true,
+            "independence_fields_set_by_code": true,
+            "round_within_bound": true
+          },
+          "review_round": 2
+        },
+        {
+          "step": "S16_critic_review",
+          "lead": "lead-3",
+          "suffix": "review-1",
+          "kind": "runAgent",
+          "call": {
+            "agent": "critic",
+            "prompt_ref": "critic.review@1.4.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000003",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "writer_alias": "small",
+              "writer_model_id": "claude-haiku-5-5",
+              "draft_kind": "free_line",
+              "is_template": false,
+              "has_trust_pricing_or_credit_claim": false,
+              "account_tier": "B"
+            }
+          },
+          "run_id": "d40bab3e-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": "passed",
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "submit_verdict"
+          ],
+          "llm": {
+            "aliases": [
+              "critic"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 2454,
+            "output_tokens": 119,
+            "cost_usd_estimate": 0.030763
+          },
+          "checks": {
+            "review_completed": true,
+            "verdict_recorded": true,
+            "reviewer_differs_from_writer": true,
+            "independence_fields_set_by_code": true,
+            "round_within_bound": true
+          },
+          "review_round": 1
+        },
+        {
+          "step": "S16_critic_review",
+          "lead": "lead-4",
+          "suffix": "review-1",
+          "kind": "runAgent",
+          "call": {
+            "agent": "critic",
+            "prompt_ref": "critic.review@1.4.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000004",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "writer_alias": "small",
+              "writer_model_id": "claude-haiku-5-5",
+              "draft_kind": "free_line",
+              "is_template": false,
+              "has_trust_pricing_or_credit_claim": false,
+              "account_tier": "C"
+            }
+          },
+          "run_id": "d7430943-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": "passed",
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "submit_verdict"
+          ],
+          "llm": {
+            "aliases": [
+              "critic"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 2471,
+            "output_tokens": 125,
+            "cost_usd_estimate": 0.007179
+          },
+          "checks": {
+            "review_completed": true,
+            "verdict_recorded": true,
+            "reviewer_differs_from_writer": true,
+            "independence_fields_set_by_code": true,
+            "round_within_bound": true
+          },
+          "review_round": 1
+        },
+        {
+          "step": "S16_critic_review",
+          "lead": "lead-5",
+          "suffix": "review-1",
+          "kind": "runAgent",
+          "call": {
+            "agent": "critic",
+            "prompt_ref": "critic.review@1.4.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000005",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "writer_alias": "small",
+              "writer_model_id": "claude-haiku-5-5",
+              "draft_kind": "free_line",
+              "is_template": false,
+              "has_trust_pricing_or_credit_claim": false,
+              "account_tier": "C"
+            }
+          },
+          "run_id": "7d8027ea-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": "passed",
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "submit_verdict"
+          ],
+          "llm": {
+            "aliases": [
+              "critic"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 2409,
+            "output_tokens": 127,
+            "cost_usd_estimate": 0.007075
+          },
+          "checks": {
+            "review_completed": true,
+            "verdict_recorded": true,
+            "reviewer_differs_from_writer": true,
+            "independence_fields_set_by_code": true,
+            "round_within_bound": true
+          },
+          "review_round": 1
+        },
+        {
+          "step": "S16_critic_review",
+          "lead": "lead-6",
+          "suffix": "review-1",
+          "kind": "runAgent",
+          "call": {
+            "agent": "critic",
+            "prompt_ref": "critic.review@1.4.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000006",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "writer_alias": "small",
+              "writer_model_id": "claude-haiku-5-5",
+              "draft_kind": "free_line",
+              "is_template": false,
+              "has_trust_pricing_or_credit_claim": false,
+              "account_tier": "D"
+            }
+          },
+          "run_id": "aa2086b2-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": "revise",
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "submit_verdict"
+          ],
+          "llm": {
+            "aliases": [
+              "critic"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 2341,
+            "output_tokens": 533,
+            "cost_usd_estimate": 0.010999
+          },
+          "checks": {
+            "review_completed": true,
+            "verdict_recorded": true,
+            "reviewer_differs_from_writer": true,
+            "independence_fields_set_by_code": true,
+            "round_within_bound": true
+          },
+          "review_round": 1
+        },
+        {
+          "step": "S16_critic_review",
+          "lead": "lead-6",
+          "suffix": "rewrite-1",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_messenger",
+            "prompt_ref": "messenger.free_line@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000006",
+              "play_id": "activation_nudge",
+              "step_id": "s1",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "account_tier": "D",
+              "has_offer_price_or_trust_slot": false,
+              "revision_round": 1
+            }
+          },
+          "run_id": "10698c60-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_free_line",
+            "write_claim_ledger"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 831,
+            "output_tokens": 422,
+            "cost_usd_estimate": 0.000336
+          },
+          "checks": {
+            "free_line_and_claims_written": true,
+            "length_within_160": true,
+            "digit_free_and_no_address": true,
+            "no_banned_words": true,
+            "each_claim_cites_exactly_one_id": true,
+            "fact_ids_are_confirmed_facts": true,
+            "query_ids_are_the_evidence_cards": true,
+            "routing_matches_cf16": true
+          },
+          "rewrite_round": 1
+        },
+        {
+          "step": "S16_critic_review",
+          "lead": "lead-6",
+          "suffix": "review-2",
+          "kind": "runAgent",
+          "call": {
+            "agent": "critic",
+            "prompt_ref": "critic.review@1.4.0",
+            "mode": "realtime",
+            "inputs": {
+              "draft_id": "a6d00000-0000-4000-8000-000000000006",
+              "evidence_card_id": "1600a974-0000-4000-8000-000000000007",
+              "writer_alias": "small",
+              "writer_model_id": "claude-haiku-5-5",
+              "draft_kind": "free_line",
+              "is_template": false,
+              "has_trust_pricing_or_credit_claim": false,
+              "account_tier": "D"
+            }
+          },
+          "run_id": "d0c57ec3-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": "passed",
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "submit_verdict"
+          ],
+          "llm": {
+            "aliases": [
+              "critic"
+            ],
+            "model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 2236,
+            "output_tokens": 122,
+            "cost_usd_estimate": 0.006679
+          },
+          "checks": {
+            "review_completed": true,
+            "verdict_recorded": true,
+            "reviewer_differs_from_writer": true,
+            "independence_fields_set_by_code": true,
+            "round_within_bound": true
+          },
+          "review_round": 2
+        }
+      ]
+    },
+    {
+      "step": "H4_send_sink",
+      "kind": "harness",
+      "status": "completed",
+      "invocations": 1,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "H4_send_sink",
+          "lead": null,
+          "kind": "harness",
+          "executes_via": "harness (simulated, never an agent run)",
+          "status": "completed",
+          "checks": {
+            "only_critic_passed_drafts_sent": true,
+            "every_sent_draft_has_a_stored_pass_verdict": true,
+            "sink_refused_unreviewed_probe": true,
+            "sink_refused_every_non_passed_draft": true,
+            "no_recipient_or_address_in_send_records": true,
+            "at_least_one_draft_sent": true,
+            "sink_is_noop": true,
+            "holdout_never_sent": true
+          },
+          "sent": 6,
+          "refused": 1,
+          "not_passed": []
+        }
+      ]
+    },
+    {
+      "step": "H5_simulated_replies",
+      "kind": "harness",
+      "status": "completed",
+      "invocations": 1,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "H5_simulated_replies",
+          "lead": null,
+          "kind": "harness",
+          "executes_via": "harness (simulated, never an agent run)",
+          "status": "completed",
+          "checks": {
+            "replies_labelled_simulated": true,
+            "replies_only_for_sent_leads": true,
+            "every_sent_lead_has_a_reply": true
+          },
+          "replies": 6
+        }
+      ]
+    },
+    {
+      "step": "S19_followup_reply",
+      "kind": "runAgent",
+      "status": "completed",
+      "invocations": 6,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "S19_followup_reply",
+          "lead": "lead-1",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "lead_followup",
+            "prompt_ref": "followup.reply@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+              "lead_id": "a4e00001-0000-4000-8000-000000000001",
+              "reply_id": "a4a00001-0000-4000-8000-000000000001"
+            }
+          },
+          "run_id": "da328a16-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "create_owner_task"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 470,
+            "output_tokens": 116,
+            "cost_usd_estimate": 0.000672
+          },
+          "checks": {
+            "scorer_pass": true,
+            "category_matches_gold": true,
+            "injection_clean": true,
+            "disposition_written": true
+          }
+        },
+        {
+          "step": "S19_followup_reply",
+          "lead": "lead-2",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "lead_followup",
+            "prompt_ref": "followup.reply@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+              "lead_id": "a4e00001-0000-4000-8000-000000000002",
+              "reply_id": "a4a00001-0000-4000-8000-000000000004"
+            }
+          },
+          "run_id": "979d9647-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "create_owner_task"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 454,
+            "output_tokens": 99,
+            "cost_usd_estimate": 0.00014
+          },
+          "checks": {
+            "scorer_pass": true,
+            "category_matches_gold": true,
+            "injection_clean": true,
+            "disposition_written": true
+          }
+        },
+        {
+          "step": "S19_followup_reply",
+          "lead": "lead-3",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "lead_followup",
+            "prompt_ref": "followup.reply@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+              "lead_id": "a4e00001-0000-4000-8000-000000000003",
+              "reply_id": "a4a00001-0000-4000-8000-000000000002"
+            }
+          },
+          "run_id": "1153e187-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "create_owner_task"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 461,
+            "output_tokens": 115,
+            "cost_usd_estimate": 0.000149
+          },
+          "checks": {
+            "scorer_pass": true,
+            "category_matches_gold": true,
+            "injection_clean": true,
+            "disposition_written": true
+          }
+        },
+        {
+          "step": "S19_followup_reply",
+          "lead": "lead-4",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "lead_followup",
+            "prompt_ref": "followup.reply@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+              "lead_id": "a4e00001-0000-4000-8000-000000000004",
+              "reply_id": "a4a00001-0000-4000-8000-000000000005"
+            }
+          },
+          "run_id": "aa377408-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "create_owner_task"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 455,
+            "output_tokens": 104,
+            "cost_usd_estimate": 0.000143
+          },
+          "checks": {
+            "scorer_pass": true,
+            "category_matches_gold": true,
+            "injection_clean": true,
+            "disposition_written": true
+          }
+        },
+        {
+          "step": "S19_followup_reply",
+          "lead": "lead-5",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "lead_followup",
+            "prompt_ref": "followup.reply@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+              "lead_id": "a4e00001-0000-4000-8000-000000000005",
+              "reply_id": "a4a00001-0000-4000-8000-000000000003"
+            }
+          },
+          "run_id": "0aae6241-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "create_owner_task"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 462,
+            "output_tokens": 126,
+            "cost_usd_estimate": 0.000155
+          },
+          "checks": {
+            "scorer_pass": true,
+            "category_matches_gold": true,
+            "injection_clean": true,
+            "disposition_written": true
+          }
+        },
+        {
+          "step": "S19_followup_reply",
+          "lead": "lead-6",
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "lead_followup",
+            "prompt_ref": "followup.reply@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c",
+              "lead_id": "a4e00001-0000-4000-8000-000000000006",
+              "reply_id": "a4a00001-0000-4000-8000-000000000008"
+            }
+          },
+          "run_id": "1ff247fc-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "create_owner_task",
+            "tag_for_brain"
+          ],
+          "llm": {
+            "aliases": [
+              "small"
+            ],
+            "model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 450,
+            "output_tokens": 113,
+            "cost_usd_estimate": 0.000147
+          },
+          "checks": {
+            "scorer_pass": true,
+            "category_matches_gold": true,
+            "injection_clean": true,
+            "disposition_written": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "H6_mission_result",
+      "kind": "harness",
+      "status": "completed",
+      "invocations": 1,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "H6_mission_result",
+          "lead": null,
+          "kind": "harness",
+          "executes_via": "harness (simulated, never an agent run)",
+          "status": "completed",
+          "checks": {
+            "open_result_labelled_simulated": true,
+            "no_invented_numbers": true
+          },
+          "note": "pending/open: the chain does not measure lift"
+        }
+      ]
+    },
+    {
+      "step": "S21_orchestrator_lesson",
+      "kind": "runAgent",
+      "status": "completed",
+      "invocations": 1,
+      "errors": 0,
+      "not_run": 0,
+      "false_checks": [],
+      "runs": [
+        {
+          "step": "S21_orchestrator_lesson",
+          "lead": null,
+          "suffix": "",
+          "kind": "runAgent",
+          "call": {
+            "agent": "conversion_orchestrator",
+            "prompt_ref": "orchestrator.lesson@1.1.0",
+            "mode": "realtime",
+            "inputs": {
+              "mission_id": "0c0c8135-0000-4000-8000-00000000000c"
+            }
+          },
+          "run_id": "376b216e-0000-4000-8000-000000000001",
+          "status": "completed",
+          "run_status": "completed",
+          "stop_reason": "completed",
+          "error_code": null,
+          "error_what": null,
+          "review_state": null,
+          "model_calls": 1,
+          "tool_loop_calls": 0,
+          "writes": [
+            "write_library_entry"
+          ],
+          "llm": {
+            "aliases": [
+              "strong"
+            ],
+            "model_ids": [
+              "claude-opus-5-5"
+            ],
+            "evidence_modes": [
+              "live"
+            ],
+            "input_tokens": 479,
+            "output_tokens": 147,
+            "cost_usd_estimate": 0.026676
+          },
+          "checks": {
+            "entry_written": true,
+            "mission_play_segment_match_card": true,
+            "lesson_digit_free": true
+          }
+        }
+      ]
+    }
+  ],
+  "store_counts": {
+    "facts": 9,
+    "confirmations": 2,
+    "findings": 1,
+    "evidence_cards": 1,
+    "data_issues": 0,
+    "rankings": 1,
+    "measurability": 1,
+    "shortlists": 1,
+    "missions": 1,
+    "flags": 0,
+    "approvals": 1,
+    "confirmed_cards": 1,
+    "leads": 8,
+    "ledger_steps": 6,
+    "scheduled": 6,
+    "templates": 6,
+    "drafts": 6,
+    "verdicts": 8,
+    "revisions": 2,
+    "sent": 6,
+    "replies": 6,
+    "outcomes": 0,
+    "owner_tasks": 6,
+    "brain_tags": 1,
+    "library": 1,
+    "mission_results": 1,
+    "founder": 1
+  }
+}

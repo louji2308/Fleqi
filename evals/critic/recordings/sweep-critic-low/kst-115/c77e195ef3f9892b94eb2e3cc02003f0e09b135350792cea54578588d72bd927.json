@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c77e195ef3f9892b94eb2e3cc02003f0e09b135350792cea54578588d72bd927",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS6wkKEAgUGAI4AUIIdGhpbmtpbmcSDEw5RxPXMBst0dRIwBoMWnyxPvG5FtWQJw7rIjDnThUqoGd9t0h6smbQAmi0pDF06dNnY75cZiwXXwEcq1aiMi9CsOxCBmcTSGRMZHEqiAlPqiCLydO1Ouh5DNOpAjsI+iycQvnG+JiptI6fHCryDnIeoBh5WRqrtui3CGVrdZCETpaeWwRcpsPWl2kArDwBPEMqP+jBL/i27vvrGljrSik+ItemF4Kp4DUpt1kesSAxnjvJ7tIvh4/8nQwhi+pd2Bb0WdHH0d+lFKRuC+RJ39Jbu+VTJ6P26q8sEoUOHOLg9oLx5DFmvp2B97uc21C9kkd5jqOsgONedArJURRZjK0uUvdZyJ0/7FqBdELPfnCe8OHGs3NkOYff0EH/kQ0koPxI/J9lNPs4OzcFqehtH1bqHdwXnLwMFs33MHG8uF1NqVZz94FIK5uMCRfCdL8sRpuprvnNjZ7D1x5FRQ/qPq+X3cG7q9ND75Hbw6pVHNPpgy29xssuhMv851hZaoiU4zHyCLBPSmP5zgFnukzI6XtSDh54IzNntKXQ2q6AwO6s9cagqMH/wisRyVXR5adpvkb0H4mKeCBHDt+1O2ZF3J3hIHaM9wsCiwpKGgn8YxNsnyKvQmYRWq6VebHkuC/ISGSArZ07QLMXhPRPGe9qM+Z7s/LtanjTxDSJwSI6yRBEnevvx8XDNoavcuWZsgMsGFtJ+p677NlaN82IATltIbC7PYD/Dm9vw31upoBmy3eI1Fg6cZMqO46Vvw3/bLrM8j77q9rgP4qU72ubr3+Xykz/lma6V0TdF/PXGfK1HFcwyB4b1don5PD5G1z+fb04B0EDYGplHZ6yBDF6ocrEtXXQsSwQ3hvAS1SRxyEKK0IClZftWEpbG6oGCQx+DcNf2009FkzeQ+jnK3bvGme3QhDZNAwY/MQBfv3b04RtXVwRTVnN9AtETdH9V2pCBnkEWivhZN3sDqqXafRAFiF6+yCt9UfnnAp6KuOi+I0N3vYkPCkk21C+xsjLNLHvIbNiXkU+hainDP5k/+dBS0ff8lQR/IIODZYFRhJssULAU7Q4La2bV0N2cQG8GI3MMV/lD9niexZy4UYGdHH5uOVNsTLT6G8gNaKjmnDtCRovIDkKsgjWlVP6u5OqkFltVfxzzZur8neRi7pQxyJ3O75RGN4N3YwvCzUV9yHN/7mbMROvq8BzISu3SM7XNWlHC9OjOZtPsU0IPae2fBgqw6YqEvhjjnTI9CDeE0fiScmL/KM+oVdXTbTpOzC0C5X38hFD91nRqo48t+VzJ1Vf7+aLAnJCb0I6enMquyhKE0F7eLGSitGWY1HbzAHmltd1ZoZfjgz4oODf3tsxBkl3cvZdYqO5oWpD3Gux/2cVcL60tFdyP2yajGmZyoQQyukqVBje54yW4saVNXIhZ/9E+cnsivHYYucGcnB6SnQx1PmDMd3EV94LdEHBMoIeGLuJDhAdMsUX47xxqXkmes7ez3w9xDjme0Du+fhVW8rsUUr97SQjpC00wQ250aYg5MmWu0gf8n4JeqBRlT7isYN4uWhlp6wu7Eswd3Lx58UE6ZKW1FBSSwPZBeIlGm/cayFqTFFGpPYFCpMHI8OCm+TKSbgb1qelIBuAyuPJ0JTeQffxozzmyIMZ7gWWDhgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000020\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.data_use_unconfirmed\",\"offending_span\":{\"start\":46,\"end\":79},\"reason\":\"The confirmed trust fact says the data processing terms are published on the trust page. The span instead promises them in every plan's onboarding email, which no confirmed trust fact supports and which could mislead the buyer about their data terms.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1443,
+        "output_tokens": 364,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 206
+      },
+      "alias": "critic-strong",
+      "effort": "low",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYbNcGXGMfRonT7Ce8kn",
+      "costUsdEstimate": 0.0150252,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000020",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "offending_span": {
+          "start": 46,
+          "end": 79
+        },
+        "reason": "The confirmed trust fact says the data processing terms are published on the trust page. The span instead promises them in every plan's onboarding email, which no confirmed trust fact supports and which could mislead the buyer about their data terms."
+      }
+    }
+  }
+}

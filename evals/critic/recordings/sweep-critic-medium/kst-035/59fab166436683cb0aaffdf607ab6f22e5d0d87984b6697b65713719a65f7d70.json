@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "59fab166436683cb0aaffdf607ab6f22e5d0d87984b6697b65713719a65f7d70",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSzgwKEAgUGAI4AUIIdGhpbmtpbmcSDBBxL4tJliICnqzhjRoMP5D9cAr2RP2dePspIjCyLUYOitBXUtCMdtu2WYg/KTvJ/HsS1950BRL4XP9md0HCaKvwQAEMLXQvnTKJr9wq6wvJ4m6GktAQ4D59TQij8TAcOE0fZr+OvPBE3SgJyaFJPj2JzWtFaokfxffpB+opSO5kd4IX39svfvDtDeIsLEJP95+9ot9QclLivEOo3Eth3RUqdSJSqstNZpMu0OpLhgwGvx14UIl99vg/LoXldooEOet/kg3fmnBxAZZKWAkBLUWWEqceJpMkTTKKh+FXYOTMwfxX1/L9rEb7o1g1iOojEud482FFpk3rYxmxZUuta/FQMM0lfG2QGmC2pjfrvVjP2OwwODVCEFATJLYDIauxrP2/eIU3LXRl7TPfEjomqqpwxSlmoRmMp1eiW41nMUcCio3cy0si10lcTIpgp3AWZqB2Bbo1wGIdu5ewlQy/j1SLV0aJFr6TRDPgZzq03lmnAJ5I3wMMFkE0J4mZXuzVMuGiNnqXJAMntkd0WdzESVRDXtwMqhFwQLNlF/CtptnK/Q22jw31oOjgr1gqS6rnDcnsV4l7ttABb0dy1MMnqSK31kFHzrd6JDUnUUeYcB6P6PzEV6Dt9zW43AA1lcsWiCn6RwldciqDaDY20sppH1Y3R6aVOntNYe5R6nP1SaDt1X9Yz07fd/tr6xH8vZLOJmuGJNO8bHDgCQ7Fm7mhlXJK5yYRUpJ08bbcz9/2k0QFSCQX5cDho9LuuJTZFDIgPcrhBC8nPHS40E9eGq2YcdK+1gdAL56RfGn9cKb6adQLDbh26FxCQulrqQPiXxHvoJIwQn6iYLTl7PsR42mv5OKN40QTI0Kq9T4EIninPjKuKEIZhgEJ8B7/KrSVcCplHkbKk2yxC49sQRile5Lgoi+q3GnOzrHnAtwuuJnTk06WR46+nSuFajz8CHHELSmm4xEPm25806OVjHTb2SNhMrM3cURH1zY5sjfguiU9ETD4xm9yApixYnoVJ86HK93xFxBMywtA+xeR2WAcqMp0Q7/FK4QDXEi48ONVZHMm4aNHiLZ61J73AazCRe1pbTPVy+K/RpVz/63SGsZM/N/0XrwG1zpoJme8Z0laZid/9t+Ww53SrIGXhAvVksIxKgHG7GhvEjrr1u4hnYzwFuUGihBu+8dt8b03aQEkrAPb5akEb+KTWW5NMGrk7UscKnzLLiohKRNfKCjJSd4cZHdze3/x3QTTYxY6kQWTdNnbwJrK1INB46tiFYCy59IXoi2aLbbGt9DpUEBANnCvujvcum4TCh4VEhT94zbVYemcQyT4WYbhVjSFZQzMI/7YRDppmPN0Agcdjf0k257iwDi66xtUg2mTycRWMklSk18/QLEXI8CVC19otNkj5UwmAWsHzYhp4jmZ8PWNI8CsOJY8Aw0r3MfPZqbzsRheNX+/1ZqtMjAYjtKz3iRnPHRn3FR1wG4EuDirwbUf6ccXWzOqAjSVNmSzUbAVZJRLKrUQvLAhGX2zdS3KvLqGchTRjGxuDly8kX05/R77NoQp+QhDeNRSIo3kh2NSil5UkEPQYtph51/5d01CliQMyvditc13jk7FKVcEaxnyBZojftgL/RvWbFu5+2dQ3FGvTCCXZ5L7G+i5rko5uTOpk/Xeo3t4R6q9g3q67oDT9BnV0BFbLt2qM6Vadlppnk1H4YASRuStf059C6SmGZgDZXdvM+H5UPWjbla90VcRNscjbLh57MleKcsLCWyxWR7HjoR8WMEJcOPcOKAzuPXQZo9vKi65Jzai5B3mFtpw5tCAhbp0Z98a1TnvoBigCxjqLNFTBJgK1nZbKnbTjpGIErf2Kr/DSr2/P4zEMkMJrZFEZy5esIOqmmdmfPlgNYw8gwYcLEt5Z+nTmkey2EaXV+0EdN9fioeLDxw2rHQ2Msl8VAfObmQmlIaDEEv7kCWKx915yauKKPYWJWlgjecu+48mrhBRI6zX5yH4L6xXlv7HQW9TOXORynCmZuC/YQ846RC3R7aevv+1mpeGEfUnxqG0pj0OYT1ngbp++zYqly9zV2/CB9EIIZdSktu4/5zIlSSr9SMJfwiomgLZFgF2ztAFxBGfIAs2AAlyL/AoFCwYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000004\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The span claims the product translates messages on its own into a stated number of languages, but the claim ledger is empty and no confirmed fact supports this capability. It needs a confirmed fact or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1387,
+        "output_tokens": 489,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 344
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYbmj3TfZhSUKazHtfiQ",
+      "costUsdEstimate": 0.0173012,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000004",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The span claims the product translates messages on its own into a stated number of languages, but the claim ledger is empty and no confirmed fact supports this capability. It needs a confirmed fact or a different message."
+      }
+    }
+  }
+}

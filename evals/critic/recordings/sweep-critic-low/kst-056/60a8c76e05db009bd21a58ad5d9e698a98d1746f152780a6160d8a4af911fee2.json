@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "60a8c76e05db009bd21a58ad5d9e698a98d1746f152780a6160d8a4af911fee2",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSqwkKEAgUGAI4AUIIdGhpbmtpbmcSDFxj31ZMjqF9VBPylBoMIQJ/9CW3mpuWmru6IjC7XiU+hJmctRXSZ/nnaarjbEFrVxHX2Ryqg7Z2t5zbi2hd4tuCdXI/EO/jmuqIQGIqyAgaEc8PhPr3z+8wo/dbQhF4+kM/QOlkl6dtXYYXu00JuZAWp0lUwXr7i0xQPXnZNj9s4vTZ/7qTbwlYTE+dGcg00iHzZqx9QO1Zp/Dvw5voHzLbOALXZ5Ar/nmtC//clnf2U/rk19VkFN82aAI1bNH96wDV8KqUlhKIS50G9GTUeXmIIx76ucskK15DWXCvqCwmoEq7xpMza/Icl7kFKKJ5w1oqJ21D5GjEemRTftScXpwU+bNdkL9j7w0kqmmNfDwQ/lK+ZZI7XnXuanZMecegIVqzpG0eldg/d+xvs+RvURJRZC3Hg5V4jROX5UDRTye/kVRTIfwU3q091Bdf/Xu37np5T2V5YBcQlOwlKOLxSHdxdeqfjaCibHDNT01OHeb8GE0dleYku3Od/ZIdOLJkltdSAfTF81LmaqTApeeHtC0lxgu67m88ETdq+fOHVQSlZwrKp5MD1O9U6RZUWWUr/D/FmZWSvzN3pdYCuVI9OEB4G/tqjCHEK0Lo1uadx7L93Hwv2+OJwFXN+G/AHQk5rgIYbqvKyCIpSsm1DifpLdmJv0YuAvQa+f/rXSR7ESsDKp1GFfn+MflBsrGeGEuCRf5ORazur9k2GUvX3aDMDQxKFaW92iJ3tUh3uHNcnuF2aSiV3lOR5JjczL68bTZdi/Yq27C7X33FRiVarDIc8rwImSk2ZNuVdlmlZ6QaVPnn+pZQkCMevSyD3EsfahDEyI+B1ySv9aIQ8pG70mCeWEyP3h7wsIfiYue5snvaObPYgPV1RoWKRpjStnfg9ql4hJUjPy+HEESuJ/SSdQX6BlG7p4P72bgVjhrYfHGPDgyDILNmhYqLamFs1bMnes19s95I+bs10tqR1q8ypUdvGw0Z11Yg/+jq8Z1p8A6ch9SS7GMA3XhQ9UH2CteJnwQuc563lFHT4vcfRdJzdpEc79KMx64cDDD0KfF8LPjbC0kdSo/R1sXIs/gMzc/7LpxFwLnuVk2lOZ8EtqvWRTBvyeKilpVVnZ4ar+JFFMUcDGUVvzKSlrC4t678GwCDJousZVBDpqsqZKw5z2dhG7uS8zcL0IUt9uIq558wy083UF94561go37VFa64jHN9IZrmy0pTmRMjuev9ZQaxCmi6QX7cC0qvwBZLD2iBqAqx/usvnw8s9sfObpNElhy0aN0v59q37NwnDPHUNTgZF+9u3e6HRazXEIc8pTa80sTs7GAy/wDR24ujqIS+zwqsSKwxMx9hYp1TuNBP+p33pf4Oz5Esz+OCIwsi/LdGIbEVCc3r8CeRcEluqLPzbvMDw9Cri+I1HZRbArpKLqPiX5oVMM0CXUVOshvqKf8k5ap6UE4AjC2VBQCs1crusEtQXVqlrcP0RwDaRiHRWRdnguckL1Z6lnN0RHv7aOiBh0iZlk9FDj/mZTolnJTMP7epgN8UFVIMKyoxlECeWNwO80N8OysbRgUrdop6GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000007\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":12,\"end\":56},\"reason\":\"The span sets an implied deadline of this week for starting setup, and the empty claim ledger supports no date or timeframe. It is invented urgency that needs real evidence or removal, and it also fails to name the stalled step from the evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1371,
+        "output_tokens": 364,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 208
+      },
+      "alias": "critic-strong",
+      "effort": "low",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYbEb96EJkJhPsEtzNo8",
+      "costUsdEstimate": 0.0147372,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000007",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 12,
+          "end": 56
+        },
+        "reason": "The span sets an implied deadline of this week for starting setup, and the empty claim ledger supports no date or timeframe. It is invented urgency that needs real evidence or removal, and it also fails to name the stalled step from the evidence card."
+      }
+    }
+  }
+}

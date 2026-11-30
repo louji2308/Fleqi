@@ -1,0 +1,40 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "dd8f5a20531eca8b65b424b43ad3b4abd80a151f6badc6cc74b5788b5eb53def",
+  "promptRef": "orchestrator.shortlist@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"shortlisted_finding_ids\":[\"fb4e6949-0000-4000-8000-000000000006\"],\"grounds\":\"The top-ranked finding is about new solo trial accounts that stall before activation. The Activation nudge serves this state without an offer, there are no earlier lessons for this play, and the finding has forecast bands that can be measured. It is the only ranked finding, so there are no others to add.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1076,
+        "output_tokens": 134,
+        "cache_read_input_tokens": 5781,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYYRNUYdebCx89hCT1uH",
+      "costUsdEstimate": 0.0081402,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "shortlisted_finding_ids": [
+          "fb4e6949-0000-4000-8000-000000000006"
+        ],
+        "grounds": "The top-ranked finding is about new solo trial accounts that stall before activation. The Activation nudge serves this state without an offer, there are no earlier lessons for this play, and the finding has forecast bands that can be measured. It is the only ranked finding, so there are no others to add."
+      }
+    }
+  }
+}

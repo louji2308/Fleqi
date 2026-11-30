@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "749136d2bf277f0d8728202afde97477246db8c994e902c2257115e16a266f80",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000041\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":21,\"end\":100},\"reason\":\"The bound cell measures the activation rate for the solo segment, but the sentence says signup to first project stalls at that figure, which describes a stall rate, not an activation rate. Reword it to say what the activation rate measures, and state the window only as the query metadata gives it.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2067,
+        "output_tokens": 170,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYZEH3vAVsusgm8sKLYE",
+      "costUsdEstimate": 0.0068206,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000041",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 21,
+          "end": 100
+        },
+        "reason": "The bound cell measures the activation rate for the solo segment, but the sentence says signup to first project stalls at that figure, which describes a stall rate, not an activation rate. Reword it to say what the activation rate measures, and state the window only as the query metadata gives it."
+      }
+    }
+  }
+}

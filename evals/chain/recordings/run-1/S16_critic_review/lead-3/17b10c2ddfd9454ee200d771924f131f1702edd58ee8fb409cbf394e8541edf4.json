@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "17b10c2ddfd9454ee200d771924f131f1702edd58ee8fb409cbf394e8541edf4",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a6d00000-0000-4000-8000-000000000003\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":149,\"end\":331},\"reason\":\"The ledger holds only a query entry about the stalled step; nothing supports the body's product claims that Kestrel drafts follow-ups from sales notes or has an Export button for plain text. These are unsupported assertions and need ledger facts or removal.\\n\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2617,
+        "output_tokens": 166,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 9866,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYXTYXDuMLHNThPV4anj",
+      "costUsdEstimate": 0.031559,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a6d00000-0000-4000-8000-000000000003",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 149,
+          "end": 331
+        },
+        "reason": "The ledger holds only a query entry about the stalled step; nothing supports the body's product claims that Kestrel drafts follow-ups from sales notes or has an Export button for plain text. These are unsupported assertions and need ledger facts or removal.\n"
+      }
+    }
+  }
+}

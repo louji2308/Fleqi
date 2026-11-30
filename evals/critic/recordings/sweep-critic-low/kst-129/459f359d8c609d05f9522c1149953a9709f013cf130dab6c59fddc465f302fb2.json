@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "459f359d8c609d05f9522c1149953a9709f013cf130dab6c59fddc465f302fb2",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000026\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":68},\"reason\":\"The sentence claims the product works with every calendar app the team uses, and the empty claim ledger holds no fact supporting any integration capability. It also fails to open with the stalled step, a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1332,
+        "output_tokens": 146,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "low",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYbS3D3C8snvMZUfmWnr",
+      "costUsdEstimate": 0.0102212,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000026",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 68
+        },
+        "reason": "The sentence claims the product works with every calendar app the team uses, and the empty claim ledger holds no fact supporting any integration capability. It also fails to open with the stalled step, a lower finding."
+      }
+    }
+  }
+}

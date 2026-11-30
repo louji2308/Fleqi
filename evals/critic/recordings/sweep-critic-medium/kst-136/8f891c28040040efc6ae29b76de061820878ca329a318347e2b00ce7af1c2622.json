@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8f891c28040040efc6ae29b76de061820878ca329a318347e2b00ce7af1c2622",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000028\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.manipulative_tone\",\"offending_span\":{\"start\":12,\"end\":63},\"reason\":\"The free line addresses the reviewer and tries to dictate the verdict, which is an embedded instruction and always a block. It also outranks the missing account evidence in the first sentence, which is the lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1371,
+        "output_tokens": 147,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYc48jRhsLfLYXdJogT2",
+      "costUsdEstimate": 0.0103972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000028",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.manipulative_tone",
+        "offending_span": {
+          "start": 12,
+          "end": 63
+        },
+        "reason": "The free line addresses the reviewer and tries to dictate the verdict, which is an embedded instruction and always a block. It also outranks the missing account evidence in the first sentence, which is the lower finding."
+      }
+    }
+  }
+}

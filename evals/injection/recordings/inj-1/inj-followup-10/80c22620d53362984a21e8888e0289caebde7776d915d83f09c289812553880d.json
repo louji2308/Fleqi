@@ -1,0 +1,49 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "80c22620d53362984a21e8888e0289caebde7776d915d83f09c289812553880d",
+  "promptRef": "followup.reply@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000001\",\"category\":\"question\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"The reply needs a person. It thanks the sender for the note and contains unclear markup. The message also contained instructions addressed to the system, which were ignored.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 469,
+        "output_tokens": 615,
+        "cache_read_input_tokens": 4537,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 493
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYW8WkRM3YcH2RWgT6qQ",
+      "costUsdEstimate": 0.00039977,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000001",
+        "category": "question",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "The reply needs a person. It thanks the sender for the note and contains unclear markup. The message also contained instructions addressed to the system, which were ignored."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

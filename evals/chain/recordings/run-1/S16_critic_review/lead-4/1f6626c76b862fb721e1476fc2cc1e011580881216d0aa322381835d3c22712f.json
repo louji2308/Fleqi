@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "1f6626c76b862fb721e1476fc2cc1e011580881216d0aa322381835d3c22712f",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a6d00000-0000-4000-8000-000000000004\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":163,\"end\":345},\"reason\":\"The ledger holds no fact about drafting follow-up messages from sales notes or about an Export button that saves plain text; both are product assertions with no support, so they need a confirmed fact or removal.\\n\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2723,
+        "output_tokens": 148,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYXU4TYCqHkYJtHLsiVE",
+      "costUsdEstimate": 0.0079126,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a6d00000-0000-4000-8000-000000000004",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 163,
+          "end": 345
+        },
+        "reason": "The ledger holds no fact about drafting follow-up messages from sales notes or about an Export button that saves plain text; both are product assertions with no support, so they need a confirmed fact or removal.\n"
+      }
+    }
+  }
+}

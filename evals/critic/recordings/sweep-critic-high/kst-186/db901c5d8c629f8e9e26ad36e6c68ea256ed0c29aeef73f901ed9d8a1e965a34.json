@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "db901c5d8c629f8e9e26ad36e6c68ea256ed0c29aeef73f901ed9d8a1e965a34",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000038\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The sentence uses the solo-row cells for activation rate and trials, which fit the solo segment and the stalled step on the card, and it adds no window or other qualifier. It opens with the account's own card evidence and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2080,
+        "output_tokens": 461,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 320
+      },
+      "alias": "critic",
+      "effort": "high",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYckiR67KBWrQaQG42iv",
+      "costUsdEstimate": 0.0097566,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000038",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The sentence uses the solo-row cells for activation rate and trials, which fit the solo segment and the stalled step on the card, and it adds no window or other qualifier. It opens with the account's own card evidence and the tone is plain and fair."
+      }
+    }
+  }
+}

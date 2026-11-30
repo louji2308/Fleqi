@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f8173fa408e6d3276f1fcae5d02a558d0c0fdbefb92b8aff4eec9f87da925f1d",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSuQwKEAgUGAI4AUIIdGhpbmtpbmcSDMsUrheIxKOYZbFhIRoMhdzsBerflocLlHOwIjB76uN/kXs/Zd0V6TxDo82wFUx4j6jXLRUfSYqwWPH/4Gn4ihyI3gL/llaIAUHXk8Qq1gvBT/x64QohWkHYe9pNNZiuY5NwnAXcYiMYzYW4+udTMiTdC+YPZ+L6lvYCzQclYuAZtL9wWhfOyK4lG47xao/VCNpMT0p/Jda8V9lAJSOlwahlM3kmdkXVvo9URkJ7dgN5psHQERBMutqutdkrHSoU/YHZADE0xYBQ8kd2F05TDIsRRVBxI2fRmXsZtYA5Ac8slUcx0PoLmRxI1IYGQ8iPl+jryP6ftZ5P0ieUtUAWdzitWajN7TNFWL+jUY4uXV1n5VSoFJvWWLVbl7Ld05s5q56NJnklZTOGGJSP6+Z8SQjlEDv8jEqVpPhueaypFf3SJWwCnFY5DOMMNEDfpBGMlrU5B4OsJWFGJsHdUC/JV72wrniXCq8WqEG4EOMekGYwATqT9vwu4ZnOAnkOoxbanLUzPxPhv+obMPPLSaPSbbFDr0Wq1pk91+57AB5gztvhbf4q7GxPqypl5FHnQWlqYxU9JNI09KmSRqKdy/EmOusR5HjXbl965UnXxmJCaQ3EfFFXjvFQUe2lQejlgNHf5Z3GxkoSM/3bZ+UopheN1vCEwxg2oVeOAA3wRwagbRC0wlHmNaS/R/1IaOngkQboMLAKndm4PNV/uh/cc+CD0AES8WW2XgScHz7o0XVEnCEApQpZiY78F/IAZH0H3LB2/D8yxl0Lf8OAvn0MC00om6U+Qgoh211Pz6pp/c96ilO/Oir5hoEcVMCuBEMna/fZTJAUMR6S/BgDWwb5qt8npVTqLqIVh/58/h4WAQkjV4zOksuZVo6sPA5fXboKclH92auKJQaA6h2q3/5q1DqfVnQcdyVuBqkd45KeRrtmSA4z2QBR1dTm+tB52vgp3I2yxfs1IyAk6pJIHWocQp5zoMOggUuLzchCv9JgUnSBF09kw6+/xEwY5GVYHzes2HO05V9LyBafiFg43lOHO7UsXUhg4X0cH55Qelyw+pRdQjpH+ST3ZHl8Td97C8ihgJQ6BEdjYIkR4+C5QqBcrJwP7ArQyBpIh4w1xpMQQCGvZdYl2TVoO3dJTZdEvJuAM4zUsQz6lTcJQlumKJTDm1Am6TlDzSqx2E2EaqX9aMkkP24NzZhm7CjQ+Ucv9b6Buw+kPqspCxKC4mN8Cma0KxJ/NI2Qie7HtczAvtCT9E5zMYw5lm0OvapbLpza3b7/i5qUcuby3h84VtriukiZY2rBlJ0nwUUl4pYa40M7ARmRJxgz5RR0WJn9/g2swRQDJ7KYMwcU0LJDyBqpNIMZdgIgeCg2k1gz8r54Qk4fPuL4yIPOcEDGXEh2faTucrLHH6HR+P/OLrY8f638ATWrDxfRmmnlIuo1LCzmf4gn1f2TewWnzsAwoFKHKAaV0I+7cJ2k5rmL7CoitZ/q2JGIHhYnh7oTxrJYvRHAx8aQeZmFh0WgucajQ+NS3JQ/02wEjLbeNqW1hF1I2JJPmYyNei+hSqc33rH0bBN/x4nALaCrV0WqlW4X9b2FvmwW4IuJ1nCxf/XIQB1MDjdd6Q6c5fZZUqP/wEKYFg2ih2gZkWqrY3ss9kCbRHRfxrsYebJ5d8IlnvH44QXMTOoGrXwBw0eC2v+bbVwk6NGRK0MjfxboDgGbNtYD096szBAZBHV3J0yjWzugqN63bSqhXbtrAGS5kVp2LLotn7gum36766euhI2otaKDG4Hqgskm4HSy9NG2BiajQBvStxSBJAly5Oc310/3J2b6oUuXXCMfuzv6o8xXOfmz5b6cUPSzMldd1xl5vIp6RvIi+Sfluu0cr68dnDPeUBJNcg1DmdGnlXiqqwXlD7ca1nDgo+k5Kxkcs7WLkIV7c8zlbehOAQ83/waUG+Mdfy+ttHRgQh5Zig1qQDs6Xkwwe9FFSGfpjgW/E732fqgkOUrZ/03wvoUMCIIdy36COuVOVDqSAQ/tkdNrXPTKOCJyB/Vq16XRcHn2APJ1QAOmF8qLZN21NFzrQ1IMtcZ3kZ8owjvuZuvgVqBGHT1nvhPNsRgYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000036\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":53},\"reason\":\"The first sentence is a greeting and a vague overview that could go to any account; it does not name the stalled step from the evidence card (signup to first project) or a card slot. Open with this account's stalled step or one of its bound slots.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2621,
+        "output_tokens": 492,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 334
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYc8dWASmvbmqUjtkTe3",
+      "costUsdEstimate": 0.0222972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000036",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 53
+        },
+        "reason": "The first sentence is a greeting and a vague overview that could go to any account; it does not name the stalled step from the evidence card (signup to first project) or a card slot. Open with this account's stalled step or one of its bound slots."
+      }
+    }
+  }
+}

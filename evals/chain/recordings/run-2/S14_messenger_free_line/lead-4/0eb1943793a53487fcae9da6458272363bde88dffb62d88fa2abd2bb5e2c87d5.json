@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "0eb1943793a53487fcae9da6458272363bde88dffb62d88fa2abd2bb5e2c87d5",
+  "promptRef": "messenger.free_line@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"free_line\":\"Your setup paused at the Activated within the window step, the point where an account completes its first set of product actions after signup.\",\"claims\":[{\"claim_text\":\"Your setup paused at the Activated within the window step\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\"},{\"claim_text\":\"the point where an account completes its first set of product actions after signup\",\"fact_version_id\":\"2c104f58-0000-4000-8000-000000000009\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 762,
+        "output_tokens": 181,
+        "cache_read_input_tokens": 4215,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYYZCPJJLQG8miMjsikX",
+      "costUsdEstimate": 0.00020885,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "free_line": "Your setup paused at the Activated within the window step, the point where an account completes its first set of product actions after signup.",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the Activated within the window step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "the point where an account completes its first set of product actions after signup",
+            "fact_version_id": "2c104f58-0000-4000-8000-000000000009"
+          }
+        ]
+      }
+    }
+  }
+}

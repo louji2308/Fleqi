@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f7d89055028b1151fa2927c1fb45062e09f4ac33bb004362fc3effe358e03944",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000020\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence names a card slot, and its window and solo segment match the query metadata and the bound activation rate cell; the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2139,
+        "output_tokens": 631,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 520
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYZ1QrcPVhyBsr7q4JtK",
+      "costUsdEstimate": 0.0231492,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000020",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence names a card slot, and its window and solo segment match the query metadata and the bound activation rate cell; the tone is plain and fair."
+      }
+    }
+  }
+}

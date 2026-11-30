@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b9125eebf990b0e179980239ff3ec43167977a112b6b11f1439b7039198eb3b1",
+  "promptRef": "messenger.free_line@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"free_line\":\"Your setup paused at the Activated within the window step, the point where an account completes its first required actions.\",\"claims\":[{\"claim_text\":\"Your setup paused at the Activated within the window step\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\"},{\"claim_text\":\"the point where an account completes its first required actions\",\"fact_version_id\":\"688d2988-0000-4000-8000-00000000000b\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 808,
+        "output_tokens": 171,
+        "cache_read_input_tokens": 4210,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYXQ8mtAYnYGr6UvJfti",
+      "costUsdEstimate": 0.0002084,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "free_line": "Your setup paused at the Activated within the window step, the point where an account completes its first required actions.",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the Activated within the window step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "the point where an account completes its first required actions",
+            "fact_version_id": "688d2988-0000-4000-8000-00000000000b"
+          }
+        ]
+      }
+    }
+  }
+}

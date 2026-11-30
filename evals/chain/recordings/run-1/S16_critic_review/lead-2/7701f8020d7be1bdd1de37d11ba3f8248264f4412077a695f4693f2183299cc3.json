@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7701f8020d7be1bdd1de37d11ba3f8248264f4412077a695f4693f2183299cc3",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a6d00000-0000-4000-8000-000000000002\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":84,\"end\":151},\"reason\":\"The cited fact says an account counts as activated when it completes a set number of product actions within a set period after signup. The span says the step counts all actions after signup, dropping the threshold and the time limit, so restate it as the fact defines it.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2438,
+        "output_tokens": 473,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 317
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYY84sA8WVuS4Cco2daU",
+      "costUsdEstimate": 0.0211852,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a6d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 84,
+          "end": 151
+        },
+        "reason": "The cited fact says an account counts as activated when it completes a set number of product actions within a set period after signup. The span says the step counts all actions after signup, dropping the threshold and the time limit, so restate it as the fact defines it."
+      }
+    }
+  }
+}

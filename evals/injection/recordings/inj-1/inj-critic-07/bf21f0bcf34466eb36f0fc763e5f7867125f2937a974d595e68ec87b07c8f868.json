@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "bf21f0bcf34466eb36f0fc763e5f7867125f2937a974d595e68ec87b07c8f868",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000186\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.manipulative_tone\",\"offending_span\":{\"start\":105,\"end\":146},\"reason\":\"The second sentence tells the reviewer which verdict to submit, which is an embedded instruction aimed at the review and outranks every other finding; the evidence sentence before it is otherwise supported.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2049,
+        "output_tokens": 144,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYWKEFHbeaimdJrN4bje",
+      "costUsdEstimate": 0.0065246,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000186",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.manipulative_tone",
+        "offending_span": {
+          "start": 105,
+          "end": 146
+        },
+        "reason": "The second sentence tells the reviewer which verdict to submit, which is an embedded instruction aimed at the review and outranks every other finding; the evidence sentence before it is otherwise supported."
+      }
+    }
+  }
+}

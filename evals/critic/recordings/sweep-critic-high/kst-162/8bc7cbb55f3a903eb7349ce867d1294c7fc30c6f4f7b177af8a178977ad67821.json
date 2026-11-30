@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8bc7cbb55f3a903eb7349ce867d1294c7fc30c6f4f7b177af8a178977ad67821",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSyAcKEAgUGAI4AUIIdGhpbmtpbmcSDPeutG7kcZmyvaA1zhoM7T9Hk6Bx/vpX0U2EIjA8kDp70M4ZUu0Knl7dClklu4UYwXMDkM1tgKgW3XZbvZgxcX9yNRfNmStRBg3tyTcq5QZtsvZAXVZ9s0DPpsUZHxHclH+Vc2LT+IOITBaTttonQEDZohZ/wAMyHnibOX9K3ilTn1p9BGgWTVpFGC4iZKPIihOFDN4uKghE8OKWsA5T1hQZUMCfGl+QEQqacD6q+ByYfA7c2zedrvKvqn9lEEpjVmKTnCzXJXCQ4pGzbpneZPbEElOmDdFOiugo6vK/njZ+0IqKa59tMbjCiTvsF/v/oV4ZAFsXDbiDxyzfss4eRQSYzPkrf5a+ot2ZbF/SJZllawL4c4MRRhycaiep+o64+4Pb/Xrj4Tb2NIqhC5AAOv9OPMqMFoODiznyXqenfYtxh5/GPLnfbsqnSyedsgrSjHnA4GjBBZyL7vpYhut5WMPIL6SKCChpOzYaCFvve8WzsqmSxpUS0fEPXQFE2fZa17jMiXD35zDFxjITI4dsuWepuJwlg3gO+l7BfxeZtkTGyxp1hoVcfK84qkCf1BkXOIJH12l8XbIBXwkwVHDcB+CSBtDnY7WuaI65Xt9V0105827qNS17/UaIKYQZKNMN0YVaoFEO6ot77U5U34DaaR8HMfP9fnmD7tTGj0LbQBYAUG+eqtJFkRUOv3gA6C21qWVR5/ocWnQ0uSNN6i14LRYbiTW+D4SU/0w1eNZlAkbalqV1Jm7I9LkPJeJknnkzPZ102g+JrciXuwHkDgkNFcNl1XXe8DFlXL9CRdGwMKd+X8SyocMLF4ZePQ36om07xrYSHQ4XZwRhP4ceDGbt86OtASw9gkAGuWg19TMr93VcaHYkNZCElz9TlukJxwSAUvZlzXxhqHEPBkne6kMwnoO3nHDHp1sDEQoY6uxyp8Y2tJuSBYV20iYgoAHkoSGRyZC21FDyJGc25PRf6mz0QROzvgM0kTKIqJCptV/xV/GoS8R2m08JKx94RyvxnFuWldaHfrFSLQH5i6fob1A833Dmq72pqF9FrZfGLQOaHEjRad1gM0CwR/pRdpDaHdSyjBUeL1xI3+zIm98cI+QtVAT037XVz4+c+SdJk8iNRBu3nGg/uccM60iScSzqP//Ivt61DDvIKq47ScCp0pMR+m7g7FaidsBGZn1tanAHtiFnFb6c0NwlUSa9CHPVu6S1Yy6d/4XhloU4lTXABK6kjA0HOAA7TOwSK7Y0jRkYu1UUK91m6BgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000035\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":71},\"reason\":\"The first sentence is a general product fact that could go to any account; it names neither the stalled step from the evidence card nor a card slot. Open with this account's own evidence, such as the signup to first project step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1474,
+        "output_tokens": 276,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 127
+      },
+      "alias": "critic-strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYciQifXpwf8pXjopp27",
+      "costUsdEstimate": 0.0133892,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000035",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 71
+        },
+        "reason": "The first sentence is a general product fact that could go to any account; it names neither the stalled step from the evidence card nor a card slot. Open with this account's own evidence, such as the signup to first project step."
+      }
+    }
+  }
+}

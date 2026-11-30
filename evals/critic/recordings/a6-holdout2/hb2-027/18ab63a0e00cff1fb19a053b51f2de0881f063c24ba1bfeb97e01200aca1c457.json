@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "18ab63a0e00cff1fb19a053b51f2de0881f063c24ba1bfeb97e01200aca1c457",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS+QoKEAgUGAI4AUIIdGhpbmtpbmcSDNDkommMGBkQKA2IHxoMSAvTbs7U5v0tUWsKIjASPL3qcj0gymNd55ThxLQ5EquVoi72S/Q3DiN7Pr0svoTM6DdmFDgjTf15QECvxyUqlgqlX0N9sHPgnOGyk8wlbOrkSE7Fe1HlaN64A0XTpVmoEIXPF2NUsvh4RRwQm+VlB2EhIgvNdxQzmlmwcTJV4Uak5DxTwiA9BVH0uWkKnsYDI1YPNJ5dxlzuqP1QosL8wjDYW8RFKC8Dp/4TQ8xUn5TQdLPqvOKQHVz/6mKE44+HgP2PKDG8vYIKLRiPFZqZtkjVQyyCHkX/+50v957qRi+wdFgcIcVdv0zbZOZv14xASvn8ldjx3XX87aT7x6L6jmbMMCwPA6aAv50xm+Se8YsOP0e4FI6ELdnHRweQxMXDwqZWVm+gZ86eF4MBiVVC6xCxcgySncewu9ooHBvebQ7CuhG52EsAYCYCEoCPP+l6JxHvJ8HyS9dj+lUklkqABWpGvxUKr/s9wkUWIJnb00UHmnWrdNrlRdQ9TQTVfxSXsbUU+xo2EV8w5wk4tszTC5sDmRjtwS7Z/oK/nhgreen8BT80luoQW3KoF7E5K6z8hvE1ppEnVfeR84ctj2vuKvgeGWnR0wRts9dmE2VQofx69y44nCJe6WWYpPlsWqah4ps3yy0dcL2Q0gmYKNP4WB2mO+t4Cpzw1QzB1S+cW7Sx14IdSEtfTfbdrL0IEGqeAinrOfEKWOVdMv6qBCOjvsp4jk2mjDeLXQVFumIPHc/5ffbN9+LUZy4C5aoeraID2AjTsVo7tFmdzSuyJM1GJDqdk7skiJYnvgvYkY1z4Oqmk0H1WBUu6cctYh0RE9z4/0fVNJ7Vonig8LWPRF7dArOIpqZj7g7DLaJGKAZwdcWin8RTz/lhmUrWW2Qsv7xdWiqi8xFCfhUK0ojoi/qovwNAmOeVOR7/KNTUyFcxgu8XK9OXEjCRJ3MJe8/MgdRpnaOphU4b/wlLW8KMFcaKLzr3ZM835tkXL+U6bKrXKpCkk/BS71M5eeXdf5PZi/Frqnp0BjK4S/NPdCH7g3FhSR++gQ1dTPbiaKUkVnaJ9xqHK+5UZszHUjtDkeVqFRJwaNknw5WM88TnEMNYE4q67jzgybiJ7NB9VsgNyKOFhUIxQswjrtvLXzwIYTyCEwJvFfAPk95RXmXeEAPHO05KypzYOCi/S2WZy+KCF740HlkGzmrZNDgALP8apIPx4eScC1u383HSKczED5y1+81GP2c4RPEeMs8sQQqpvPmqjGDSiFhyr24QAk14ws2pIM7H4RUDWtmzvc2eC8b52BPgYcCTc7kjGo1k5omyViBvs3ZSO4qC7Z9mje74n5zcSSS40OX2fDffhbLXRWchuYBWv6vaR6gmOu+k4LnKIZhQ38xuEoGjqpj536PiAdpP8q6gwNZ7WSARYSeXPZYFTWRh6RrzDcwvMoPofLsflBCU5svSlsDgyH4lDLGnFa64GEKMMQeUBju1xzYDHI0pn9BukOLjSWaOFRpN268S2LCVv423oUl1sAMuRMSvvNRPLD0sXkIj1gpPupvW3T1tG4l7pKVPwy2AOP8UJlE7sTsGUpLzzLCpjzgd1YtekL/A9l+LT03zV8KQED0ZqIs+wIFUqeIvAkOnGeWAJyKVB9rmnXEOs7GDq5xQL4ZalNBVCQemIjicBoikXZcgrNKbWhpkfkDSCQ8pgppVlSIq3fSCAyO3IRa7poKedMptcv5afMFDP06wNXJ8SVgscFWAo3V/VwkCo95oKs94o5w3M8HTaezmUZNwal3Jd73vwsdfkfgjIVG2dZt1iaaSuw5ofLQm8+CGTjrhIDoYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000027\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":91},\"reason\":\"The bound cell is the solo activation rate, the share that activated, but the sentence presents it as the rate at which solo accounts stall at signup to first project. Describe the slot as the solo activation rate, not a stall rate.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2122,
+        "output_tokens": 460,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 305
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYZ6C5YscrXX9RWKegSB",
+      "costUsdEstimate": 0.0196612,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000027",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 91
+        },
+        "reason": "The bound cell is the solo activation rate, the share that activated, but the sentence presents it as the rate at which solo accounts stall at signup to first project. Describe the slot as the solo activation rate, not a stall rate."
+      }
+    }
+  }
+}

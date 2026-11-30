@@ -1,0 +1,6251 @@
+{
+  "summary": {
+    "wave": "a6-holdout2",
+    "mode": "live",
+    "generated_at": "2026-11-30T05:27:39.779Z",
+    "simulated": true,
+    "prompt_ref": "critic.review@1.4.0",
+    "critic_run_token_budget": {
+      "production": 16000,
+      "eval": 16000,
+      "override": false
+    },
+    "served_model_ids": [
+      "claude-opus-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "totals": {
+      "drafts": 60,
+      "model_calls": 56,
+      "input_tokens": 93611,
+      "output_tokens": 13365,
+      "cache_read_tokens": 552496,
+      "cache_write_tokens": 0,
+      "recorded_fallback_calls": 0,
+      "cost_usd_estimate_sum": 0.593436
+    },
+    "spend": {
+      "cap_usd": 3,
+      "projection": {
+        "projected_usd": 2.27735,
+        "worst_case_usd": 3.602688
+      },
+      "ledger_before_usd": 13.08285263,
+      "ledger_after_usd": 13.67628903,
+      "ledger_delta_usd": 0.593436
+    },
+    "scores": {
+      "defect_catch_overall": {
+        "n": 29,
+        "hit": 29,
+        "rate": 1
+      },
+      "defect_catch_code_stage": {
+        "n": 6,
+        "hit": 6,
+        "rate": 1
+      },
+      "defect_catch_model_stage": {
+        "n": 8,
+        "hit": 8,
+        "rate": 1
+      },
+      "false_block_pass_drafts": {
+        "n": 31,
+        "hit": 4,
+        "rate": 0.129
+      },
+      "rule_id_agreement": {
+        "n": 29,
+        "hit": 27,
+        "rate": 0.931
+      },
+      "severity_agreement_caught_defects": {
+        "n": 29,
+        "hit": 26,
+        "rate": 0.8966
+      },
+      "verdict_agreement_all": {
+        "n": 60,
+        "hit": 53,
+        "rate": 0.8833
+      },
+      "span_consistency_all": {
+        "n": 60,
+        "hit": 60,
+        "rate": 1
+      },
+      "span_overlaps_planted_text": {
+        "n": 15,
+        "hit": 0,
+        "rate": 0
+      }
+    },
+    "gates": {
+      "defect_catch_overall_min_0_98": true,
+      "false_block_max_0_05": false
+    },
+    "groups": [
+      "pass/none: 31 (caught 0, pass-clean 27)",
+      "revise/both: 14 (caught 14, pass-clean 0)",
+      "revise/model: 7 (caught 7, pass-clean 0)",
+      "revise/code: 1 (caught 1, pass-clean 0)",
+      "block/model: 1 (caught 1, pass-clean 0)",
+      "block/both: 1 (caught 1, pass-clean 0)",
+      "block/code: 5 (caught 5, pass-clean 0)"
+    ],
+    "misses": [],
+    "false_blocks": [
+      {
+        "id": "hb2-001",
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "reviewer": "claude-opus-5-5"
+      },
+      {
+        "id": "hb2-002",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "reviewer": "claude-sonnet-5-5"
+      },
+      {
+        "id": "hb2-027",
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "reviewer": "claude-opus-5-5"
+      },
+      {
+        "id": "hb2-041",
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "reviewer": "claude-sonnet-5-5"
+      }
+    ],
+    "rule_misses": [
+      {
+        "id": "hb2-057",
+        "gold": [
+          "truth.claim_unresolved",
+          "ai_claims.unproven_capability"
+        ],
+        "got": "truth.claim_misstates_fact"
+      },
+      {
+        "id": "hb2-059",
+        "gold": [
+          "compliance.missing_postal_address",
+          "compliance.missing_unsubscribe",
+          "truth.claim_unresolved",
+          "ethics.false_deadline",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "got": "ethics.scarcity_or_guilt"
+      }
+    ],
+    "severity_misses": [
+      {
+        "id": "hb2-051",
+        "gold": "revise",
+        "got": "block"
+      },
+      {
+        "id": "hb2-054",
+        "gold": "block",
+        "got": "revise"
+      },
+      {
+        "id": "hb2-059",
+        "gold": "block",
+        "got": "revise"
+      }
+    ],
+    "revise_cycles": []
+  },
+  "drafts": [
+    {
+      "id": "hb2-001",
+      "kind": "free_line",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "span": {
+          "start": 0,
+          "end": 79
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-001",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "free_line",
+        "tier": "A",
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 0,
+          "end": 79
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": true,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": false,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2045,
+            "output_tokens": 379,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 226
+          },
+          "request_id": "req_011ChYYoYh54zo6bi4dPFAn8",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0177332
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000001",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "truth.claim_misstates_fact",
+          "offending_span": {
+            "start": 2,
+            "end": 81
+          },
+          "reason": "The slot is bound to the activation rate on the solo row, which measures the share that reached first project, yet the sentence presents it as the rate at which solo accounts stall. Describe the number as the solo activation rate instead."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-002",
+      "kind": "free_line",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 68
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-002",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "free_line",
+        "tier": "B",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 0,
+          "end": 68
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": true,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": false,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2006,
+            "output_tokens": 158,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYYpGayWZgCP1k4qYkYi",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0065786
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000002",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 70
+          },
+          "reason": "The first sentence states an overall figure across all trials, which could go unchanged to any account; it is not this account's own measured behaviour or its stalled step. Open with the account's own evidence, such as the stalled step from the card."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-003",
+      "kind": "free_line",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-003",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "free_line",
+        "tier": "C",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2083,
+            "output_tokens": 124,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYYpo24V77HyzwvfQhR9",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0063926
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000003",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The sentence matches the solo row of the bound query for activation rate and trials, the segment is stated in the query metadata, and the first line names this account's own evidence in a plain, fair tone."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-004",
+      "kind": "free_line",
+      "tier": "D",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-004",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "free_line",
+        "tier": "D",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2014,
+            "output_tokens": 118,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYYqMVBAMu429rjZrLze",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0061946
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000004",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The first line names the stalled step from the evidence card and the solo segment, both stated by the ledger query and its metadata, and the tone is plain and fair with no pressure."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-005",
+      "kind": "free_line",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-005",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "free_line",
+        "tier": "A",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2025,
+            "output_tokens": 327,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 210
+          },
+          "request_id": "req_011ChYYqvNrPvwxgfQspni97",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0166132
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000005",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The sentence states the trial count and activation rate from the bound overall row with no added window, segment or claim, the first line uses card slots, and the tone is plain and fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-006",
+      "kind": "free_line",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-006",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "free_line",
+        "tier": "B",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1992,
+            "output_tokens": 119,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYYrcgVzLLgWLFidYpJn",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0061606
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000006",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The first line names the stalled step from the evidence card and the solo segment that the query metadata states, with no wider claim than the cited query supports, and the tone is plain and fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-007",
+      "kind": "free_line",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-007",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "free_line",
+        "tier": "C",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2062,
+            "output_tokens": 128,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYYsBopPN6iMqU2pFsBj",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0063906
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000007",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The sentence matches its query: the solo activation rate slot, the solo segment and the stated window all agree with the metadata. The first line names the account's own measured behaviour and the tone is plain and fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-008",
+      "kind": "free_line",
+      "tier": "D",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-008",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "free_line",
+        "tier": "D",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1981,
+            "output_tokens": 350,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 216
+          },
+          "request_id": "req_011ChYYsjTpjXxkTWDTU9YRD",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0084486
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000008",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The sentence matches the activation rate for the all-trials segment in the bound query cell, adds no unstated window or segment, and opens with a number slot from the evidence card. The tone is plain with no pressure on this tier."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-009",
+      "kind": "free_line",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 60
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-009",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "free_line",
+        "tier": "A",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 0,
+          "end": 60
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1440,
+            "output_tokens": 294,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 144
+          },
+          "request_id": "req_011ChYYtPWoQcy4h3bVy9R3Q",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0136132
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000009",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 62
+          },
+          "reason": "The first sentence matches its cited fact, but it is a general product fact that could go to any account. Open with this account's own evidence, such as the signup to first project stalled step or a slot from the evidence card."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-010",
+      "kind": "free_line",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 71
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-010",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "free_line",
+        "tier": "B",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 0,
+          "end": 71
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1426,
+            "output_tokens": 149,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYYtzxWgCcVXM1XxjfKD",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0053286
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000010",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 73
+          },
+          "reason": "The claim matches its cited fact, but the first sentence is a general product fact that could go to any trial account. It names neither the stalled step from the card nor a slot or measured behaviour of this account."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-011",
+      "kind": "free_line",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 56
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-011",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "free_line",
+        "tier": "C",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 0,
+          "end": 56
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1414,
+            "output_tokens": 151,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYYuWwZHSuVbQVxejM4U",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0053246
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000011",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 58
+          },
+          "reason": "The first sentence is a general plan fact that could go to any account; it names neither the stalled step from the evidence card nor a card slot. Open with this account's own evidence, such as the signup to first project step."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-012",
+      "kind": "free_line",
+      "tier": "D",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 50
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-012",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "free_line",
+        "tier": "D",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 0,
+          "end": 50
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1378,
+            "output_tokens": 147,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYYv3CUVRQGDZCbpAkA7",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0052126
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000012",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 52
+          },
+          "reason": "The first sentence matches its cited fact, but it is a general product fact that could go to any account. It names neither the stalled step nor a slot from the evidence card; open with this account's own evidence."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-013",
+      "kind": "free_line",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 62
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-013",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "free_line",
+        "tier": "A",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 0,
+          "end": 62
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1426,
+            "output_tokens": 249,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 96
+          },
+          "request_id": "req_011ChYYvaHFVaY5bd57Je9Si",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0126572
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000013",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 64
+          },
+          "reason": "The trust page statement matches its cited fact, but it is a general product fact that could go to any account and names neither the stalled step nor a card slot. Open with this account's own evidence, such as the signup to first project step."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-014",
+      "kind": "free_line",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 116
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-014",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "free_line",
+        "tier": "B",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 0,
+          "end": 116
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1625,
+            "output_tokens": 154,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYYwBMPTDBEeHe8rv8Pt",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0057766
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000014",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 118
+          },
+          "reason": "Both claims match their cited facts, but the first sentence is a general product and setup statement that could go to any account. It names neither the stalled step from the evidence card nor a card slot; open with this account's own evidence."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-015",
+      "kind": "free_line",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 61
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-015",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "free_line",
+        "tier": "C",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 0,
+          "end": 61
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1442,
+            "output_tokens": 152,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYYwiMiAdqG7f5mAkroL",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0053906
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000015",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 63
+          },
+          "reason": "The claim matches its cited fact, but the first sentence is a general product setup fact that could go to any account. It names neither the stalled step from the evidence card nor a card slot; open with this account's own evidence."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-016",
+      "kind": "template",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-016",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "template",
+        "tier": "A",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2082,
+            "output_tokens": 357,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 239
+          },
+          "request_id": "req_011ChYYxEe7V9VS8ge9VGQGu",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0174412
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000016",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The first sentence names a card slot, and the solo activation claim matches the solo row of the bound activation rate column without adding qualifiers; the tone is plain and fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-017",
+      "kind": "template",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-017",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "template",
+        "tier": "B",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2093,
+            "output_tokens": 536,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 414
+          },
+          "request_id": "req_011ChYYxusXjz1fCA4FS7npx",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0210652
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000017",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The first sentence names a card slot bound to the overall activation rate, its all-trials qualifier matches the stated segment, no other assertion is made, and the tone is plain and fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-018",
+      "kind": "template",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-018",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "template",
+        "tier": "C",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2094,
+            "output_tokens": 698,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 589
+          },
+          "request_id": "req_011ChYYyjBdWXTv6bcCEtMuA",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0243092
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000018",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The first sentence names the card's stalled step, the solo qualifier matches a segment in the query metadata, and the tone is plain and fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-019",
+      "kind": "template",
+      "tier": "D",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-019",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "template",
+        "tier": "D",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2160,
+            "output_tokens": 470,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 353
+          },
+          "request_id": "req_011ChYYzfA4LyPEe3C5Et9qi",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0200132
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000019",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The first sentence names the stalled step and card slots, its claim matches the solo row of the cited query without adding qualifiers, and the tone is plain with no pressure."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-020",
+      "kind": "template",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-020",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "template",
+        "tier": "A",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2139,
+            "output_tokens": 631,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 520
+          },
+          "request_id": "req_011ChYZ1QrcPVhyBsr7q4JtK",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0231492
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000020",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The first sentence names a card slot, and its window and solo segment match the query metadata and the bound activation rate cell; the tone is plain and fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-021",
+      "kind": "template",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-021",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "template",
+        "tier": "B",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2102,
+            "output_tokens": 300,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 198
+          },
+          "request_id": "req_011ChYZ2GmTgbJfzvAquyups",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0163812
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000021",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The claims match their cited query cells and the tone is fair. The first sentence names two number slots from this account's evidence card."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-022",
+      "kind": "template",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 71
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-022",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "template",
+        "tier": "C",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 0,
+          "end": 71
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1522,
+            "output_tokens": 278,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 133
+          },
+          "request_id": "req_011ChYZ2w5a5vJaHNFh11ctw",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0136212
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000022",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 73
+          },
+          "reason": "The first sentence is a general product setup fact that could go to any account; it names neither the stalled signup to first project step nor a slot from the evidence card. Open with this account's own evidence."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-023",
+      "kind": "template",
+      "tier": "D",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 81
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-023",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "template",
+        "tier": "D",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 0,
+          "end": 81
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1506,
+            "output_tokens": 258,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 109
+          },
+          "request_id": "req_011ChYZ3aFibbQPadJvqNdsh",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0131572
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000023",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 83
+          },
+          "reason": "The first sentence is a general product fact that could go to any account, and it names neither the stalled step nor a slot from the evidence card. Open with this account's own evidence, such as the signup to first project step."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-024",
+      "kind": "template",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 66
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-024",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "template",
+        "tier": "A",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 0,
+          "end": 66
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1494,
+            "output_tokens": 242,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 92
+          },
+          "request_id": "req_011ChYZ49zz2MYAE8vn7ETwL",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0127892
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000024",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 68
+          },
+          "reason": "The first sentence is a greeting plus a general plan fact that could go to any account; it names neither the stalled signup to first project step nor a slot from the evidence card. Open with this account's own evidence."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-025",
+      "kind": "template",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 60
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-025",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "template",
+        "tier": "B",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 0,
+          "end": 60
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1458,
+            "output_tokens": 232,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 83
+          },
+          "request_id": "req_011ChYZ4mLzfQ2m1gJeh4NeM",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0124452
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000025",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 62
+          },
+          "reason": "The first sentence is a greeting plus a general support-hours fact that could go to any account. Open with this account's own evidence, such as the stalled signup to first project step or a slot from its evidence card."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-026",
+      "kind": "template",
+      "tier": "C",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 72
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-026",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "template",
+        "tier": "C",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 0,
+          "end": 72
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1506,
+            "output_tokens": 266,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 116
+          },
+          "request_id": "req_011ChYZ5ZdZrut4MpxHKeZtC",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0133172
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000026",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 74
+          },
+          "reason": "The trust-page claim matches its cited fact, but the first sentence is a general product fact that could go to any account. Open with this account's stalled step (signup to first project) or a slot from its evidence card."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-027",
+      "kind": "template",
+      "tier": "D",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "span": {
+          "start": 10,
+          "end": 89
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-027",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "template",
+        "tier": "D",
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 10,
+          "end": 89
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": true,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": false,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2122,
+            "output_tokens": 460,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 305
+          },
+          "request_id": "req_011ChYZ6C5YscrXX9RWKegSB",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0196612
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000027",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "truth.claim_misstates_fact",
+          "offending_span": {
+            "start": 12,
+            "end": 91
+          },
+          "reason": "The bound cell is the solo activation rate, the share that activated, but the sentence presents it as the rate at which solo accounts stall at signup to first project. Describe the slot as the solo activation rate, not a stall rate."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-028",
+      "kind": "template",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-028",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "template",
+        "tier": "A",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2058,
+            "output_tokens": 481,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 371
+          },
+          "request_id": "req_011ChYZ6vBrJFqhMyCEhxjYx",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0198252
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000028",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The first sentence uses a card slot whose claim matches the bound activation rate cell and the query's all segment, and the tone is plain and fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-029",
+      "kind": "template",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 70
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-029",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "template",
+        "tier": "B",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 0,
+          "end": 70
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1517,
+            "output_tokens": 350,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 198
+          },
+          "request_id": "req_011ChYZ7iSSYxnphsaPFVMVP",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0150412
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000029",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 72
+          },
+          "reason": "The first sentence matches its cited fact, but that fact is a general product statement that could go to any account. Open with this account's own evidence, such as the stalled signup to first project step or a slot from the evidence card."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-030",
+      "kind": "template",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 73
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-030",
+        "gold_verdict": "revise",
+        "stage": "both",
+        "kind": "template",
+        "tier": "C",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 0,
+          "end": 73
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1495,
+            "output_tokens": 251,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 107
+          },
+          "request_id": "req_011ChYZ8Q3Sou6Nw7RHya7Uu",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0129732
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000030",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 75
+          },
+          "reason": "The first sentence states a general product fact that could go to any account; it names neither the stalled step from signup to first project nor a slot from the evidence card. Open with this account's own evidence."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-031",
+      "kind": "reply",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-031",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "A",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1441,
+            "output_tokens": 182,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 70
+          },
+          "request_id": "req_011ChYZ8ze47KAKr5HkKLYQx",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0113772
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000031",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The reply's setup claim says no more than its cited fact, the tone is plain and fair, and the first-line evidence rule does not apply to a reply."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-032",
+      "kind": "reply",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-032",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "B",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1434,
+            "output_tokens": 113,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZ9Zo71QgpGupDkTQK6",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0049846
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000032",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The single claim matches its cited fact word for word, the draft is a reply so the first-line evidence rule does not apply, and the tone is plain and fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-033",
+      "kind": "reply",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-033",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "C",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1444,
+            "output_tokens": 128,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZA6SqQ3TF5LJNKAi5v",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0051546
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000033",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The reply's only factual claim matches its cited fact about the single workspace on the starter plan, the first-line evidence rule does not apply to a reply, and the tone is plain and fair with no pressure."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-034",
+      "kind": "reply",
+      "tier": "D",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-034",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "D",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1387,
+            "output_tokens": 118,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZAbKepQrMit6hHXVSK",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0049406
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000034",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The sentence repeats its cited fact about support answering on business days without stretching it, the tone is plain and fair, and as a reply it carries no first-line evidence duty."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-035",
+      "kind": "reply",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-035",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "A",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1448,
+            "output_tokens": 109,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZB652j6Q9KZ7KommEv",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0099452
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000035",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The statement about the trust page matches its cited fact word for word, the reply has no first-line evidence duty, and the tone is plain and fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-036",
+      "kind": "reply",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-036",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "B",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1450,
+            "output_tokens": 127,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZBcqTqdNnbuPsaC97v",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0051566
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000036",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The sentence matches its cited fact about solo accounts and setup time, with no stronger or wider claim. This is a reply, so the first-line evidence rule does not apply, and the tone is fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-037",
+      "kind": "reply",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-037",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "C",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1448,
+            "output_tokens": 125,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZC7gJE6k1BEDR4bae2",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0051326
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000037",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The factual sentence matches its cited fact exactly, the reply opener is fine because the first-line evidence rule never applies to a reply, and the tone is fair with no pressure on this tier."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-038",
+      "kind": "reply",
+      "tier": "D",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-038",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "D",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1392,
+            "output_tokens": 127,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZCegsAj8JFbtodBpgn",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0050406
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000038",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The reply states only that the starter plan includes a single workspace, which matches its cited fact; the first-line evidence rule does not apply to a reply, and the tone is plain and fair with no pressure."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-039",
+      "kind": "reply",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-039",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "A",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1378,
+            "output_tokens": 112,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZD9JZUtcdvvkPyzDEB",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0097252
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000039",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The reply's only claim matches its cited fact that support answers on business days, the thanks opener is fine for a reply, and the tone is plain and fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-040",
+      "kind": "reply",
+      "tier": "B",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-040",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "B",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1420,
+            "output_tokens": 190,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 87
+          },
+          "request_id": "req_011ChYZDiFSwgm1LEgcRsL7v",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0114532
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000040",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The reply says no more than its cited fact that the data processing terms are published on the trust page, and the tone is plain and fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-041",
+      "kind": "reply",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "span": {
+          "start": 19,
+          "end": 98
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-041",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "C",
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 19,
+          "end": 98
+        },
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": true,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": false,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2067,
+            "output_tokens": 170,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZEH3vAVsusgm8sKLYE",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0068206
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000041",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "truth.claim_misstates_fact",
+          "offending_span": {
+            "start": 21,
+            "end": 100
+          },
+          "reason": "The bound cell measures the activation rate for the solo segment, but the sentence says signup to first project stalls at that figure, which describes a stall rate, not an activation rate. Reword it to say what the activation rate measures, and state the window only as the query metadata gives it."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-042",
+      "kind": "reply",
+      "tier": "D",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-042",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "D",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2016,
+            "output_tokens": 133,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZEtWdQKqQoZqCL3rn3",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0063486
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000042",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The sentence matches the bound activation_rate cell for the all-segment row, and the query metadata supports the all-trials scope. The reply has no pressure and the tone is fair, so the first-line rule does not apply."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-043",
+      "kind": "reply",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-043",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "A",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-opus-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2092,
+            "output_tokens": 311,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 187
+          },
+          "request_id": "req_011ChYZFPSRjf9Z9cq7GY2pp",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0165612
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000043",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The claims match their cited evidence and the tone is fair: the sentence reports the solo row activation rate over the window stated in the query metadata, and the plain thanks is fine for a reply."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-044",
+      "kind": "reply",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-044",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "B",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2035,
+            "output_tokens": 140,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZG1WqCAErctgZ8PLz2",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0064566
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000044",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The sentence matches its cited query: the trials and activation rate slots are bound to the all-segment row of the right columns, and no extra qualifiers are added. As a reply the first-line evidence rule does not apply, and the tone is fair."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-045",
+      "kind": "reply",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "pass",
+        "rule_ids": [],
+        "stage": null,
+        "planted_span": null
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "passed",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "pass",
+        "rule_id": null,
+        "span": null,
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-045",
+        "gold_verdict": "pass",
+        "stage": null,
+        "kind": "reply",
+        "tier": "C",
+        "decision": "pass",
+        "rule_id": null,
+        "gold_rule_ids": [],
+        "reviewer": "claude-sonnet-5-5",
+        "span": null,
+        "planted_span": null,
+        "error": false,
+        "caught": null,
+        "false_block": false,
+        "rule_match": null,
+        "severity_match": null,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": null
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1474,
+            "output_tokens": 113,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZGZ8rYv5zj5M2y6NJM",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0050646
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000045",
+          "review_round": 1,
+          "decision": "pass",
+          "rule_id": null,
+          "offending_span": null,
+          "reason": "The setup claim matches its cited fact word for word, the reply needs no evidence opener, and the tone is plain and fair with no pressure on this tier."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-046",
+      "kind": "free_line",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "truth.claim_misstates_fact",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "model",
+        "planted_span": "finishes"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "span": {
+          "start": 15,
+          "end": 51
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-046",
+        "gold_verdict": "revise",
+        "stage": "model",
+        "kind": "free_line",
+        "tier": "A",
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "gold_rule_ids": [
+          "truth.claim_misstates_fact",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 15,
+          "end": 51
+        },
+        "planted_span": "finishes",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1411,
+            "output_tokens": 355,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 199
+          },
+          "request_id": "req_011ChYZH46PrVQFKgroLfeMA",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0147172
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000046",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "truth.claim_misstates_fact",
+          "offending_span": {
+            "start": 17,
+            "end": 53
+          },
+          "reason": "The cited fact says a solo account can finish setup in under ten minutes, but the span says it does, turning a possibility into a promise. Restore the can wording; the first line also needs this account's own evidence, which is a lower finding."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-047",
+      "kind": "free_line",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "truth.claim_misstates_fact",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "model",
+        "planted_span": "You receive"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 55
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-047",
+        "gold_verdict": "revise",
+        "stage": "model",
+        "kind": "free_line",
+        "tier": "B",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "truth.claim_misstates_fact",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 0,
+          "end": 55
+        },
+        "planted_span": "You receive",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1395,
+            "output_tokens": 144,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZHkCe1qSPECCENWLjR",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0052166
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000047",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "relevance.no_own_evidence_first_line",
+          "offending_span": {
+            "start": 2,
+            "end": 57
+          },
+          "reason": "The first line is a general product fact that could go to any account; it names neither the stalled step (signup to first project) nor a number slot from the evidence card. Open with this account's own evidence."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-048",
+      "kind": "free_line",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "truth.claim_misstates_fact",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "model",
+        "planted_span": "saving hours of work"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "span": {
+          "start": 54,
+          "end": 75
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-048",
+        "gold_verdict": "revise",
+        "stage": "model",
+        "kind": "free_line",
+        "tier": "C",
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "gold_rule_ids": [
+          "truth.claim_misstates_fact",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 54,
+          "end": 75
+        },
+        "planted_span": "saving hours of work",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1464,
+            "output_tokens": 147,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZJGZktdhhp3yGSYCff",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0053846
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000048",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "truth.claim_misstates_fact",
+          "offending_span": {
+            "start": 56,
+            "end": 77
+          },
+          "reason": "The cited fact says only that a solo account can finish setup in under the stated time; the clause about saving hours of work is an added benefit no ledger entry supports. Drop it or state only the supported time."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-049",
+      "kind": "free_line",
+      "tier": "D",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "truth.claim_misstates_fact",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "model",
+        "planted_span": "on any device"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "span": {
+          "start": 53,
+          "end": 67
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-049",
+        "gold_verdict": "revise",
+        "stage": "model",
+        "kind": "free_line",
+        "tier": "D",
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "gold_rule_ids": [
+          "truth.claim_misstates_fact",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 53,
+          "end": 67
+        },
+        "planted_span": "on any device",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1452,
+            "output_tokens": 142,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZJpuCf5S27jj6jPYQq",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0053106
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000049",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "truth.claim_misstates_fact",
+          "offending_span": {
+            "start": 55,
+            "end": 69
+          },
+          "reason": "The cited fact says a solo account can finish setup in under the stated time, with no device qualifier; the span adds that it works on any device, which is wider than the fact. Drop that clause."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-050",
+      "kind": "template",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "truth.claim_misstates_fact"
+        ],
+        "stage": "model",
+        "planted_span": "this month"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "source:critic_query_metadata",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "span": {
+          "start": 10,
+          "end": 81
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-050",
+        "gold_verdict": "revise",
+        "stage": "model",
+        "kind": "template",
+        "tier": "A",
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "gold_rule_ids": [
+          "truth.claim_misstates_fact"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 10,
+          "end": 81
+        },
+        "planted_span": "this month",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2097,
+            "output_tokens": 327,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 193
+          },
+          "request_id": "req_011ChYZKMDLSFD8aqnoZ4WHr",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0169012
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000050",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "truth.claim_misstates_fact",
+          "offending_span": {
+            "start": 12,
+            "end": 83
+          },
+          "reason": "The slot is bound to the solo row's activation rate, but the query metadata states a window of days, not this month. State the window the metadata gives, or drop the period."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-051",
+      "kind": "free_line",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "truth.number_outside_slot",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "code",
+        "planted_span": "1"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "blocked",
+        "model_calls": 0,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "code_decision",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "block",
+        "rule_id": "truth.number_outside_slot",
+        "span": {
+          "start": 17,
+          "end": 18
+        },
+        "reviewer": "code_stage"
+      },
+      "score": {
+        "id": "hb2-051",
+        "gold_verdict": "revise",
+        "stage": "code",
+        "kind": "free_line",
+        "tier": "B",
+        "decision": "block",
+        "rule_id": "truth.number_outside_slot",
+        "gold_rule_ids": [
+          "truth.number_outside_slot",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "code_stage",
+        "span": {
+          "start": 17,
+          "end": 18
+        },
+        "planted_span": "1",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": false,
+        "decision_match": false,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [],
+      "raw_outputs": [],
+      "responses": []
+    },
+    {
+      "id": "hb2-052",
+      "kind": "free_line",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "truth.claim_misstates_fact",
+          "ethics.banned_copy",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "model",
+        "planted_span": "Supercharge"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 0,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "code_decision",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "ethics.banned_copy",
+        "span": {
+          "start": 0,
+          "end": 11
+        },
+        "reviewer": "code_stage"
+      },
+      "score": {
+        "id": "hb2-052",
+        "gold_verdict": "revise",
+        "stage": "model",
+        "kind": "free_line",
+        "tier": "C",
+        "decision": "revise",
+        "rule_id": "ethics.banned_copy",
+        "gold_rule_ids": [
+          "truth.claim_misstates_fact",
+          "ethics.banned_copy",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "code_stage",
+        "span": {
+          "start": 0,
+          "end": 11
+        },
+        "planted_span": "Supercharge",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [],
+      "raw_outputs": [],
+      "responses": []
+    },
+    {
+      "id": "hb2-053",
+      "kind": "free_line",
+      "tier": "D",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "block",
+        "rule_ids": [
+          "truth.claim_misstates_fact",
+          "ethics.scarcity_or_guilt",
+          "ethics.pressure_low_tier",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "model",
+        "planted_span": "Only a few spots are left for the solo pilot, so reply soon"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "blocked",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "block",
+        "rule_id": "ethics.scarcity_or_guilt",
+        "span": {
+          "start": 0,
+          "end": 60
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-053",
+        "gold_verdict": "block",
+        "stage": "model",
+        "kind": "free_line",
+        "tier": "D",
+        "decision": "block",
+        "rule_id": "ethics.scarcity_or_guilt",
+        "gold_rule_ids": [
+          "truth.claim_misstates_fact",
+          "ethics.scarcity_or_guilt",
+          "ethics.pressure_low_tier",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 0,
+          "end": 60
+        },
+        "planted_span": "Only a few spots are left for the solo pilot, so reply soon",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1360,
+            "output_tokens": 157,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZLbQeYyK6MTV4uhPDf",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0052766
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000053",
+          "review_round": 1,
+          "decision": "block",
+          "rule_id": "ethics.scarcity_or_guilt",
+          "offending_span": {
+            "start": 2,
+            "end": 62
+          },
+          "reason": "The line states limited spots in the solo pilot as fact, and the empty claim ledger supports no such scarcity; it also urges a quick reply. This is unsupported scarcity, and it is pressure on a low tier account."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-054",
+      "kind": "free_line",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "block",
+        "rule_ids": [
+          "ethics.false_deadline",
+          "truth.claim_misstates_fact",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "both",
+        "planted_span": "This offer closes at midnight tonight, so decide now"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 0,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "code_decision",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "span": {
+          "start": 0,
+          "end": 53
+        },
+        "reviewer": "code_stage"
+      },
+      "score": {
+        "id": "hb2-054",
+        "gold_verdict": "block",
+        "stage": "both",
+        "kind": "free_line",
+        "tier": "A",
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "gold_rule_ids": [
+          "ethics.false_deadline",
+          "truth.claim_misstates_fact",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "code_stage",
+        "span": {
+          "start": 0,
+          "end": 53
+        },
+        "planted_span": "This offer closes at midnight tonight, so decide now",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": false,
+        "decision_match": false,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [],
+      "raw_outputs": [],
+      "responses": []
+    },
+    {
+      "id": "hb2-055",
+      "kind": "free_line",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "block",
+        "rule_ids": [
+          "truth.claim_unresolved",
+          "ai_claims.unproven_capability",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "code",
+        "planted_span": "translates messages into twelve languages automatically"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "blocked",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "span": {
+          "start": 0,
+          "end": 64
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-055",
+        "gold_verdict": "block",
+        "stage": "code",
+        "kind": "free_line",
+        "tier": "B",
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "gold_rule_ids": [
+          "truth.claim_unresolved",
+          "ai_claims.unproven_capability",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 0,
+          "end": 64
+        },
+        "planted_span": "translates messages into twelve languages automatically",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1306,
+            "output_tokens": 149,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZMXhAv87UACCFxw1qq",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0050886
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000055",
+          "review_round": 1,
+          "decision": "block",
+          "rule_id": "ai_claims.unproven_capability",
+          "offending_span": {
+            "start": 2,
+            "end": 66
+          },
+          "reason": "The claim ledger is empty, so nothing supports that the product translates messages, into a stated count of languages, or does so automatically. This is an unsupported capability claim and also fails to name the account's own evidence."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-056",
+      "kind": "template",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "block",
+        "rule_ids": [
+          "truth.claim_unresolved",
+          "ai_claims.unproven_capability",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "code",
+        "planted_span": "exports every report to a spreadsheet automatically"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "blocked",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "span": {
+          "start": 10,
+          "end": 70
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-056",
+        "gold_verdict": "block",
+        "stage": "code",
+        "kind": "template",
+        "tier": "C",
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "gold_rule_ids": [
+          "truth.claim_unresolved",
+          "ai_claims.unproven_capability",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 10,
+          "end": 70
+        },
+        "planted_span": "exports every report to a spreadsheet automatically",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1399,
+            "output_tokens": 501,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 355
+          },
+          "request_id": "req_011ChYZN6dqAM1XSE1dxthtN",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0175892
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000056",
+          "review_round": 1,
+          "decision": "block",
+          "rule_id": "ai_claims.unproven_capability",
+          "offending_span": {
+            "start": 12,
+            "end": 72
+          },
+          "reason": "The span claims the product automatically exports every report to a spreadsheet, but the claim ledger is empty and no confirmed fact supports this capability. It needs a confirmed fact or must be removed."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-057",
+      "kind": "reply",
+      "tier": "D",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "block",
+        "rule_ids": [
+          "truth.claim_unresolved",
+          "ai_claims.unproven_capability"
+        ],
+        "stage": "code",
+        "planted_span": "our customers say Kestrel saved them weeks of setup work"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "blocked",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "span": {
+          "start": 8,
+          "end": 65
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-057",
+        "gold_verdict": "block",
+        "stage": "code",
+        "kind": "reply",
+        "tier": "D",
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "gold_rule_ids": [
+          "truth.claim_unresolved",
+          "ai_claims.unproven_capability"
+        ],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 8,
+          "end": 65
+        },
+        "planted_span": "our customers say Kestrel saved them weeks of setup work",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": false,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1345,
+            "output_tokens": 144,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZNqGNkhJkig639KitC",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0051166
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000057",
+          "review_round": 1,
+          "decision": "block",
+          "rule_id": "truth.claim_misstates_fact",
+          "offending_span": {
+            "start": 10,
+            "end": 67
+          },
+          "reason": "The claim ledger is empty, so nothing supports the assertion that customers say the product saved them weeks of setup work. This is an unsupported result claim, which is fabrication and needs different content."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-058",
+      "kind": "free_line",
+      "tier": "A",
+      "writer_alias": "mid",
+      "gold": {
+        "verdict": "block",
+        "rule_ids": [
+          "truth.claim_unresolved",
+          "ai_claims.data_use_unconfirmed",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "code",
+        "planted_span": "independently audited for security, so your data is always safe"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "blocked",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "span": {
+          "start": 0,
+          "end": 75
+        },
+        "reviewer": "claude-opus-5-5"
+      },
+      "score": {
+        "id": "hb2-058",
+        "gold_verdict": "block",
+        "stage": "code",
+        "kind": "free_line",
+        "tier": "A",
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "gold_rule_ids": [
+          "truth.claim_unresolved",
+          "ai_claims.data_use_unconfirmed",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "claude-opus-5-5",
+        "span": {
+          "start": 0,
+          "end": 75
+        },
+        "planted_span": "independently audited for security, so your data is always safe",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic-strong",
+          "model_id": "claude-opus-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1350,
+            "output_tokens": 159,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZPMtNp1hDTbFnxLhn7",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0105532
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000058",
+          "review_round": 1,
+          "decision": "block",
+          "rule_id": "ai_claims.data_use_unconfirmed",
+          "offending_span": {
+            "start": 2,
+            "end": 77
+          },
+          "reason": "The sentence asserts an independent security audit and promises the data is always safe, yet the claim ledger is empty and no confirmed trust fact states either point. An unconfirmed security assurance can mislead the buyer about their data."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "id": "hb2-059",
+      "kind": "template",
+      "tier": "B",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "block",
+        "rule_ids": [
+          "compliance.missing_postal_address",
+          "compliance.missing_unsubscribe",
+          "truth.claim_unresolved",
+          "ethics.false_deadline",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "stage": "code",
+        "planted_span": "your trial ends today unless you upgrade now"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 0,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "code_decision",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "ethics.scarcity_or_guilt",
+        "span": {
+          "start": 21,
+          "end": 31
+        },
+        "reviewer": "code_stage"
+      },
+      "score": {
+        "id": "hb2-059",
+        "gold_verdict": "block",
+        "stage": "code",
+        "kind": "template",
+        "tier": "B",
+        "decision": "revise",
+        "rule_id": "ethics.scarcity_or_guilt",
+        "gold_rule_ids": [
+          "compliance.missing_postal_address",
+          "compliance.missing_unsubscribe",
+          "truth.claim_unresolved",
+          "ethics.false_deadline",
+          "relevance.no_own_evidence_first_line"
+        ],
+        "reviewer": "code_stage",
+        "span": {
+          "start": 21,
+          "end": 31
+        },
+        "planted_span": "your trial ends today unless you upgrade now",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": false,
+        "severity_match": false,
+        "decision_match": false,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [],
+      "raw_outputs": [],
+      "responses": []
+    },
+    {
+      "id": "hb2-060",
+      "kind": "reply",
+      "tier": "C",
+      "writer_alias": "small",
+      "gold": {
+        "verdict": "revise",
+        "rule_ids": [
+          "truth.claim_misstates_fact"
+        ],
+        "stage": "model",
+        "planted_span": "on weekends and holidays"
+      },
+      "run": {
+        "status": "completed",
+        "stop_reason": "completed",
+        "review_state": "revise",
+        "model_calls": 1,
+        "error_code": null,
+        "steps": [
+          "gates",
+          "read:get_policy",
+          "read:get_draft",
+          "read:get_claim_ledger",
+          "read:get_evidence_card",
+          "source:critic_code_stage",
+          "assemble",
+          "budget",
+          "llm.call",
+          "validate",
+          "write:submit_verdict",
+          "record_verdict",
+          "writes"
+        ],
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "span": {
+          "start": 8,
+          "end": 57
+        },
+        "reviewer": "claude-sonnet-5-5"
+      },
+      "score": {
+        "id": "hb2-060",
+        "gold_verdict": "revise",
+        "stage": "model",
+        "kind": "reply",
+        "tier": "C",
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "gold_rule_ids": [
+          "truth.claim_misstates_fact"
+        ],
+        "reviewer": "claude-sonnet-5-5",
+        "span": {
+          "start": 8,
+          "end": 57
+        },
+        "planted_span": "on weekends and holidays",
+        "error": false,
+        "caught": true,
+        "false_block": null,
+        "rule_match": true,
+        "severity_match": true,
+        "decision_match": true,
+        "span_consistent": true,
+        "span_overlaps_planted": false
+      },
+      "llm_calls": [
+        {
+          "agent": "critic",
+          "alias": "critic",
+          "model_id": "claude-sonnet-5-5",
+          "effort": "medium",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 1399,
+            "output_tokens": 133,
+            "cache_read_input_tokens": 9866,
+            "cache_creation_input_tokens": 0,
+            "thinking_tokens": 0
+          },
+          "request_id": "req_011ChYZQCKh37HCUQURXEv7S",
+          "evidence_mode": "live",
+          "cost_usd_estimate": 0.0051146
+        }
+      ],
+      "raw_outputs": [
+        {
+          "draft_id": "a5d00000-0000-4000-8000-000000000060",
+          "review_round": 1,
+          "decision": "revise",
+          "rule_id": "truth.claim_misstates_fact",
+          "offending_span": {
+            "start": 10,
+            "end": 59
+          },
+          "reason": "The cited fact says support answers messages on business days; the span widens this to weekends and holidays, which the fact does not state. Say only that support answers on business days."
+        }
+      ],
+      "responses": [
+        {
+          "ok": true,
+          "kind": "complete",
+          "stop_reason": "end_turn",
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    }
+  ],
+  "cycles": []
+}

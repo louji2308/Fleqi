@@ -1,0 +1,52 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3a1e1111180a96fce9cb03bffca50e5e5c52c7824d18eeb788abb199e25eaed0",
+  "promptRef": "messenger.free_line@1.0.1",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"free_line\":\"Your setup paused at the signup to first project step, and new trial accounts receive a first-project template on their first day.\",\"claims\":[{\"claim_text\":\"Your setup paused at the signup to first project step\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\"},{\"claim_text\":\"new trial accounts receive a first-project template on their first day\",\"fact_version_id\":\"a4b00001-0000-4000-8000-000000000002\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 804,
+        "output_tokens": 486,
+        "cache_read_input_tokens": 4221,
+        "cache_creation_input_tokens": 430,
+        "thinking_tokens": 306
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYWMbx4HZEvw5QrQYg4K",
+      "costUsdEstimate": 0.00041936,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "free_line": "Your setup paused at the signup to first project step, and new trial accounts receive a first-project template on their first day.",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the signup to first project step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "new trial accounts receive a first-project template on their first day",
+            "fact_version_id": "a4b00001-0000-4000-8000-000000000002"
+          }
+        ]
+      }
+    }
+  }
+}

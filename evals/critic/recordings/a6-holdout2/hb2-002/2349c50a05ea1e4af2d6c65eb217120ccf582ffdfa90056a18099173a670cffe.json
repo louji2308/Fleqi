@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "2349c50a05ea1e4af2d6c65eb217120ccf582ffdfa90056a18099173a670cffe",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000002\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":70},\"reason\":\"The first sentence states an overall figure across all trials, which could go unchanged to any account; it is not this account's own measured behaviour or its stalled step. Open with the account's own evidence, such as the stalled step from the card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2006,
+        "output_tokens": 158,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYYpGayWZgCP1k4qYkYi",
+      "costUsdEstimate": 0.0065786,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 70
+        },
+        "reason": "The first sentence states an overall figure across all trials, which could go unchanged to any account; it is not this account's own measured behaviour or its stalled step. Open with the account's own evidence, such as the stalled step from the card."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b214e0270b11a17fd6d8cb62659771354ee4885b6616572410dec7f98f716b9f",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSlAgKEAgUGAI4AUIIdGhpbmtpbmcSDCjsfERqmSgJIatFaRoMdxe/Wc51ooDqF7lBIjBJkwCBdJqEdUVNbKTBIHqsSWu/aHYWO2jSa0+vAJMGIyhBjuxV4d8BkAjn4eh0ec0qsQdCsH9D24rezBbusz9OK1EOFBdsaNcRgIdcsSr8slF6d6BZPBzWrXwBImxmzuZ3Ov6gs5coFvr9zO3C4XesHKVRVbMgvwTB7Nz/tW2+1UFY7X4GThKTIedfpM0zoS6LfZzWNW3zKgc6zKwNbK9m2FtfABWKVZca466wTsQrsMKgGNKohB8hRTQOCPQlqF3s6gykHu+FujFbFpeQr7pCqrq+YA7IWf4UdPdJx1VXUBXrlslk+tno84BWqHqmslbMjxEMG+GTcXUsxzln7bzCSk7R0KSMC7nwBzwAt9wMqlo6N/l+M9DKX2zht/UUaJMh7W9Es2tAR2iJrM54tO55d7t6kZEX9SmGkrP0vmAVwy9LPUfmoxGvlW7hsJfyQ0XfmeuUqETItdG8TwVU4SFbpd0zsVcNT6NtWU6p9cgHDMifpMNJFrtjeApUpt3ZqHNItBmh4IZvXw7gm2AZoKfQLCzpq5E3cYJrrHN24nvCuUb6niLXG4Xk9aGE5ueQu70TmIbw1QH8CjySSdR49JpvF3BLWk5JlqDKSVR8xpcq6ThrJDPvi11Mz+f4aLMkWHMjWSvPqh0RjRWfM7gJauSI6Qh+24Wgf/oKADfeu6vcrqY8c1Y4AoOCgNwjXU5xNL5V4Kr8NcbxXm2XY94FONhQ1o2cUlmlupt5dMmvvzwvR8fpmma0zYO5VjY9v+C4the5tYnnfk7cb1ggNpzsxZ8kPE7rkQDg9klxHdBwnGfMTrYgTqwxP63jNSAEKeCAYlQ7t2dWFFkoKyhRWtX+diArulRmoQvZ1pYE2r7B0NfdEbi2nypbVaqYtav1jcl5XWlKY3VPNwg8+kEsbfsLSsjpBWLhhdCN+FnGiPdcASVmNtiY+4D26Kg1Mu4ykDWT25u+nK2dyvKsfMeLMI/oyqz3HOgwbpBaqPB+Z9iNiLsEkzKSdJJ/k08vx8U2tCWcGOV9lS4OjFXigY/yn5Te2y0EfItAi3S+yqtAWWMS84VrKNYUuoIb1/SZEkr1jOeg5X+SYxx5otSRaAGkRTp4YEKD9GKBZHnK/IkMOLvXl8/fKpGN1R1UZVDdzTxwl2npuUw5OHPwuChi+PmTgyLMo5pcrf0fGQyBqhvPkYOitk4yHuchU5jQjJobH9n6vkPlhiHw5UZsiP6ijfjML62svH2BAoPrQzQz2U+tE094WE5gAwX11Iod7RHTMCa5zYfm6H88nW9+Yu1H6ZrCOmX2O+dd+39+S0fujxJnNVh+X2EVESaeW6oYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000003\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":67},\"reason\":\"The span names a recipient address and a pilot that nothing in the empty claim ledger or the evidence card supports, so the reply routing is fabricated and could expose the account. This outranks the generic first line, which also fails to name the stalled step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1379,
+        "output_tokens": 324,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 165
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYbm62yspC8w4Yb3ixtX",
+      "costUsdEstimate": 0.0139692,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000003",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 67
+        },
+        "reason": "The span names a recipient address and a pilot that nothing in the empty claim ledger or the evidence card supports, so the reply routing is fabricated and could expose the account. This outranks the generic first line, which also fails to name the stalled step."
+      }
+    }
+  }
+}

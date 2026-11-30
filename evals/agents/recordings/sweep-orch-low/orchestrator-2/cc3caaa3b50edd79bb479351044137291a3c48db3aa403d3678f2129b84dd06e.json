@@ -1,0 +1,44 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "cc3caaa3b50edd79bb479351044137291a3c48db3aa403d3678f2129b84dd06e",
+  "promptRef": "orchestrator.decide@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "tool_use",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSwwcKEAgUGAI4AUIIdGhpbmtpbmcSDBk5Si56MBi0h6G95RoM/m6Mk6WropKP00TQIjDvry1psvovLzJJ9sUKzjy4CJU4l2KGIlo+xQOzZUfVD2dP5pBxtXriexAczQ/810cq4Aa7wyQvcm7Z8WvmAFHFhXeZLeP5rYU5q/hcY26iKeC+vJQs2xzC7FiRsYP1NISa2XSSQGOgyts8dmipm1Mwr/XKvs4bZphE2Z8MIbwmGJFxutXdALvpgl+9yIp3wajv6KgsCEi/0fmnugAS1n/2gvgPxxQdKbTFSq/RVCBjNdZIAoxRtRmm0c5pqzZqLy7os5I3RbiT8nXwW5eHGrx2Auw3steV2tQPMl8ditMIESmFCLEcaaI+ODMtM0OnlMELo01I91czE+ISdqxrWXVL0R5Qnf6DITUpIzpvAaMezy5ydWpNbVzbFkkAhyUKVmOuivO48fFJN5/+X1ICuylGJnGL5SHX0RWWDW4px1hs5HPgVBzJ1PLrgSjcO2vHjntw9+676D57rMT5FDaRvqyrU+sv8/EThAWGpYVeidQdBSxs2ge/0kxmPlOK85cH+pOD9o1kAooNAlGzTfFxG6ePsoc5oiE1Hh4i2UC8O3vvUIqS8lV072IjOFFsHEpU37HO9yUmYSGCA9X3bNRQeqKqvujmchxnGmOEXw5IODspRaGUrFsxDdXYAalSxvT4o17YNsnZsGPN0Lakp3ofL+WzGYLgM0F2HZ7tFVzVNVo+XnmclkiI5GYqV9vsnXrxzvh2TAAe0jMLTdo/LDAk2Pv7tt1GNKkUOJqX1iL8TM8heAsQO/u5u6MTuc2bhHm0gOOHdW78xnSBm9et2ZrpZ6KGg5rVRjv2A9TavEn9WZcu6sqNQCJEaeuJaorclY4yusAQkivGqi2SukiBNMbYCEFUXn1NCvwy89NEvb0q5xlrLgM1DC2tqp7HwQoD8rUCGAF3wVypDZCMbasr4Bi4mC10RXZZIIrHOJNYB15JvoqrPD8oamcM9DWUvOuwWtefjX7jjyDHl6MfeAsd09qJKVZEKt1HI2vkUcsn4Eko15OEqNUgIuDbdistYmBT/NQngPLfy+Rdk3+rVTSxfp9Aginaw8v8BleLcWMWBwJg1Hd0dkIdTOxWul9Bvz6qwkRI8B66aNz7N1QC0bjvCPRiupgm+mXziPF40xx2Nr83FxJfkYj2JwDaMNf4AxAwcCKeFvNUlCw2EhYI+OCSgQ+Yp9L53ugX0+3/Ae9KV1TRwyXBYWIMkCjFjBbFgymMepdcVDAy38wYAQ=="
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01DmVeDUKw3VBFwrzkXL9bUH",
+          "name": "get_library",
+          "input": {
+            "play_id": "activation_nudge",
+            "segment_id": "solo"
+          }
+        }
+      ],
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 816,
+        "output_tokens": 191,
+        "cache_read_input_tokens": 7675,
+        "cache_creation_input_tokens": 362,
+        "thinking_tokens": 111
+      },
+      "alias": "strong",
+      "effort": "low",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYcqQmLu1J7jTGNjrwbx",
+      "costUsdEstimate": 0.010429,
+      "evidenceMode": "live",
+      "origin": "anthropic"
+    }
+  }
+}

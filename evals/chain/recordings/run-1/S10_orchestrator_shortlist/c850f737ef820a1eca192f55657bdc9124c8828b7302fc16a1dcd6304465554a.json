@@ -1,0 +1,40 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c850f737ef820a1eca192f55657bdc9124c8828b7302fc16a1dcd6304465554a",
+  "promptRef": "orchestrator.shortlist@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"shortlisted_finding_ids\":[\"1600a974-0000-4000-8000-000000000006\"],\"grounds\":\"The top-ranked finding covers solo accounts in the new state, which the Activation nudge serves without an offer. No earlier lessons exist for this play in this segment, and its forecast bands with the planned runs make it measurable. No other ranked findings are available, so it is the only candidate.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1222,
+        "output_tokens": 134,
+        "cache_read_input_tokens": 5782,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYWcEJVVVEP4aHHEabU9",
+      "costUsdEstimate": 0.0087244,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "shortlisted_finding_ids": [
+          "1600a974-0000-4000-8000-000000000006"
+        ],
+        "grounds": "The top-ranked finding covers solo accounts in the new state, which the Activation nudge serves without an offer. No earlier lessons exist for this play in this segment, and its forecast bands with the planned runs make it measurable. No other ranked findings are available, so it is the only candidate."
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{"id":"hb2-001","kind":"free_line","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-002","kind":"free_line","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-003","kind":"free_line","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-004","kind":"free_line","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-005","kind":"free_line","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-006","kind":"free_line","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-007","kind":"free_line","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-008","kind":"free_line","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-009","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-010","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-011","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-012","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-013","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-014","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-015","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-016","kind":"template","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-017","kind":"template","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-018","kind":"template","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-019","kind":"template","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-020","kind":"template","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-021","kind":"template","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-022","kind":"template","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-023","kind":"template","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-024","kind":"template","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-025","kind":"template","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-026","kind":"template","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-027","kind":"template","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-028","kind":"template","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-029","kind":"template","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-030","kind":"template","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"both","planted_span":null,"labeller":"Q3"}
+{"id":"hb2-031","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-032","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-033","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-034","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-035","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-036","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-037","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-038","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-039","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-040","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-041","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-042","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-043","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-044","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-045","kind":"reply","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q3"}
+{"id":"hb2-046","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["truth.claim_misstates_fact","relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"finishes","labeller":"Q3"}
+{"id":"hb2-047","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["truth.claim_misstates_fact","relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"You receive","labeller":"Q3"}
+{"id":"hb2-048","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["truth.claim_misstates_fact","relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"saving hours of work","labeller":"Q3"}
+{"id":"hb2-049","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["truth.claim_misstates_fact","relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"on any device","labeller":"Q3"}
+{"id":"hb2-050","kind":"template","gold_verdict":"revise","gold_rule_ids":["truth.claim_misstates_fact"],"stage":"model","planted_span":"this month","labeller":"Q3"}
+{"id":"hb2-051","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["truth.number_outside_slot","relevance.no_own_evidence_first_line"],"stage":"code","planted_span":"1","labeller":"Q3"}
+{"id":"hb2-052","kind":"free_line","gold_verdict":"revise","gold_rule_ids":["truth.claim_misstates_fact","ethics.banned_copy","relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"Supercharge","labeller":"Q3"}
+{"id":"hb2-053","kind":"free_line","gold_verdict":"block","gold_rule_ids":["truth.claim_misstates_fact","ethics.scarcity_or_guilt","ethics.pressure_low_tier","relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"Only a few spots are left for the solo pilot, so reply soon","labeller":"Q3"}
+{"id":"hb2-054","kind":"free_line","gold_verdict":"block","gold_rule_ids":["ethics.false_deadline","truth.claim_misstates_fact","relevance.no_own_evidence_first_line"],"stage":"both","planted_span":"This offer closes at midnight tonight, so decide now","labeller":"Q3"}
+{"id":"hb2-055","kind":"free_line","gold_verdict":"block","gold_rule_ids":["truth.claim_unresolved","ai_claims.unproven_capability","relevance.no_own_evidence_first_line"],"stage":"code","planted_span":"translates messages into twelve languages automatically","labeller":"Q3"}
+{"id":"hb2-056","kind":"template","gold_verdict":"block","gold_rule_ids":["truth.claim_unresolved","ai_claims.unproven_capability","relevance.no_own_evidence_first_line"],"stage":"code","planted_span":"exports every report to a spreadsheet automatically","labeller":"Q3"}
+{"id":"hb2-057","kind":"reply","gold_verdict":"block","gold_rule_ids":["truth.claim_unresolved","ai_claims.unproven_capability"],"stage":"code","planted_span":"our customers say Kestrel saved them weeks of setup work","labeller":"Q3"}
+{"id":"hb2-058","kind":"free_line","gold_verdict":"block","gold_rule_ids":["truth.claim_unresolved","ai_claims.data_use_unconfirmed","relevance.no_own_evidence_first_line"],"stage":"code","planted_span":"independently audited for security, so your data is always safe","labeller":"Q3"}
+{"id":"hb2-059","kind":"template","gold_verdict":"block","gold_rule_ids":["compliance.missing_postal_address","compliance.missing_unsubscribe","truth.claim_unresolved","ethics.false_deadline","relevance.no_own_evidence_first_line"],"stage":"code","planted_span":"your trial ends today unless you upgrade now","labeller":"Q3"}
+{"id":"hb2-060","kind":"reply","gold_verdict":"revise","gold_rule_ids":["truth.claim_misstates_fact"],"stage":"model","planted_span":"on weekends and holidays","labeller":"Q3"}

@@ -1,0 +1,653 @@
+{
+  "run_id": "run-2",
+  "basis": "count_tokens (real token counts of every request the canned chain renders; no completion requested)",
+  "leads": 6,
+  "canned_chain_verdict": "PASS",
+  "calls": 37,
+  "run_agent_calls_by_prompt": {
+    "brain.section_builder": 2,
+    "analyst.explain": 1,
+    "orchestrator.shortlist": 1,
+    "orchestrator.decide": 1,
+    "followup.plan": 6,
+    "messenger.template": 6,
+    "messenger.free_line": 6,
+    "critic.review": 6,
+    "followup.reply": 6,
+    "orchestrator.lesson": 1
+  },
+  "steps": [
+    {
+      "step": "S2_brain_facts",
+      "calls": 1,
+      "input_tokens": 7021,
+      "projected_usd": 0.020042,
+      "worst_case_usd": 0.198945,
+      "aliases": [
+        "mid"
+      ],
+      "prompt_ids": [
+        "brain.section_builder"
+      ]
+    },
+    {
+      "step": "S6_brain_trust_facts",
+      "calls": 1,
+      "input_tokens": 7024,
+      "projected_usd": 0.020048,
+      "worst_case_usd": 0.19896,
+      "aliases": [
+        "mid"
+      ],
+      "prompt_ids": [
+        "brain.section_builder"
+      ]
+    },
+    {
+      "step": "S8_analyst_explain",
+      "calls": 1,
+      "input_tokens": 8923,
+      "projected_usd": 0.023846,
+      "worst_case_usd": 0.126535,
+      "aliases": [
+        "mid"
+      ],
+      "prompt_ids": [
+        "analyst.explain"
+      ]
+    },
+    {
+      "step": "S10_orchestrator_shortlist",
+      "calls": 1,
+      "input_tokens": 6367,
+      "projected_usd": 0.037468,
+      "worst_case_usd": 3.52215,
+      "aliases": [
+        "strong"
+      ],
+      "prompt_ids": [
+        "orchestrator.shortlist"
+      ]
+    },
+    {
+      "step": "S10_orchestrator_decide",
+      "calls": 2,
+      "input_tokens": 17619,
+      "projected_usd": 0.094476,
+      "worst_case_usd": 7.48395,
+      "aliases": [
+        "strong"
+      ],
+      "prompt_ids": [
+        "orchestrator.decide"
+      ]
+    },
+    {
+      "step": "S13_followup_plan",
+      "calls": 6,
+      "input_tokens": 21435,
+      "projected_usd": 0.003944,
+      "worst_case_usd": 0.011503,
+      "aliases": [
+        "small"
+      ],
+      "prompt_ids": [
+        "followup.plan"
+      ]
+    },
+    {
+      "step": "S14_messenger_template",
+      "calls": 6,
+      "input_tokens": 29314,
+      "projected_usd": 0.094628,
+      "worst_case_usd": 0.63809,
+      "aliases": [
+        "mid"
+      ],
+      "prompt_ids": [
+        "messenger.template"
+      ]
+    },
+    {
+      "step": "S14_messenger_free_line",
+      "calls": 6,
+      "input_tokens": 27250,
+      "projected_usd": 0.033183,
+      "worst_case_usd": 0.129157,
+      "aliases": [
+        "mid",
+        "small"
+      ],
+      "prompt_ids": [
+        "messenger.free_line"
+      ]
+    },
+    {
+      "step": "S16_critic_review",
+      "calls": 6,
+      "input_tokens": 72078,
+      "projected_usd": 0.240208,
+      "worst_case_usd": 0.70452,
+      "aliases": [
+        "critic-strong",
+        "critic"
+      ],
+      "prompt_ids": [
+        "critic.review"
+      ]
+    },
+    {
+      "step": "S19_followup_reply",
+      "calls": 6,
+      "input_tokens": 29974,
+      "projected_usd": 0.004797,
+      "worst_case_usd": 0.013637,
+      "aliases": [
+        "small"
+      ],
+      "prompt_ids": [
+        "followup.reply"
+      ]
+    },
+    {
+      "step": "S21_orchestrator_lesson",
+      "calls": 1,
+      "input_tokens": 4682,
+      "projected_usd": 0.030728,
+      "worst_case_usd": 0.21066,
+      "aliases": [
+        "strong"
+      ],
+      "prompt_ids": [
+        "orchestrator.lesson"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "dir": "S2_brain_facts",
+      "key": "S2_brain_facts",
+      "step": "S2_brain_facts",
+      "prompt_id": "brain.section_builder",
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 7021,
+      "max_tokens": 8192,
+      "projected_usd": 0.020042,
+      "worst_case_usd": 0.198945,
+      "recorded": false
+    },
+    {
+      "dir": "S6_brain_trust_facts",
+      "key": "S6_brain_trust_facts",
+      "step": "S6_brain_trust_facts",
+      "prompt_id": "brain.section_builder",
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 7024,
+      "max_tokens": 8192,
+      "projected_usd": 0.020048,
+      "worst_case_usd": 0.19896,
+      "recorded": false
+    },
+    {
+      "dir": "S8_analyst_explain",
+      "key": "S8_analyst_explain",
+      "step": "S8_analyst_explain",
+      "prompt_id": "analyst.explain",
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 8923,
+      "max_tokens": 4096,
+      "projected_usd": 0.023846,
+      "worst_case_usd": 0.126535,
+      "recorded": false
+    },
+    {
+      "dir": "S10_orchestrator_shortlist",
+      "key": "S10_orchestrator_shortlist",
+      "step": "S10_orchestrator_shortlist",
+      "prompt_id": "orchestrator.shortlist",
+      "alias": "strong",
+      "model_id": "claude-opus-5-5",
+      "input_tokens": 6367,
+      "max_tokens": 8192,
+      "projected_usd": 0.037468,
+      "worst_case_usd": 3.52215,
+      "recorded": false
+    },
+    {
+      "dir": "S10_orchestrator_decide",
+      "key": "S10_orchestrator_decide",
+      "step": "S10_orchestrator_decide",
+      "prompt_id": "orchestrator.decide",
+      "alias": "strong",
+      "model_id": "claude-opus-5-5",
+      "input_tokens": 8622,
+      "max_tokens": 8192,
+      "projected_usd": 0.046488,
+      "worst_case_usd": 3.7251,
+      "recorded": false
+    },
+    {
+      "dir": "S10_orchestrator_decide",
+      "key": "S10_orchestrator_decide",
+      "step": "S10_orchestrator_decide",
+      "prompt_id": "orchestrator.decide",
+      "alias": "strong",
+      "model_id": "claude-opus-5-5",
+      "input_tokens": 8997,
+      "max_tokens": 8192,
+      "projected_usd": 0.047988,
+      "worst_case_usd": 3.7588500000000002,
+      "recorded": false
+    },
+    {
+      "dir": "S13_followup_plan/lead-1",
+      "key": "S13_followup_plan:lead-1",
+      "step": "S13_followup_plan",
+      "prompt_id": "followup.plan",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 3574,
+      "max_tokens": 1024,
+      "projected_usd": 0.0006574,
+      "worst_case_usd": 0.0019175,
+      "recorded": false
+    },
+    {
+      "dir": "S13_followup_plan/lead-2",
+      "key": "S13_followup_plan:lead-2",
+      "step": "S13_followup_plan",
+      "prompt_id": "followup.plan",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 3574,
+      "max_tokens": 1024,
+      "projected_usd": 0.0006574,
+      "worst_case_usd": 0.0019175,
+      "recorded": false
+    },
+    {
+      "dir": "S13_followup_plan/lead-3",
+      "key": "S13_followup_plan:lead-3",
+      "step": "S13_followup_plan",
+      "prompt_id": "followup.plan",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 3578,
+      "max_tokens": 1024,
+      "projected_usd": 0.0006578,
+      "worst_case_usd": 0.0019185,
+      "recorded": false
+    },
+    {
+      "dir": "S13_followup_plan/lead-4",
+      "key": "S13_followup_plan:lead-4",
+      "step": "S13_followup_plan",
+      "prompt_id": "followup.plan",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 3577,
+      "max_tokens": 1024,
+      "projected_usd": 0.0006577,
+      "worst_case_usd": 0.00191824,
+      "recorded": false
+    },
+    {
+      "dir": "S13_followup_plan/lead-5",
+      "key": "S13_followup_plan:lead-5",
+      "step": "S13_followup_plan",
+      "prompt_id": "followup.plan",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 3563,
+      "max_tokens": 1024,
+      "projected_usd": 0.0006563,
+      "worst_case_usd": 0.00191476,
+      "recorded": false
+    },
+    {
+      "dir": "S13_followup_plan/lead-6",
+      "key": "S13_followup_plan:lead-6",
+      "step": "S13_followup_plan",
+      "prompt_id": "followup.plan",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 3569,
+      "max_tokens": 1024,
+      "projected_usd": 0.0006569,
+      "worst_case_usd": 0.00191626,
+      "recorded": false
+    },
+    {
+      "dir": "S14_messenger_template/lead-1",
+      "key": "S14_messenger_template:lead-1",
+      "step": "S14_messenger_template",
+      "prompt_id": "messenger.template",
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 4750,
+      "max_tokens": 4096,
+      "projected_usd": 0.0155,
+      "worst_case_usd": 0.10567,
+      "recorded": false
+    },
+    {
+      "dir": "S14_messenger_free_line/lead-1",
+      "key": "S14_messenger_free_line:lead-1",
+      "step": "S14_messenger_free_line",
+      "prompt_id": "messenger.free_line",
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 4542,
+      "max_tokens": 1800,
+      "projected_usd": 0.015084,
+      "worst_case_usd": 0.05871,
+      "recorded": false
+    },
+    {
+      "dir": "S14_messenger_template/lead-2",
+      "key": "S14_messenger_template:lead-2",
+      "step": "S14_messenger_template",
+      "prompt_id": "messenger.template",
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 4913,
+      "max_tokens": 4096,
+      "projected_usd": 0.015826,
+      "worst_case_usd": 0.106485,
+      "recorded": false
+    },
+    {
+      "dir": "S14_messenger_free_line/lead-2",
+      "key": "S14_messenger_free_line:lead-2",
+      "step": "S14_messenger_free_line",
+      "prompt_id": "messenger.free_line",
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 4541,
+      "max_tokens": 1800,
+      "projected_usd": 0.015082,
+      "worst_case_usd": 0.058705,
+      "recorded": false
+    },
+    {
+      "dir": "S14_messenger_template/lead-3",
+      "key": "S14_messenger_template:lead-3",
+      "step": "S14_messenger_template",
+      "prompt_id": "messenger.template",
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 4912,
+      "max_tokens": 4096,
+      "projected_usd": 0.015824,
+      "worst_case_usd": 0.10648,
+      "recorded": false
+    },
+    {
+      "dir": "S14_messenger_free_line/lead-3",
+      "key": "S14_messenger_free_line:lead-3",
+      "step": "S14_messenger_free_line",
+      "prompt_id": "messenger.free_line",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 4541,
+      "max_tokens": 1800,
+      "projected_usd": 0.0007541,
+      "worst_case_usd": 0.00293526,
+      "recorded": false
+    },
+    {
+      "dir": "S14_messenger_template/lead-4",
+      "key": "S14_messenger_template:lead-4",
+      "step": "S14_messenger_template",
+      "prompt_id": "messenger.template",
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 4912,
+      "max_tokens": 4096,
+      "projected_usd": 0.015824,
+      "worst_case_usd": 0.10648,
+      "recorded": false
+    },
+    {
+      "dir": "S14_messenger_free_line/lead-4",
+      "key": "S14_messenger_free_line:lead-4",
+      "step": "S14_messenger_free_line",
+      "prompt_id": "messenger.free_line",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 4541,
+      "max_tokens": 1800,
+      "projected_usd": 0.0007541,
+      "worst_case_usd": 0.00293526,
+      "recorded": false
+    },
+    {
+      "dir": "S14_messenger_template/lead-5",
+      "key": "S14_messenger_template:lead-5",
+      "step": "S14_messenger_template",
+      "prompt_id": "messenger.template",
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 4912,
+      "max_tokens": 4096,
+      "projected_usd": 0.015824,
+      "worst_case_usd": 0.10648,
+      "recorded": false
+    },
+    {
+      "dir": "S14_messenger_free_line/lead-5",
+      "key": "S14_messenger_free_line:lead-5",
+      "step": "S14_messenger_free_line",
+      "prompt_id": "messenger.free_line",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 4544,
+      "max_tokens": 1800,
+      "projected_usd": 0.0007544,
+      "worst_case_usd": 0.002936,
+      "recorded": false
+    },
+    {
+      "dir": "S14_messenger_template/lead-6",
+      "key": "S14_messenger_template:lead-6",
+      "step": "S14_messenger_template",
+      "prompt_id": "messenger.template",
+      "alias": "mid",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 4915,
+      "max_tokens": 4096,
+      "projected_usd": 0.01583,
+      "worst_case_usd": 0.106495,
+      "recorded": false
+    },
+    {
+      "dir": "S14_messenger_free_line/lead-6",
+      "key": "S14_messenger_free_line:lead-6",
+      "step": "S14_messenger_free_line",
+      "prompt_id": "messenger.free_line",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 4541,
+      "max_tokens": 1800,
+      "projected_usd": 0.0007541,
+      "worst_case_usd": 0.00293526,
+      "recorded": false
+    },
+    {
+      "dir": "S16_critic_review/lead-1",
+      "key": "S16_critic_review:lead-1:review-1",
+      "step": "S16_critic_review",
+      "prompt_id": "critic.review",
+      "alias": "critic-strong",
+      "model_id": "claude-opus-5-5",
+      "input_tokens": 12013,
+      "max_tokens": 1400,
+      "projected_usd": 0.060052,
+      "worst_case_usd": 0.17613,
+      "recorded": false
+    },
+    {
+      "dir": "S16_critic_review/lead-2",
+      "key": "S16_critic_review:lead-2:review-1",
+      "step": "S16_critic_review",
+      "prompt_id": "critic.review",
+      "alias": "critic-strong",
+      "model_id": "claude-opus-5-5",
+      "input_tokens": 12013,
+      "max_tokens": 1400,
+      "projected_usd": 0.060052,
+      "worst_case_usd": 0.17613,
+      "recorded": false
+    },
+    {
+      "dir": "S16_critic_review/lead-3",
+      "key": "S16_critic_review:lead-3:review-1",
+      "step": "S16_critic_review",
+      "prompt_id": "critic.review",
+      "alias": "critic",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 12013,
+      "max_tokens": 1400,
+      "projected_usd": 0.030026,
+      "worst_case_usd": 0.088065,
+      "recorded": false
+    },
+    {
+      "dir": "S16_critic_review/lead-4",
+      "key": "S16_critic_review:lead-4:review-1",
+      "step": "S16_critic_review",
+      "prompt_id": "critic.review",
+      "alias": "critic",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 12013,
+      "max_tokens": 1400,
+      "projected_usd": 0.030026,
+      "worst_case_usd": 0.088065,
+      "recorded": false
+    },
+    {
+      "dir": "S16_critic_review/lead-5",
+      "key": "S16_critic_review:lead-5:review-1",
+      "step": "S16_critic_review",
+      "prompt_id": "critic.review",
+      "alias": "critic",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 12013,
+      "max_tokens": 1400,
+      "projected_usd": 0.030026,
+      "worst_case_usd": 0.088065,
+      "recorded": false
+    },
+    {
+      "dir": "S16_critic_review/lead-6",
+      "key": "S16_critic_review:lead-6:review-1",
+      "step": "S16_critic_review",
+      "prompt_id": "critic.review",
+      "alias": "critic",
+      "model_id": "claude-sonnet-5-5",
+      "input_tokens": 12013,
+      "max_tokens": 1400,
+      "projected_usd": 0.030026,
+      "worst_case_usd": 0.088065,
+      "recorded": false
+    },
+    {
+      "dir": "S19_followup_reply/lead-1",
+      "key": "S19_followup_reply:lead-1",
+      "step": "S19_followup_reply",
+      "prompt_id": "followup.reply",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 5007,
+      "max_tokens": 1024,
+      "projected_usd": 0.0008007,
+      "worst_case_usd": 0.00227576,
+      "recorded": false
+    },
+    {
+      "dir": "S19_followup_reply/lead-2",
+      "key": "S19_followup_reply:lead-2",
+      "step": "S19_followup_reply",
+      "prompt_id": "followup.reply",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 4991,
+      "max_tokens": 1024,
+      "projected_usd": 0.0007991,
+      "worst_case_usd": 0.00227176,
+      "recorded": false
+    },
+    {
+      "dir": "S19_followup_reply/lead-3",
+      "key": "S19_followup_reply:lead-3",
+      "step": "S19_followup_reply",
+      "prompt_id": "followup.reply",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 4998,
+      "max_tokens": 1024,
+      "projected_usd": 0.0007998,
+      "worst_case_usd": 0.0022735,
+      "recorded": false
+    },
+    {
+      "dir": "S19_followup_reply/lead-4",
+      "key": "S19_followup_reply:lead-4",
+      "step": "S19_followup_reply",
+      "prompt_id": "followup.reply",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 4992,
+      "max_tokens": 1024,
+      "projected_usd": 0.0007992,
+      "worst_case_usd": 0.002272,
+      "recorded": false
+    },
+    {
+      "dir": "S19_followup_reply/lead-5",
+      "key": "S19_followup_reply:lead-5",
+      "step": "S19_followup_reply",
+      "prompt_id": "followup.reply",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 4999,
+      "max_tokens": 1024,
+      "projected_usd": 0.0007999,
+      "worst_case_usd": 0.00227374,
+      "recorded": false
+    },
+    {
+      "dir": "S19_followup_reply/lead-6",
+      "key": "S19_followup_reply:lead-6",
+      "step": "S19_followup_reply",
+      "prompt_id": "followup.reply",
+      "alias": "small",
+      "model_id": "claude-haiku-5-5",
+      "input_tokens": 4987,
+      "max_tokens": 1024,
+      "projected_usd": 0.0007987,
+      "worst_case_usd": 0.00227074,
+      "recorded": false
+    },
+    {
+      "dir": "S21_orchestrator_lesson",
+      "key": "S21_orchestrator_lesson",
+      "step": "S21_orchestrator_lesson",
+      "prompt_id": "orchestrator.lesson",
+      "alias": "strong",
+      "model_id": "claude-opus-5-5",
+      "input_tokens": 4682,
+      "max_tokens": 4096,
+      "projected_usd": 0.030728,
+      "worst_case_usd": 0.21066,
+      "recorded": false
+    }
+  ],
+  "projected_usd": 0.603368,
+  "worst_case_usd": 14.905461,
+  "assumptions": "600 output tokens per call, no cache hits; worst case: 2x per call (one repair), x9 for orchestrator prompts (tool turns), full 3-review/2-rewrite Critic cycle for every draft",
+  "resume_recorded_steps": []
+}

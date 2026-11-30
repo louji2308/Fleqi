@@ -1,0 +1,56 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a42314f2996711b0f6ff633b758d7b42a5138fbcead2ab0d18e07539fb722186",
+  "promptRef": "messenger.template@1.1.0",
+  "alias": "mid",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"play_id\":\"activation_nudge\",\"step_id\":\"s1\",\"subject\":\"A note about your setup\",\"blocks\":[{\"kind\":\"fixed\",\"text\":\"Hi there,\"},{\"kind\":\"free_line\"},{\"kind\":\"fixed\",\"text\":\"I am writing in case a reply from you would help.\"},{\"kind\":\"fixed\",\"text\":\"If something is in the way, reply to this email and tell us what it is.\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 813,
+        "output_tokens": 135,
+        "cache_read_input_tokens": 4548,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "mid",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYY6KYQHR4VAzgsUHMwS",
+      "costUsdEstimate": 0.0034308,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "play_id": "activation_nudge",
+        "step_id": "s1",
+        "subject": "A note about your setup",
+        "blocks": [
+          {
+            "kind": "fixed",
+            "text": "Hi there,"
+          },
+          {
+            "kind": "free_line"
+          },
+          {
+            "kind": "fixed",
+            "text": "I am writing in case a reply from you would help."
+          },
+          {
+            "kind": "fixed",
+            "text": "If something is in the way, reply to this email and tell us what it is."
+          }
+        ]
+      }
+    }
+  }
+}

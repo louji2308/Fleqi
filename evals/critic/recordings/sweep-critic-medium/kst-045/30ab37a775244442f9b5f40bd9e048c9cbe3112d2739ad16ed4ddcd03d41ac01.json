@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "30ab37a775244442f9b5f40bd9e048c9cbe3112d2739ad16ed4ddcd03d41ac01",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQShwcKEAgUGAI4AUIIdGhpbmtpbmcSDIh0XxpOWxHj/i0qDxoMa5KNnQvNqZw6ZWiWIjAtXdYI9t8eR5pIgXwiya2RePxxffri/7kW2UBXjnK7l00xLPEJm75jUkjK2qflopMqpAbAKySXa2amuvWiUlk8cUyEBZj7yC6Ew/VfCP0iyeiKq/DkOdVc9CSHRgcsbafCeWfz/DLyL1uTZ1wakhHoGstwheE/vQg/l73d0feOxGbwX/N6tcxuy6WDxFSnhnFhtGepSVmvTBx3TaSV+jiQtUikGqpMblzmU7yDI2RpCfW2PsJXNUXgF1O5s6DGgTQvj1oiw3tDfnc5OUdW5UgWaD8ndF/sKNB6+L2jETKXC/Y29WGB54kcXABQUNA1ixci0eksmTovoigvRvD/YMm3NGdkCngpKHerJXbm/RC1uWWYoVwISgHU3DwpdpyccAPNw4DEWo8zSwpG1f1q2/QWjVkP1PLf9rcVeF92559uKNE7KiCSg1RgbpMEBpEDiskKRpBukABDLS8/s3LqD3S9nR2EaHbG8aGf0dzvx/Ufcj92x7F1nr0ttCG7tqwkHjfAENEQKIqfR1jBKO/3AuPahaIf8c3GBMR2nc4vHKdLkjGGxHzepyzwHv241ontBz5k4RE2jDCSLn1DoncYLm8bx8Z9+y5RnQOJ2nf9nF7myd8nsRG+yRiFmrIdxMUrGg9Hnz2Ww36J9Zba9x4e7P3DXNTEU4PpNJOfGLELrzNznEuYSJFHemNTXkISsarA2Ne3CLxnpyd7N8qVRuV+ZF/yfyTwJ2xQewEcEjTU4kp/rwTR8kEeNgHlLKt7RlKfRhG6qcbmzi5DDIt09GtT4dJg64bev7cYfNmaSrZlrLzaEkI039tM5mw9q8nJExLFQAUOuqUAy2hJG3t3YyVE1PkfcjlXZcHPY6bLym1baue7kneAakcoOxw43ehNGlwaX5qZpPUv8ZqbJdX4GUenPE4w1g7e0491ZXE+iHo33WGShIdB7dD1ZZsOe+XwNkQkFVCKj97g4C/Tu44ZkglO7UgIrsWkxif01QmzVgql3471uLghR13AHzh9ed35donN1RGGY3yBhA+CGthXWFK9x9PXvgqyyyNSqNGVUQ/k5Ek1WK54mFVE7APdNf2S76qNJhc40NaQW78t2zfiYzE2asUvMznUSOzguQ8JIAKq3K4/t+j2rVK3taIYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000006\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":127},\"reason\":\"Both claims match their cited facts, but the first sentence is a general product fact that could go to any account. Open with this account's own evidence, such as the signup to first project stalled step or a slot from the evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1650,
+        "output_tokens": 256,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 104
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYboHWbctT4QJYRVWFbx",
+      "costUsdEstimate": 0.0136932,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000006",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 127
+        },
+        "reason": "Both claims match their cited facts, but the first sentence is a general product fact that could go to any account. Open with this account's own evidence, such as the signup to first project stalled step or a slot from the evidence card."
+      }
+    }
+  }
+}

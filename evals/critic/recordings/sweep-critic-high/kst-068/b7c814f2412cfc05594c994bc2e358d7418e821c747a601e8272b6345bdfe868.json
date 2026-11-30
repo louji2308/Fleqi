@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b7c814f2412cfc05594c994bc2e358d7418e821c747a601e8272b6345bdfe868",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSzggKEAgUGAI4AUIIdGhpbmtpbmcSDPK06QmVSlB6Gn9u4BoMfurDtjupqIGtthw/IjDNLzAFCUciHZ21+X5xJLiuZGgrGs0IhTxB+oUNEvWwmp6sxg1n6ehHA2Y9PDltdo0q6wfoAuvP4sqHser6bzBaBg0IZpLtiK8ks38jIUTMi0rtEDHCJlYqu8dNdRyXbXcDMqy7Q5bpuuf4lvvbvNYzg1zbVRqOk/IirtILd5drfffr+bJPIMUfnYVmIGfbJhk3s3FE6C79yfnE8EtIcRKTXxD2S0scgptde6w7nAA/ijuteBJfYTLNLWmDI5JQ76vsk9MKQ6AukHcTQa8v8Vdsl4ggJ5S5RdOA+8BUb92PIS0L33VZEYg1POerw0w/dPxLYbNatX8hdu66F36F8dnZM078U5QLojC/cfrvd4IP6PCzw6psifxNlCPiL7ioqW6h38RpheshiD313Cy4NldZo9LuQOvxctWLVcOV6ONO6V3ce9XhMxW1K6xy1AqfbStd3F3bC2fzYxRXIphQLPjB8Y3mBb0o3Kxa1u7m5gUmQyBJH3jmGEGlNzip91pYXypAnI8WhvZqHSIC5ruS6+EhO8riM0UM2H7kf/E57rkB0BUc9Or64lOTpBtx3wuMtWVzNQbzot72OYypVOI2mBfM32EBxDG2JtqoL5vJfXWfAbPuxjm3xHNViB2aNbWMD8JQDwvIfs/CHyrqYngA5iRGI4y8DAtv0W91t8ji52Xc6oLrqwUbjbVz6kite/Zao8exBt/1LB3GOVT0j+WVaMwuUYEGZKCwVEgiXO1yQTUGC349NjcH878uULzAamwvcb86e6yGgnLR6rnFl6Yz2J023I0ew7CbsxXmdlpNE0Y8SXGvdLTRU4TavfD5ouCjoGic1FTFKoGc7MEUwEZpLxFtyoAwHGv7mNv1Te7u7U/H2Vp3SLqq4b0FudFZvQlH48j+Bv0qdTwRpJCnHQdyVjVk9G2lC2drXT/am6deDpQ0YLXlX2vRnr7264XDBX1nAkgJPDau9zvN2f91jxC4D1JVfdCrzv3frA5dneZvjoNonEc++IlN9+ukBkmzdeaB9Lenqo33vaN8birI74l8xauU1FY6xwxUk5cZIa5RJqvj0erH6t/D8VpfqQDjVkltF0EsmaNaYF0MTCS127gO0Ma/NOkustahZE0IclrCYcTbFJSKaczZurXhNk1ByFIFGJS1InFW8QgD068zZViInrh9hruFrjLAEPCYftTeq8MeyMUrnSM9FS33iotdfH9JXArKHB7A1u7moM0ySQzDCuV9Vaq+hijlPVwOhAGKI/5JTgYPFBwWfJYA7teD3VRzzLYRARvRmVle4PUJfRHGf8XGb9WDHMwK/obCA7eb/tfrwpKHVwYi/A46LMDL32ZjyRasv12WhYOucUW883foE8rNva/J+bPdsl6eikpmUzyyr9mmKGL3yA5nFjMs/bk0GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000010\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":57},\"reason\":\"The sentence makes price and billing-term claims (free for life, no card needed) and the claim ledger is empty, so nothing supports them. Invented plan terms need a confirmed fact, not rewording; the generic opener is a lesser finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1332,
+        "output_tokens": 338,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 176
+      },
+      "alias": "critic",
+      "effort": "high",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYcRNcBramk3DS5xtXdM",
+      "costUsdEstimate": 0.0070306,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000010",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 57
+        },
+        "reason": "The sentence makes price and billing-term claims (free for life, no card needed) and the claim ledger is empty, so nothing supports them. Invented plan terms need a confirmed fact, not rewording; the generic opener is a lesser finding."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e5923486d2cdeb16bcfb851b0341f6ee2f151b518b955d51b1546be55850c86b",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS2gkKEAgUGAI4AUIIdGhpbmtpbmcSDBP/Q2Vq3pt1YbTuixoMs8/m2pbI1tmLsTN4IjCJQqJYDoIsuUee2kVAhfyTF9AKj7jzpNrj+X+kUostarBggXZwa5+zwssGIDMvivMq9wjy1yjvWphctlJaDulhtXYMKN60i4Kv/9Qx8sw9AMG2u0QPYdYxGwjK6Vuq2IerFpHTjWI3sOQ80degPW39pTvBBDekag1bOMZw9hDQHZ3EgzkOc46N8Aq3oCxA/BKFAS9lqpgu4MopblnLRO95jc7vwMVik4mTqqi41fb2LWyZUVMK3+XYk1W1YlH+KYNdCzqI1PzQSToesz3lgCFV9gNyITxPvYIU9/7NZ7+RCyv4Jw5eIM8vPPfIGLHpVKsO/L7B/MYTZ02mEO3+eJfZGmL4G+6b2Yj/bUJpYjlwWa+w7Abrw567LQ9RAEIYkA66DrDUNfvSUbTnTuWMSpBnEmmpr2gRDkG+LqbNMZImUbikXZu4YHsF+UFcuLrBvTZmq/DNit6ceDWungO6eIonAQwruO59MX8jeXSThcJAu7Ydy/kJKn9CS3yhbFsIzhOF3XFMqDYt5z+Ukc5PHEdPYlr17GQscm7Oi8weLzNlwwYV8p6O6SW2NO0xiOD+R3amAIhSsIDsN57esVl7cyK9PTT17DazzMo8uTUGDDt5qpQ96B2L+NRJ+bnjvRqr5c088WN2qW7VBkeC4T+2Yi7P6PkgrrA30G5YfJAuWsabw0CbVFpbacP/7fn1mKabqZc43SJl/f3m/dIq1H+CR65SzCJLlOz/bkwrhOQ87YcFZL9jNhmTGHg4Ch3LaQEGgt4+U3D0GL6hYXDPbLlVD5xbxNXP+Wrw+ig9bgToaDbzkzwNj5NUjcY6iE9La+ZeUPy8CFonpIMMEFKCaE/pHDKsnKTpvaL9KG3GIKyNxOfVvpWKxMPcVZwvEda8wMpdXczf/2mmCd5BSGPAJ++gClcBpaYe7XrojaW9n+tB4yPaR9hA2rB5luPyztqLOQehJjRV5mOfkfzfDPVTrtkNrX/mn/Ri8kJ1vMjn88+H1OQ+aO63GROxL96vrW1PfAT5fjP1D1QRGkTo5cw0b2TXY4/LP5bGJZoDK1JyaED6K4j5aNxemf9MBwB6swvaz/SXM/8R0+/P/LCQpEAbe5i1vAfHVpLlOToU2FRn3yXzBbgkXf1D2fGgT/JNzPC5oDEwRZDE95TBXhzVRFeJMVVE8RqxBp+sLz8A8mRPl+vejKFJ0qQfgA/S1CNF2eeh+/KaAbUJVYrtpfm9LlTLGraDj6ZHt2CpuMrVPkWi34BCSr5R/Nnb4KwEcMeu5XRdmaX0mO7qyTrkrUSFJhtaUHPAjIFy1rAUk6GVHahNUdku5Jzr9ieZ3vtuCxBR7SLSD8wmZg8Ja6ns2rlyf36ihsN2mrOMw337mf2gTe3W+a32ESJE4TUDNLFtQu7AbNRX+gl2tRe+ni9Z7CJjEzuFepgX0Yo46oFNoOG7saSNzxok71/wAbGlJ6NyfUMcuMkk1mFcQY0fMDtaJTBWuunvo3DFJFELCnLce8alJ9jePsI2b6TGTmF0gGCz0R3Uh/M9UAc1OqcBsu4N63MauLonM0IgdLakk/an8+UpbBaNo1XPDatUFh8HPQUB+mT0YfQYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000008\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The sentence matches the activation rate for the all-trials segment in the bound query cell, adds no unstated window or segment, and opens with a number slot from the evidence card. The tone is plain with no pressure on this tier.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1981,
+        "output_tokens": 350,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 216
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYYsjTpjXxkTWDTU9YRD",
+      "costUsdEstimate": 0.0084486,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000008",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The sentence matches the activation rate for the all-trials segment in the bound query cell, adds no unstated window or segment, and opens with a number slot from the evidence card. The tone is plain with no pressure on this tier."
+      }
+    }
+  }
+}

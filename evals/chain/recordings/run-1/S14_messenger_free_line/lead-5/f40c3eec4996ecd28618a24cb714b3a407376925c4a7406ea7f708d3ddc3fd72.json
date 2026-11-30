@@ -1,0 +1,52 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f40c3eec4996ecd28618a24cb714b3a407376925c4a7406ea7f708d3ddc3fd72",
+  "promptRef": "messenger.free_line@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"free_line\":\"Your account has not reached activation within the window yet, and activation is measured from your signup.\",\"claims\":[{\"claim_text\":\"Your account has not reached activation within the window yet\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\"},{\"claim_text\":\"activation is measured from your signup\",\"fact_version_id\":\"688d2988-0000-4000-8000-00000000000b\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 758,
+        "output_tokens": 733,
+        "cache_read_input_tokens": 4210,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 569
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYY5dennXkyvbsp6DzUn",
+      "costUsdEstimate": 0.0004844,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "free_line": "Your account has not reached activation within the window yet, and activation is measured from your signup.",
+        "claims": [
+          {
+            "claim_text": "Your account has not reached activation within the window yet",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "activation is measured from your signup",
+            "fact_version_id": "688d2988-0000-4000-8000-00000000000b"
+          }
+        ]
+      }
+    }
+  }
+}
