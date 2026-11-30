@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e9155631dd2b63ac9d29ea77f6f6ae8e8db18f2c82ca5be84cbe4df0675b6aa7",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000053\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":60},\"reason\":\"No ledger entry says Kestrel is built for one person to get started alone; the only cited fact says a solo account can finish setup in under ten minutes. Reword to that fact, which should also open with this account's stalled step, and note the next sentence turns can finish into finishes.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1531,
+        "output_tokens": 673,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 503
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYMcTkKEspiuRWx3j6gj",
+      "costUsdEstimate": 0.022054,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000053",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 60
+        },
+        "reason": "No ledger entry says Kestrel is built for one person to get started alone; the only cited fact says a solo account can finish setup in under ten minutes. Reword to that fact, which should also open with this account's stalled step, and note the next sentence turns can finish into finishes."
+      }
+    }
+  }
+}

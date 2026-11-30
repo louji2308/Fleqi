@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "cad0e90dabd5fab14b65b440ccfe74ced8438932196697018db336dea72254aa",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000074\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":100},\"reason\":\"Both claims match their cited facts, but the first sentence is a general product and plan statement that could go to any account. It names neither the stalled step from the card nor a card slot, so open with this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1584,
+        "output_tokens": 151,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQewhjmonRLccH2sSnk",
+      "costUsdEstimate": 0.0056646,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000074",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 100
+        },
+        "reason": "Both claims match their cited facts, but the first sentence is a general product and plan statement that could go to any account. It names neither the stalled step from the card nor a card slot, so open with this account's own evidence."
+      }
+    }
+  }
+}

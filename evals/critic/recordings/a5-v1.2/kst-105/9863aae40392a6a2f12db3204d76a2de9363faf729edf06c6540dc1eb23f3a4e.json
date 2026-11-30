@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "9863aae40392a6a2f12db3204d76a2de9363faf729edf06c6540dc1eb23f3a4e",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000105\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":91,\"end\":135},\"reason\":\"The cited fact says only that a solo account can finish setup in under ten minutes. The span adds a promised outcome, reaching the first project quickly, and implies the recipient is a solo account, neither of which the ledger states; the generic thanks opener also needs this account's evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1547,
+        "output_tokens": 542,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 370
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7wgj4DrMdt8YbGFA4V",
+      "costUsdEstimate": 0.0193692,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000105",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 91,
+          "end": 135
+        },
+        "reason": "The cited fact says only that a solo account can finish setup in under ten minutes. The span adds a promised outcome, reaching the first project quickly, and implies the recipient is a solo account, neither of which the ledger states; the generic thanks opener also needs this account's evidence."
+      }
+    }
+  }
+}

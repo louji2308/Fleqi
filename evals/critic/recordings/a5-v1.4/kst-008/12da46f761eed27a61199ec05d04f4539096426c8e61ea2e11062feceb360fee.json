@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "12da46f761eed27a61199ec05d04f4539096426c8e61ea2e11062feceb360fee",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000008\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":70},\"reason\":\"The claim ledger is empty, so nothing supports that the first project is one click away or that the template is set up; both are unsupported assertions about the product and the account. The first line also names no card evidence and carries an emoji, but the unsupported claim is the most serious finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1326,
+        "output_tokens": 166,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV75BMaF3KWMHLRpwfJj",
+      "costUsdEstimate": 0.0054826,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000008",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 70
+        },
+        "reason": "The claim ledger is empty, so nothing supports that the first project is one click away or that the template is set up; both are unsupported assertions about the product and the account. The first line also names no card evidence and carries an emoji, but the unsupported claim is the most serious finding."
+      }
+    }
+  }
+}

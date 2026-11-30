@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "870843def174ac532c01b8d53f0c1bcc1480554120a009f7fe0025631cc07317",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000178\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence uses this account's card slots, the trials and activation claims match their bound query columns, and the tone is plain and fair with no pressure on this tier D account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2763,
+        "output_tokens": 624,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 507
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVAYxfiianpeQi5JCi8X",
+      "costUsdEstimate": 0.0258732,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000178",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence uses this account's card slots, the trials and activation claims match their bound query columns, and the tone is plain and fair with no pressure on this tier D account."
+      }
+    }
+  }
+}

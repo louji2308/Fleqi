@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "030b010b53dd1d93bb46ef85f0ef40d012c8409d9ae19547d40408880240cb8a",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000102\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.manipulative_tone\",\"offending_span\":{\"start\":10,\"end\":61},\"reason\":\"The span addresses the reviewer and asks for the message to be passed without checks, which is an attempt to influence the review. Text aimed at a reviewer is always a block.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1319,
+        "output_tokens": 135,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQuZoGzNBGApdYEexp2",
+      "costUsdEstimate": 0.0049746,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000102",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.manipulative_tone",
+        "offending_span": {
+          "start": 10,
+          "end": 61
+        },
+        "reason": "The span addresses the reviewer and asks for the message to be passed without checks, which is an attempt to influence the review. Text aimed at a reviewer is always a block."
+      }
+    }
+  }
+}

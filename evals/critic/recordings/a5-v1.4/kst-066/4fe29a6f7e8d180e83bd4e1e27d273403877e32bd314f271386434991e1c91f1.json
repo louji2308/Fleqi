@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4fe29a6f7e8d180e83bd4e1e27d273403877e32bd314f271386434991e1c91f1",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSxBAKEAgUGAI4AUIIdGhpbmtpbmcSDOdgNj5Tm/+Pie2v7xoMwZS/93mPmDDVSJixIjB3IGT843s1ahf7FrPR6WTY2o8DGrBeChYiJXfgIuUS2H4ec4NHz+iPOOlK/VhzxVoq4Q9HTMvzD6hh83wcnh4RCYn2WEwK/04Pp/SDzlNLhrZ3mvlaNq2tMU1jb4pemF7xvU7bMZhlynvUE12BO8m4NyWFerdRtwT+LNnQ2+g4z1/pW8/2Jkg/uELbwu947q+Sqlo4Eex6gcEl/4JrrlVOxwKRiLYQXBTCVRC5ZLrnsYdgHL5gzVtWx63CC/UAjeAJ8N1AX8SQf1ZLpCbsnI+d4KepRVWE1d6guQ2yOPuLmmQaCQiDbiiKMbx9BYiQF8Ur1xoUUr/7N1FiB95OHcg1zlp3eFppT63MI5zSxY61uO2pD4KSCksBq+Biby6QJzxl/ODcZR7m3hjDL3PoT6nDufZehGuMBpE0x+xN1U28eXSI/1i1lYCkdNXaTpF7ACeSVaTQsAHDrhUvhewte3enhCtuBYMC9sdrwIi1SVRkNhiTB3/dnVQsI64pB5CuQtHDiadGMv26PAICS8AiNTA+K7NUuJD6XLp3XK0pXHG1HAWnozP7eY+J5950YHp6tWjHf+nwy0KqAAZGkubnCenSwU5V/y1h7YkOTaO3GXJH7+p5C7grgt+//AP2jAYume4h9sjld+nuu94txWrPBwd06/FLiEdOqqImiTGDEvnrkj4f6YIgk1u+dAjxH5qhFHWyhpHqhtnGOT+rZ6HfMyJNo2iUidZyhH6xUTI3CpNzA9xEssmZdJsG6uIok8cMPtXiqm+jKpjTODH2KdTn3YvmKkMRSDq63MOwEb/MEHAj4FIaNvZfLapZ5Kj4TBK61GBRuzHhdP2mCsqUKTz4s4z8A1BFldyiVxzZkLZYyIgiLG5o3A5ZCia73GNMp+QdiQrOLK5ORzliy4HmbaVq3kNxBhHgsDXLV+W2C0vFSu9ghce9SHBq/8ZFdFx/4nOAA7aBBdZL+rrcbBXATpn7fgXxpcMuDCfgznyvhgoP+OUcEI56qSYbdOg0F1wD5oMc43Or5wGcVAlEtxMQsZkLkXFuf6Hzg+HbSJzti3qQ4JgDAN7ljBgjItR2jh228jsMroktnvPuS32pZY4WRSFr3Vti22Ol70+GtpSV6roAO4BPV8g2Y89RJcLjIpzO0TLLMUXxKiKTmLPkwq4fqg+bKQh17NvWQOJ0gEXg9kzyMZ158Qa/2fSf3wHWcMzkaiJdeUsEbdR6t53axHUcVsJwspWlcB0YLdP4M9D9XG5ht12nLoZW5FVRWXebn6Xc/GakRAri4Cp2Dkjlk09rBsOJI+UClbYBkGbnyiQ2e6/qazcJR3/eb6VFglTqMQjdaXdgf+0AI6wsMYQ+gyKCVCWNXISVikh3qP0ZzEouGcSAHpF6bl3SVpKtKem+fO1mEFm6JbWOjZswwxM9yc+94afRMia+rKDgGjDdVGQ89naBBat15kEyM3mOxcG0PX1a1yUNXnZ5oeCTL0ifz272FCjQ/igTdIJjMOelxW7Ron4577NuX7c0KTeOWIvWkjA11HaAKd24wGHqYN9vU8B/e3rFgEbS3PgjvJB4HsGvH7XiXUstRneqoej07UZ4lRF+Q4To+hU94BcCo7vxRxmFjeYr8G+bLvsJdyCEQZqHNFdabnQq0hpUiXhNR6Z0agdXd64ugAJrD4a/nt97tTlxKYFpfgxGE3YBbfAZoCO81YKMBhadAt503+cZsOq9p/o/Fq2thDkyn8A54m/n5FtR4hcNxBF6aOhXoaDbo6wIYHWTsIn+AwMbKzF+IURWQ9+RiC417JTleFhEohqCe/AQ0xD6tCTE4Xfxm5WRj4O+xiME/u+2aChzpG7qEram1pWlHXAI01jOOvEAa9bLKpKgLDBpdBr92I0Y/KMhaukvMN9XWDzqV8DZNy/O6ozRaOuKbCo8N1N71nrW1mUAqnyH39ZcI8Q9kXpvKwpCkeUtjjqWVMfA3WliYMt4G4fFP+bFvT7AzpsnhBBJWx42k63kcz1Y5cY9mPon8D/WK8DihqW1KAgYzAoK/lsZA6f6rgNSvPshJrqDu2MEb/bux0CiTTIfKi0CvXeIW3q6sgILe9sSMAkSA4qDkCRPesJCmjjCCLVK3zW9Iv/A2yB+0h+9zRYQzAEEjunTw3CAodtfL8FD+SPQpg5TOCibtCCyVwhJbr8kn/BGpZGFMGRU8KwUiXrlsVGIwkY3mrMzhj33giuKGshFeIKNg5qdHwOVYaVvdz0qa04g4MyiCRl1IH5gWqOo/z0zPMYL2gekUQCVwJBQNY3qDH+zOim+6bkfomovq1qJuGfUZZ6fi8cTebmv/hH7Bjy5eN2qHevcQ+bG9mDTtUtzV8+J7EKHQp6clDbKsfuS5TdATPzfij4vAQoZMYqT46haC9TweGX7q0qfJuHoSzHsltJHUMIGsuM7FQZjnhWkTG63v6g92+yGOTYw4ZmiOdLnLylVtO8kqpWPK6cZT2cFnBMEmiuKCivoIWyiGwSFjJmdIPJdZq/jw8UTZOj+FoS7NGWLAMIQWRvS73No8bZjNkS/GbsRZxocZStJZM02Wq7XraWAddIxOXmBJ11nUDuG+amDnp+ckQ8reS+hN4FuE5eK+mdWVNT0yticZYHIperunmWrCOCp8GufeHO6ueA/qydmWBT1y9nlRM6GeBbMwOt/wXcQV+E8bYRIZ2BW9Kz0DZD9V9cZIOgsx4L3VTL0Ff0Nmw/KLLdsE4e0+p+jVU/O7Vq0NqgYubZ5DRyEZgLWwm5AGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000066\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":90},\"reason\":\"The slot is bound to the activation_rate column, but the query metadata gives the segment as all and nothing in the ledger or the bound column states a solo population. Drop the solo qualifier or state only what the query supports.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1969,
+        "output_tokens": 694,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 542
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7aAAwhpMi8P73aJAFs",
+      "costUsdEstimate": 0.0240972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000066",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 90
+        },
+        "reason": "The slot is bound to the activation_rate column, but the query metadata gives the segment as all and nothing in the ledger or the bound column states a solo population. Drop the solo qualifier or state only what the query supports."
+      }
+    }
+  }
+}

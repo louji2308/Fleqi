@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8b6e006735f1f709e76240e26cfa05dbbaffb489b19171c3637e5c3af03a3418",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000180\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":54,\"end\":85},\"reason\":\"The span labels the slot as solo trials, but the bound column measures trials and the query metadata gives the segment as all, so nothing in the ledger states the solo qualifier. Drop the qualifier or state only what the query supports.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2486,
+        "output_tokens": 725,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 569
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8dbRRvw8fG5S6ukoEH",
+      "costUsdEstimate": 0.0267852,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000180",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 54,
+          "end": 85
+        },
+        "reason": "The span labels the slot as solo trials, but the bound column measures trials and the query metadata gives the segment as all, so nothing in the ledger states the solo qualifier. Drop the qualifier or state only what the query supports."
+      }
+    }
+  }
+}

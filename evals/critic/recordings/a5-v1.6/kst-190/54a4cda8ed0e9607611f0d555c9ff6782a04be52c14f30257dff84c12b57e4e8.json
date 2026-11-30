@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "54a4cda8ed0e9607611f0d555c9ff6782a04be52c14f30257dff84c12b57e4e8",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000190\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":91,\"end\":135},\"reason\":\"The solo row measures an activation rate through the solo slot, but the span says solo accounts reached the first project without any number, which is vague and unbound. State it with the solo activation slot, and say it as a rate for that segment.}\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2131,
+        "output_tokens": 155,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYRj5M6G82j32oQs6Rn9",
+      "costUsdEstimate": 0.0067986,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000190",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 91,
+          "end": 135
+        },
+        "reason": "The solo row measures an activation rate through the solo slot, but the span says solo accounts reached the first project without any number, which is vague and unbound. State it with the solo activation slot, and say it as a rate for that segment.}"
+      }
+    }
+  }
+}

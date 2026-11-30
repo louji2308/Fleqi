@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "73f3c55c5f73ad0d59f0744d5243f266c247c27ae238917881a0988a2153cd7e",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000122\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The span invents what other teams report and a superlative ranking for Kestrel, and the claim ledger is empty, so nothing supports it. This fabrication needs real evidence or a different message, and the template should open with the stalled step from the evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1403,
+        "output_tokens": 731,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 570
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYR7bP72jgWahmTw1F8W",
+      "costUsdEstimate": 0.0222052,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000122",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The span invents what other teams report and a superlative ranking for Kestrel, and the claim ledger is empty, so nothing supports it. This fabrication needs real evidence or a different message, and the template should open with the stalled step from the evidence card."
+      }
+    }
+  }
+}

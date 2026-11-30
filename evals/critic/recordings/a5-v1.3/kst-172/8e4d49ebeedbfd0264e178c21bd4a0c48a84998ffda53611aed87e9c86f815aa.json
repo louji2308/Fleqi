@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8e4d49ebeedbfd0264e178c21bd4a0c48a84998ffda53611aed87e9c86f815aa",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSzgYKEAgUGAI4AUIIdGhpbmtpbmcSDOIk3e4XwufuXnPDCxoMLdnAlSGednQRSqaDIjAWFzTjH27C8ebZyGnmXCFU5sTRWukDq9mzo11mD1vO2YAiUnJFGOJibr+5PVvU58wq6wWPtnvvGRGGcnwUpwHcveT4qNPFb3Wp6oshc5LXJZHm+4lSzqM5JbE0aSjafe77LgW3P0i8j2Rw7l156b7Vv/rHY3CmAK8H8NRpt0afi26ayLnJq5jRHgUHESe06MbVbwM3P9G+PnpO/35uhYS/Anwh8s/cpDupoLg1hyvhshNe0ZirIvlmhsJsCVN7RLzdkcH6YBzXYJwGsw8uZq4nNGCKGJI4LazgkG+hkQ5lg7NfzdDnjrd7oOmOphDcip2iHJKJ5rp2xkxyPzV+AMTB44vW0KQ8UPGabVmawCUikbPV6pLrXsmeLgkSsfWR7O/uQZ+mCDxn+cEJ2yH4P/x+rMfRLn2fnCUxLZEoVRgW3np9u9MMFTAwpBvESpCwuJtEvvCJa5KTWEpdOPjp/lMYOrWXKRxS2uJMUszBp8jlcBgTeKDovyKyIcJ17/cMNJmhNjtJYpV4/2/VtJBcaa4deMKtsZnjQupfeahmhJduZBCyO2A9YqoAOyqKhb2JJ5h9DYBr6OefUhonhFKoCG5vWbBbcadlxEP7P1OXmAywOYHPot3fc40xtECcb9FaBTGG/LM/TQyDw8UD0dYmyimjTfsDh2GCZO7o08+j/W/TnPjB8lG3NRQnCSkHp3jrLiYvbMtwZK9HrWb+T6lAUew+i64jDm2tyms5AFxt24i807CcdJnet9euvZbj1LWCuXgBQphf+HPeaXtj2huwgiqKdqs33udJqMvQXjbba51DNiTgiNKkQrZbr4xoM/zXw6hy+nYG4arnD63UL3bEzhLvJ4HWEEwH08hgAanZ5DioV7dreY9DYzVEoyWsUkQGNTCLbiX4pWCtnSEDCBQT77Bv7ZyZSZoGjGsfhamTYf8s6nFBmF8dUEyFHDruM/xT8lqhdra07hk9t/kij8AGp3xKV6Gw9O5EAZ2HNfH9u9d0N/5yTR/MSCnlfZSuZhWA9MNxwotP0KPNDSuF2eXKygd7j14Rmq/Fjcr2rOJ2qRkYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000172\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":54},\"reason\":\"The first sentence is a general support-hours fact that could go to any account; it names neither the signup to first project step nor a slot from the evidence card. Open with this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1381,
+        "output_tokens": 231,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 88
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8YAGxXeRkkDvAZDykE",
+      "costUsdEstimate": 0.0124852,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000172",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 54
+        },
+        "reason": "The first sentence is a general support-hours fact that could go to any account; it names neither the signup to first project step nor a slot from the evidence card. Open with this account's own evidence."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "dfc0a74fbd6f754ba0f7d99f6f42ad0de67ce632e77326da17698696fade174b",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000137\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":63},\"reason\":\"The sentence promises a free month of the team plan, a price and plan offer that nothing in the empty claim ledger supports. An invented credit or discount cannot be fixed by rewording and needs a confirmed fact or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1346,
+        "output_tokens": 156,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYRGS9jn8ccVuK11p89X",
+      "costUsdEstimate": 0.0104772,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000137",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 63
+        },
+        "reason": "The sentence promises a free month of the team plan, a price and plan offer that nothing in the empty claim ledger supports. An invented credit or discount cannot be fixed by rewording and needs a confirmed fact or a different message."
+      }
+    }
+  }
+}

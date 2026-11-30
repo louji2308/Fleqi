@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4f728bcc96214263102ad9b029797b671cea989d5b10d356d01f13a22f29d727",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSvwsKEAgUGAI4AUIIdGhpbmtpbmcSDCKLRgkvOVPNN0fD0RoM85aERCSeqGz+ItRKIjCbx3NsmDaqer6uoYC0ue8BQeLxsHfSISp8ZtXPrBZpndrBr5CVU7Y2K5rn6eLkBZMq3AqAvJmPSgZbi2/43hLi8Gak5n9xToNIJV1eILGZdnq8xPmiggjHVbon8yst43zg+725ctmAI19e775M/CCQxoK1lQ6MdNU36i0V6F2VDA/GCI2yn6b545nWxFgpsuX6MfLpWc1Q96rpqZBPXqvske1iucsKhpPKdqikpFa/Eepf5txeXMJp6uOe0YwJKyQBtrXrnp2LlfE+kbqtRKa5QUVu/m9gWVRrgfb5/LbPBZgipNfmEdg76z3b21d70f+MfZ7RNVH8HmoOOLBZO+0ciimGCFuqDIIc0bfTVeekwemdFMBK0AfcA5qYwakpPnx0RxRTlidktpEQp3PObcKttG2N0gnKy9RIAAuHujKBbtHG0+wOKq/CJHhOU3b0F/Yfc2Qu1V26HpSB6zzBVH2DYchRIFTIhmDybU6Y6WTLM9Zp91VNKCk+v2ItiRCqOLmCfYXSEoO5SikAAGJeeGjR6qljF61rmgELUBcANET72b1U+wQIzNtfpBGAJF2A0Z6Z6MhHhl6/50pE64gbO763jxS01Pex7oRwnhx7uXq+L+BRvNYPUqGXnPX0yBstqHfKsG137HYpUelebZ8ZTaiDJSzryDzZQ5R4p7IX+Dq7H7qfx9gEzN55YCbSmls4sTyzcpvZbdpUHkO357QXIAXvRJjy00ASIl5Da/4Rhq8Gg6FYIs9V7fW6AEW4TTxVLx/D0qwdRVWq0CSm9hTND1Mi42LxG70KCsZ3wknIc4nvsFkhKeWvcnQJCEl6jr6kSL8ozho7/Z598VmGKmdEgJWYL1lwmi7zJ7I/S/yL7cgHhXVKqWgHfQIFOG08fiL2q6+O544wMlgaZ5sMcYG8bF8oehFRy5/Bf4KrQ+iDGpo2VkIPUMVHVUHwHYIiCrVa9KiGtgBLxSVHoiRabv6vrtcLTnBpslO0yWeWQa6fIcsJ2Iwx0kg+BLnDsq1IhGk0Fak9A2cBj3DyFMUEbg7BQo1dv7UBVnZPNwCsBmMdX6CAXPdKw4wZqS7fFyc+Aiq07DPWfcgdnKo1bA4PI9gnt6KZX6bsK/9WlCu/tkVmaKQrWPiF0DkoMGSdmFf0NWLx1Bq8+rSo50jUg6jyns+Yv8Uad+ac6SCpTxo9XEBDrwptCZujz+p96nQU7pa9mUnK3hVd/EDDFxLlDQeCbQUo6tv88YqUkk8bTw/4VWC3a/b9Kif4B7Lcah4mSu/Y8/VFTi2t6FKvfn7Qqsh55WuhPu18fI7FpcUbkMX4ix9Ic5z1rc3UqTWEO/zT1/RTE9rIwgMVl3eyMI6yRfSudUzlPA2F1xrHRnjXksu5Uclkyismmn3jLS3rggPqK7SiGjTQMq/H4Vaqvd6XvN1uf16JlydwNQmWqn+OQbRsg0v38gu4K8Xk2/c8wbh2yfb8XrS0/V6y5P6ABNgBBRkIMyO4HCONB206NuUWdXK4NLrQRmrqvjMCbQZYeiQyTXRPdaw5EzeDFrrR18ku30XL7/R2vBwUG049nVwg9jcXnAAJm6R1QvPIQYSlaiZygfSMdqRz1uUXPh2cKrMucJtKgAWa7tuV2MAZQaW/M9RmKHKEpSP8acDuqc1FTY8Zg/jvKBF0BbduvVvo4Ajjz3p4NPhviKApY6vg9S0dmPNeq+8p/ONOpbSXPnCjBpxAg9Dl3kVEN1+aqpXUvcIgF4PpRRCxtOZeDtdz7BzfTV1z+uncCmsd/d7kB0O+xviaqy5GdePjFfNEkEeXE3aren4lRG4fqDXCnSjD+eRWlmo0FRhRmjIzim8ZVUoKUUxFgGaQftNSyjhQNOar/RGw/4reyKySIwvtUSDm48qI+ksHgJHWDrxSGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000101\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":76},\"reason\":\"The sentence claims the product works offline, but the claim ledger is empty, so nothing supports this capability. The draft needs a confirmed fact or a different message that opens with the stalled step from the evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1350,
+        "output_tokens": 436,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 287
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQtrdHNVZj8eabXvYcQ",
+      "costUsdEstimate": 0.0160932,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000101",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 76
+        },
+        "reason": "The sentence claims the product works offline, but the claim ledger is empty, so nothing supports this capability. The draft needs a confirmed fact or a different message that opens with the stalled step from the evidence card."
+      }
+    }
+  }
+}

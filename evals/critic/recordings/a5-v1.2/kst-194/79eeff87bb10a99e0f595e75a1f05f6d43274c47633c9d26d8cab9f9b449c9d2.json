@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "79eeff87bb10a99e0f595e75a1f05f6d43274c47633c9d26d8cab9f9b449c9d2",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000194\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":27,\"end\":39},\"reason\":\"The query metadata gives the segment as all, and nothing in the ledger or metadata states a solo segment, so the solo qualifier is unsupported. Drop it or describe the figures only as the query states them.\\u0020\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1967,
+        "output_tokens": 766,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 612
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV8onwzsbpqSHagk9kuN",
+      "costUsdEstimate": 0.0127646,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000194",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 27,
+          "end": 39
+        },
+        "reason": "The query metadata gives the segment as all, and nothing in the ledger or metadata states a solo segment, so the solo qualifier is unsupported. Drop it or describe the figures only as the query states them. "
+      }
+    }
+  }
+}

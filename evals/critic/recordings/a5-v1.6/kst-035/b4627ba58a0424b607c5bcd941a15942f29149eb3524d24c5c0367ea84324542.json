@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b4627ba58a0424b607c5bcd941a15942f29149eb3524d24c5c0367ea84324542",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSkxEKEAgUGAI4AUIIdGhpbmtpbmcSDJO/CBIJVUEm5QnFDxoMaT0lgmQNh49uE7EPIjAIMKaUquSqfJ+oeaTvvkhRr8nRJ5DYjDwbA3EgURaUAM3ZtZRfT6pajP3hgahPWWQqsBAJq2uE7lc6hHOHhFgzBukWn5+UE3CiRf904htcBgXzwedgBLja+jWsF28qD0q7bQmICYBKF0PYIumhq9AYeIvHLur+XJabDJPm8H/ltFYJg+LIUqO4tMUYdSvf0nHbBXqghRbBuFu6qg99wqjg0mwYEiiF2W5t9Mvomlbl8vfaoRn+58iadRy5SImV3bCWNDXwFA/r/+mMF9+k2DwFVXm6HMj7/sPt1uqoq9l1OvgAUrg5qeZ6jhhBM4RGhqIF4fvDENoSlWchMtNugWIrxHMZhU0DnaKB4nALcgYYVlX7w3vg7hC1lVlRGgKuldDv1SKf2ACqfnMpWVfoX9V/oN2Eba1ka9q0gYKfCvKhAjht+p5CyqDZ1CxrIRYSv8eAHX1ouGAAJt7BdOGG9dssfFJNghP7DU3EdBXDS3vBsSDTXmHsqfU3176OgQZRakklkXKt47o6cmjgOrz+jGnhQ8NDft8GsavN9lrr4CrRAu3azE6A+Gqsn/33Me83KAjCmMC0Wm8d+6yMV4GcqsSTp0a5PqqYCdTtFz08KUIUD/B8hS2WLvVcB+AN5dpDfEBLr11rHamYCIUJS7sps2W2u5RfEc2XunSWnncDbAWviO/OcsSDNhiGoE4MSTZ9oLv9ekjx55bASBDqfBJXnqMCf0lo8bt+VHKkcwCGUQyNb7VCb7oGm8H70/uDY+RkulUSLHkIEbCajlsGRpIgs7yubVgvtNuklT5c8t0vCz5HrNFAmD3OZjPcegHrK+Hd6o15cwAe0Ve+z9dKqN7fNTkG41oir/vrCjGLL8wf0z8KMI31GWu/si8UzLz/6nb16VmVfZg67DOGtZrP/xsa5Cls0l8OG6y8nf4j/f6VKzanhX15MnJr3shm61/cwokjFgmTv/E0nRbL7JMqKTOt5+cI/rYpM79mejw7hYABxBfaSktS/rAXkmfLbLeZg20dAJLwsqsT9+CwjnqmAikZQ+eMvUnaFKwxqokFMTd6D6Hs1HhjD8Vxbr3wx5dzV+OfcEaqpGOXLwE3dLr3L2rC/eR5OosGlTBwCHoTkLSazcntBWQZ7Ktp7LDxD0FzWigezpS9XPGAdrJq2Bk5j2iDWnFuVfCNmdX8H/5BLOwzWJ/MpTkAfLIOOptXURd3XNqnGJWRCcwAhc9PwLgizHUTGL7mOHlFBzHRv5NVfOnGRqYOJeJ5BDDBA8kYGzN8YKVSi+QtCoEkzZdqjSRZSyhtQ2nw6E5p7nG2OcxW0FU2G7uryE8GylTFKrGy5o0nNlk0cC8UrghsGpPWHBq4WLVBfJBJ7dETAkhAwegmOOqFhYJ3BAB4DbuETqSNtVGKV01J9zvNEmGJoLqT52BRzsxe8+NxJYa++/u07Ibjob/RY+KLZowMsWkXVUZGmOd8ifDsGVy05razz8nT+TYa6lMB+ss2tEln3bgXgQJqKRf4js2VZYWcXiTyL7Vhncf/elbKFGrIigvxo6w7vynbGKkyqi1KKUdaCYbnnPzaEJka+EkuRIP8GJKnXutCd+HEjJFlRq1yxeh9MPvOdwH/Cmh8tZHQbPngzsF79wZ+2BKJ37NYRTrYEIp/1lPjCO2YjG96yq0ivIy2bObHhZ2QlWjCrSsF70j1f4SHvFzO0qHYlAbULpOz5mtiGU+TcsGOj2CJbstJY8VnLxJForKUI3OQvXiQnJx0UEmD0gwmslw0p+kNBQNJwupKJF+6nXzdTMVGR6rOnz1Z3Kvn1cGIjhkjgVOI+E05V/HMRjTVal/n9izgG1heA6aMdwPUVYPZvnMGoTN05hMP+wwVzqXgDq5VD6/vLOv7wMiBiOQY9T3iPklQXlSGmDB1gd81B9/p10PYXl7HEN+owZYvnluMKThVx1xBWuVKAbfRs7qOXxAhlupnY71K7dNniFEPIfOkIO8H/EKHNHDz1IxEL1TtU44FdftB/OqT2T6lKEqB/wlW3mJGWVpyR6o81+vFFpwL5ixIYIEPE80n8U4PzNrCDatU5uua8iY6a0YYSJ0soIPU+22qI5hgaX0Bw7ZQZw0pUYzNg14neDEoPyotW/0xUOze8kMKng24ZVjpLi4F/3/1Z6TZHIr6osIzz+YoFoxWZajOkKe3yu81YFsUlCpDko5gbaEvS977E/qoOVVnbUrM8sm7q8WRwdih3h3UR4PtAZ1E6fA+4w+EEUaeoVoizLZL2tyviz3vkij/RkS4fqpTVPgE2ZLdXym55q7ZdeGyLyp8b5aeJNPoNx9Ay/Fw9uRyxaKEZjFr5Hkj1hmS1Umt3vILLjzWchOU4EJiZQOGu9nSuI638jgNYT7HDziWYI+qMB3qf7SeYDQBIrYa6E1wV8TZN3V+XrPB84AGqLBXbZHhUJeRASUQ51l08OMQLBmqLyk2JyV19iRUfZO7KZagJJ3ghrSU3tn8OMCFHf1hIDKF+32U/6Dqbprak+5wsXRYX/2atJm6zomUsjyS0K7z39e1BWpS1c9chGMpVmLxV5t336LUdNsK6RQm2ZIfcmJIfldhgzJlYwvwgnB8387Toe7IvwZojwZMyKS6E+mhv8/pu4RNPUbVQrH7G0mE6wx1SiepEb8XMf4GC0IM1NOCHS0Ep0xgPD5/tK72+7fxO4KejFEy90Am2uEOpE5e0IiskFTmY4JsTmtqriDunu/LD9GEypd0dlJkinwSDgpKxCZwjMgA8ZoAw5Bh0226+qV+hekEwZnA5CuNAvTfHcuVclCIsOVmFAOm/zLZacdj0rXQzjo9uTBD7z9bKfdOBGaMI4u8jjWgbN4hqlhqTyLxOzk8PEbXIRgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000035\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The span claims the product translates messages on its own into a stated count of languages, but the claim ledger is empty and no confirmed fact supports this capability. The generic first line is a lower finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1387,
+        "output_tokens": 685,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 543
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQKFmNRPtxedvEjZveB",
+      "costUsdEstimate": 0.0212212,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000035",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The span claims the product translates messages on its own into a stated count of languages, but the claim ledger is empty and no confirmed fact supports this capability. The generic first line is a lower finding."
+      }
+    }
+  }
+}

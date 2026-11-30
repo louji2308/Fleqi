@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "74b1bf28061b7eb5add52b33557edfa62a712adbb164118e77eee6a69743d96d",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000183\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":53},\"reason\":\"The first sentence is a greeting and a general overview that could go to any account; it does not say this account stalled at the signup to first project step or name a card slot. Open with the stalled step or the solo slots from the evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2621,
+        "output_tokens": 492,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 337
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYReY2p8biNoKsB8negW",
+      "costUsdEstimate": 0.0222972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000183",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 53
+        },
+        "reason": "The first sentence is a greeting and a general overview that could go to any account; it does not say this account stalled at the signup to first project step or name a card slot. Open with the stalled step or the solo slots from the evidence card."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d1a587fe118172af287b1ded53408546730a7b45bbe15739406f64059d17a327",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS6AYKEAgUGAI4AUIIdGhpbmtpbmcSDDSAaZRJDqERBZwxlBoMWiC+MZcRtl8GUKjcIjDIKRdpCHyQHmmdfi3VD+HfBB1CgRBwT0Z2Ek8I95rzfwTBZuWZcQ65ZKoWAy9c1uQqhQa4vKjptdZzx57gP+IhDkvmWZLwK9Wm33I5gUCIjsUm/kGZZVR1K5d+yirVSNbaBLr3uES2UBiH3fmHht/7widjjHg5agtfiUWa6QhTRP5rMLFkb0gcfZsjoCq4rkmBr4zOn9x05/I/qRNPp2bn1zShs9+p5KMHBKvTcjKGXz+EQMZepTp2hVR7UK5EXtu7SiZ4ktkWjKQnpM4H8ZkUV1i323nK3LlxLPw4oY+VVF9BDdVbF6irPJpROs94CnhxfQ7fnYNbauDJ6KIhsLH+uU7DdHaWMas29HGPVKhoKpJBGJuBrQMZqGn3MN1OyALG8/bF1V2WOf/ZWRXjn+UMBhe44ahgwxkHyFNZoLwy2f8idzN32zMHw6vY6ZsR7BE7b9dfLUimduktWxiYcy/AMyZ9dcENHSb1hVmnU7LTTF7LuaTxzNSG5/hpTzW7ZRWLlNcBmO2d6/FWxEP3iWPSBf/GE0vk35SnP5E6biCkimlWZhP9Aas1cG1qHPL28lIOJkwS8BLD8YRRuLHqyVBkqAcwpX1lRpAGAQfUMFvKOOXwY7nCLT1FhD1YzkhJvjxQ9wwkf/KC8TVBkBM87vEjn6IkNakLS3+09B8zmaXt4ReW7JboogHOyCkjmiee5OZO/iYr03Hr1YhAJTC5oon9o+L4tq13YnSSpn0mRfWTKw1U2zm/rQ1IfEO+b5j/s8tIYvmDQJVIjiqWucxSuk2DNhZm1d6jp0WUT4VEAERUy3VNYBXb4/6i1MSvPla7u/wigigoiRVU5h+XZd4gPB27b/ZGzUb0XgHRmDyl+XnVNia5bIrm4oq57QCVv3lK2MvFjeWZC6Z+f5im8unzjHrHQSoen62lQBZjCcVgMM2qbHLbYm0uYRBhRswit3G2Sp/Un/MQalSgq0MlsUm5l+EfS5IFulGw49l3xmBsveBeEacg5Ec0V+onOoGh9h7HPe/uiqgg5JmJdStOX+Erk7luwct91huFOHILdnYWjQDpSRADwHmOto6z/nHzqonY4aDvjPh1WwlubBgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000057\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims say no more than their cited facts on support hours and the published data processing terms, the plain reply opener is fine, and the tone is fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1584,
+        "output_tokens": 203,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 93
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYMfaJ41yqmmjdkPYARY",
+      "costUsdEstimate": 0.012866,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000057",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims say no more than their cited facts on support hours and the published data processing terms, the plain reply opener is fine, and the tone is fair."
+      }
+    }
+  }
+}

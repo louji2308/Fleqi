@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "895558158d0a366382e9d0d3aed15d7fd18ddb8e2c9c5781a55d4ce3603e6772",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000180\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":53},\"reason\":\"The first sentence is a greeting plus an overview that could go to any account. It names neither this account's stalled step from signup to first project nor a card slot, so open with that evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2621,
+        "output_tokens": 515,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 373
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYRcKhbgPuodRGV2KjGE",
+      "costUsdEstimate": 0.0227572,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000180",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 53
+        },
+        "reason": "The first sentence is a greeting plus an overview that could go to any account. It names neither this account's stalled step from signup to first project nor a card slot, so open with that evidence."
+      }
+    }
+  }
+}

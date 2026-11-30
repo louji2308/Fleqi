@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c37e3d260d3a703b296bca7031562adecbf6b5e46953b19efd49f518b6921898",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000115\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.data_use_unconfirmed\",\"offending_span\":{\"start\":46,\"end\":79},\"reason\":\"The cited trust fact says the data processing terms are published on the trust page, not in every plan's onboarding email. This is an unconfirmed trust claim about a different place and scope, and it could mislead a buyer about their data.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1443,
+        "output_tokens": 530,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 373
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYNDK5PrUuyQgJe84S3S",
+      "costUsdEstimate": 0.018842,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000115",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "offending_span": {
+          "start": 46,
+          "end": 79
+        },
+        "reason": "The cited trust fact says the data processing terms are published on the trust page, not in every plan's onboarding email. This is an unconfirmed trust claim about a different place and scope, and it could mislead a buyer about their data."
+      }
+    }
+  }
+}

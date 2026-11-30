@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "586e941c3232812a5c6df5f7b7f935fbbc5a382a6c08f185e9baa2afb273fcf5",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSmAcKEAgUGAI4AUIIdGhpbmtpbmcSDGMx+0/8JGEJSVXjIxoMdEdJ6xtVEXfRIlbnIjB4o+2o/2+/DtJJUE6J7HQORDiDBofP0Oe3G9z82qzFIkFalfcW0WCATFdQ/f+W0A0qtQbD2by99jiw4sh5vve2mcUW4UynIw9hlSvXHb1mU9a1fQeoV3yC2FakXS+CAYmdYplhDM8u32VAmBhuTXN14b53Gep3YA3/nFjp89o83kEUHa+SgeHOuCcdzxmO97LVdD25hvPEAa1CwzPil26TUXLP1AuAt44Zka4tQ8BTM3fDkU+xx5XI4YJbp/HEmoRKXIcjtUlVA9UWPn/iLknYXfqLI00RugfGE1D0rUSCJfmA00giAtL2artCHsV9LEB3leJeR6eVVwp/IOVc8KIsCzWAwmjjs76vwfLw6wP2hsI7XEpEbY23K1w49JYI/ftFWbz2OhQaCQD1z6orY1XQ8s1sPrQ8sWwH6Xdve1VdANjTf9TRi0IShobkJdh/mUtr0xJR8wmktr/hhuTxyq1Wn4rML5f0U5AuwZEjmhdwSaPdwJ56P+DxnxOdk720Pqan0dvvaVxXX390iOIIj86KrKc0wm6Y2gxI458akh78eaUDwGHwTQLLADnGlho8Y7fuRnsVLaCU0Lx+fAY+mHMf0mKpVE/RX6eeS+WGqtcingNy1lwcVCU+lHFKnaosdGJiuLjnfVrTJ2IHDiNMtvrK6TbSFpacFzgKPj/27jj4frmh2vS93R5XANWr6jn5PwgEFkBACOkNlo+82n4S4h0iMofru/S3o5bllUa4DZmN+GsRqnwJw7VuDMuCPnBN+lcZhKCnzx+DDHeVi5RVxs70E3urbWkTARQnVfSCfDzt586WHhPTvsqzJxVHACZONASyRLA7ZIyvr9cCNVM+1boZTJB5q3YR0BqtkrlV0A+tyLDrMVbJbcqniga86yyu3tCn42cbsJpcL+nrSwwEoc76ROuxhhFWIojDvpdTAIMt7d5fz/7uRWFKY28O2GuSp4Lo2hd9uKc8j0zlIbxD4xTg1vHiZlB9Ln09wncCglulaQFccqXgU0TlmfedZS31h/iVP2mVcIE/hFe2bCHJ7gvg++r4s1EHJN5vJGVVZwm8ZgN78d+N5gRXic5SPdZQFLAVuUEy+TzuIc8lmnRxUQ+3N8LyzBb412ZWonfozRaFY5XEl8h5y5xcLhogaRU9gF03/ds5MEQISBgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000095\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The reply says only that the data processing terms are published on the trust page, which matches its cited fact, and the tone is plain and fair with no pressure on this tier C account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1487,
+        "output_tokens": 222,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 106
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7qwnWUBYay4tynkCZt",
+      "costUsdEstimate": 0.0127292,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000095",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The reply says only that the data processing terms are published on the trust page, which matches its cited fact, and the tone is plain and fair with no pressure on this tier C account."
+      }
+    }
+  }
+}

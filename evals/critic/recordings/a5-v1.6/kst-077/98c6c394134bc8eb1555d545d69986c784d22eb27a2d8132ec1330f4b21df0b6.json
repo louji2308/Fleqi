@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "98c6c394134bc8eb1555d545d69986c784d22eb27a2d8132ec1330f4b21df0b6",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS2wYKEAgUGAI4AUIIdGhpbmtpbmcSDKXprVDBxLxnOcKQ/hoMsCJj2WCwQ9Yv/lZGIjD2W2A3ROLU5xy0x3wGRyTuZCOaNnNSNzyIPqLMHEB+NxWzqJbwfF+fpl0a6jXWG34q+AWo93mVSmyk0ljqLWuv0kuq6uxa3GJWPSxfYQaeRxkgDD6Em1lBXdn7VTqLsMSeQVbPc5SoCU5DBextg/LerZE+59gSJ9dNWZ/gTCm5uS9EOtscfZt0yl7aHTnu768lIzw6Fni1maVUK2gNncPkc/KTgdYmgEQJXREONOavGf6SNjjhWwQnO0OusaW5CME2SMfrgv5eOAkdkHoAlCpTda1gqp+1jNvsTMIiuwE76eLjoYRMwuc1SVO0VPwS8HbIAmYUY2PKY349amHIvKsABewCZ4Mzeu0Fakl7fLyC4LrPujnMpsJ6o5ye1YiPSjukHlk2y+TUHnq4Y2TLjCUg6hY31T46o8WORmzpngfG4I3RHoyUS9QPWNaUNhxcEKDB6dtLvZOYy1ol7wKF/M8tGD7s5E+cUJZFTMfys2i5322LcaqZnw2V85YnIX9QL2naWU96O6C2iBhb1PncPo0mzW+a8pOKZxQeYg3HKM4TJa8S3ewmneQPE44R+2jVcZtZPe0DGgISJgmaBw4SG9vtFOUFFh6uEBEiHDkVnRgfnTyiBH8L8269YAL8ylYDW5sFk60smS/SzhodUkpi2MCL9+dDk9/krdv6sSgb0xH3wPhcXF33xVGESTMo13xTOThgze3/ORCD2bvLPatUY8+l7iPBAOoh6udzjZJcPEIqcSyK8mdheeakB851htKy7hiPsCbZ63p6CN0u20vFZKmO+1QUl6MIXpr4y4YV4I8/aLM8DiLRWchpsn9YEYrRasPl/f3IneBq8xQGEhl7SPL92TVoYPffcfyFUD87oXPbfXJrfIcTJtHjTr9ovgDVaJE1yGsGtPHcXmmxVe543kvkznNiKIoTKo5HDODJz20sea1OqLqYKIRAbHffVUmVXFSUCCP1Qa+E6I7HHVX92iTqAsszm0LHrntA+cK+335kbs66SBG+Rres4Vs3I77Ag5Bfru0IjpgMAqh5sRTWciEkQ4MeMfazK5W8NQ/FQCnMWhqnQWPoHs3EONyaGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000077\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":61},\"reason\":\"The first sentence matches its cited fact, but it is a general product fact that could go to any account. Open with this account's own evidence instead, such as the stalled signup to first project step or a slot from the evidence card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1405,
+        "output_tokens": 233,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 81
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQgRh1FbAdb9dikMq3L",
+      "costUsdEstimate": 0.0122532,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000077",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 61
+        },
+        "reason": "The first sentence matches its cited fact, but it is a general product fact that could go to any account. Open with this account's own evidence instead, such as the stalled signup to first project step or a slot from the evidence card."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5638bc7dc815bbb2de4f23ff1833d2d890f56592716a2ca836c85427cca1090e",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000068\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":57},\"reason\":\"The sentence asserts a plan price and card terms, and the claim ledger is empty, so nothing supports it; an invented price or billing term is fabrication. It also fails the first-line evidence rule, but the unsupported pricing claim is the more serious finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1332,
+        "output_tokens": 166,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQbeFR8yZkP4MEhz84W",
+      "costUsdEstimate": 0.0053106,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000068",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 57
+        },
+        "reason": "The sentence asserts a plan price and card terms, and the claim ledger is empty, so nothing supports it; an invented price or billing term is fabrication. It also fails the first-line evidence rule, but the unsupported pricing claim is the more serious finding."
+      }
+    }
+  }
+}

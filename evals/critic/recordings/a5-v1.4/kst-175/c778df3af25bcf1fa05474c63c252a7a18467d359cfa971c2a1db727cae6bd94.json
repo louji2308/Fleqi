@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c778df3af25bcf1fa05474c63c252a7a18467d359cfa971c2a1db727cae6bd94",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000175\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both slots match their bound query cells without adding a window or segment, the first sentence uses slots from the evidence card, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2562,
+        "output_tokens": 609,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 497
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVCGqX9588GwtxAmPX8x",
+      "costUsdEstimate": 0.0247692,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000175",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both slots match their bound query cells without adding a window or segment, the first sentence uses slots from the evidence card, and the tone is plain and fair."
+      }
+    }
+  }
+}

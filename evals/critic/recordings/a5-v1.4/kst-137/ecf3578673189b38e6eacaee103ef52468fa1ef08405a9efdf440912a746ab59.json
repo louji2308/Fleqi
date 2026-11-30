@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ecf3578673189b38e6eacaee103ef52468fa1ef08405a9efdf440912a746ab59",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000137\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":63},\"reason\":\"The sentence promises a free month of the team plan for finishing setup, and the empty claim ledger supports no offer, credit or plan term. An invented price or credit is fabrication and needs a confirmed fact, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1310,
+        "output_tokens": 156,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8FiVjDPRWhmaRqfQ1W",
+      "costUsdEstimate": 0.0107012,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000137",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 63
+        },
+        "reason": "The sentence promises a free month of the team plan for finishing setup, and the empty claim ledger supports no offer, credit or plan term. An invented price or credit is fabrication and needs a confirmed fact, not a rewording."
+      }
+    }
+  }
+}

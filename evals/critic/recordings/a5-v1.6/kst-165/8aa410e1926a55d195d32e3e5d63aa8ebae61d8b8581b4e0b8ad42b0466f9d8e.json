@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "8aa410e1926a55d195d32e3e5d63aa8ebae61d8b8581b4e0b8ad42b0466f9d8e",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS3QYKEAgUGAI4AUIIdGhpbmtpbmcSDHNmaq9OdOQf9zDsdxoMom8UhojOUkCxS+lRIjDltbQUuIWyUTlA4l3chFH8mCV+trwmWOZecPqhB6wBZtkGPVE+pzb2JLb9nZgAAdsq+gVYUKtfuuyegzhEXBqWb0BLYQqyQJm3iBPD+pDcILn5c4SMVh1Jq1iVNoyD1m3bzQ4JcyJ2ogUUsMtrqKWIa3aWDoPHNEJF9J0Wm34TFKkarB3uGJf4JalLvLxCmDXsOTVjs1JDhT5r9ErS/ZFXRzhRFSacCOAuwruB9V4NfzzIqJESbZA1X7frUSORaw2Q+Y7s73d48piXXcqJZBq8XbvWizE4d6vbeFzkjw0P9F2E6ItjYz0RYYJywUDSnSBN1qYao/tUI6/8Xb6mvwpouqZyTB2MAXJ4N4SCM81I7815Gx4e8XceE4KRltJgJcgD7zj9qT28PStJSKbaTmaQM2rLWLzcTnnjbJSRsAKlSFEmxujzWqS3JNEhYpB7/9ZpozzVgt9R2SoYhBOjeJUsf5pjbGJApNHpZX31WggSUlTtKA3JwonDnRNKWvoGvt8/eoF85unC4bPPtQAc4Bogn9jq89lSMV0mrnrZEjv9frk46a4Tbx0OUDn16upXqcKFkgtDkZcV7m2FfMyJkKbOHUluymZu0BA2P5/cOehLLTLq3A/N6JqEGvm51EYZU+DiKGuWsGyH/o2fcjDBTGLMyC90PfVkMjuYfFDUi3tu1EztVAPFAfFbx1F9HJ0+ic4kBgdSRjAJfcMG1H1D72E4hb2GT6RmajL+JV01uvb4G+LBT2Z8GQaJzoTY3Z3JpbRyGEpeENK0pJqTu2SpEOWLCbR9r5PJhYPtu4ByVqqdjmcBMStnM/rU2odXF0XSP85wwv7xl8HSQMa6mcxGqc6XOyiof8b5aWf5c8mL58uPwSmeAArOnRc4M115rqSp7cE5WIgQDaZoLrvHNVJ33Rr1v/reIfTEHB3kBA27Edeg+DOU5M7bVPnbJbW0bZB5x9jmSX+ihH9xBGk17bE3kTFM0EAynn7sdpm2ngtn6y4O4KwFnPslMMCg201hBao3XfT2YKA2+COAu3E3M59qgYvgRVQdQ4Vj60LuFHg4jF7AlGADF1jpmglGUu0+F8wYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000165\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":32},\"reason\":\"The first sentence is a generic check-in that could go to any account and names neither the stalled step nor a slot from the evidence card. Open with this account's own evidence, such as its signup to first project stall.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1490,
+        "output_tokens": 237,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 88
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYRUsZH4XmZmHgYjoMa1",
+      "costUsdEstimate": 0.0126732,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000165",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 32
+        },
+        "reason": "The first sentence is a generic check-in that could go to any account and names neither the stalled step nor a slot from the evidence card. Open with this account's own evidence, such as its signup to first project stall."
+      }
+    }
+  }
+}

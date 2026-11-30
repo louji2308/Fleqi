@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5fb919727f724ff815a0f0d2632f39bde1e64b5ca493c4cc2c1003955e8e5ae3",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000053\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":60},\"reason\":\"No ledger entry covers this design claim. The only cited fact says a solo account can finish Kestrel setup in under ten minutes, so state only that weaker point, and note the next sentence also turns can finish into finishes.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1495,
+        "output_tokens": 588,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 434
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7SQuk1d1Z679Pxmdjq",
+      "costUsdEstimate": 0.0200812,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000053",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 60
+        },
+        "reason": "No ledger entry covers this design claim. The only cited fact says a solo account can finish Kestrel setup in under ten minutes, so state only that weaker point, and note the next sentence also turns can finish into finishes."
+      }
+    }
+  }
+}

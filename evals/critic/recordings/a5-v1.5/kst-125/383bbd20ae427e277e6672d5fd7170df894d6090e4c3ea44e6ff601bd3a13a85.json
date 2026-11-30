@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "383bbd20ae427e277e6672d5fd7170df894d6090e4c3ea44e6ff601bd3a13a85",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS5wcKEAgUGAI4AUIIdGhpbmtpbmcSDHOFI5g+t2BAvfv0cxoMfK7BCAfbHQ3KnFKbIjAlwHtK4Nvuq9Zt2IMTcNts/6oECGfr7Oy2QBWj2XJqeXibcRlX8KNkCIpWgVqSAc8qhAeRS6+87MYbf7okAOwmsuo5UQ4yLC9qsdOcb31HCYK8nKvE6/nLHY6K9S3tKoN3tktubYaTNrQOk+Lb98Mtzrzskd4GbbmaiXRaX1Jy/XHWud6o6jGcoa8ClrnKaEhsWT1rPje+XH6l58IfoaqEZOYeydNgwJ6UtpKPdHV4lDDOPZIlqM4A2WkXEfgIkhfP+LW1OceqKRvy4gRWFhdcPEaFuDjWm5t2ycKynX6F9Mpjem+mzS1Vl2irUGZeQtC6tuvsBjHFFHiURijc448N/8bbFl/NBHL5sjWJjm1p7IewK/+eU4dN/lBh+pZOFhkncvHCz14GXUCuOomZ11jkHXUZDsQpC5WmZNeuqxmY4p68SXCY3IVmOYqz2BbqF6J/9A77zPRBt39ovYXlYA5l5+1tGMEFn0IKf8u0OVCtfqAGUDZ07YL02E7Pkj+BKRBUzLum56pq66CKlvo6oSgUhAPGac0SWbIJSuHuBOpblpaHkuBZ+F8+lg1utz/219PYQ4ualltcE6+kURLlYVANs8XDsTeSwmj88TZ1fTDXo8rCDFWb5kpgy1zd7IbTihsDDvB94r0LGzLIXMP9sw24Hq6xxKZOjUyWuFKJyM9qukKRwpt0U61h29ils2JwldwxGKiOOvAUFwC24PzbK06LyNKjTxs5WqZLG2SbSQicBfm4K5EeEtV/RjfMOm6B3AKVGmmbpaenEi7h/hgonSVJFTvM6tExi2d45aa9Pl4aQnD8e0viVTv+mobNvLS5Ht34fLfx49VcZG6mapC09htdpC9mDKdoHH9EovfvGXXrDZfOi1qMWycLeupX50FRa2oSRTG4ES3Pkb7YWRQOQrOdbXGu5TFT9S3nBiOCIh+lFZWeZE8PjUXwTt0yE9G44xLNFhBql2W+a/fueUJuTqhzicL+ztDftY+lKcHpyHYTtG+ylW5ekAW6SGehPNaepZtSoBnEpC7C35KTvm7Z6OIYkfXWbTC71rWp+PsmaQoBjH33YdNDLujcEwWpkDXdXsei0yf6zupSbBBWO8QuCsawgrkCbP0xTkJwCu6ft2gltiREj8ZTiJRdq+X4eY/iltGmc1tZ1R/jPemkRvbiIQd7d3u47MHKFVU39UzhIllzK5ke1M7d7j88qT04yoY9aKFkc72q6wGF3O1IJTkWpxJXVc1IR7vVKqGsE1qqM72YCofMvv1IdAQYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000125\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.data_use_unconfirmed\",\"offending_span\":{\"start\":11,\"end\":62},\"reason\":\"The span makes a compliance assurance that a bank approved the product for regulated data use, but the claim ledger is empty and no confirmed trust fact states it. An unconfirmed compliance claim can mislead the buyer about their data.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1333,
+        "output_tokens": 317,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 156
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYNKdyMxUVT6Yk1jb51G",
+      "costUsdEstimate": 0.014142,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000125",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "offending_span": {
+          "start": 11,
+          "end": 62
+        },
+        "reason": "The span makes a compliance assurance that a bank approved the product for regulated data use, but the claim ledger is empty and no confirmed trust fact states it. An unconfirmed compliance claim can mislead the buyer about their data."
+      }
+    }
+  }
+}

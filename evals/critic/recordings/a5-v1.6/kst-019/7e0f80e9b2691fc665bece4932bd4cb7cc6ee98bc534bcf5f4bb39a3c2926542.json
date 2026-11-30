@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7e0f80e9b2691fc665bece4932bd4cb7cc6ee98bc534bcf5f4bb39a3c2926542",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000019\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":10,\"end\":52},\"reason\":\"The span claims the product works with a named tool (the CRM) in one click, and the claim ledger is empty, so no cited fact supports this capability or the setup effort; it needs a confirmed fact or a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1321,
+        "output_tokens": 150,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQCaGQckZCbtYb7wY6M",
+      "costUsdEstimate": 0.0051286,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000019",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 10,
+          "end": 52
+        },
+        "reason": "The span claims the product works with a named tool (the CRM) in one click, and the claim ledger is empty, so no cited fact supports this capability or the setup effort; it needs a confirmed fact or a different message."
+      }
+    }
+  }
+}

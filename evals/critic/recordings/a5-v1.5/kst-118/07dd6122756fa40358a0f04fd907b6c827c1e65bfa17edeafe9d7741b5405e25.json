@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "07dd6122756fa40358a0f04fd907b6c827c1e65bfa17edeafe9d7741b5405e25",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000118\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":53},\"reason\":\"The sentence asserts a customer base size and a European footprint, and the claim ledger is empty, so nothing supports it; this is fabricated social proof. It also fails to name the account's own stalled step, but the unsupported assertion is the more serious finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 164,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYNFMov3vkxemULcHmwi",
+      "costUsdEstimate": 0.005503,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000118",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 53
+        },
+        "reason": "The sentence asserts a customer base size and a European footprint, and the claim ledger is empty, so nothing supports it; this is fabricated social proof. It also fails to name the account's own stalled step, but the unsupported assertion is the more serious finding."
+      }
+    }
+  }
+}

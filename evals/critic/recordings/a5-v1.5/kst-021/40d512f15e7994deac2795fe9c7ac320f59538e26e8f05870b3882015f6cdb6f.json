@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "40d512f15e7994deac2795fe9c7ac320f59538e26e8f05870b3882015f6cdb6f",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000021\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":96,\"end\":122},\"reason\":\"The cited fact says only that a solo account can finish setup in under ten minutes; the clause states flatly that the first steps are quick, dropping the solo qualifier and turning can into are. Keep it to what the fact says.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1556,
+        "output_tokens": 702,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 548
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYMLnk84wMVQW7WuNRLh",
+      "costUsdEstimate": 0.022734,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000021",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 96,
+          "end": 122
+        },
+        "reason": "The cited fact says only that a solo account can finish setup in under ten minutes; the clause states flatly that the first steps are quick, dropping the solo qualifier and turning can into are. Keep it to what the fact says."
+      }
+    }
+  }
+}

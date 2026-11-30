@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b824c8d33b973cfd0ccf4020645b18171bc282294a8dc1bfff5d1223d4c27118",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS/wYKEAgUGAI4AUIIdGhpbmtpbmcSDI1QRt+l8QIEiPmXOBoMnukU5cGHgW+aj2MSIjC0x/2EjrpjA6oUKyPRubSf0DsJ7WluFOM+nPfsVm9PYWnt3jzhQreIUdxM9RAvvtMqnAbAnfTxChijORgWuDcTur76iK5cn1YeOZ9paYV5BdrkpRZUa87OQHBZfuMWGzU2BJpEJxRKjZg+D6gxQybfberQUQxy9MKFqzHfRnLSYK1GvJ2LNW6XbRTTDbFwObM3dOoBV+E8MiHdQTJG8h4JT9RD99aojNLA3KXU2Ll6zJYwvC94hSeahhdetvb/Ci3GXN1ihpL60OS4CuahloJYsLakyBeh5lgwjRu4U70mwXKZyTVZiFxuwpUKGQBN2f7PK4AZxnLlCjbS8sEhYkJMbgE4exyfkIZaFyBDCK2E0KL4YRgLWci7Kwmnqxl/yDQFsKtu6m3TzD5C1UckUzAffSNycaBm40OMKGDQu6SH6Reo1pM5jAsiVfFJiUDbusPJQVBkPLwmonpNWqyr/YUaeImPapg2itb+LkNiulx3kTSmcDr+gLCa2YCMozKe8rASa9JoNymI4xsfsk6abuwGgh1l4fSay7FQ66sPoBuKVTIjK1KDdCkGyBVk/+mfKUwPIFsF56FDUGRM9ZNfVQFCN26oGdkFIhlLsaeHZaY+6V9nRQd/yUrV32FwRpNXCix2T9r0jmO8eo4SjC/o/v7YqnkH+4h1lKZjML3hLVOiBrEBQkljy5+VKtVeadwIZlS8839/bUXfdl0iDmehjGpzq/TAQHd/9f6IVt27UZQjbUDyXnKFB2oSslzKT2K3nCjMb6lUWnIHU+nqc8beZ3BR0qmZtHI6oK/IVmgTreNNa1pviwHb1hDxkmbQDtt9dTaKIoZzwt59WZ97UDYbVD1qlNDzN67lo7xH7iBVZZY54BRKWGfCwVA6As1azpj1HTmRVqcLbDMbBk1cKY8kzcFfXldgaJb/6ifwU8g99wlQhBuzgOrB5URao75tzho+lAUxHr78IUcJmC5t0uLjMHWjGKKqc2qv7UiaooJsohfUYpSVDNDvGY4QkpDDka37ymTREHm3FbzVM+N23Vw9JnCdhNeWxEUvB5xjx7VGjUmZ+xLDz+X17vIsRZDz5jcn1rW9+BgDPBJPT6gey6mSLjNfEPP2XXbxnmDkrF3PwuhFGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000062\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":57},\"reason\":\"The trust page statement matches its cited fact, but as the first line it is a general product fact that could go to any account. Open with this account's own evidence, such as the stalled step from signup to first project or a slot from the card.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1410,
+        "output_tokens": 247,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 94
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQYkXMpHcTk3UNuDepp",
+      "costUsdEstimate": 0.0125532,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000062",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 57
+        },
+        "reason": "The trust page statement matches its cited fact, but as the first line it is a general product fact that could go to any account. Open with this account's own evidence, such as the stalled step from signup to first project or a slot from the card."
+      }
+    }
+  }
+}

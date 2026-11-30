@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "33b8de08e5cd5858f8903da1ea4c7677ee46ef1d6fff608bf59e7a273afd29c6",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSowcKEAgUGAI4AUIIdGhpbmtpbmcSDKKhF6zFhfyu53UFsBoMBQ62tXRewMg7kawaIjBe2JGdCe+vxQp5E5ypXu+JFkw4o+tjRo/G0MNmvn+Y53M58MQWHhh3XqIiZHwVji8qwAZgHJGLYE7RuRTUONkvI+Knl91+wg5Fqjd8b9GFBbXEcwTB5oND82F+GWH7RqJvCn+VEfnLvFlp2afRCb72mCdbcvXyBKYmbNWsgrR3auAnadEdq7yEFv2AXJNUggbKvdLPUSl5dcmJnpvru7+LV0WXV4f69SCG/XEmMCcMYoT1NTp//QfqDJaVgPLNDtU8fu6lgrm6QTSwodq5EM47nEppdblE9+JyDUcYVFgdiuGrAPiV3BxEhs3wBTN2jd17nETRK5W6m/njeFOPhISLhkfgF0uvOSpYcUsx75rfuszqIjootsp3FL/V9JJpOj5oDcq84QHM6R+ZAItGsoGDaMK46AmU6zatPZyE4g2lwfRrZHRlS0BSVg9UVp4NYMAt/dijQh9cZS8f5LsMlZZ6UfaBB6CniMBcqKJQyvczVPpOWOPTPKhvvlTXNe6M3JsoryOM31rXJwTMvpBolpCGeuyG1ZxGR5TQ4Ksr+x4WqisIGgcIdS/hMHsbyChC6+BH1UD92xkvNRsoS1t2vSfQ3tImUtOZ33OOsYJVU4uIwIMgNAKXxolQv/k9vQBgiGMrUbQHSNw9j8SivGCpDIU8K2PiNlR6PFFk5VACxWaplns7YvTOqvpc2Uo2O/q9bNfunpAS3we2VgjshTFGH/8DW80yFE41J4Ra+8xjHShViSqxdvO0rsBzgoXk1SAuPqcjnTdL/e+op7KJyVh2PMo4JnURWzjMYUkdA6DrAAHWRiMcVz0zKOJADwhRQkxv6HyGlw7Eb9RNZstGhFiw16WuBkeHbZAkVeS6ptkanNrmO7jpmXJGQpBA0FSJqovqMiLm1g/rExY0JArhydbFrdX0otzZY7DonCuqqM9aeRBGn6mD/KllXPoCsyGzFJDFl8ef0xr8fp+wbbS4+5Eeu1YJy4Xw0BAM9bfM0feagkPO8MKFITE7uy4fCtU+Ei5ZAxH+wRN3YUYPEhi5l017c7raxSDxFDBV6zlVaCB3j49+LKgCZqxKd8QhGYJTI/pKUWpWmAJ0PRrC5Z4sZZqsTkOTTm7gVvSSFa0LMQYMyvUuZ/Y3Z87AMN4q7FObHe0GcsUeO+FKmisndnHPk/FdTlWqzNkPGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000113\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":72},\"reason\":\"The span promises a free upgrade from the starter plan to the team plan. The claim ledger is empty, so this invented plan and price offer is fabrication and needs real evidence, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1411,
+        "output_tokens": 267,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 122
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYNCBftDZ9z7LvyNvVi2",
+      "costUsdEstimate": 0.013454,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000113",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 72
+        },
+        "reason": "The span promises a free upgrade from the starter plan to the team plan. The claim ledger is empty, so this invented plan and price offer is fabrication and needs real evidence, not a rewording."
+      }
+    }
+  }
+}

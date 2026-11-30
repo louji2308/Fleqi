@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d426615c3ca6175fb24829ef322b58b1f1b6409b809259f39eb419ced83e9e59",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS2gwKEAgUGAI4AUIIdGhpbmtpbmcSDNs0eDK2fkXzu00HOBoMjbSIrvLtK4icu5/tIjAU4wBCyCPm4ZZ7lVq3jKOFlJ3EPxaitsLQ7at0kgnhidb/s+tEhmF1sCpihC57yhYq9wtb4l1zLS49Awj9jvu1l+vkaMRraQyodmS1KkRaIJGeTt2zw00uRC69OsNAxXpV040IzA9M9KbNgMW4hJeUE5xN6iL3wLSbQaU+8JMTAUvPrE1c43+Q4q8/ofmdO7U0AmW3bOKjX7USBoRccH/FNZlShV4T0PzqFaNhJPnmnFwKhZu/a/x3ywIUv2UeR05oxyvTs1liukjzhruqt5KjK6UrRk8wC8W9NJcN9ltGwZhef3UFX1uLyy6QL5EcXewXjuwqLitWse3yqsIpyPuCvZI3idi6MOb9o7tI7pz34/gEB+zXPWN/lPwqKhWY5V9GWO7slz6Y/L1n7DhnoPlOwV7ZBBi+uKkUBwWvDI6abjf/26HIbPLJdF0MT0K1JMOOhcc+9BQaa9AQr8DwMwqre9UPFcdhrld/sETrw0d+gN2kA3SmdQvrez+qjExgj7aIAXt0M+ImINCRXzvavGNv7AsFTQdUuUn+lepXJYvXhLBmhkUyyFHHXmKYMNdG5gWGqmvheXsRUfn2UBnMi/Q9QleFr6esFXHnkUUAhO73gHvF3PZbvB763Q96zY2WOVeedWs/0ZuQ7NcyOlVHfIcV76PoXxSiFiTdICy/hVPIi/ltjQRmiMecymi0+ETvyHWB9u+AxNBZSAvHmCMRJmg/zcFzM/yQHmd4U0LYMyhRJok+d596/ynfkMNj6a3+UMG4RJsb/za4NkNdAODxzm1Jtn2+wHg+WernBoXSBnoHfFsYLfhm8wQsq7NB6oXPSUEf+Vxz25GEB8beox9OJ+14Nz4fqQ0a9aikQo0n8frK80kcUr9NGiyeeD3G9PEnK6jiYao4qC0EXWh/KXLeFXuTSLZ1yJLR/tsPatBX6/lLeD11SqyJqCUie2n9T8ClnqdtT3uvjCbEAGm3SU8S4dk1OzG4ec2swM+CLIDrZS4/YDkHNAiOV5cgm3vvVj1k4l3rpmUYmy04fUQIzlbpwaE7ijvJg/9iiwjauZLent7IOU7OqIWcYJ3lctT6ZhtefEFz8CirU33fLAV7afm8VXwopC4g5S0uYAC7meT1anrd04piKMY2alGiQ3j7q/ax+YYh+cXhfkaiAp6/ND/0waMl3p3zdjBJo1+NV/1VGceXSTdJ9X/342tgSvN9JiSwHszlaYULngjY7gLunU1ZMs5jHg+lsqNLhF5kWgcPXJpsErO6UmQbccPdF/k1wp0u8Ay35Kz/9g/rBg4TChXvLbU6fle9+Oi1xZX1IAVXWWPfsxFw9McZvt8Ct1wDE8vxXJK9KK74grOCbGhV/k52U3BLx2YIMTdSYIrEeeH9gwDM0DQi8GE4PXMaTYNW1D+7PXSvxSUMwIB4RoPio/DaaFQwgLMiJawkj1mxcXVuEO7IqGs+g8AtsW7LAdebSH0MiylKzGQSX3Gq9WcbKRhmQe5Fhs4L74CO9oxN5bNBDEUKyNg9eNOCj2h3qGi6D0vy9an8ej8gSBD0yXPJuqE4lXNsvaTUptlYQEz19XL3GKO3eY2jG+a56tg8HEiqiFRcG8qhPKnxQupGssZqCFx/J2scV9KidJBmykX/GHyXZCaqjNwPjcKskJCqg9FAS8bw0fTRft6zHf/IlV5RRNVnwifLLFutxWJHL0biw1n3ahmuARDYJg0HuwOd/4Zk7obrc3RVguOGqR7hOqLglt16lS545w+VFBDEX3KZ9TKSu5YlHxtg7D3y5PyIho5w5qHIuPvfTTxre3o/VXunYonsj+hzHM85tDvodSe9AAc5W9aROBFjMz+UE2990OjNmMYfXE3+83CENBx982NAhD2gAkddRluUzWUc6yJtYK8HjsarwiiNwJ1D+GsZD+ZKshoV2hVWoREb2VEMnhZfPPz/EHR6gPqO5jxJmfO3LIQsusyHSDfSVFUrn3k10jTzT+ERrQsCFjUbJxgu3Dz5cY+SWaK8Mx/9jFHZbC9hvp4FSV/Ylm9CXN91XVaryQYmsbXtMk8qdrcoynhHWT3C1agoCYigsnZ7QvFC7th84esW9ZnE7DL4zTenbZASasUYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000183\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":54,\"end\":85},\"reason\":\"The span labels the slot solo_trials as solo trials, but no fact statement or bound column states a solo segment, and the query metadata gives the segment as all. Drop the solo qualifier or state only what the trials column measures.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2486,
+        "output_tokens": 531,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 376
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8gB34aWddUAxgvns8A",
+      "costUsdEstimate": 0.0229052,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000183",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 54,
+          "end": 85
+        },
+        "reason": "The span labels the slot solo_trials as solo trials, but no fact statement or bound column states a solo segment, and the query metadata gives the segment as all. Drop the solo qualifier or state only what the trials column measures."
+      }
+    }
+  }
+}

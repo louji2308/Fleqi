@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f55af571fecf541b8ae59ab45c07f198ad0c11cbbb8ba4d3d72c2564ae63e8f1",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000039\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":52},\"reason\":\"The claim matches its cited fact, but the first sentence is a general product support fact that could go to any account. It does not name the stalled step or a slot from this account's evidence card; open with that evidence instead.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1377,
+        "output_tokens": 150,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQMG3oEXZuSyqYFRZ2j",
+      "costUsdEstimate": 0.0052406,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000039",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 52
+        },
+        "reason": "The claim matches its cited fact, but the first sentence is a general product support fact that could go to any account. It does not name the stalled step or a slot from this account's evidence card; open with that evidence instead."
+      }
+    }
+  }
+}

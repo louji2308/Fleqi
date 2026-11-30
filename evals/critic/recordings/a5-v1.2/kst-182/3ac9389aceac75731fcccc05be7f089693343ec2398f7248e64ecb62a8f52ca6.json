@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3ac9389aceac75731fcccc05be7f089693343ec2398f7248e64ecb62a8f52ca6",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSrxAKEAgUGAI4AUIIdGhpbmtpbmcSDE3pyoBuxO/GpaQ4PxoMyssDZeD6z1SvV+EoIjAvia/ZZ1DC8CcwjISa7cL1lAPeSBPGfqMMe5p72X/+p+sRvLOffeqCDzK6RfWJmK8qzA/b3Ds7UnbWggFEj5ucgrn6ObEFz3E0fX/xB7iwb/odcoEnxenAFP523lkPSU/Xcs/IOkgHgauW3uPPIFA4NoXQ26uqIeFPWKfRaXtashZ/UW/s8RodYv7v2iZGKyCW1D3fwKk9njKrA02nDxvzPY2aHNldgZ4XDTkt8NG4B9OEr13ire34UOzenc6nt53As0Wr4/8X41d5AdpzQlKs3e3doszzHCFW/yLWSSSE/m2EMm9NqPabyVHMeIwXYFjmbJf04Z1zn7zYuTdCspLpmOj74rUhmVpG2j2v38QOWpamxG15TDvNbWs/PmUGTJ3J1Amf1LFva5Yo0bf43nN73ZdyZYcnDeEndYi7LSGQObniDwtKJKF3iTKsAsX9UuDD0kOi1rz9SSXLxq4ln/t4KEM0Mc9qk/pMsx8MdA8pV27ZyYBlyvax8YBGYqk2Agv4rAzdlM/L8vB1cTvBbcHE+9SP+9XK6bjJq89Qf4+XT7trajRfFfOAsRF+jWbt6WjhCmyXc4NtzeVNMV7t5HRCLfMvQ1jol/uqlGa8PgFeFkUY0Mz+C2uLqq6BbSqqM0kyr0kIzNKDtM9RIS13M0OQFqqj/xNyCAMEoIfn1CB5+aiZpJor72T5rTjiz3l59JTeQ/p0FZxbp7q07nkISlwo6BBxv41zSsFvO5xmiqfP6bxXRJqwWR1vloORI/CDIvTluOZRDjkfxn8zBWOj1EHVGxC1gphndeebsl8UZZusUhcxRy+o0fldlBjceXm7Tr52W5K3vEKdBVFD/iGlFpToN49PCD3iqk4cu8105MIhFwANE6kPovrqiN4JC+SYReqcXUekjDL94vwCsPFXYQ3SasgYPes60TeUNwRr4B5ZGJH77J1lzQYbr/6iOFUTt0+3WUmdQfiTLilSxL2j07hYoAINp+rQjPIfNcAWu3jM+Hr5GF1AbRdEcNq4jcIfgEG5xiFy+gFpAxgG4bgBGnVgyfuBwu9VfYsCBHlL+TeV1RvzydNLYU/b0XrSMsa+TvitdUepJNGpPzlLBHvkFTQsl9FVF2oiArNhqwFPjX1DdQ+kxRQ0T6gyor7pIhgFFwrXxUUZhoE2RiGGWmSv+Rdg1U6/wpc6fVx9IRYa+K7m1HsTYd0YfvxFjo8EZf1NK10q+S9g6WpGZ4st70Pu5ny1Jl2sjU6f6KPztkEVzwQptG3QiI312rlgEIC/NB4DtZTGJYNDAOgSwm0W5wVKg4ukSusb6Hz0TpfJkgWSnLywqhgBwyEkGryGncbKIHx9m6Dpt8Xy+47+pZAUbXNZkbUOIXcrlHs+f3ebHWeCnx6jgZFCGaMpwnpXcTnS30v/r0+EZlnfVGO7MtvCGeBsnYp7h5AQzs+X/+wRDytNKRHBUbWSOx3XPliYMWqA2D01lRT6o1nRV1Q72wVOAdleDz6jbyqLCRP2Drtu1NUHnqVODPFuQ5dgX3Mc33USfxI/4ZiZhUK7XxneEAMSo9PDDCFCtJm7Pb2few9H53eZatuiklOHhJtxnBYZnJGKeTyOL573otj3xtwwKv29uHi7dJ37VBkV5FpLGDmXKgZifVHbr8eFnGd2X0SgGjlS9m6SdRAXznB5+V5sgR+fsoiRd+DF+ofUtI7yWJqIV5Guevpo7Whafm1iZrCQ/V9BcAQB0ClU2PGW78qWUXOI9occZhmlQ3ZfOotvlTugAOK4Znno2732pD5cT5nQZCpwabwlzOywiD0Xxl3P3ob9xm2VRnIc+52dRALZheW8FzU/QH14SmOZGLY0SaGwgxiJxG91GX/+ZBUovkfOopE2ehavIkhLe9iiz76H2WAU5aIcFEOtDsrtHQISeNSqroA3OQejy7FpRW9a2cG/isBfBg7SlGpnhhVQDn9QIw6mPxBD5AyXa+20xHWHhjbk9dUhRyPmaVSsvkSy3VmNTs5v3dSCWFRflH526ovUE8luYT1OqF286I6/u87fFdtxuX3m/cQRVQ1QS22MF+gCYU9ukBk/JvlI/24bVVww/U7Vo4r9LHF/eS3hcyy3OM3Y5Qxr8G8IA15chvUbjy4btBviUB2B7x1An0L4C7jJBOqR8c58SwZ+IW11dQmyTd6iKqYonU2/6wHokQ8X14oeOXmXh702cdRUxzsMuiJ0vUYWF0/N6hSK5+pa2eShq1/auYVNbTC3Z7MYp5CaDMfy7mt8lvig+teSKSUqE0pcsHCT7ewZojLmlWCR9KUEeBPzb1/NZ7UveftcdQZLDC5yfMTSZ+ynnEzlqAVjAS5pPqYyotetWrDEJ1f5tU6f55I+KKmANdZQf/EOQ0agfaAeEdKKZhXzA0IgXX//bdIqqC5Xe9BII8zZbmEkZKUFDRGlNbVuPHXWAOStqIf/HIqdXu2bWv21QY3fhgC40brAMq82mGnQ99PqO1nIdvhFq9gX9X5gymn/dW4m8Nb+ON5k3w4pmAq/5D8RX7kPV+D7XQ0OHfZVlUSKo0qPG42fkZi/HdYsnvtBVFjwkHkrPtdhI/3RrW/pNtqzygsOjR0fcTDTBWBbU79pzv+BlZZFoX7AJGpH+XpYgiNDWpdgkaYWwpQLXGS4k/h9M4+NGvuosLLjH6VFgz8sBbccfgZua1yQeJaLgmL+XRQfWXZC4IfKXF8WdjLRiCpDKeRS8MOkvU24lkhitllDGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000182\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Each claim says no more than its bound query cells and the fourteen-day window in the query metadata, the first sentence uses card slots, and the tone is plain with no pressure on this tier D account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2544,
+        "output_tokens": 654,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 529
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8fDHUaBJhuCwxDTzWb",
+      "costUsdEstimate": 0.0255972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000182",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Each claim says no more than its bound query cells and the fourteen-day window in the query metadata, the first sentence uses card slots, and the tone is plain with no pressure on this tier D account."
+      }
+    }
+  }
+}

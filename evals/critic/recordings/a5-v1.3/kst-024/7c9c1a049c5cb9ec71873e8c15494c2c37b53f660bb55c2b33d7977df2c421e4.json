@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7c9c1a049c5cb9ec71873e8c15494c2c37b53f660bb55c2b33d7977df2c421e4",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000024\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence uses two card slots, and its claims match the bound trials and activation rate cells without adding any qualifier the query metadata lacks; the tone is plain and fair, with no pressure on this tier D account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2763,
+        "output_tokens": 573,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 11706,
+        "thinking_tokens": 440
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV9fZiRSfhi4K75oRYd9",
+      "costUsdEstimate": 0.081042,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000024",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence uses two card slots, and its claims match the bound trials and activation rate cells without adding any qualifier the query metadata lacks; the tone is plain and fair, with no pressure on this tier D account."
+      }
+    }
+  }
+}

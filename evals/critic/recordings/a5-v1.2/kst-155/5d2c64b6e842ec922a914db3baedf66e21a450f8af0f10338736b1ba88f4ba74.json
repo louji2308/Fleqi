@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5d2c64b6e842ec922a914db3baedf66e21a450f8af0f10338736b1ba88f4ba74",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000155\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":32,\"end\":114},\"reason\":\"The fourteen-day window matches the query metadata, but its segment is all, and neither the bound activation_rate column nor any ledger statement says solo accounts. Drop the solo qualifier or state only what the query supports; the greeting-only opener also needs this account's evidence in a later round.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2014,
+        "output_tokens": 698,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 522
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8RKCn8EDrLfSJvXrox",
+      "costUsdEstimate": 0.0243572,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000155",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 32,
+          "end": 114
+        },
+        "reason": "The fourteen-day window matches the query metadata, but its segment is all, and neither the bound activation_rate column nor any ledger statement says solo accounts. Drop the solo qualifier or state only what the query supports; the greeting-only opener also needs this account's evidence in a later round."
+      }
+    }
+  }
+}

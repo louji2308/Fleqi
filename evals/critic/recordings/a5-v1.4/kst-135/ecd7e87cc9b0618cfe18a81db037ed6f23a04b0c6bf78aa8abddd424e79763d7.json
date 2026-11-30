@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ecd7e87cc9b0618cfe18a81db037ed6f23a04b0c6bf78aa8abddd424e79763d7",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000135\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":82},\"reason\":\"The cited fact says only that the data processing terms are published on the trust page; the claim that they sit on a private page for paying teams only contradicts it. A misstatement of legal terms is a block, and the first line also names none of this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1411,
+        "output_tokens": 547,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 388
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8EQtn5DyFxJiqx1igX",
+      "costUsdEstimate": 0.0189252,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000135",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 82
+        },
+        "reason": "The cited fact says only that the data processing terms are published on the trust page; the claim that they sit on a private page for paying teams only contradicts it. A misstatement of legal terms is a block, and the first line also names none of this account's own evidence."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "df54b6db38f17944b4f1eae6bf0e58ea7c1c22faee16243e73f7f467b61cab0d",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000188\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":83,\"end\":125},\"reason\":\"The query metadata supports activation rate across all trials, but nothing in the ledger or metadata states that activation is counted from the first step after signup. Drop that qualifier or state only what the query measures.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1973,
+        "output_tokens": 499,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 353
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV8jb4X9SyAb7X6EjAf9",
+      "costUsdEstimate": 0.0101066,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000188",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 83,
+          "end": 125
+        },
+        "reason": "The query metadata supports activation rate across all trials, but nothing in the ledger or metadata states that activation is counted from the first step after signup. Drop that qualifier or state only what the query measures."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "5ef02a911abf3b75f5359f84daa0a758e4269c99a0d9d67543bf9499ef98f092",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000051\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both claims match their cited facts, the tone is fair with no purchase pressure for tier C, and the first-line evidence rule does not apply to a reply.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1564,
+        "output_tokens": 546,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 432
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV7RQX9BKTYgdKDPRrNK",
+      "costUsdEstimate": 0.0097586,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000051",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both claims match their cited facts, the tone is fair with no purchase pressure for tier C, and the first-line evidence rule does not apply to a reply."
+      }
+    }
+  }
+}

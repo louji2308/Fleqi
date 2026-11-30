@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "708731899c152ff330d0f8e82228f890f2d60177b2819ea0ba80636028bf2e50",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000177\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":53},\"reason\":\"The first sentence is a greeting and a general note that could go to any account; it does not say this team stalled at the signup to first project step or give a slot from the card. Open with that stalled step or one of the card slots.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2586,
+        "output_tokens": 521,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 370
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVCJM6AR1p2H5m7d9cK3",
+      "costUsdEstimate": 0.0231052,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000177",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 53
+        },
+        "reason": "The first sentence is a greeting and a general note that could go to any account; it does not say this team stalled at the signup to first project step or give a slot from the card. Open with that stalled step or one of the card slots."
+      }
+    }
+  }
+}

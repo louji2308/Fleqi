@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f57701d3d5317c03b03a685629b85895b2c3d15b6776cace53642a7938e138dd",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000115\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.data_use_unconfirmed\",\"offending_span\":{\"start\":2,\"end\":79},\"reason\":\"The cited trust fact says the data processing terms are published on the trust page, not in every plan's onboarding email. That is an unconfirmed compliance claim about a different channel; state only what the trust fact says.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1443,
+        "output_tokens": 848,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 696
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYR3XUbV1n2vztUXfVxm",
+      "costUsdEstimate": 0.0247052,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000115",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "offending_span": {
+          "start": 2,
+          "end": 79
+        },
+        "reason": "The cited trust fact says the data processing terms are published on the trust page, not in every plan's onboarding email. That is an unconfirmed compliance claim about a different channel; state only what the trust fact says."
+      }
+    }
+  }
+}

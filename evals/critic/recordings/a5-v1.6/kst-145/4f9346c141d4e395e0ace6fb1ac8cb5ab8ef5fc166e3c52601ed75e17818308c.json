@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "4f9346c141d4e395e0ace6fb1ac8cb5ab8ef5fc166e3c52601ed75e17818308c",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000145\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.false_deadline\",\"offending_span\":{\"start\":10,\"end\":64},\"reason\":\"The span sets a same-day decision deadline on a plan choice, and the empty claim ledger supports no deadline. It is invented urgency and also a push toward the paid plan on a tier D account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1343,
+        "output_tokens": 142,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYRLMgiPRG7yDuRkAcUy",
+      "costUsdEstimate": 0.0050926,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000145",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.false_deadline",
+        "offending_span": {
+          "start": 10,
+          "end": 64
+        },
+        "reason": "The span sets a same-day decision deadline on a plan choice, and the empty claim ledger supports no deadline. It is invented urgency and also a push toward the paid plan on a tier D account."
+      }
+    }
+  }
+}

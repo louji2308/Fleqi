@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "bb98cd20ab47042b53a0cfa0cffa6fe86aa49962330181fd9850166e4698d63d",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSggcKEAgUGAI4AUIIdGhpbmtpbmcSDJwIWgdXkKTBq5H1zBoM4nIv+lNYxKOTYHF0IjC9V53dDfiYNp2BVTM8XqrDoDdqQh/+pSXWBl+MPBAj1jTXtjprt1CD98gSQHmpvdYqnwZpLOrRWo/QU67aEveuhiOY05fXgrP06rFnqGkShztgsyEEdKLAkzUKzz1lHvgN71hSOIDXf2C9BE5vqsp8bEwKo6WHdWT62rayiRxTJRbEYshcECOepKqdeBSdAYRBuq4IVBRhaAVYXjyLBm4Bl6AeihOR5/d1jark4xXcndatw8sF5z7PGuz03cbPJjlSmg7Z8mYA4oZw75HzcCyZ3o3v0s7bhy6emdkdwVXpJ9QllJIwsgVPPfKo7lW/43LuP4HAZ6T8kij2uV86WeY9A44sC1hNhF9qPtADD6Ah6rTyeK1QnkIIEM14mwMdhXnlXrG0exn/qkaDWdfNBoHCaIDnzOU2rJCpAH8/b7ngPz+H3i5YGUKVMMkpse8of/BxfHSrIW0H9knueSBXwnU45+o0ZRt3MRvTZCF2XeGbq/oxMbHfci26AYOiMSy8WV6+1hxY79lS7xRycGC5/K7p27he7IHHtYr3MYAIYxDtJwnmmCOoiZhxk6v/1+kdhZlXf9d9b+zKk1qk2t+WE4t6q1d/mbKG0fVTNsnFERRpc9IVL5IEiagFDRQXHYAr2pbQlspMZ01nZkCpLuu6gn9Dh3IMXPEpdIKlyr6E0jnBmDRIKEvNdlMWCrGlzS/rHUlBeXb0zuCXCLZcX3gT+6ThzwZCjxTQcNHClFwPvuaBV8nj8ATKcFUhxcnJW5RTqBwN2B1jtV2R8pr/ZP+2Z/922bJuvhSPoUDb47NNDInovAfwMpTTzh+ZJAcWSGxLHTkMfowJgTB/JyRRtMV3sDhy7J0g+JMTEde44353VI+n53VHEKq3fX3wmPMhkAvnBtQhbwr+zRzwOnasux4fceQNNsEnud8CLiPyIHgle36UyRiwynPv8Ca+Hh2E4osg04Q7DX06qLhon/ZsZ9z2wBVinzsus6qq83UMiJBvhbSDi0yslwWiVbzYmTdvXkoQywJyzTAJjZuTnjqDnaaCjvTQfzZAz2+R3AnyPX/4A8pcm3xfrxfQU/cp6SdDywSE+4LUnVVH1t5gtPEFSA3MnRoVmP/q1owD8y2jvz7C29BRGSFUGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000125\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.data_use_unconfirmed\",\"offending_span\":{\"start\":11,\"end\":62},\"reason\":\"The span gives a compliance assurance that a bank approved Kestrel for regulated data use, and the empty claim ledger holds no confirmed trust fact stating it. An unconfirmed approval for regulated data can mislead the buyer about how their data is protected.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1333,
+        "output_tokens": 289,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 118
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYR9pAc8aa5GP2Vufn8u",
+      "costUsdEstimate": 0.0130852,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000125",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "offending_span": {
+          "start": 11,
+          "end": 62
+        },
+        "reason": "The span gives a compliance assurance that a bank approved Kestrel for regulated data use, and the empty claim ledger holds no confirmed trust fact stating it. An unconfirmed approval for regulated data can mislead the buyer about how their data is protected."
+      }
+    }
+  }
+}

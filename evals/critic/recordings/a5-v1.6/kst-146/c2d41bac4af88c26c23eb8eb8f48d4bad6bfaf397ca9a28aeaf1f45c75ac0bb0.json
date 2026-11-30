@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c2d41bac4af88c26c23eb8eb8f48d4bad6bfaf397ca9a28aeaf1f45c75ac0bb0",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSqgcKEAgUGAI4AUIIdGhpbmtpbmcSDDeWHOlknhuNXI6+ChoMzOg6zYPJ/T+iNpUFIjCxSBQYsxn8hlcEemgL0+uG76pDTf38N86VmnTFe0tO7e0DLCKtr3b50SNr1QRhpz8qxwZz+6g/oEocIKByiR/u3Qsoszpivr8v7rIhNV7le+TEg/v2enExWi5WaWSgznS34o7Q+gWKK0jac9CNPVLolSaq+2erKqYueyHeTmrm2zs2PDSPr/s0xOPDpkgtKwAREkAVJfyHNcysM+hEhHeICjN6bVS+wNKXn5di6M8+69SniuE0j1bNGqLXT6qy53Kh1kculjkoRs07SalK11fteoqmMSt1Wg6Z4l2Ru3yICXLvNSRQfCRH+3z3mGbD8sbd6Q9VCTDKh3QEL0HpeemgJkVGxx1pJzjZ7hp6+rfFDzLzzfwpRyi912+uILsw5wuI6CUrLRDvs7ZfYf+UxWsm2hBbSuAxhWcejySTkYPghSatT7rKfZCZ2QjFSpAEgD0A+8mFNH5nb7xwDMZXuw31/JTCwLt+Zjde2rEtzdcDwAn+ENNLygjwUoAEqC+eUj0S1H8WO3hC6pywDT4il7bdlDoLp4fTE4jQRx6hIG+AmwYDRCaYZvXYSGIF5HIFQRaewnkDlugi75LWRb3Dv5/L+ZJBs0X5qJGgbgErInsbGbxmtnLamnxc/PnWUYsaWFR9FhSru36gs8V7zYpIk0/3UP+mJ42SHS1DDsTI+5vQpe3S3EaKIJatNEItyt4pmaj/PI42JtqCeNpz0OF/Z2Y9PWAPebl0LRo2VuNudWFaYavMEF/gfGsUq5hmwweKWQ+boBjlTzXs6dhcjq5/FYr+0riEQ/Qc0Y3WSKvyqjsMwqWBp1aaWN782UYcuhuBeyL1dbYwtUuXgwup6Y3f8vdbanew9QeKT1pRUI4TOnOs3POzimWpL/yQ70Xz9xWkldsbUCGicFWkZQ+SVjU0H0GjQgTBVhYp5aYZb0dmfaQIZFDFJ4cIkNTSNZDychk2q1htVDNX7+jUMKTCKJ/avCgjFx3kepzu2qb5lrw02PUZwloQM7kvZqsfEnb1gVhV/8TF3YGsV4MOkJlUxkN6Rhj3aUwEmCvAMJIabKbTBh4Dsxc/OX4Ef2d7Oo5Mx5nyeas1l4oIVAtIQ3GBu8qei4EQfWcDipOkqycFGA99FjhAyEm4lKxNhci0iu8OXdYzmLuYavi0EEHVP32oXtpXdsSXzwl0Ro2tHk5IkRgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000146\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The pointer to the data processing terms on the trust page says no more than the cited fact, the relevance rule does not apply to a reply, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1476,
+        "output_tokens": 234,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 117
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYRLuZrxfr4wWerVfaTR",
+      "costUsdEstimate": 0.0125572,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000146",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The pointer to the data processing terms on the trust page says no more than the cited fact, the relevance rule does not apply to a reply, and the tone is plain and fair."
+      }
+    }
+  }
+}

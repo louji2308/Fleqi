@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "afa1f27d23b864462d6026209999bf667e5d8ca5205b3877ceeacd106ef9f604",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000024\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The claims match their cited evidence: the first sentence uses the overall_trials and overall_activation_rate slots from the evidence card as the bound query cells measure them, and the tone is plain and fair with no pressure on this tier D account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2562,
+        "output_tokens": 529,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 11706,
+        "thinking_tokens": 390
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVBQLDsd7oNa9UrPbPJi",
+      "costUsdEstimate": 0.079358,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000024",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The claims match their cited evidence: the first sentence uses the overall_trials and overall_activation_rate slots from the evidence card as the bound query cells measure them, and the tone is plain and fair with no pressure on this tier D account."
+      }
+    }
+  }
+}

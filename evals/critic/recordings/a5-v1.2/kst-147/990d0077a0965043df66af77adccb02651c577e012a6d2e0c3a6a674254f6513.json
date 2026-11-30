@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "990d0077a0965043df66af77adccb02651c577e012a6d2e0c3a6a674254f6513",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000147\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":64},\"reason\":\"The sentence claims the product predicts which trials will convert, and the claim ledger is empty, so no cited fact supports this capability. It also does not open with the account's own evidence, but the capability claim is the more serious finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1288,
+        "output_tokens": 153,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV8MsDGSUUWXhPtgHsAg",
+      "costUsdEstimate": 0.0052766,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000147",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 64
+        },
+        "reason": "The sentence claims the product predicts which trials will convert, and the claim ledger is empty, so no cited fact supports this capability. It also does not open with the account's own evidence, but the capability claim is the more serious finding."
+      }
+    }
+  }
+}

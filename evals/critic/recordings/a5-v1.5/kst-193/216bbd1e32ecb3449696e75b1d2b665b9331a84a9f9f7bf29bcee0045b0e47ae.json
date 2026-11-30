@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "216bbd1e32ecb3449696e75b1d2b665b9331a84a9f9f7bf29bcee0045b0e47ae",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000193\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":83,\"end\":125},\"reason\":\"The query metadata supports an activation rate across all trials in the stated window, but nothing says activation is counted from the first step after signup. Drop that qualifier or state only the window, metric and segment the query gives.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2108,
+        "output_tokens": 569,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 420
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYNwDbfZKW63bX59SVte",
+      "costUsdEstimate": 0.022282,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000193",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 83,
+          "end": 125
+        },
+        "reason": "The query metadata supports an activation rate across all trials in the stated window, but nothing says activation is counted from the first step after signup. Drop that qualifier or state only the window, metric and segment the query gives."
+      }
+    }
+  }
+}

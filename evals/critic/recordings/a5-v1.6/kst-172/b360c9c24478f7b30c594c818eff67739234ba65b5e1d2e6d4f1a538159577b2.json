@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b360c9c24478f7b30c594c818eff67739234ba65b5e1d2e6d4f1a538159577b2",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSiAcKEAgUGAI4AUIIdGhpbmtpbmcSDAopRANc5r+5ZFI46BoME7N9DTd+1pxlFpvFIjBZdzkUSj1o30wBjebu18oQVZAdsx0RFvYLSGLx0e24GD+mJXT6A41CY2yweENRkdoqpQbmV/WrBwvYQe1CPGscpM9Z3aEDWVNhmsVrZEZvPcqwgfukOjKCvpShV727IwI9Cz3aoU1QoU8RQe5sRm5vvzTq7uCH9i/Y+0ziIHw69g2cQq3qeJGf+eQtmcn/4NweyedxOsUuVJZf7A0Rxci9izLlr8Zx3aiQX8tuOSlzwN3JB9Qs0SghtDmiF95kwR8rX36jRmPI2uQIDhF63VaDaMGAi2U/w/VkGk5Zorb/g3Wo8yeMehcsRNYZ2wL80AgakOy61I0JNe/xtulveSJK37ZZZ3R+5RsqpsSHfAAHFDbQHrYw11rB/BIkRGPigZDVzX3VLiqgA0/kS1vB31aKgWaVecQZynD+4IlS++8Ar1V9OZETml4nc6+B0yz4MiFPshs30IzG675LBIkNdU3H/gEP14Y5GMoKJ4x7E2Pw8hjuqsJK0bFNyE4aOL95ipyCwqH4CypIqOi9RNnO7MvK3393UEpWbPqUHa5QcKiMqGLdbfO8IewIiGUdEfxbwuQfpVt0ZkV1GXFnrzExEWpCNxZwiHywFhlFlNRZebtEuzxvbGMon/IfZpH4UsREcZ/s/xH/hAblc6w2nvd9DCdF+8zfgEF7No/V8xil5D8BsWfLiJgn1Gk0QOAN0Kyk0MvMMZD0yPMWuIb0I02dZs5ixuEaDvvN/5qGGlo4n5nuuDTbPrgTOx7Wgc4LxXbc8/yHmWdl4eo+8bXCp6krAquFgs6UMDB1QyyIohVEL9O9yG8tvWGDYUVmHKwRbiiVJlANaf5qsWrXbDk26mvFpgqPwGIsc5Y4Z7+pe2hXSIweOtiD2VZKk9kyU6ClFT9OSusuhzRPsmDWn1ScuUgXBAImO2o7logD2CADTJiO2yHGLMmLZs1XCKJuAyVR605HVjDN6oLJFAXS2wQv+elBE8gSHxGx+bz/VE4l0OFSyA+PtYsy1F/OUpD3VAXIhsiaZ8M8LT9ZbR0BtTEM6CI7iVUgpV12yl30lVntJBmI6vnNa1e0vxEVkaPiADZhhu6c9t27mhpM00Wp4GgPwEsmX2819e9f8KlZm9LuRosMrezPYfO7OdfCyT9dGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000172\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":54},\"reason\":\"The first sentence is a general support fact that could go to any account; it names neither the stalled step from the evidence card nor a card slot. Open with this account's own evidence, such as the signup to first project step.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1417,
+        "output_tokens": 251,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 102
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYRXT7ByGYNK6742MqUd",
+      "costUsdEstimate": 0.0126612,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000172",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 54
+        },
+        "reason": "The first sentence is a general support fact that could go to any account; it names neither the stalled step from the evidence card nor a card slot. Open with this account's own evidence, such as the signup to first project step."
+      }
+    }
+  }
+}

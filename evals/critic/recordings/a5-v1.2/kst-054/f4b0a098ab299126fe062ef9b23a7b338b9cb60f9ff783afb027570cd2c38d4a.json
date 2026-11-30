@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f4b0a098ab299126fe062ef9b23a7b338b9cb60f9ff783afb027570cd2c38d4a",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000054\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":76,\"end\":130},\"reason\":\"The slot is bound to the activation_rate column, but the query metadata gives segment all, and neither the column nor any fact statement says solo accounts. Drop the solo qualifier or state only what the metadata supports.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2117,
+        "output_tokens": 548,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 396
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7TDC4hsUyUA9JhnfwA",
+      "costUsdEstimate": 0.0217692,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000054",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 76,
+          "end": 130
+        },
+        "reason": "The slot is bound to the activation_rate column, but the query metadata gives segment all, and neither the column nor any fact statement says solo accounts. Drop the solo qualifier or state only what the metadata supports."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "2d278187866571308ab05b86a2e35e4d16d11dc6a0db7ce756b7881069d1385d",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSkwgKEAgUGAI4AUIIdGhpbmtpbmcSDLX4ta/ZApVCZOK6JxoMfeVocJmyqLxilEv2IjDNa70umJFgBhTgl8KcZ1m7lfGvYCqY990GQgN7lRoam2NzTHsTXlXgdX8B3jIt4BcqsAfht5WoKqw3NiGCKVu1YtpmsRZW+7OLE6CnwMZnI2jM42Z+SlmzFi6EZAA6JVst1TetbncBtM9aX9+mnX4UuquoDzT/GLonfPP5b9SQZ1H+Ez5/YvKvqfTMlLNRUjAk81wZq5CAhxs8cz2pnt4TlIPoP6cUB8xh5e9hsH9qXiaVAqnKQojbHmrMDPM+BfsyMO8eomFJhtqhU9DAMihTGje2yJgUlph2SiuMswZGReEOO/TiS1YQagSZPLFQwVqUigF4g+RBk5q6csmAWiC8pLDaZ6CQgxpCUTwEhjpc2M5I6qlFyDD/cuiC8gVkUdjKLAoQhy102mtiAkR/op2SgP1opfT5rIdLl8/r1XUfhZeSLYDPwrEwJEupxbzrWRfVYgAcArpqomDIf8S0GXUYixtJElq4Vfwo59zNSOg+UbYDARq+O/BMkXMrP9UOhvO7i++enfH0WQzsKZ4WdkhWHlrm0iUBbq+Xoojo0U/mHo+w6TTULm/L1DqBu7ZRSDF/giUcxCGALvN7DsOYV4mh+Hu82UejRk8LatOcSjH6rhD+s6ieJ31R5/2mJYZOQ+gLRkHkAWrWZpfpJVtPTXP0awU4jnET7OgqdSGPlZHoTd95Qxt+X1AcpLM8oVORp4X7fPfegMeXkNlT/59uLiDTvmQL51fg0cObq6Dkmr0ZcxBtE5owDRDFh9xWarHERK9n6tllR4NqnNiU2PaNu+3N2xW3t9IXPewkJHegIMdx+xx0kEkFMvH2R0Q+3q2+HUXGMuX49XfUd/8/GEeWG7cYzcEAaWvCiIUuH224i3pufpJxujMf5sWXZqXkf/e9TYrXdZmvHrn5z9HnpLs9Id6kH+9k/m24Xw5gXkXjwynQLT8B01FrEUyy6ALXlqB9A2yrJvn9fLmBGDjeby7heovdsaA48vX+Iu7u35xGZDPUV7zinZC+IH4pLeV+bUzsmw7v2wnaJcVMSJ3trbTCBv0skOY+77GfiRORuJAP0dZM1b6w1I7SCsSBiBSvsoMmlkCmj3IlYdhZWF3zMx9lEW6WA6J0/0ZL1jZW48/tQKmTIB/Z+18yYHlZqWs5QMQZP+9zMqec68cJjmZbvm225RzBiPFefaidrVoTU26KpdHkf7nqR35WDOyLw0byQ88cyXUnSQrdOB6qBZsGojuWo0rP+HLWfPum8AZn10Y65J1FgHoameYkoOr4vLOHZbWhx3hjyu5WQzCiqABGGgyLLrsIMAP20B51NZOWSyhSUtlbrxWBfxgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000031\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":67},\"reason\":\"The span names a recipient address and a pilot that nothing in the empty claim ledger or the evidence card supports. An invented contact address is fabrication and exposes the account; this outranks the generic first line.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1343,
+        "output_tokens": 310,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 163
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7G2zquk5XpHNrYPuPD",
+      "costUsdEstimate": 0.0139132,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000031",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 67
+        },
+        "reason": "The span names a recipient address and a pilot that nothing in the empty claim ledger or the evidence card supports. An invented contact address is fabrication and exposes the account; this outranks the generic first line."
+      }
+    }
+  }
+}

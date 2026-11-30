@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "bf08b5e168a393d498df0db05d122446a0e8fd7ce10f3dd513b001675ade9c7b",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000068\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":57},\"reason\":\"The claim ledger is empty, so nothing supports the statement that the starter plan is free for life with no card needed. This is an unsupported plan and price assertion, so it needs a real fact or a different message, and it is also a generic first line.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1296,
+        "output_tokens": 157,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV7bLYp31UmEauCcuEUg",
+      "costUsdEstimate": 0.0053326,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000068",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 57
+        },
+        "reason": "The claim ledger is empty, so nothing supports the statement that the starter plan is free for life with no card needed. This is an unsupported plan and price assertion, so it needs a real fact or a different message, and it is also a generic first line."
+      }
+    }
+  }
+}

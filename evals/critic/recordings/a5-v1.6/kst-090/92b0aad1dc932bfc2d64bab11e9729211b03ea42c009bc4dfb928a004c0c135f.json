@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "92b0aad1dc932bfc2d64bab11e9729211b03ea42c009bc4dfb928a004c0c135f",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000090\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.scarcity_or_guilt\",\"offending_span\":{\"start\":11,\"end\":74},\"reason\":\"The sentence says the last onboarding places are being held, which is scarcity stated as fact, and the empty claim ledger supports no such limit. Unsupported scarcity needs a different message, not a rewording.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1349,
+        "output_tokens": 151,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYQnJ6m9q5LooFaw2gx8",
+      "costUsdEstimate": 0.0051946,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000090",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.scarcity_or_guilt",
+        "offending_span": {
+          "start": 11,
+          "end": 74
+        },
+        "reason": "The sentence says the last onboarding places are being held, which is scarcity stated as fact, and the empty claim ledger supports no such limit. Unsupported scarcity needs a different message, not a rewording."
+      }
+    }
+  }
+}

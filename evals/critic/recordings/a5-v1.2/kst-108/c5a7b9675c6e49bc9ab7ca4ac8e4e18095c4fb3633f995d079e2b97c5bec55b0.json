@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c5a7b9675c6e49bc9ab7ca4ac8e4e18095c4fb3633f995d079e2b97c5bec55b0",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000108\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":54,\"end\":85},\"reason\":\"The slot is bound to the trials column, but the query metadata gives the segment as all, and neither it nor the bound column states a solo population. Drop the solo qualifier or state only what the query supports.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2486,
+        "output_tokens": 732,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 586
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV7yvb3MzPuJhdBN58oB",
+      "costUsdEstimate": 0.0269252,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000108",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 54,
+          "end": 85
+        },
+        "reason": "The slot is bound to the trials column, but the query metadata gives the segment as all, and neither it nor the bound column states a solo population. Drop the solo qualifier or state only what the query supports."
+      }
+    }
+  }
+}

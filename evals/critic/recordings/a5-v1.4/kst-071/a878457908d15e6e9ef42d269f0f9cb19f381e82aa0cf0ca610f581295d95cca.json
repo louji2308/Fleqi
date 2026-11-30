@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "a878457908d15e6e9ef42d269f0f9cb19f381e82aa0cf0ca610f581295d95cca",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSjQoKEAgUGAI4AUIIdGhpbmtpbmcSDEDP4Uh2De0rnxDptxoMI774GqK5E+eU599tIjDBs21p72GhNS5Vc+z+hUp5pevkxdrxqruU1D5XmCJPS6/m0+swF5L+n2kRDA6L16oqqgnHxyOkSf07i2aEclxj4ovKXBDb4wIstokNVi9KcGwbpeO4Ujo/LIsHPSG8gsZxx2XRxsx2GhaGr03qpkR7M8jdYGSTggViIB78cXFUHooDq8G6COywkij4MTVvRwD4S/dSIYcvFUyNLwQaJevR8Muk6rL+njgpBWA+OuACr88lBiIsUGyOkHhfe9xJb+tt14NKYb505Tgs0aStXBADml6oy0PxIku1FXZDglKqRnc2ZuBKyz61CDNhVtmdMZjaNdkbRpvjQlF61L0HfN3HvM6ykEy9jpAJZ1mxIYalRA8oHODMdomP5ic+Ivjy6zCBt5xCg8bcBEUw9SRCbNzvhhfEnK7mowWwgpO61l997+GpZYq90AmMWTa2klWhahOY/r87xU/waIyc97x0HDyppLa7Hbk175U4JYKnVOCMU1mwjzpKkVkr4+PCIwYLqM3JK4rtn+yDUm1AEDplVDXRekk+qjFruAKrgzVlZkmZwk70Vo3bs9/LDzjVL7zT+8+yJvuUCnamLqxTS9bDEiS/1LMo/hVpKgNQs8NyePxXAauwQ6s2XSINgqufZU91lKMd3FedlrCFpSWGT6kaluvCn5qRMteSwd92pIn57xm5vNKg53CrKzZ/fhLO30Gm2V4QHMtVf9FU3mBbEaYW0QIo4HRI6No7Bj8IPnFQAKJG6V1na1HjoYm2c5V9Z2z1tqu7zhEuoPVWlfpoN3C/0Qri5PTWGbrucXYywOwO4ibuhrQlhkZpM9JJKyfNapYplLOMSLJK42ZQ0w7ejY9YNF8lLGsOSiAdSrvDU5zKP2/kbbfmHv42LvYFVTDSkAHEoogT5m3EYjAfj3xE+1UjILu44ZjU8+cDFVwTKIFWiuCaz4Ex7nxzUlShVXZgMbvyHH4HDYbLekpDF1KRFwzh+mpTyqaMQy9ftj2h+z83rCZ1Ui6lLZPDktJ6xLdBxvUqNlX/lJogHgui2ztDWagu+sJjccB7/LnvCQ1Xqludz5QTm2NXGHWMy8RuS506UuWRb39wlzohToRmYLM9paHQAcPy9wtAd0hENXaTostx617v26d2JhkUOm83h5rS4r+P65ZGasuD8tSWrOiTAg7yldE3ax4BAunlwxPqg34TVuc2dZVAyorIucoo9WP4/BQm6N44Ec1pzfiq4sAR9xe6Lfk68F+jDnKIZiPpFe1Cbsj4keGa+m0kPO9mau5NMBQYV2fvypSXCYCMOj7gN1bNw3WggvFB6tcVhr42IaOOLsYo3tIREHKeoLyoNKquC9rFogteYJGWD6wkR/rm+kaRvv2+1kmgWpj6zb68dk0St21I2AEd3/o1HjuaU66TtxaebFbyIzP9LK1JouEqQadg4DCWBHVMEUd3OTLQLRWBLCFIch8Vw3dVS7Cb864exYSjGJ6Hji/OAT43QA3cOlHMMlTvcyLH4NhEJu41VJ0/2AvcfK2GQlJmzd3gXIqGYOrYxSr6tyKmJ5ZTSbbRZO0FCJ59LHaftqoHAja7BmmHXxq+BsOBML7/7kjDt7p+fdACCJpiGczQlqcIthG+6H/a6+Hg4wLotCZqo1uiqZXeWzRtSx1V7mIupjCfh3jX3fsYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000071\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence uses card slots for the solo and all-trials activation rates, which match their bound activation_rate cells and segments, and the tone is plain and fair with no pressure on this tier C account.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2593,
+        "output_tokens": 394,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 267
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVBgtQpJU8eSZ8NGtr8q",
+      "costUsdEstimate": 0.0205932,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000071",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence uses card slots for the solo and all-trials activation rates, which match their bound activation_rate cells and segments, and the tone is plain and fair with no pressure on this tier C account."
+      }
+    }
+  }
+}

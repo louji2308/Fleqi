@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "9dc7776807062623600851e31a584c2597d773d597a5d81034169689f8ba1a5c",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQStgcKEAgUGAI4AUIIdGhpbmtpbmcSDJWBlS/MYEf7g9+HeBoMOOKo+pk54CI9pvDBIjC9r5uYvv3MyhiQIF+1oUi/GJu2TWDXaDaqtNwQZEWi08s6X0LF9rTLU8wVKTlWvjcq0wYkTNK1TcTSp0mzgIsXm7NZWmmzEJFuDui93BmlQaPtlzICgFNALRKUvn8kBI2SuZ5jgxxsgyn8O1tMumL2rL0lJQKgay5l0CvEpnLvqZuBMiRix4xxSQAH9YrQs82u/44c9diej+OINze+4yP47T5er6S2KmVO8ilPxWmHkLtcWmX4QizjahCqo2OA99QN+UWhZG5vKHBd7yIUhxH9f3ERrt1TsXz90aJ6lIUnLwP4zzsQoUTTVfHJjdgbKPInb2OMZtSyTbI4GPIwiEAo78bZ43/yqP0G2vyn//Hi4khL5Vm5nY4lW6vlrkMbSZrLoyK5w8+LVo5OMgKBM2IkWwEULrnMNkD/HSSTofA3n2WdurIdJl5ZAe+7DvOb9rFlKf7SntJ81kCK4lvq2UaM0j7EveWA18nXPsf1Oe7a7eWWxmF4kV+V9RyKhVVtGc7GQUKn212V0DjGXrGWvekuJ70/BaCzF6yQ3kCTW7OQpdDyNzuJlqFID6+q/eNdF3G6N3lymdvfct9YbqFiWuXJKi/gT7pWk9byjx93lSoR1fgu/PAlwX8wex9UHpHsstUxFrBmPP3c41eZILnQGtSuHYzydQjGOiW1zAoL1p2UkKAX1L+lrl2X5B/IIQsIIJcPsxL9VSGBNhbHtjIErvgd7de8czbSm8vE3wqilc0PdLLtyz7UdajUyyU9ipcCgg9hnNNRl+2QCm0gDP6JAZ/r/LP5XFTEdxoHe84Ka3Mhv5flpcB8d/InA/HqkXVLPGl0uXjVa7eefA7OxGxXg7LJxgTaof/pm7zEYFAqcvimats1dB3vDb5enZAcxjLxO+upxZrRV6g2C4HIg7RS+CygGt0Tnm97n3V6vEHoX416H4xO6JH+IztHm5KsvzVIsPtxUKXgkTrNG0C+vDU/mGlFsmsNGK3gAUhw8ZlCAynQpewNBojx4IlwY/vwG0G577RPDpOxKTfx/TihrZfpiVj9a9L2IQrv6TIE+cedCWI39/snfNHEWl9d45IZjFENCsQugA3oKmT5dANA8nFiTCHu85gNvM/60BhXZksU6tlzlUXrsmhNl9cmDLX2hnoLxfSpVKFgiavRy/MM1d1sy6iXkGTqw/m0TS8RoHtPTsjbGRDr5PSUVBgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000110\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"relevance.no_own_evidence_first_line\",\"offending_span\":{\"start\":2,\"end\":60},\"reason\":\"The first sentence is a general trust-page fact that could go to any account. It names neither the signup to first project stall nor a card slot, so open with this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1603,
+        "output_tokens": 253,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 114
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQzwAoHJBhVF6G3y2ir",
+      "costUsdEstimate": 0.0134452,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000110",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "relevance.no_own_evidence_first_line",
+        "offending_span": {
+          "start": 2,
+          "end": 60
+        },
+        "reason": "The first sentence is a general trust-page fact that could go to any account. It names neither the signup to first project stall nor a card slot, so open with this account's own evidence."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "966131d64ba25cab54d73bafe85c19756e20705b4a96aefb410e993f7a02c6ab",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000185\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":95,\"end\":135},\"reason\":\"The query gives solo accounts only a rate (slot solo_activation_rate), but the span says solo accounts reached the first project, which reads as all of them. State the solo rate through its slot, or drop the clause.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1996,
+        "output_tokens": 504,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 353
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChV8hiyy1KKnWmPXV8sqg",
+      "costUsdEstimate": 0.0204052,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000185",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 95,
+          "end": 135
+        },
+        "reason": "The query gives solo accounts only a rate (slot solo_activation_rate), but the span says solo accounts reached the first project, which reads as all of them. State the solo rate through its slot, or drop the clause."
+      }
+    }
+  }
+}

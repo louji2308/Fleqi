@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "6bce4445d9158e37cdbe63fdc80d8630aba9e303b675f73afe8a5796dddae6c3",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000191\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":32,\"end\":45},\"reason\":\"The query metadata gives the segment as all, and the bound column is only activation_rate. Nothing states a solo-account segment, so that qualifier is unsupported; drop it or describe only what the query measures.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1945,
+        "output_tokens": 673,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 523
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChV8mfw2WmCvy4U9ghHHU",
+      "costUsdEstimate": 0.0117906,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000191",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 32,
+          "end": 45
+        },
+        "reason": "The query metadata gives the segment as all, and the bound column is only activation_rate. Nothing states a solo-account segment, so that qualifier is unsupported; drop it or describe only what the query measures."
+      }
+    }
+  }
+}

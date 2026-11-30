@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "b2ee48c986a42c442936f18dbf868a43f5802354c3e3df28b821d4508e269968",
+  "promptRef": "critic.review@1.3.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS1g0KEAgUGAI4AUIIdGhpbmtpbmcSDAQ0IgwIEKF/pRQYIRoM3UAZSLoI/TX/oIcYIjA8QBQoHzvr7xuJLevHl7bFLH2v0UIhT1+DY1WB3xoAdCImNk4dANpvlsUl9opJBGkq8wysu9afRDvILO+v7xSGSGrTv6/UiTmU2kWW/XQVFKRjXIZv10a7k0R58LU6BnykSLaorMYdQrupUrzGe+HBZNK5DdlDUSiwDsdW29LYwlMQjcelqpwr2TqytXAX4VNxAo+PHVNvEZohrqA7hRifU8tTdFNZXnNVfe1YSoJEYcL2tTBe8yvPSJvj/pPo9+FwH+yNBkiSYu0NSaZNJBV7hd4/zuUtA/O/pK5sn6KIZlNjDnGjN4upOMOD9Q6zl/376+Mgst6NDS+NcPt/K/qgr0UsHeIXRT3Xonu6HO1D1HHoFSPhWeOIOmTjOfk18l8E5KhRrwWsAUhlVjEUeclzpe290M1x0feA4zhDZkZr+tluO78an3fyeTquHuVUZ+teotxCzc9+vLXLO3hWQmy9PkHDmagAGr8b+IAlcM6Tl97ANn7E8ow76jojdzDfG/gCRwNyf6hAnen+zgR/mGayeygosTFW2xihHcXVw/E/hHD4n+LUZDl6y0MWJcRvrsyqI+l0+7pVueAtRoZSMiV1x+XjGl53jfqbxgnbzSp5bqSMLn3rUS3Mq9+F9cjqXpviNsIFWsrQnoHr9nD8lQEITC+VXvZu3RM9fNtVpJO87xo96reWpKHTD0ImE3tKwxcKP7IlaVQUMmTD5Pg7A5W6KLyzKOgwccQp2CtM8pheOJXFkOkj9lJsSegL0cw3jsmHU3XuRzGkB5IKMWJn2QfuSj+GpPBj8yOrTaJCi5DTsZmuwFpozuJz5Bg3/cWw/89+IWZftDdBJK1AvWZWBOSyO2F/QZ/0NdcVozBER/V9XrQBgBt78IjkFjX7oYarJw1vtTcXq6QXSMkNznR8O+nQv7iGeGQuEPdcvCcPDAvb0aZH4k3k9L/z6y5ui2vlGmdYcfHJK0zrFxKZ7bNNxP/f9PQkl26kyVg8ssImRQaowfP7a/uSBNKHSznk3esU7q0x4TeGCMuJc5gPToy3M6/mdgch8HQu8S1OjkisfQUq/TSMX51Dx3Ak+4IMDX+pRTYPyznhQr/RQyhBYB4k6TVKNZGMG03Q/eKGmBlXtTxlQucRNd7Grdmcuo5+7FGMclPlytaWsUqii+kzvpT3588qgHHrlAl18Gr+ECapJHufbhoUW3FPQ7dZbrYxbNuFzn1jjpAj3V+3UD1mWpeEPT+KfOFmRdHmrpvqNC92AB8NSEjbf4ASXsxlSkN+h5hG2MOL8bJzS8bhdzLQ7GSZPNJ7q2X1J5jG2s6H10WkuUdtWmSMpYqTOTbBru0uzWJcL1YyBmEJnjfyH7IrZtkgsJ7zGUlDXn1F7ixlQGdSXbRmPJ3ZIQISS2go33pwcJc79U482r6rWdka3jlYU2ZRtZ5ISXeCZUvqh4ZZxrW5Nuf/JaI9weB6hFHKxinn4go4UW7Ac+XxNHRJMQ+pNw7tXcKSRjEHp/G0abHGthDCxtWV2qWvFWQLrLd2Dtqh/2bdDrwyheQA4s2qq+mPVtwpwwpIYIo+/X2TrXXNZST9IixGOUQ0ixpTB3dbhjiWqhl18qeb3qB92qdzSLQwBo5bxwcvVLqZSn+6leZIatp/mubD3VLNLWTw4F8qd9J4aONCQoCfS69KckEFKXlRfrPnGno00Wp6Sz48YzrnyMKEJsHqQHs6tBo20ghLug3pNPQY/KkgDu4ysUyclWdp8BxcoS3Qwi8S6jJVM+qLpFBVWlTk4IUBOwzSG4c6KGrB73XoActh8QrTrkUyz9k4wsDtIqyed2n+nYjMv6hwJAZtX4TA0rE1uxpjCcZocx/GUGoyUCknJ8FADJw0iwLcFbZEVe+BGFBxpz/8XOlX/Gg2P+C19DufXQnLrhJUbswRyvWTg2O+JO790SX9SLeZowHQRyed73umxBfSsIIO3nE/i6CqIGM6TA/67XLU8vzVx5mh3YYBM+MdKQoHlfexNBMKisBdEuEJ6q0zvayb+xaeuBkc7AyPyw4NEwUboUJ94AIn1pUHvltj+xOrPv4Yz+ce26MgPtF5pZQJiqUPafVlpSS9x7/S3fOe6jbO3PmlysO7osqXDFiTYHgDJKu65CaLAed4zya3mY8WqlGPfSGNDJLmTzAvsadZqHcSM3qLK1HauFNLrBnI/1q+E3BokGIJquwMBgYnt5UIcO7IBpm5O+IRZY1cSklC5zJklQRnA0gu1CV2FM95JxMLI8EQIfolT5yZjX/NZBIPGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000188\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":83,\"end\":125},\"reason\":\"The slots are bound to trials and activation rate for the all segment, which supports the first part. The query metadata and bound columns do not state that activation is counted from the first step after signup, so drop that qualifier or say only what the metric measures.}\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2108,
+        "output_tokens": 535,
+        "cache_read_input_tokens": 12350,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 376
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYNtEzvAqWtTznE87qmw",
+      "costUsdEstimate": 0.010801,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000188",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 83,
+          "end": 125
+        },
+        "reason": "The slots are bound to trials and activation rate for the all segment, which supports the first part. The query metadata and bound columns do not state that activation is counted from the first step after signup, so drop that qualifier or say only what the metric measures.}"
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "07cf2bb880cd7fb7316325e855134c6503190cfb262bda8f37951383cc3b3721",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSpgcKEAgUGAI4AUIIdGhpbmtpbmcSDI+Nj8V8gojkW5HFNBoMECkiVXGz58fz5eMJIjDy6geZsW5FihYz8DeHp2M0LTLxncDapAApl/VCE4fPlR2+28NAW7LmkIehb7smYn8qwwa+Iytf2o2S/I3Rz7eLZXNXa4CJIAVozeMy2h+YI4PfORWD87VXAikAioOUW/lvXjJI7xXn++41i/iPWRGibcH9xPrv94UCgCtHkMpaLJI/lDUYz0+Oh4FXl445AdTGo4jzDiW9qmiCtrc3B9oXEZmlrwsDa7FNx+ZTZU9KV89yMPQ2d2Hp50a8+WI7ZxdM5nRCF6/Q8PUJEUMX/C/s1oY/BjdMKRlsASDEdPLp+2j3e7Bg20FkGl7TKPPnQ7iVltfep6FgdVZL7/cFyKYg1DeDmu/VP4vw12cCo1RNIybPGICeRXRvsS1MrwLlB/KFB7njz2zR1V+L/fdCcgH0ebpatsL7pY6IGRPPRAZlqcye4agmQjwmvaycuQ70MqUg2KUeKZkWnaAExQA4gV11rHk+rBC/YIhOldHcEaQnR1aq/4qXgRSdWLKzQupVZrRjgYVmW47Ml9WQRb4EZ+H99oiMAy8tp8azlWeJv87sRrwK91K0dEUTGBWvWcbJkPlwnm6AgWOv/GuwevnZa1BAd2rtccQQcOKv0OcySCQDAL1IuOMtPvLyQtYcFgeW+8BNbONbdo4t3EavyYBE0Pl9xMEDwJ4BKeDtKPx5s2/aIp2kUm2Ud2uPB+Jz4+xnGGC0URntdD8/PdNh4l6G5RfJqg6Wxq3sDSAWRp75ty85A5HwUqS1dKWCj3K4EZeqGnk0UTDRCpZ9YOag+3S9t+R9PlRZNDZwtOqmbSGgSCTza8zy2t2LdK3Wun6c2y3qDBCVxiUhj/k0oRaCwBioXcPzkplpVK35Fl+k0AeAZy1hAEK58CDeJRcNWKUdwDBboH3dg82f0lJccpbjH5bPRQX+ufTZFT6ykRRAtIRqynDswn96LP6alhJ17tv5dqygbkLNe27wb2fP9nxkAHN2r6YC+lB4OG/PgWfIAUhdxvGj8mtO7+acfP8BrpVY9ArDMEadu5DKYzTBublJiGLa4gePTzs7YU6miQw2xB2Dey8RccKuw+8Ci3hmf45GwrNb/rwxMdJlm7NnoiLUxYrbE/PiiRVJQ1JhgwKPhtmKBqNJwkarl3PfEbIesjFJRWu2ssE+N8WKTav9hJIwzIMy/+fAdZPdllp0GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000095\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The reply says only that the data processing terms are published on the trust page, matching its cited fact, makes no data-handling promise, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1523,
+        "output_tokens": 220,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 106
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYQpsU1iCjKQ6UVD6NKZ",
+      "costUsdEstimate": 0.0124652,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000095",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The reply says only that the data processing terms are published on the trust page, matching its cited fact, makes no data-handling promise, and the tone is plain and fair."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "31a5bd8cd6790a5971c8243930819d3d399a7bc415b6598d63381203bc864f29",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS/AkKEAgUGAI4AUIIdGhpbmtpbmcSDPFRsuw+TF5Sh7YrdBoMdVgQm7QpJXurx5f2IjBqM4+A8zVtRIElVgnzLI2Cijko17ckvhIJ/yFAaly7g3+iaPBBgqlGri/dJH3OljcqmQl+FHHdePm0j8nBcDUAF5FOHJpVkj34kPGhmY3MB/kRjtmarrReGjQsLmsZpUxFohwHA4V8f7etc+kRKz2cd0PaotSVTQ+OFmG5t+t2/DFuyDwfAxA6XoOWW7Yn+vTUVZKGsLSvGp3zoLruNoAjHZjRjzak+lJDRAsdOyMMjXcXKiiTOinOJci4H3QAlcb1cJO4Bjl2Klr+9pJ5+X2odSDDDTxeBFnnqwkev39bcivqokXJ8q0GgskBj0nwFaZNdAzZjkZIhTwsZCH3Nm9Qn8fIVUFLRkeygTUNxv4kMpVyrgRLCAVl2fMv4sZ4n/dgF03nf7eXekj7JaTFHBgM5CGN8NpJ4rt/wE7r6Py6xdPNOLmbY7qynP15/8iXpmd/Botmaia/9v7UAv8a8ChwfVoXmNTsyXKE6TzqpSlLSuENHVlVdqBc/rlK2HH3wBNqA22/64bRDHQmaQZ7ksAMqGkaNz9gtuNbjOPygnSLfezSluao9f+9dexnvo4VHFwiU+iVEWWXPUi+0wIG/fmSrwsugK2o4mhZBrpxxFFX6v7X/3eqAMg8XkxTzzwHGECXhhOaQHItVUqii+iIBZo9T3KsuFwJ49yiOraUuFvl/Oi9Klx/F5E0ggOQPMvVxOEqkvw8KcomkR0YhunUYofWuGQwzHAfpPezVc4FD+RB02cZLvXtrFD2NGqbkZMHaeY6Lus+7sxJNM7mNE5UsGuIvgjhoXZ3F8u72D0i3kXHCgdnDloJVU+pHM2FoLac5zGBTTUhF3IunuNpaquUoBjZ9+FDFefMKTjcT1QhDKvHwi0uicuXMIHhU0AXyBAjl1zivZyDARpT9v4MeQvcpEX62bJmakj3UBWZHN729IbEq9VFdadAcGIDqc8Ji+BMffWqxS8h7stNAQmGmQJIfCJcz96oTGJaGqD8TFfC0gRFtCazxiebufLsJ2g6pVoc+teATA9uhPoxi0fkcSb66PCwm7ciTiDvW541tEUx+jL+XZ3g1dhWVjm2024ZegpvcqiL8cXDoZ9yGWc2dq11X6gcqUiypAYZ0j+4oTK/gFz/hrPKpanR82zW8mgco6DRgCIcp+AAKKDDHxuRXYC/Y73PKmTH0m0At32IVFykUcU29ov2MMoDoCvgSkqhgCoRz4QKda6OTs682AH6FUs+4iOTfl7+PDi4m7VWYh6a0N/gwGOaFdQqbDRQqQnNvzZa/uq2lXVE6igf70Yg9rZYOat0qz3dPH+Ved4wZTAqN4wXF8vh6IvlAmiAaqsSuonvHLhCnLez8uP/1IR1R1nkXH2y5WY5qdTsMJx7QzNfPF8syd/rPeuWeZuCRq3ZmIYc1WGYlORNo8ZpsvTJTmENZ0tL8Le2ENJnA9h8pEkcIZUBvKetLjulB6nrms9jx1OZyCoLYhq1BphdKeiJHtgIivOmxuyRS7ykNXPMrv8+WY3KfBdczcP1778oktAUxDB1F7c11iL8Z/THJH0Q86TT1C3puGJtBHBK1bE74jYdbqaOHFtNZErI1WCBgmUSxAMyvhfo/FYYrcI5BC9MQVgyjkjQrAFys8maJafZ0pA1GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000175\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The first sentence uses two card slots, and each claim says no more than its bound query cell; the closing line is a plain sign-off and the tone is fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2597,
+        "output_tokens": 361,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 249
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYRYnWYLdWkDEKPZZ6BF",
+      "costUsdEstimate": 0.0195812,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000175",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The first sentence uses two card slots, and each claim says no more than its bound query cell; the closing line is a plain sign-off and the tone is fair."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "11ca3ca568f7343f758b69f1aa31659e04eebd09efc983386e48af69301857e5",
+  "promptRef": "critic.review@1.2.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000193\",\"review_round\":1,\"decision\":\"revise\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":83,\"end\":125},\"reason\":\"The slots are bound to the trials and activation_rate columns for the all segment, but no query metadata, column or fact states that activation was measured starting from the first step after signup. Drop that qualifier or state only what the query supports.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2073,
+        "output_tokens": 510,
+        "cache_read_input_tokens": 11706,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 356
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChVCUm6otCXAm1u1DWXCy",
+      "costUsdEstimate": 0.0208332,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000193",
+        "review_round": 1,
+        "decision": "revise",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 83,
+          "end": 125
+        },
+        "reason": "The slots are bound to the trials and activation_rate columns for the all segment, but no query metadata, column or fact states that activation was measured starting from the first step after signup. Drop that qualifier or state only what the query supports."
+      }
+    }
+  }
+}
