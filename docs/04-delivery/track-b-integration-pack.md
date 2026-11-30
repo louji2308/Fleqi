@@ -1,6 +1,6 @@
 # Track B Integration Pack -- Agent Layer -> Real Tool Gateway / Workflow Engine / DB
 
-Handoff from LN-01 (lead) to LN-02 (backend). Source: `apps/worker/src/agents/ports/index.ts`, `docs/04-delivery/agent-build-plan.md` §8, `docs/03-architecture/Architecture.md`.
+Handoff from LN-01 (lead) to LN-02 (backend). Source: `apps/worker/src/agents/ports/index.ts`, `docs/04-delivery/agent-build-plan.md` sec. 8, `docs/03-architecture/Architecture.md`.
 
 ## 1. What the agent layer is (and is not)
 
