@@ -1,5 +1,7 @@
 # Fleqi AI-agent layer — build plan (Conversion Orchestrator + five agents)
 
+> **Build outcome (2026-11-30):** waves A0–A6 are closed (DL-117…DL-120). What was built, results, spend and open items are recorded in `docs/04-delivery/agent-build-report.md`.
+
 | Field | Value |
 |---|---|
 | Status | **APPROVED plan of record** — DL-101 to DL-108 (`docs/04-delivery/hackathon.md`) |
