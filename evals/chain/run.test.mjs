@@ -1,4 +1,4 @@
-﻿import { test } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -178,5 +178,56 @@ test("record then replay reproduces the chain from recordings alone (no model po
     assert.deepEqual([...evidence], ["recorded_fallback"]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+/** Q's mutation: runAgent is replaced for one prompt by a fabricated completed outcome (never executed). */
+function fabricating(promptId, make) {
+  return async (args, deps, state) => {
+    const id = args.promptRef.slice(0, args.promptRef.lastIndexOf("@"));
+    if (id !== promptId) return stack.worker.runAgent(args, deps);
+    return make(args, state);
+  };
+}
+
+async function runMutated(promptId, make, leads = 2) {
+  let ctx;
+  const base = await cannedPortFor(() => ctx, {}, registry);
+  ctx = createChain({ stack, fx, runId: "mutant", portFor: base, leadLimit: leads, runAgent: (args, deps) => fabricating(promptId, make)(args, deps, ctx) });
+  return { ctx, result: await runChain(ctx) };
+}
+
+test("mutation: a fabricated completed outcome for orchestrator.shortlist (run_id fake-run) fails the chain", async () => {
+  const { result } = await runMutated("orchestrator.shortlist", (args, ctx) => ({
+    run_id: "fake-run", status: "completed", stop_reason: "completed", model_calls: 1,
+    output: { shortlisted_finding_ids: ctx.store.c.rankings.map((r) => r.finding_id), grounds: "fabricated" }
+  }));
+  assert.equal(result.verdict, "FAIL");
+  const run = step(result, "S10_orchestrator_shortlist").runs[0];
+  assert.equal(run.status, "error");
+  assert.equal(run.error_code, "E_NOT_EXECUTED");
+  assert.ok(run.unproven.includes("run_id_in_run_ledger") && run.unproven.includes("port_calls_equal_model_calls"), JSON.stringify(run.unproven));
+  assert.ok(result.failed_checks.includes("chain.every_runAgent_execution_proven"));
+});
+
+test("mutation: a fabricated critic.review outcome (pass, model_calls 0 or 1) fails the chain", async () => {
+  for (const model_calls of [0, 1]) {
+    const { result } = await runMutated("critic.review", (args) => ({
+      run_id: "fake-run", status: "completed", stop_reason: "completed", model_calls, review_state: "passed",
+      output: { draft_id: args.inputs.draft_id, review_round: 1, decision: "pass", rule_id: null, offending_span: null, reason: "fabricated" }
+    }));
+    assert.equal(result.verdict, "FAIL", `model_calls ${model_calls}`);
+    const runs = step(result, "S16_critic_review").runs.filter((r) => r.call !== null);
+    assert.ok(runs.length > 0 && runs.every((r) => r.status === "error" && r.unproven.includes("run_id_in_run_ledger")));
+  }
+});
+
+test("every real invocation carries a passing execution proof tied to port responses", async () => {
+  const { result } = await run({ leads: 2 });
+  const runs = result.steps.flatMap((s) => s.runs).filter((r) => r.kind === "runAgent" && r.call !== null);
+  assert.ok(runs.length > 10);
+  for (const r of runs) {
+    assert.ok(Object.values(r.execution_proof).every((v) => v === true), JSON.stringify(r.execution_proof));
+    assert.equal(r.port_calls, r.model_calls);
   }
 });

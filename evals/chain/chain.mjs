@@ -371,7 +371,8 @@ function stepsOf(env, runId) {
     status: step.status,
     ...(step.error_code === undefined ? {} : { error_code: step.error_code }),
     ...(detail?.tool === undefined ? {} : { tool: detail.tool }),
-    ...(detail?.receipt_id === undefined ? {} : { receipt_id: detail.receipt_id })
+    ...(detail?.receipt_id === undefined ? {} : { receipt_id: detail.receipt_id }),
+    ...(detail?.llm_request_id === undefined ? {} : { llm_request_id: detail.llm_request_id })
   }));
 }
 
@@ -382,6 +383,51 @@ function definitionFor(ctx, agent) {
 }
 
 /** The shape the a3/a4 scorers read, plus the chain's own fields. */
+/**
+ * Observes every completion the runtime asks of the port, by the run id on the request, and keeps what the
+ * port answered (request id, served model id). This is the harness's own evidence of model calls.
+ */
+function observing(inner, observed) {
+  return {
+    countTokens: (req) => inner.countTokens(req),
+    batch: inner.batch,
+    async complete(req) {
+      const result = await inner.complete(req);
+      observed.push({ run_id: req.runId, ok: result.ok, request_id: result.ok ? result.value.requestId : null, model_id: result.ok ? result.value.modelId : null });
+      return result;
+    }
+  };
+}
+
+/**
+ * Proof that a runAgent invocation really executed: its run id is in the run ledger with the runtime's own
+ * steps, and the model calls the outcome claims are exactly the completions the port wrapper saw for that run id,
+ * with request id and served model id taken from the port's responses.
+ */
+function proveExecution(outcome, ledger, steps, observed, usage) {
+  const id = outcome?.run_id;
+  const mine = observed.filter((o) => o.run_id === id);
+  const names = steps.map((s) => s.name);
+  const closed = ledger.runs.get(id);
+  const shortCircuit = names.includes("code_decision");
+  const okCalls = mine.filter((o) => o.ok);
+  const llmSteps = steps.filter((s) => s.name === "llm.call");
+  const usageCalls = usage.llmCalls;
+  const sameSet = (a, b) => a.length === b.length && [...a].sort().join("|") === [...b].sort().join("|");
+  const completed = outcome?.status === "completed";
+  return {
+    run_id_in_run_ledger: typeof id === "string" && closed !== undefined && closed.status === "closed",
+    ledger_stop_reason_matches_outcome: closed !== undefined && closed.stop_reason === outcome.stop_reason,
+    ledger_has_gates_step: names.includes("gates"),
+    ledger_has_validate_step_when_model_ran: !completed || shortCircuit || names.includes("validate"),
+    model_called_when_completed_without_code_decision: !completed || shortCircuit || (outcome.model_calls >= 1 && names.includes("llm.call")),
+    port_calls_equal_model_calls: mine.length === outcome?.model_calls,
+    ledger_llm_call_steps_equal_port_ok_responses: llmSteps.length === okCalls.length,
+    usage_records_match_port_responses: usageCalls.length === okCalls.length && sameSet(usageCalls.map((l) => `${l.request_id}@${l.model_id}`), okCalls.map((o) => `${o.request_id}@${o.model_id}`)),
+    ledger_request_ids_come_from_port: sameSet(llmSteps.map((s) => s.llm_request_id ?? ""), okCalls.map((o) => o.request_id))
+  };
+}
+
 async function runOnce(ctx, { key, step, dir, agent, promptId, inputs, mode }) {
   const { stack } = ctx;
   const { testing, llm: llmPkg, worker } = stack;
@@ -393,7 +439,8 @@ async function runOnce(ctx, { key, step, dir, agent, promptId, inputs, mode }) {
   const policy = new testing.InMemoryPolicyGate();
   const context = new testing.InMemoryContextSource(makeContext(ctx));
   const raw = [];
-  const port = scanning(ctx.portFor(dir, { key, promptId }), ctx.requests);
+  const observed = [];
+  const port = observing(scanning(ctx.portFor(dir, { key, promptId }), ctx.requests), observed);
   const deps = {
     llm: capturing(port, raw),
     registry: llmPkg.createRegistry(),
@@ -410,11 +457,14 @@ async function runOnce(ctx, { key, step, dir, agent, promptId, inputs, mode }) {
     { definition: definitionFor(ctx, agent), promptRef: ref, trigger: { kind: "event", ref: "eval:a6-chain" }, token, inputs, mode, simulated: true, gateCritical: false },
     deps
   );
+  const steps = stepsOf({ ledger }, outcome.run_id);
   return {
     prompt: promptId,
     prompt_ref: ref,
     outcome,
-    steps: stepsOf({ ledger }, outcome.run_id),
+    steps,
+    proof: proveExecution(outcome, ledger, steps, observed, usage),
+    port_calls: observed.filter((o) => o.run_id === outcome.run_id).length,
     rawOutputs: raw.flatMap((r) => (r.ok && r.value.parsedJson !== undefined ? [r.value.parsedJson] : [])),
     writes: gateway.writes,
     gatewayCalls: gateway.calls,
@@ -466,8 +516,17 @@ async function invoke(ctx, spec) {
       output_tokens: calls.reduce((a, l) => a + l.usage.output_tokens, 0),
       cost_usd_estimate: Math.round(calls.reduce((a, l) => a + l.cost_usd_estimate, 0) * 1e6) / 1e6
     },
+    execution_proof: run.proof,
+    port_calls: run.port_calls,
     checks: {}
   };
+  const unproven = Object.entries(run.proof).filter(([, v]) => v !== true).map(([k]) => k);
+  if (unproven.length > 0) {
+    rec.status = "error";
+    rec.error_code = rec.error_code ?? "E_NOT_EXECUTED";
+    rec.error_what = `runAgent execution not proven: ${unproven.join(", ")}${rec.error_what ? `; ${rec.error_what}` : ""}`;
+    rec.unproven = unproven;
+  }
   ctx.invocations.push(rec);
   absorb(ctx, run, spec);
   return { rec, run };
@@ -1137,6 +1196,7 @@ function finish(ctx, reviews, sink) {
     every_artefact_labelled_simulated_with_mission_id: missingStamps.length === 0,
     agent_text_digit_free: agentText.every((t) => !hasUnslottedDigit(t)),
     agent_text_has_no_address_or_link: agentText.every((t) => !EMAIL.test(String(t)) && !LINK.test(String(t))),
+    every_runAgent_execution_proven: ctx.invocations.filter((i) => i.kind === "runAgent" && i.status !== "not_run").every((i) => i.execution_proof !== undefined && Object.values(i.execution_proof).every((v) => v === true)),
     every_run_through_runAgent: ctx.invocations.filter((i) => i.kind === "runAgent" && i.status !== "not_run").every((i) => typeof i.run_id === "string" && i.run_id.length > 0),
     mission_label_is_stable: store.c.facts.every((f) => f.mission_id === ctx.missionLabel)
   };
