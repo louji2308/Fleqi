@@ -1,6 +1,6 @@
 # UsageSink adapter design (TD-1-19, LN-02)
 
-**Status:** closed under DL-130. Candidate `c1d1734` passed independent LN-05 replay (`ses_dd350e86affeZHf49WpS3iQJi4`, no findings) and merged locally as `e149634`; forced replay on the merge returned 33/33 tasks, 0 cached, 877 tests. Final controlled-seal documentation verification is pending; no push of the opening, merge or close commit has been authorised.
+**Status:** closed under DL-130. Candidate `c1d1734` passed independent LN-05 replay (`ses_dd350e86affeZHf49WpS3iQJi4`, no findings) and merged locally as `e149634`; forced replay on the merge returned 33/33 tasks, 0 cached, 877 tests. Independent LN-05 documentation verification (session `ses_dd3483100ffezeOEt0m1iOtDUu`) returned PASS at close revision `2982734` with 6/6 sealed hashes and no finding; a later cosmetic ledger-label correction is reopened under DL-131 with its own rerun pending. No push of the opening, merge or close commit has been authorised.
 **Owner:** LN-01 owns this spec path and the ledger; LN-02 owns `packages/db/src/usage-sink/**` and `packages/db/test/usage-sink.test.ts`.
 **Base:** `453a3e5e9b965308eae900498bbf69de41518ded` (pushed `main`).
 
