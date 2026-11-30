@@ -1,6 +1,6 @@
 # UsageSink adapter design (TD-1-19, LN-02)
 
-**Status:** implementation present in the TD-1-19 worktree under DL-129; pending immutable candidate, forced replay and independent LN-05 verification.
+**Status:** closed under DL-130. Candidate `c1d1734` passed independent LN-05 replay (`ses_dd350e86affeZHf49WpS3iQJi4`, no findings) and merged locally as `e149634`; forced replay on the merge returned 33/33 tasks, 0 cached, 877 tests. Final controlled-seal documentation verification is pending; no push of the opening, merge or close commit has been authorised.
 **Owner:** LN-01 owns this spec path and the ledger; LN-02 owns `packages/db/src/usage-sink/**` and `packages/db/test/usage-sink.test.ts`.
 **Base:** `453a3e5e9b965308eae900498bbf69de41518ded` (pushed `main`).
 
