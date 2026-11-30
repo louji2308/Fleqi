@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, existsSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { EVALS, loadStack } from "./harness.mjs";
 import {
@@ -11,7 +11,9 @@ import {
   runMessengerFreeLine,
   runMessengerTemplate,
   runOne,
-  runOrchestrator
+  runOrchestrator,
+  setEffortOverride,
+  effortOverride
 } from "./a4-harness.mjs";
 import { PROMPT_BANNED, classificationMetrics, scoreFreeLine, scoreOrchestrator, scorePlan, scoreReply, scoreTemplate } from "./a4-score.mjs";
 
@@ -33,6 +35,23 @@ let RECORDINGS = join(EVALS, "recordings", WAVE);
 let RESULTS = join(EVALS, "results", WAVE);
 /** Groups a wave reruns; the a4-v1.1 wave covers only the prompts that changed. */
 const WAVE_GROUPS = { "a4-v1.1": ["orchestrator", "followup.reply"] };
+const groupsFor = (wave) => (wave.startsWith("sweep-orch-") ? ["orchestrator"] : WAVE_GROUPS[wave]);
+const hasRecording = (dir) => existsSync(dir) && readdirSync(dir).some((f) => f.endsWith(".json"));
+
+/** Resume: a recorded response is reused, a miss goes to the live adapter, which records it. */
+function resumable(llm, dir, inner) {
+  const replay = llm.createReplayAdapter({ mode: "replay", dir });
+  const record = llm.createReplayAdapter({ mode: "record", dir, inner });
+  const onMiss = async (first, second) => {
+    const result = await first();
+    return !result.ok && result.error.code === "E_ENVIRONMENT_NOT_APPROVED" ? second() : result;
+  };
+  return {
+    countTokens: (req) => onMiss(() => replay.countTokens(req), () => record.countTokens(req)),
+    batch: record.batch,
+    complete: (req) => onMiss(() => replay.complete(req), () => record.complete(req))
+  };
+}
 const usd = (n) => `$${Number(n).toFixed(4)}`;
 const TIERS = ["A", "B", "C"];
 /** Output tokens per call assumed in the projection (the A3 explain run emitted about 1100; this leaves room for thinking). */
@@ -257,9 +276,16 @@ export async function main(args, wave = "a4") {
     return i >= 0 && args[i + 1] !== undefined ? args[i + 1] : fallback;
   };
   const REPLAY = flag("--replay");
-  const ESTIMATE_ONLY = flag("--estimate-only");
+  const ESTIMATE_ONLY = flag("--estimate-only") || flag("--dry-run");
+  const RESUME = flag("--resume");
+  const PACE_MS = Number(option("--pace-ms", "0"));
+  const override = option("--effort-override", undefined);
+  if (override !== undefined) {
+    if (!["low", "medium", "high"].includes(override)) throw new Error("--effort-override must be low, medium or high");
+    setEffortOverride(override, option("--effort-prompts", "orchestrator.decide").split(","));
+  }
   const CAP_USD = Number(option("--cap", "3"));
-  const opts = { orchRuns: Number(option("--orch-runs", "3")), freeRuns: Number(option("--free-runs", "3")), groups: WAVE_GROUPS[WAVE] };
+  const opts = { orchRuns: Number(option("--orch-runs", "3")), freeRuns: Number(option("--free-runs", "3")), groups: groupsFor(WAVE) };
 
   const stack = await loadStack();
   const { llm } = stack;
@@ -281,7 +307,7 @@ export async function main(args, wave = "a4") {
       console.log(`  ${r.prompt.padEnd(24)} runs=${String(r.runs).padStart(2)} alias=${r.alias.padEnd(6)} input=${String(r.input_tokens).padStart(6)} tok maxOut=${String(r.max_tokens).padStart(5)} projected=${usd(r.projected_usd)} | max-output worst/call=${usd(r.worst_per_call_usd)} planned(${r.calls_planned} calls)=${usd(r.planned_usd)} strict(${r.calls_strict})=${usd(r.strict_usd)}`);
     }
     console.log(`  projected total ${usd(estimateResult.projected_usd)}; max-output worst case: planned ${usd(estimateResult.planned_worst_case_usd)}, strict ${usd(estimateResult.strict_worst_case_usd)}; cap ${usd(CAP_USD)} (abort rule: projected > cap; hard stop at cap during the run)`);
-    if (estimateResult.projected_usd > CAP_USD) {
+    if (!ESTIMATE_ONLY && estimateResult.projected_usd > CAP_USD) {
       console.error("ABORT: estimated total exceeds the cap. No live call was made.");
       process.exit(2);
     }
@@ -296,10 +322,15 @@ export async function main(args, wave = "a4") {
   }
 
   const records = [];
-  for (const c of cases) {
+  for (const [n, c] of cases.entries()) {
+    if (!REPLAY && n > 0 && PACE_MS > 0) await new Promise((r) => setTimeout(r, PACE_MS));
     const dir = join(RECORDINGS, c.id);
     const inner = REPLAY ? undefined : capped(real, guard, ledgerBefore, CAP_USD, capState);
-    const port = llm.createReplayAdapter(REPLAY ? { mode: "replay", dir } : { mode: "record", dir, inner });
+    const port = REPLAY
+      ? llm.createReplayAdapter({ mode: "replay", dir })
+      : RESUME && hasRecording(dir)
+        ? resumable(llm, dir, inner)
+        : llm.createReplayAdapter({ mode: "record", dir, inner });
     const result = await runCase(stack, fx, c, port);
     records.push({
       id: c.id,
@@ -327,6 +358,7 @@ export async function main(args, wave = "a4") {
     mode: REPLAY ? "replay (no network)" : "live",
     generated_at: new Date().toISOString(),
     simulated: true,
+    effort_override: effortOverride(),
     prompts: [...new Set(records.flatMap((r) => r.stages.map((s) => s.prompt_ref)))],
     served_model_ids: [...new Set(calls.map((c) => c.model_id))],
     totals: {

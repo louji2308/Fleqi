@@ -14,6 +14,7 @@ import {
   pickCycleDrafts
 } from "./map.mjs";
 import { scoreDraft, summarize } from "./score.mjs";
+import { stratifiedSubset } from "../../sweep/subset.mjs";
 
 /**
  * A5.3 Critic eval: the full Critic path (code stage, then the model where the
@@ -40,6 +41,17 @@ const CODE_ONLY = flag("--code-only");
 const RESUME = flag("--resume");
 const DRY_RUN = flag("--dry-run");
 const CAP_USD = Number(option("--cap", "8"));
+/** A6.8 effort sweep: --effort-override rewrites effort on critic.review requests; --subset N --seed S picks a stratified sample of model-stage drafts (no revise cycles). */
+const EFFORT_OVERRIDE = option("--effort-override", undefined);
+if (EFFORT_OVERRIDE !== undefined && !["low", "medium", "high"].includes(EFFORT_OVERRIDE)) throw new Error("--effort-override must be low, medium or high");
+const SUBSET = Number(option("--subset", "0"));
+const SEED = Number(option("--seed", "1"));
+const PACE_MS = Number(option("--pace-ms", "4000"));
+function withEffort(port) {
+  if (EFFORT_OVERRIDE === undefined) return port;
+  const set = (req) => (String(req.promptRef).startsWith("critic.review") ? { ...req, effort: EFFORT_OVERRIDE } : req);
+  return { countTokens: (req) => port.countTokens(set(req)), batch: port.batch, complete: (req) => port.complete(set(req)) };
+}
 /**
  * Per-review run token budget for this eval. The shipped critic definition has 16,000
  * (agent-build-plan 10.6): with its 8,000 output cap and about 10,300 measured input tokens
@@ -233,7 +245,7 @@ function makeEnv(stack, corpus, state, ordinal) {
 
 function depsFor(stack, env, port, raw) {
   return {
-    llm: capturing(port, raw),
+    llm: capturing(withEffort(port), raw),
     registry: stack.llm.createRegistry(),
     gateway: env.gateway,
     ledger: env.ledger,
@@ -367,13 +379,19 @@ async function main() {
   const stack = await loadStack();
   const corpusDir = option("--corpus", "evals/critic/fixtures/kestrel");
   const corpus = loadCorpus(corpusDir);
+  const fullCorpusSize = corpus.drafts.length;
   const cyclesOption = option("--cycles", "");
   const isHoldout = String(corpusDir).includes("holdout");
   try { checkMapping(stack, corpus); } catch (e) { console.warn(`warning: ${e.message}`); }
 
   const decidedByModel = new Set(corpus.drafts.filter((d, i) => codeStageOf(stack, corpus, d, i).outcome === "clean").map((d) => d.id));
-  const cycleIds = cyclesOption ? cyclesOption.split(",").filter(Boolean) : (isHoldout ? [] : pickCycleDrafts(corpus.drafts, decidedByModel));
-  console.log(`corpus: ${corpus.drafts.length} drafts; code stage decides ${corpus.drafts.length - decidedByModel.size}, model stage ${decidedByModel.size}; revise cycles: ${cycleIds.join(", ")}`);
+  if (SUBSET > 0) {
+    const chosen = new Set(stratifiedSubset(corpus.drafts.filter((d) => decidedByModel.has(d.id)), SUBSET, SEED).map((d) => d.id));
+    corpus.drafts = corpus.drafts.filter((d) => chosen.has(d.id));
+    console.log(`subset: ${corpus.drafts.length} of ${fullCorpusSize} drafts (seed ${SEED}): ${corpus.drafts.map((d) => d.id).join(",")}`);
+  }
+  const cycleIds = SUBSET > 0 ? [] : cyclesOption ? cyclesOption.split(",").filter(Boolean) : (isHoldout ? [] : pickCycleDrafts(corpus.drafts, decidedByModel));
+  console.log(`corpus: ${corpus.drafts.length} drafts; code stage decides ${fullCorpusSize - decidedByModel.size}, model stage ${decidedByModel.size}; revise cycles: ${cycleIds.join(", ")}`);
 
   if (CODE_ONLY) {
     const rows = corpus.drafts.map((d, i) => {
@@ -420,6 +438,10 @@ async function main() {
       console.log(`  ${alias.padEnd(13)} calls=${String(t.calls).padStart(3)} input=${String(t.input_tokens_mean).padStart(6)} tok (mean) projected=${usd(t.projected_usd)} worst-case=${usd(t.worst_case_usd)}`);
     }
     console.log(`  projected total ${usd(projection.projected_usd)} (no cache hits, ${PROJECTED_OUTPUT} output tokens per call); worst case ${usd(projection.worst_case_usd)}; cap ${usd(CAP_USD)}`);
+    if (DRY_RUN) {
+      console.log("dry run: no completion made");
+      process.exit(0);
+    }
     writeFileSync(join(RESULTS, "projection.json"), `${JSON.stringify(projection, null, 2)}\n`, "utf8");
     if (!RESUME && projection.projected_usd > CAP_USD) {
       console.error("ABORT: projected cost exceeds the cap. No live call was made.");
@@ -440,7 +462,7 @@ async function main() {
   const cycles = [];
   for (const [index, draft] of corpus.drafts.entries()) {
     if (capState.stopped) break;
-    if (!REPLAY && index > 0) await sleep(4000);
+    if (!REPLAY && index > 0) await sleep(PACE_MS);
     const dir = join(RECORDINGS, draft.id);
     const port = REPLAY ? llm.createReplayAdapter({ mode: "replay", dir }) : resumable(llm, dir, capped(real, guard, ledgerBefore, CAP_USD, capState));
     const cycle = cycleIds.includes(draft.id);
@@ -511,6 +533,8 @@ async function main() {
     simulated: true,
     prompt_ref: `critic.review@${stack.critic.CRITIC_REVIEW_PROMPT.version}`,
     critic_run_token_budget: { production: PRODUCTION_CRITIC_BUDGET, eval: CRITIC_BUDGET, override: CRITIC_BUDGET !== PRODUCTION_CRITIC_BUDGET },
+    effort_override: EFFORT_OVERRIDE ?? null,
+    subset: SUBSET > 0 ? { n: SUBSET, seed: SEED, ids: drafts.map((d) => d.id) } : null,
     served_model_ids: served,
     totals: {
       drafts: drafts.length,

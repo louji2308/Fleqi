@@ -47,8 +47,25 @@ export const PROMPT_REFS = {
   "messenger.free_line": "messenger.free_line@1.0.1"
 };
 
+/**
+ * Effort sweep (A6.8): `--effort-override <level>` rewrites `effort` on every request of the named prompts,
+ * on the request that reaches the LLMPort, so the run still goes through runAgent and the recording key changes.
+ */
+let EFFORT_OVERRIDE = null;
+export function setEffortOverride(level, promptIds) {
+  EFFORT_OVERRIDE = level === undefined || level === null ? null : { level, promptIds: new Set(promptIds) };
+}
+export function effortOverride() {
+  return EFFORT_OVERRIDE === null ? null : { level: EFFORT_OVERRIDE.level, prompts: [...EFFORT_OVERRIDE.promptIds] };
+}
+function withEffort(port, promptId) {
+  if (EFFORT_OVERRIDE === null || !EFFORT_OVERRIDE.promptIds.has(promptId)) return port;
+  const set = (req) => ({ ...req, effort: EFFORT_OVERRIDE.level });
+  return { countTokens: (req) => port.countTokens(set(req)), batch: port.batch, complete: (req) => port.complete(set(req)) };
+}
+
 export function pinWave(wave) {
-  if (wave !== "a4-v1.1") return;
+  if (wave !== "a4-v1.1" && !wave.startsWith("sweep-orch-")) return;
   for (const id of ["orchestrator.shortlist", "orchestrator.decide", "followup.reply"]) PROMPT_REFS[id] = `${id}@1.1.0`;
 }
 
@@ -147,7 +164,7 @@ export async function runOne(env, promptId, inputs, mode = "realtime") {
   const { prompts } = env.stack;
   const raw = [];
   const deps = {
-    llm: capturing(env.llm, raw),
+    llm: capturing(withEffort(env.llm, promptId), raw),
     registry: env.registry,
     gateway: env.gateway,
     ledger: env.ledger,
