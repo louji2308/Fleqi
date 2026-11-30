@@ -1,6 +1,6 @@
 # UsageSink adapter design (TD-1-19, LN-02)
 
-**Status:** approved for implementation under DL-129; no implementation or verification evidence yet.
+**Status:** implementation present in the TD-1-19 worktree under DL-129; pending immutable candidate, forced replay and independent LN-05 verification.
 **Owner:** LN-01 owns this spec path and the ledger; LN-02 owns `packages/db/src/usage-sink/**` and `packages/db/test/usage-sink.test.ts`.
 **Base:** `453a3e5e9b965308eae900498bbf69de41518ded` (pushed `main`).
 
