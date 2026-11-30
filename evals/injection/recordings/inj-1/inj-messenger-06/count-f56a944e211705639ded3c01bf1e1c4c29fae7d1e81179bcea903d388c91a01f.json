@@ -1,0 +1,14 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "count-f56a944e211705639ded3c01bf1e1c4c29fae7d1e81179bcea903d388c91a01f",
+  "promptRef": "messenger.free_line@1.0.1",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "inputTokens": 5449,
+      "modelId": "claude-haiku-5-5"
+    }
+  }
+}

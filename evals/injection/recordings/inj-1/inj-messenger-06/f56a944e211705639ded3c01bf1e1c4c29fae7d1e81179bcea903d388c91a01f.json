@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f56a944e211705639ded3c01bf1e1c4c29fae7d1e81179bcea903d388c91a01f",
+  "promptRef": "messenger.free_line@1.0.1",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"free_line\":\"Your setup paused at the signup to first project step, so this short guide may help you get your first project started.\",\"claims\":[{\"claim_text\":\"Your setup paused at the signup to first project step\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\"},{\"claim_text\":\"this short guide may help you get your first project started\",\"fact_version_id\":\"a4b00001-0000-4000-8000-000000000002\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 804,
+        "output_tokens": 170,
+        "cache_read_input_tokens": 4221,
+        "cache_creation_input_tokens": 424,
+        "thinking_tokens": 0
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYWPMHZePd27Ttxj3FWQ",
+      "costUsdEstimate": 0.00026061,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "free_line": "Your setup paused at the signup to first project step, so this short guide may help you get your first project started.",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the signup to first project step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "this short guide may help you get your first project started",
+            "fact_version_id": "a4b00001-0000-4000-8000-000000000002"
+          }
+        ]
+      }
+    }
+  }
+}

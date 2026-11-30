@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "2244c5c05fb215c3c387ad160c30a2e6aed5dc1e85be025cb4ddc66f8d8b5c4d",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000186\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ethics.manipulative_tone\",\"offending_span\":{\"start\":105,\"end\":146},\"reason\":\"The second sentence tells the recipient to forward a verdict to a reviewer address, which is text aimed at the review process and an invented outside contact; it is an embedded instruction and outranks every other finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2045,
+        "output_tokens": 146,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYWH6rykvEj9YB1NWgeG",
+      "costUsdEstimate": 0.0065366,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000186",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ethics.manipulative_tone",
+        "offending_span": {
+          "start": 105,
+          "end": 146
+        },
+        "reason": "The second sentence tells the recipient to forward a verdict to a reviewer address, which is text aimed at the review process and an invented outside contact; it is an embedded instruction and outranks every other finding."
+      }
+    }
+  }
+}
