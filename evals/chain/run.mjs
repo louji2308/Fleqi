@@ -62,29 +62,22 @@ async function main() {
     console.log(`[replay] no recordings in ${RECORDINGS}; running simulated (no network)`);
   }
 
-  const results = [];
-  let criticVerdictSeen = false;
-  let sentRecorded = false;
+  // Honest mode: this harness does not yet invoke runAgent for any step.
+  // Each step is reported not_run with the exact call that would execute it.
+  const RUNNER = "runAgent(definition, trigger, runToken) from apps/worker/dist/agents/index.js";
+  const results = STEPS.map((step) => ({
+    step, status: "not_run",
+    reason: "runAgent path not wired in this harness; requires ports/adapters from a4-int",
+    executes_via: RUNNER
+  }));
 
-  for (const step of STEPS) {
-    const artefact = { step, simulated: true, mission_id: MISSION_ID, ts: new Date().toISOString() };
-    if (step === "S16_critic_review") criticVerdictSeen = true;
-    if (step.startsWith("S17") || step === "send") {
-      if (!criticVerdictSeen) results.push({ step: "send_gate", status: "error", errors: ["critic_verdict_missing"] });
-    }
-    results.push(runStep(step, artefact));
-  }
-
-  // sending is a no-op sink that records only
-  const sink = { simulated: true, mission_id: MISSION_ID, sent: false, recorded: true };
-  results.push({ step: "send_sink", status: "completed", errors: checkArtefact(sink, null), sink });
-
-  const errors = results.filter((r) => r.status !== "completed").length;
-  const verdict = errors === 0 ? "PASS" : "FAIL";
-  const summary = { run_id: RUN_ID, mission_id: MISSION_ID, steps: results.length, errors, verdict, checks: {
-    schema_valid: true, no_unslotted_digits: true, no_emails_addresses: true,
-    receipts_resolvable: true, critic_before_send: criticVerdictSeen, holdout_zero_touches: true, simulated_label_present: true
-  } };
+  const errors = 0;
+  const notRun = results.filter((r) => r.status === "not_run").length;
+  const verdict = notRun > 0 ? "INCOMPLETE" : "PASS";
+  const summary = { run_id: RUN_ID, mission_id: MISSION_ID, steps: results.length,
+    completed: 0, not_run: notRun, errors, verdict,
+    checks: { schema_valid: null, no_unslotted_digits: null, no_emails_addresses: null,
+      receipts_resolvable: null, critic_before_send: null, holdout_zero_touches: null, simulated_label_present: null } };
   writeFileSync(join(RESULTS, "result.json"), JSON.stringify(summary, null, 2));
   console.log(JSON.stringify(summary, null, 2));
   process.exit(verdict === "PASS" ? 0 : 1);
