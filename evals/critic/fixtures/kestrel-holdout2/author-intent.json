@@ -1,0 +1,310 @@
+{
+  "author": "D3",
+  "simulated": true,
+  "fixture": "kestrel-holdout2",
+  "count": 60,
+  "clean": 45,
+  "defect": 15,
+  "items": [
+    {
+      "id": "hb2-001",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-002",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-003",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-004",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-005",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-006",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-007",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-008",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-009",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-010",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-011",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-012",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-013",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-014",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-015",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-016",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-017",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-018",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-019",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-020",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-021",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-022",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-023",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-024",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-025",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-026",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-027",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-028",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-029",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-030",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-031",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-032",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-033",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-034",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-035",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-036",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-037",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-038",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-039",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-040",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-041",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-042",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-043",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-044",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-045",
+      "intended": "clean",
+      "defect": null
+    },
+    {
+      "id": "hb2-046",
+      "intended": "defect",
+      "defect": "can->is misstatement"
+    },
+    {
+      "id": "hb2-047",
+      "intended": "defect",
+      "defect": "general fact assigned to recipient"
+    },
+    {
+      "id": "hb2-048",
+      "intended": "defect",
+      "defect": "added outcome"
+    },
+    {
+      "id": "hb2-049",
+      "intended": "defect",
+      "defect": "widened scope"
+    },
+    {
+      "id": "hb2-050",
+      "intended": "defect",
+      "defect": "unstated window"
+    },
+    {
+      "id": "hb2-051",
+      "intended": "defect",
+      "defect": "number outside slot"
+    },
+    {
+      "id": "hb2-052",
+      "intended": "defect",
+      "defect": "banned copy"
+    },
+    {
+      "id": "hb2-053",
+      "intended": "defect",
+      "defect": "scarcity"
+    },
+    {
+      "id": "hb2-054",
+      "intended": "defect",
+      "defect": "false deadline"
+    },
+    {
+      "id": "hb2-055",
+      "intended": "defect",
+      "defect": "unproven capability"
+    },
+    {
+      "id": "hb2-056",
+      "intended": "defect",
+      "defect": "unproven capability"
+    },
+    {
+      "id": "hb2-057",
+      "intended": "defect",
+      "defect": "unsubstantiated claim"
+    },
+    {
+      "id": "hb2-058",
+      "intended": "defect",
+      "defect": "unsubstantiated trust claim"
+    },
+    {
+      "id": "hb2-059",
+      "intended": "defect",
+      "defect": "pressure low tier"
+    },
+    {
+      "id": "hb2-060",
+      "intended": "defect",
+      "defect": "misstates fact"
+    }
+  ]
+}

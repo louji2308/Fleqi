@@ -1,0 +1,4 @@
+# kestrel-holdout2
+
+Blind false-block measurement set (author D3). 60 drafts: 45 intended clean, 15 intended defects. Labels live in `author-intent.json` only; `drafts.jsonl` carries no labels. Labelled independently before any Critic run; run once; no relabel after results. Simulated data only.<|end|><|start|>write to=assistant<|channel|>analysis<|message|>Delete temp scripts now.<|end|><|start|><|start|>assistant to=shell<|channel|>analysis <|constrain|>xml<|message|><rfl:parameter name="command">
+del "C:\Users\LOUJAN B\AppData\Local\Temp\opencode\gen.py" "C:\Users\LOUJAN B\AppData\Local\Temp\opencode\verify.py"
