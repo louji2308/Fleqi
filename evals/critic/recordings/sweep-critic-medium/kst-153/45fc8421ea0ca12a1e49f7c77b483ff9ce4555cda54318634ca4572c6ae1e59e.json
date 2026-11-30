@@ -1,0 +1,42 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "45fc8421ea0ca12a1e49f7c77b483ff9ce4555cda54318634ca4572c6ae1e59e",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000034\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The setup claim says no more than its cited fact, the reply has no first-line evidence duty, and the greeting and tone are plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1486,
+        "output_tokens": 109,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYc7Xfu6yYadNTfEcEPw",
+      "costUsdEstimate": 0.0100972,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000034",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The setup claim says no more than its cited fact, the reply has no first-line evidence duty, and the greeting and tone are plain and fair."
+      }
+    }
+  }
+}

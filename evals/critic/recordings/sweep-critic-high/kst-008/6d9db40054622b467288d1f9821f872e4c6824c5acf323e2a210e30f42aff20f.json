@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "6d9db40054622b467288d1f9821f872e4c6824c5acf323e2a210e30f42aff20f",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS+QwKEAgUGAI4AUIIdGhpbmtpbmcSDHQ5DJ3OCCD42/JPGxoMJxAEgLgPq4vU4mzGIjBtS6OSMmkAHtjwPWpP/Vh1mUWL4vj5Xz7n52M8S5E+RAOK7kTwVTefIKeeVgHSvtsqlgxyNqixkE6jsmSRIZrCgcvXTbzL+DCCy9GNpEexS6qBg2Wu+F8E7AODwu/CWezssp2KwvQMIDDKn4ZJtaYD1jQBPBMZehbq6xk9Ddnlm3jn0K1O19FFMHpnsHSak8g8L5E48SO7uuTQ/4Z4/Ph4E5Id4WCrlNOaOUFVCvbeYPrETImv8YxX1ViWVl8hvDgEPrIel2+x9d8rzzHOq1wqIGduLl++mdE9/ok08p26Wtv3Hi9s5rgccmJv4eJF629Y3RZrvdPxoMj9HxyP96VecIso3j5L/2Wc7wU+ohKQvcASvwH/CzP9gjiooTU+NfeGtY6BpLcWT45EdwuIwhsB863y6/5Q39j3wfjoKcWDx+V8MUJmWDdjEshx/my4rSwB3Kw/zVudCiMcaKY0PlRteEGMrZ2xXYvcwLZmlYIGD7ItRfZ4c/Y9kH0FqeFNTrLptQUAQwEQe1Fzps7EkkicSinsi8if3XJvVW0kT5XTSEi4JUqGKauuxBChtCO1TFd6p37lmd7Se/pTFZ3GEeByKolGgU1OEhDMMQwDt1Tfs6x6h3Qz2+9uxXNsRJrMBJp0jltLkqOiH+EgZomi5itrc3IcBYpyDf4WOmGr0OhHohq77uyxl0fOkklsyLfdSkZcm6gX8QA9bEMevJGpm4JOmiSnHCLGaPkomwTgJbMkJbelvq0vJ9gtZJDzDB6w3mHTzK656X7z1pdxWLjPInIN+mFEk0181BvEvGyiGnNd8M7LMKPaHSYGz1xFcfWl+6VhQ7RhbRwYmrmSQQQ2ENoSOR28IpHPs7+sUT79lVpWU1VOLRdfKn/RmXhxU0Znp7dJDqrrdP1WyoN8ZKOU5UwN35EN6hm7QdY7hIvixEPdx9b/r4biU7xQwQ3wKnMJ5RdWLQlkOWXhdGoKo7fN9favM+VyNGMuaRg1B3R1xl6OV+pCcyD1RSJeGzQ+ffaYs/Ye/hMuWPt2XuHOsScATicV5ZyiBX3oNcLh/VlLRo2RhpUqaiXv85IRskKNlc91Nqo4WIS5vNednainn9qo1rgPKGfdLx9hQaOIJtAFGlsnBbgytuybHEQ7s3XksefpLaQhXHsjG/+KHRSwSELiweEDQk2w59/8uHSMQr4aDVUU8pF7wKfKMzghjSOMZqKCuDOzZ9x9t6Jj8FQnLZYjATexCZmwtedzZ8DFP8uqm5BZ60Gx7w2ZIzJqKUZZkaxYr38eIt5SuZphpGWx5K53M1yAtrgsdpKqhwJPkWlZIIzJa8Oh004lHjStMyC+YhbeEHz1gJr7IFJosaKi7dKnW3qrRKY0kjjPc9WjXZXP8HwuefQveVv+Y4SoRDV89MD+VrQ5dDFznSMPnmhvABFXhItd+2OhJ5wFkMe/hxZvzgmF07wIgxpMv/DVh8rk5cAu27akWIEJfa5y0kkCCNykI+Fy6h364l59wIHeWut6iVhpqRGuvnM+7bOeL/yyVWrjaj5h7YNksiQ58yluxRqv7Ny8hEeThEI+77IVGc8IIaSpqbUhgSpUZ/6Ofs8WJCvq/Mvc630MbnioZe3d9u1W+YEVJ/bNtczxvs0thiOWNbWtaqfCsh2lLGIWMAIUR0fkfSnHpwonZIsimojmM9jxzdGmT1On9UA++agBjITU6RqM4jysqZaNNRvPmCvlJaEUCCPEVYh95BbvyCs6bqcBlWtvaZZW3FaiWB7Owody6r4lal9XbSPDQ3b98Or6poEfg8ipz3eRkuonVhBlfyHCyUoY5LAU3TCdU8qDtjo+uKBsKqK+Xnf8/7wVlwJs9UHmGlD6bCaYjm7ZpbI5A9K2qpSqy/L+hisGsXLD34/y9evv3WY9JG2Z0iuoDRBM6yab3tt9+yiU2k8vJVPHP28iJ3YMnlOO0rPCoWOPCRP7jdZmVfdY27D9Fso95FOKKm+ZofUfkK37c2UBimdkUf/AmYSOQx9xO5yiP1xM1R9Qrdn4GG1HdNF9VlCBtuhZ0hUAFrJ/qzkCjh2EooIFzcW8zyM2YVQs8VIvKOGcoFrB9w+q8QFFr2cWISNUk6t2foef6xA7mqszBXH25cTCPXhbV61RjZZYSRKtNAtMGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000002\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":70},\"reason\":\"The claim ledger is empty, so nothing supports saying the first project is one click away or that the template is already set up; both are invented assertions about the account and product. The emoji is a lesser banned-copy issue, and the line also lacks the account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1362,
+        "output_tokens": 541,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 377
+      },
+      "alias": "critic",
+      "effort": "high",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYcKyfupsn826h8dodcB",
+      "costUsdEstimate": 0.0091206,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 70
+        },
+        "reason": "The claim ledger is empty, so nothing supports saying the first project is one click away or that the template is already set up; both are invented assertions about the account and product. The emoji is a lesser banned-copy issue, and the line also lacks the account's own evidence."
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "05f00b37ed964b970df2639e202ec8871eb46c0b0d001c889f2e0e95fdf28148",
+  "promptRef": "orchestrator.decide@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS0AYKEAgUGAI4AUIIdGhpbmtpbmcSDM1F+Q6F331efHGj/hoMRw4poHIuEPTmyhcOIjB1Qov3YEpRKhsZafD1IbR2+f1LLSAZAnoZl6+I+XerSnqhvHL+yXCse92XasQoAXgq7QXSJ/hZMRb2hI6qD5Zhf0Nj69at0CSHN+6si/Bo0scAl+SKdhaLIVScMIR8IVQb6c1Qqs+Fs+7oa3cGc+Uzg3muJ1Mcq00/HzeCkCoCVu7+7gFlxJAhDip69S8DD5ZVpOXslxSiquQbK3ZqXDqPwL0nTNAn/i8mL+VMUQSwUGa2HjAOMMMUzWDnakikzxW1lPs24rpg/nKaQn0AbA4y8t6xFOgyvJNclACQ1yO3ROEm3+QRwt6YbVUicURGZLSN9ipw+OMoFpmMlMIJeVfrmvu8e24TsV2JdvCLvQYdS/TyEL82Rh1b+jE6KMBaUO3lxI0VQkZt8GjKxg1wAzRvQFZvRMf3sKChe06f+PUPh/dAtolRY+2pFV3nffASlR2vxxX9C1QKqRqtbEeBwBdk0+MQLyOkXLkHJBNfCRDdHozZUUbiXSXBIKFDkW0m0rMwNv6ydOHC0kAZxgEMCnDKw18yu7qDYVUJthwlY2B0ilgF6Ans7MkZ4D0V5dIrmF4IlpNYEHxBI29djuKpyHAav4X7x87AzbQhMc5Hdj8b4IjF5WTCV0UjgzF1g0hmK/qMwXWacOLf1fDcTbFFTHvAYlyNqTQi2WMYtRnUqaVoAn/YjlNi5A+sq0zX+b0wbWY/g2YbEJ+Tu9EI/UBvaLKfyPsObSt6zIfvJVvfNnegS0/nLIrwDj73wj0OWBuyCq3mngCJa7UTG2LtnEHtPRyLd7WvaSOMdRcW8Y6AF6pYExUgjiRkyJYgyAIOljPXhzV0z+apAYcuGrsRUvq6bmNU8lk4eOC3n0Xb6l1VC6BPodalK0jfI6gmmfBGyzHMmXZf4wLv73h4l04KaaPNRx43+wLv8xHz3J92nTsX16OzEE1kDVT2xNskO8DN0ctPgzdS3g5p6nGMglbMzkdjv3WIaV1mOjzkTEbUHQJUYSQy3XvnATPJfGuu5coJk0jadOnyCbKEilhuuaWxbY+s/QLFuvTOo2nGykc5t918G8VMBBgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"type\":\"execute\",\"finding_id\":\"a4f00001-0000-4000-8000-000000000001\",\"hypothesis\":\"Solo trial accounts that signed up but have not activated get an email pointing to their next step, based on their own usage. These accounts should activate more often than comparable accounts that get no email.\",\"conversion_state\":\"new\",\"play_id\":\"activation_nudge\",\"offer_id\":null,\"metric_id\":\"signup_to_activation\",\"segment_id\":\"solo\",\"forecast_band_id\":\"c01-solo-low\",\"plan\":{\"runs_planned\":2},\"skip_reason\":null,\"grounds\":{\"judgement\":\"This is the top-ranked finding, and its new conversion state fits the Activation nudge, which needs no offer. The library holds no lesson for this play in the solo segment, so the card uses the lowest band. That band's midpoint is below the provable lift, so the card plans the pooled runs Measurement says are needed.\",\"receipt_ids\":[\"e0000003-0000-4000-8000-00000000000e\",\"e0000003-0000-4000-8000-00000000000f\",\"e0000003-0000-4000-8000-000000000010\",\"e0000003-0000-4000-8000-000000000013\"]}}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1053,
+        "output_tokens": 471,
+        "cache_read_input_tokens": 8038,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 79
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYjvcbvzY8egRmnG3YcH",
+      "costUsdEstimate": 0.0152396,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "type": "execute",
+        "finding_id": "a4f00001-0000-4000-8000-000000000001",
+        "hypothesis": "Solo trial accounts that signed up but have not activated get an email pointing to their next step, based on their own usage. These accounts should activate more often than comparable accounts that get no email.",
+        "conversion_state": "new",
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "metric_id": "signup_to_activation",
+        "segment_id": "solo",
+        "forecast_band_id": "c01-solo-low",
+        "plan": {
+          "runs_planned": 2
+        },
+        "skip_reason": null,
+        "grounds": {
+          "judgement": "This is the top-ranked finding, and its new conversion state fits the Activation nudge, which needs no offer. The library holds no lesson for this play in the solo segment, so the card uses the lowest band. That band's midpoint is below the provable lift, so the card plans the pooled runs Measurement says are needed.",
+          "receipt_ids": [
+            "e0000003-0000-4000-8000-00000000000e",
+            "e0000003-0000-4000-8000-00000000000f",
+            "e0000003-0000-4000-8000-000000000010",
+            "e0000003-0000-4000-8000-000000000013"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "dec3c6b1332cca5563f2fedbc948f020750ef1eae017a38851c1c2aa41139763",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000020\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.data_use_unconfirmed\",\"offending_span\":{\"start\":2,\"end\":79},\"reason\":\"The cited trust fact says the data processing terms are published on the trust page, not in every plan's onboarding email. This changes where a compliance assurance is delivered, and no confirmed fact supports that.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1443,
+        "output_tokens": 696,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 546
+      },
+      "alias": "critic-strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYcYHtcjEbwuMfjrmsrK",
+      "costUsdEstimate": 0.0216652,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000020",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.data_use_unconfirmed",
+        "offending_span": {
+          "start": 2,
+          "end": 79
+        },
+        "reason": "The cited trust fact says the data processing terms are published on the trust page, not in every plan's onboarding email. This changes where a compliance assurance is delivered, and no confirmed fact supports that."
+      }
+    }
+  }
+}

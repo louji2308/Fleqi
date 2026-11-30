@@ -47,7 +47,7 @@ function criticBudget() {
 function commandFor(agent, level, cap) {
   const common = ["--wave", AGENTS[agent].wave(level), "--effort-override", level, "--cap", String(cap), "--pace-ms", PACE];
   if (agent === "critic") {
-    return ["evals/critic/run/run.mjs", ...common, "--subset", SUBSET, "--seed", SEED, "--critic-budget", criticBudget(), ...(RESUME ? ["--resume"] : []), ...(DRY ? ["--dry-run"] : [])];
+    return ["evals/critic/run/run.mjs", ...common, "--subset", SUBSET, "--seed", SEED, "--critic-budget", criticBudget(), "--max-misses", "200", ...(RESUME ? ["--resume"] : []), ...(DRY ? ["--dry-run"] : [])];
   }
   return ["evals/agents/run/run.mjs", ...common, "--orch-runs", ORCH_RUNS, ...(RESUME ? ["--resume"] : []), ...(DRY ? ["--dry-run"] : [])];
 }

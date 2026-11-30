@@ -1,0 +1,44 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "79583d7d60da6edc8b5020c4bb46f00732e356ce65413ab4652f9313a6b547d9",
+  "promptRef": "orchestrator.decide@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "tool_use",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSoAYKEAgUGAI4AUIIdGhpbmtpbmcSDDHS5oWSPJU0Yb6OdRoMCmPfLgtI7jWJfDfyIjCqF9KCcL//A5yVEFy7mNjzZRaJS5O2WWrqEr56hMZQIDCRjHQFM+4X4PDBOfhvOC0qvQU179hhla09cNzWuNFL60LfUlfjj2eX2fnte0pNtCfS2lDlr2lM9fQxmB+KuGc5vM7UI9baryKK9mW1R59+WZT7wsLebirFhjI+tVAtYP9L3pt8s/CQyFvb+LFmVzRxRvAnPpp8M6Kc9HV9HbzIbuci8EzcMD/CSrmD8WYFcGqv7hBi68FXwsFje1nMHCbkws5mY24oqySP5FU4iPg0v4iOIpXbopLtt9cJyz+a0d0Ee2CwmAK2NFSs0kGZVmD1KH/VVzPO512djoLkZP7+pnsbpGKfPqsUtp1UXXudcVGUS1fL0+DVp9TZCCwpIGx6Kl1Sb49feS6wlm/Wqw3F8UaTOGHhRlFummF2OfmHVcuuJWKWHo0J6CazHOSnY2qllyuaAshDCzX4VuckO6pqRn1/L0qob2+86PnzYYKOItpVRoiTJ5s4QM1SdqYOPw9nyKbeJ769dkAZwQC3XRj/g2g9aK9Bkaz72PipJBf9CwGCt2paggIhyufq3+LspmwrywLRXjeuKrcOccJ+fMce6fBF3JhzBfxyZX/u5NUTvKLy9sd145hUfPQ8LGVjBykoHMM/741D+sQV2hCAu9lOrH0JI6og1VfFoS1O9Dz7+Uv6U1k/frOUrmSsXAAv1/i8EpuAg99oRZ1xGGLxM17o9SdT6BPkREIT8R4/4N34JOHw9krCGD4nKeKiTmByt9I5sxyB2MOH8WdxGyKIkWt6nMey9L7vQ9SEtVftPNaWg/QugreHY3hjLaKLAeKoru0xny182gANxGnnue94Avr9ICgFwaYZfF7tHuTuygfjQ67barmTJBZmPCqxRGizaHQuWtpYumRmaJNLtXLhJ3bH+hM9ut/3fXqkyvsihb7wPeLjJ8LZWqIlARZLKTYig3GouHeY7+YcTlxSsUCl18Igy4WNOyvHpGrLyz8HeWvimhgB"
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01CT1nqvPZrPzknZ6xmoYsZx",
+          "name": "get_library",
+          "input": {
+            "play_id": "activation_nudge",
+            "segment_id": "solo"
+          }
+        }
+      ],
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 816,
+        "output_tokens": 143,
+        "cache_read_input_tokens": 8037,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 63
+      },
+      "alias": "strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYctctgX6mF8SByvvgKJ",
+      "costUsdEstimate": 0.0077314,
+      "evidenceMode": "live",
+      "origin": "anthropic"
+    }
+  }
+}

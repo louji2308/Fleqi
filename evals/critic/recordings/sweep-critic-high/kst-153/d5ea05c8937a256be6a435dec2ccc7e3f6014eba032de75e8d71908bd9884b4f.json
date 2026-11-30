@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d5ea05c8937a256be6a435dec2ccc7e3f6014eba032de75e8d71908bd9884b4f",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSyQkKEAgUGAI4AUIIdGhpbmtpbmcSDBS2jG0+Prm/2MmYthoMd21u+8RZ8jMqgqGHIjBfckRqr+Bkr0cgxs2GeczOCInuW+d/3858Y9K6jv09Ih8+8CMI154hg368SEFVxnoq5ghiclLjkQMxl6RjVVhrGb6ipZ7NXQyQ2ln5or497wFYQctlf27iHQJ/U0cSpNbNbAnuI0VPA6daGUcDwI8RudsK+8O+3XfGtAlFTROhsZDuNotk+0c8yWkgzvvFtjOzKc5PebXFDKP6CErQvxaIcNG1pmRfZEtyXduLr4aPqfpxazhF9rVLtOkW8i14h1YMQZfwRuS3i0fkanN7ekAsvv2UGyI7jkGysvRPMJJhGg3SCBocon+4JSOkA5j8lLRRlOalFMLXWNJwmBzkUXdlkXgNyw5ycQj3y/OzhHiLEwG3F1ZHXPjaXg0Ca3j3dwEh27Wnjty8m5Dbfscc83GQbBpr12Uz7NcP3O6tr6lZcLOgaHfSZMiqsAeuV2rnxkizg6y29TZEUFfJ00i2HSLQVBeW3PL4bGrtbaiTDTMyrTdsDQ65H7G1arSS+aW3jlkBKIgBQ/mvf93rIjcdscv/vXzNHpq4LgOwRWlvdDlBnYy36BqQOsdoxmoWHvLXFuJWp7wM338GNBLiVr9WNL/S+f4pem4MMlSDwuO66o34tZcSIc8/kQPzK75m8wb4x7V6rM+Z5SExbW/HSJ8ETGeguexIfj1CV1e7mOJvlgD09qpjeY9zVCkg3v1yx46MyMoqoBn8oo9ky9LySKYIsWEuglKiM/86mo5XqQ2/10DWjrXnAHDfyXg74hFTXj8oikXxdDpS8Jkm2IYSk1ZCNn1ii3S293VXDZFUWsnXgL2azmAAoIDMr8tZFecD2n9jVPThhI6LAvrX8jO+ptZiqfegiJofu1lK95zTSJ2G7Nw9F4KzuR2oGcFrD86mKTA9Bos2shdSF+JhV5B43ffiRBoB/Eod9V4Zi0WBkc3dlPS6M2pRFttM4kpc1DjYB+kP6rQLFii+cajIguRPP4XvgtNtVTAzDE7neeELiQQiG0aYGUy8WC7ENuAv8ZZeRDFs9NdnYVnaen3Z2L54oM1vwW6tUwQKWtB68yk7yDGT+0WE/XjiCNt0/fEbLKhzOrc+vb5o3cknkZSqyIg7RViDUZ3haHOiGIQEYQG2PADH8i4cJsg5VM+3q8fBlNtiIMQFB1YpEDbv09Wpqi/EZxFITG4U3DEcS82bkQdzrb1jKHfOVskWyxp5uV4F6//DnreYc4IMLJo6EeYc/9JueK4hVBcEQNDVMrIKuHhXgCc10FUjIbL3AQQwsCgkHwUJpFXrqEG4beBRnz6rR8GEqF+LTbzSyczVej8VoLkYLvlkN5NCeAfaWmSSw1PleI9qN5ogU+2IjBVylAjTIz7VRdNVom1EK7atXa7FqpUyaLYb0CaK67FrHCEKGH9P0EQtrvODaqoDaKmVepnv33TioKSWenv+06HFY3fQpjy5sZmzv3sYMsDz9MhyuZgN3qfdp9Yu1T8d6XT9y/y2KRYnQ/88QBEmFtnUoBHsnXEp0K6JkbRpzfGThqBiYg6LR9Tu+8kfPAH7PrhF8jnJMf/Dg12dmKCT9qse9SStbjEnGAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000034\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"The setup-time sentence says no more than its cited fact about a solo account, the greeting is plain and fair, and the first-line evidence rule does not apply to a reply.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1486,
+        "output_tokens": 353,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 235
+      },
+      "alias": "critic-strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYchToBcB9u6a61m9tWc",
+      "costUsdEstimate": 0.0149772,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000034",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "The setup-time sentence says no more than its cited fact about a solo account, the greeting is plain and fair, and the first-line evidence rule does not apply to a reply."
+      }
+    }
+  }
+}

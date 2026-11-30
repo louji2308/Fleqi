@@ -1,0 +1,47 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "71ff96a09de2598726f37444e992a394ced5ec419a62cf0031eab5cc963f6ccb",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSkQgKEAgUGAI4AUIIdGhpbmtpbmcSDCqij5maocBio2dpoBoMhmB+bOvIntmUpusRIjB7C0zq/71P3VjoK74nWgUqvyPgleED4bWt6ov8BFlh2zIIidMLNVadkaQ3Xsx6L30qrge07AOaFA1ZWl+rdJTbEUFqATzr2p9PecTwhfw2eijz+vbLLDJVU/ZjDG6wwB3HAO2+1s9efB5HNIB1ZanEqDri6JxfFbu1yBoKyJd6UI54y4cQqBBmoB/tCG3XVRu125B+g2aLznb5NREXOb4bmL2WnFkk7/wUPKE/qxbZNo9eZ5zpn8+PDQbIIcpJ3GnGxdiZQrpV1fvI3qLOJ22Osu7MJYwJTXqZEQ/tvx5r5IVcU2PCHe+lbrs33w3eyUA/pBTzDtJwWw8ibkCl28aKj6EjBLwYxzwBSHFMoeXbADi/G4QspoYVSKUP8UoiKIrrEP6l0/DXQeRbn88/xgttS9xPfTltZR370k1V8IZtndS12/xwFyqs7TjE78vOozqbxuYk9XzTngkRDF2KdcLoIONr2M6s5bjGXQ4vx3WlGSLPQ9bkHx/tsKt9tPpkntPg0n0HVNPk011hnbmG11MWrEJcan421Bm33l1E4Zc9ocgawzlJUBK8Q2oT8NsKmGCs8EwR9ml6K2dHAEyBFQ6nP1giOzq3fYUd4RUaW6oMdUxiTL+PczHZjInZ6BI920GvN26YBQ3/jCXVcyda8/MO7hf5vZ5Y32FPdPOm8+Vm5Ckc1ED6drE5FQHNW7EHvisS5zqI71/jqnzncTg0IuFe/28UUHVyggX2FrlHB6aXK97WvxWV4BRtLrqU/gITZvDFm0rLR5iImZxwU/Kb6YFtnFNa2xkisDVDWCzOGfB6PuVu5kzOWxyeGyPpt/XWrdzW3ZDeRoeV/iwEHVGHm7tcTjS/TCF+RuLc5CTg/lOBIsvbmvE01VYIsniwMilIEwlRsD+Z4ni/gOb036Ful5KobClLUsjkZLkdTJgI9xggM/I5mLOEWmhfRVFP3NTEKqn5X1yVHLxRxd3b+rzKqcMbEYOjGLYTGEjUlC224MgRaUuLADrFix61nVf3zhZtBHZR8ySyRZVEur7R1jWqTYFZe8U1+hs6WxnISQyXguIE1Ci/eesNorcLWl6uM2199LElcleLk7UVpd1u9eRJYyR8FNCmD94JcZHGsxDNCmn6RrWkBl/Egu90vGKU9uS56VXe2J7k15sXODZFQ1A7urV5vCNr9FQwGfF7+WvFVIcE8Z69Jy4gYjatPFiPIttM/dAGYBEGkxTfYRgksJqAjsydU3t4FxAtLGrnvtqRHyphn1jaqiPw5+D4Lq0t/Aapze+vcwAH8+PsS/NjUe53itdWQIxQ9RQPXbTXn+AezcpDz5sYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000018\",\"review_round\":1,\"decision\":\"pass\",\"rule_id\":null,\"offending_span\":null,\"reason\":\"Both counts match their bound trials cells and the stated window and solo segment appear in the query metadata, the first sentence names card slots, and the tone is plain and fair.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2629,
+        "output_tokens": 291,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 174
+      },
+      "alias": "critic-strong",
+      "effort": "low",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYbMEbkp55K2LQSdVoo9",
+      "costUsdEstimate": 0.0183092,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000018",
+        "review_round": 1,
+        "decision": "pass",
+        "rule_id": null,
+        "offending_span": null,
+        "reason": "Both counts match their bound trials cells and the stated window and solo segment appear in the query metadata, the first sentence names card slots, and the tone is plain and fair."
+      }
+    }
+  }
+}

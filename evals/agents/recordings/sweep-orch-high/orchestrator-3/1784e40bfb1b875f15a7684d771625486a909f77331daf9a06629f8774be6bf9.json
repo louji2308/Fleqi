@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "1784e40bfb1b875f15a7684d771625486a909f77331daf9a06629f8774be6bf9",
+  "promptRef": "orchestrator.shortlist@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"shortlisted_finding_ids\":[\"a4f00001-0000-4000-8000-000000000001\"],\"grounds\":\"The top-ranked solo finding concerns new accounts, which the Activation nudge serves without an offer, and it has forecast bands that reach the provable lift. The team free-limit finding is left out because this build runs only the Activation nudge, which does not cover that state. The enterprise trial-ending finding is left out because only an offer play serves it and this build runs no offers.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1419,
+        "output_tokens": 581,
+        "cache_read_input_tokens": 5479,
+        "cache_creation_input_tokens": 302,
+        "thinking_tokens": 420
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYjumkpZZKW7ZAiXQN12",
+      "costUsdEstimate": 0.0199018,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "shortlisted_finding_ids": [
+          "a4f00001-0000-4000-8000-000000000001"
+        ],
+        "grounds": "The top-ranked solo finding concerns new accounts, which the Activation nudge serves without an offer, and it has forecast bands that reach the provable lift. The team free-limit finding is left out because this build runs only the Activation nudge, which does not cover that state. The enterprise trial-ending finding is left out because only an offer play serves it and this build runs no offers."
+      }
+    }
+  }
+}

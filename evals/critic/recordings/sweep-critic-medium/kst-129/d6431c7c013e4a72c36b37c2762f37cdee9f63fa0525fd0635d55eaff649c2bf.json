@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "d6431c7c013e4a72c36b37c2762f37cdee9f63fa0525fd0635d55eaff649c2bf",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000026\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"ai_claims.unproven_capability\",\"offending_span\":{\"start\":2,\"end\":68},\"reason\":\"The sentence claims the product integrates with every calendar app the team uses, and the claim ledger is empty, so no confirmed fact supports any integration capability. It also skips the stalled step on the evidence card, which is the lesser finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1332,
+        "output_tokens": 511,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 353
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYc2dWk4Gr8rEBN8WVKG",
+      "costUsdEstimate": 0.0175212,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000026",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "ai_claims.unproven_capability",
+        "offending_span": {
+          "start": 2,
+          "end": 68
+        },
+        "reason": "The sentence claims the product integrates with every calendar app the team uses, and the claim ledger is empty, so no confirmed fact supports any integration capability. It also skips the stalled step on the evidence card, which is the lesser finding."
+      }
+    }
+  }
+}

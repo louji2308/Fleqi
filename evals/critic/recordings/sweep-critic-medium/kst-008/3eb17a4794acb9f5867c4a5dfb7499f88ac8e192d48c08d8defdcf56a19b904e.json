@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "3eb17a4794acb9f5867c4a5dfb7499f88ac8e192d48c08d8defdcf56a19b904e",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000002\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":70},\"reason\":\"The claim ledger is empty, so nothing supports saying the first project is one click away or that the template is set up; these are unsupported assertions about the product and the account. The emoji and the generic opener are lower findings.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1362,
+        "output_tokens": 150,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYbkYKktJDR8gxjo5S5K",
+      "costUsdEstimate": 0.0052106,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000002",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 70
+        },
+        "reason": "The claim ledger is empty, so nothing supports saying the first project is one click away or that the template is set up; these are unsupported assertions about the product and the account. The emoji and the generic opener are lower findings."
+      }
+    }
+  }
+}

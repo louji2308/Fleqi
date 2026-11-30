@@ -1,0 +1,137 @@
+{
+  "critic": {
+    "default_level": "medium",
+    "rows": [
+      {
+        "agent": "critic",
+        "level": "low",
+        "n": 40,
+        "gate": {
+          "catch_rate": 0.9643,
+          "false_block_rate": 0
+        },
+        "gate_text": "catch 27/28, false blocks 0/12",
+        "absolute_gates_met": false,
+        "errors": 0,
+        "calls": 40,
+        "mean_output_tokens": 172.6,
+        "cost_usd": 0,
+        "effort_seen": [
+          "low"
+        ],
+        "effort_override": "low"
+      },
+      {
+        "agent": "critic",
+        "level": "medium",
+        "n": 40,
+        "gate": {
+          "catch_rate": 1,
+          "false_block_rate": 0
+        },
+        "gate_text": "catch 28/28, false blocks 0/12",
+        "absolute_gates_met": true,
+        "errors": 0,
+        "calls": 40,
+        "mean_output_tokens": 264.4,
+        "cost_usd": 0,
+        "effort_seen": [
+          "medium"
+        ],
+        "effort_override": "medium"
+      },
+      {
+        "agent": "critic",
+        "level": "high",
+        "n": 40,
+        "gate": {
+          "catch_rate": 1,
+          "false_block_rate": 0
+        },
+        "gate_text": "catch 28/28, false blocks 0/12",
+        "absolute_gates_met": true,
+        "errors": 0,
+        "calls": 40,
+        "mean_output_tokens": 372.4,
+        "cost_usd": 0,
+        "effort_seen": [
+          "high"
+        ],
+        "effort_override": "high"
+      }
+    ],
+    "pin": {
+      "pin": "medium",
+      "reason": "no lower level matched the default's gates with 0 errors"
+    }
+  },
+  "orchestrator": {
+    "default_level": "high",
+    "rows": [
+      {
+        "agent": "orchestrator",
+        "level": "low",
+        "n": 3,
+        "gate": {
+          "passed": 3,
+          "pipeline_completed": 3
+        },
+        "gate_text": "passed 3/3, pipeline completed 3/3",
+        "absolute_gates_met": true,
+        "errors": 0,
+        "calls": 6,
+        "mean_output_tokens": 321.5,
+        "cost_usd": 0,
+        "cost_usd_incl_shortlist": 0,
+        "effort_seen": [
+          "low"
+        ],
+        "effort_override": "low"
+      },
+      {
+        "agent": "orchestrator",
+        "level": "medium",
+        "n": 3,
+        "gate": {
+          "passed": 3,
+          "pipeline_completed": 3
+        },
+        "gate_text": "passed 3/3, pipeline completed 3/3",
+        "absolute_gates_met": true,
+        "errors": 0,
+        "calls": 6,
+        "mean_output_tokens": 322.5,
+        "cost_usd": 0,
+        "cost_usd_incl_shortlist": 0,
+        "effort_seen": [
+          "medium"
+        ],
+        "effort_override": "medium"
+      },
+      {
+        "agent": "orchestrator",
+        "level": "high",
+        "n": 3,
+        "gate": {
+          "passed": 3,
+          "pipeline_completed": 3
+        },
+        "gate_text": "passed 3/3, pipeline completed 3/3",
+        "absolute_gates_met": true,
+        "errors": 0,
+        "calls": 6,
+        "mean_output_tokens": 330.5,
+        "cost_usd": 0.113766,
+        "cost_usd_incl_shortlist": 0.192805,
+        "effort_seen": [
+          "high"
+        ],
+        "effort_override": "high"
+      }
+    ],
+    "pin": {
+      "pin": "low",
+      "reason": "low matches the high default's gates with 0 errors"
+    }
+  }
+}

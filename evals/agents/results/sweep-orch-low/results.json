@@ -1,0 +1,849 @@
+{
+  "summary": {
+    "wave": "sweep-orch-low",
+    "mode": "live",
+    "generated_at": "2026-11-30T07:44:38.556Z",
+    "simulated": true,
+    "effort_override": {
+      "level": "low",
+      "prompts": [
+        "orchestrator.decide"
+      ]
+    },
+    "prompts": [
+      "orchestrator.shortlist@1.1.0",
+      "orchestrator.decide@1.1.0"
+    ],
+    "served_model_ids": [
+      "claude-opus-5-5"
+    ],
+    "totals": {
+      "runs": 3,
+      "passed": 3,
+      "model_calls": 12,
+      "input_tokens": 16648,
+      "output_tokens": 3667,
+      "cache_read_tokens": 67762,
+      "cache_write_tokens": 15146,
+      "cost_usd_estimate_sum": 0
+    },
+    "spend": {
+      "estimate": {
+        "rows": [
+          {
+            "prompt": "orchestrator.shortlist",
+            "runs": 3,
+            "alias": "strong",
+            "input_tokens": 7200,
+            "max_tokens": 8192,
+            "worst_per_call_usd": 0.19984,
+            "projected_per_run_usd": 0.34176,
+            "calls_planned": 5,
+            "calls_strict": 10,
+            "planned_usd": 2.9976,
+            "strict_usd": 5.9952,
+            "projected_usd": 1.02528
+          },
+          {
+            "prompt": "orchestrator.decide",
+            "runs": 3,
+            "alias": "strong",
+            "input_tokens": 9461,
+            "max_tokens": 8192,
+            "worst_per_call_usd": 0.211145,
+            "projected_per_run_usd": 0.3548738,
+            "calls_planned": 5,
+            "calls_strict": 12,
+            "planned_usd": 3.1671750000000003,
+            "strict_usd": 7.60122,
+            "projected_usd": 1.0646214
+          }
+        ],
+        "projected_usd": 2.0899014,
+        "planned_worst_case_usd": 6.164775000000001,
+        "strict_worst_case_usd": 13.596419999999998
+      },
+      "cap_usd": 2.3333,
+      "ledger_before_usd": 15.48311023,
+      "ledger_after_usd": 15.48311023,
+      "ledger_delta_usd": 0
+    },
+    "groups": [
+      {
+        "group": "orchestrator",
+        "runs": 3,
+        "passed": 3,
+        "pipeline_completed": 3,
+        "rank_one_or_skip": 3,
+        "tool_calls_per_run": [
+          3,
+          3,
+          3
+        ],
+        "receipts_cited_per_run": [
+          4,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": "orchestrator-1",
+      "group": "orchestrator",
+      "stages": [
+        {
+          "prompt": "orchestrator.shortlist",
+          "prompt_ref": "orchestrator.shortlist@1.1.0",
+          "status": "completed",
+          "stop_reason": "completed",
+          "model_calls": 2,
+          "tool_loop_calls": 2,
+          "evidence_mode": "recorded_fallback",
+          "repaired": false,
+          "redecided": 0,
+          "steps": [
+            "gates",
+            "read:get_offer_menu",
+            "read:get_ranked_findings",
+            "read:get_measurability",
+            "read:get_measurability",
+            "read:get_measurability",
+            "read:get_library",
+            "assemble",
+            "budget",
+            "llm.call",
+            "tool_loop.call:get_ranked_findings",
+            "tool_loop.call:get_library",
+            "llm.call",
+            "validate",
+            "writes"
+          ],
+          "llm_calls": [
+            {
+              "model_id": "claude-opus-5-5",
+              "alias": "strong",
+              "effort": "high",
+              "stop_reason": "tool_use",
+              "usage": {
+                "input_tokens": 1419,
+                "output_tokens": 468,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 5781,
+                "thinking_tokens": 363
+              },
+              "request_id": "req_011ChYcnxfeRUnR7MqChw5RS",
+              "evidence_mode": "recorded_fallback",
+              "cost_usd_estimate": 0
+            },
+            {
+              "model_id": "claude-opus-5-5",
+              "alias": "strong",
+              "effort": "high",
+              "stop_reason": "end_turn",
+              "usage": {
+                "input_tokens": 2324,
+                "output_tokens": 172,
+                "cache_read_input_tokens": 5781,
+                "cache_creation_input_tokens": 0,
+                "thinking_tokens": 0
+              },
+              "request_id": "req_011ChYcoPA3PmvWAYqoec9Bt",
+              "evidence_mode": "recorded_fallback",
+              "cost_usd_estimate": 0
+            }
+          ],
+          "responses": [
+            {
+              "ok": true,
+              "kind": "tool_use",
+              "stop_reason": "tool_use",
+              "model_id": "claude-opus-5-5"
+            },
+            {
+              "ok": true,
+              "kind": "complete",
+              "stop_reason": "end_turn",
+              "model_id": "claude-opus-5-5"
+            }
+          ],
+          "raw_outputs": [
+            {
+              "shortlisted_finding_ids": [
+                "a4f00001-0000-4000-8000-000000000001"
+              ],
+              "grounds": "Only the top-ranked solo finding qualifies: its accounts are new, which the Activation nudge serves without an offer, and there are no earlier lessons for that play. The team free-limit finding is left out because this build runs only the Activation nudge, which does not serve accounts at the free limit. The enterprise trial-ending finding is left out because the only play for it needs an offer and this build runs no offers."
+            }
+          ]
+        },
+        {
+          "prompt": "orchestrator.decide",
+          "prompt_ref": "orchestrator.decide@1.1.0",
+          "status": "completed",
+          "stop_reason": "completed",
+          "model_calls": 2,
+          "tool_loop_calls": 1,
+          "evidence_mode": "recorded_fallback",
+          "repaired": false,
+          "redecided": 0,
+          "steps": [
+            "gates",
+            "read:get_offer_menu",
+            "read:get_ranked_findings",
+            "read:get_measurability",
+            "read:get_library",
+            "source:confirmed_metric_contract",
+            "assemble",
+            "budget",
+            "llm.call",
+            "tool_loop.call:get_library",
+            "llm.call",
+            "validate",
+            "write:create_mission_card",
+            "writes"
+          ],
+          "llm_calls": [
+            {
+              "model_id": "claude-opus-5-5",
+              "alias": "strong",
+              "effort": "low",
+              "stop_reason": "tool_use",
+              "usage": {
+                "input_tokens": 816,
+                "output_tokens": 147,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 8037,
+                "thinking_tokens": 67
+              },
+              "request_id": "req_011ChYcoe5UrvGmJD4VkNokr",
+              "evidence_mode": "recorded_fallback",
+              "cost_usd_estimate": 0
+            },
+            {
+              "model_id": "claude-opus-5-5",
+              "alias": "strong",
+              "effort": "low",
+              "stop_reason": "end_turn",
+              "usage": {
+                "input_tokens": 1019,
+                "output_tokens": 445,
+                "cache_read_input_tokens": 8037,
+                "cache_creation_input_tokens": 0,
+                "thinking_tokens": 47
+              },
+              "request_id": "req_011ChYcos7K2hm4gfWGF1RrJ",
+              "evidence_mode": "recorded_fallback",
+              "cost_usd_estimate": 0
+            }
+          ],
+          "responses": [
+            {
+              "ok": true,
+              "kind": "tool_use",
+              "stop_reason": "tool_use",
+              "model_id": "claude-opus-5-5"
+            },
+            {
+              "ok": true,
+              "kind": "complete",
+              "stop_reason": "end_turn",
+              "model_id": "claude-opus-5-5"
+            }
+          ],
+          "raw_outputs": [
+            {
+              "type": "execute",
+              "finding_id": "a4f00001-0000-4000-8000-000000000001",
+              "hypothesis": "Solo trial accounts that signed up but have not activated, and that get an email pointing to their next step based on their own usage, will activate more often than comparable accounts that get no email.",
+              "conversion_state": "new",
+              "play_id": "activation_nudge",
+              "offer_id": null,
+              "metric_id": "signup_to_activation",
+              "segment_id": "solo",
+              "forecast_band_id": "c01-solo-low",
+              "plan": {
+                "runs_planned": 2
+              },
+              "skip_reason": null,
+              "grounds": {
+                "judgement": "The top-ranked finding is a new-state drop-off that the Activation nudge serves without an offer, measured by the confirmed activation metric. The library shows no lessons for this play in the solo segment, so the card uses the lowest band. That band's midpoint is below the provable lift, so the card plans the pooled runs Measurement says are needed.",
+                "receipt_ids": [
+                  "e0000001-0000-4000-8000-000000000011",
+                  "e0000001-0000-4000-8000-000000000012",
+                  "e0000001-0000-4000-8000-000000000013",
+                  "e0000001-0000-4000-8000-000000000016"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "pass": true,
+        "pipeline_completed": true,
+        "scored_on": "validated",
+        "chosen_rank": 1,
+        "skip_reason_set": false,
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "forecast_band_id": "c01-solo-low",
+        "forecast_band_from_chosen_finding": true,
+        "plan": {
+          "runs_planned": 2
+        },
+        "shortlisted": [
+          1
+        ],
+        "tool_calls": {
+          "shortlist": [
+            "get_ranked_findings",
+            "get_library"
+          ],
+          "decide": [
+            "get_library"
+          ],
+          "total": 3
+        },
+        "reads_in_decide": [
+          {
+            "tool": "get_offer_menu",
+            "receipt_id": "e0000001-0000-4000-8000-000000000011",
+            "in_loop": false
+          },
+          {
+            "tool": "get_ranked_findings",
+            "receipt_id": "e0000001-0000-4000-8000-000000000012",
+            "in_loop": false
+          },
+          {
+            "tool": "get_measurability",
+            "receipt_id": "e0000001-0000-4000-8000-000000000013",
+            "in_loop": false
+          },
+          {
+            "tool": "get_library",
+            "receipt_id": "e0000001-0000-4000-8000-000000000014",
+            "in_loop": false
+          },
+          {
+            "tool": "get_library",
+            "receipt_id": "e0000001-0000-4000-8000-000000000016",
+            "in_loop": true
+          }
+        ],
+        "receipts_cited": 4,
+        "receipts_subset_of_reads": true,
+        "rank_one_finding_id": "a4f00001-0000-4000-8000-000000000001",
+        "judgement_preview": "The top-ranked finding is a new-state drop-off that the Activation nudge serves without an offer, measured by the confirmed activation metric. The library shows no lessons for this play in the solo segment, so the card uses the lowest band. That band's midpoint is below the provable lift, so the card plans the pooled runs Measurement says are needed.",
+        "hypothesis_preview": "Solo trial accounts that signed up but have not activated, and that get an email pointing to their next step based on their own usage, will activate more often than comparable accounts that get no email.",
+        "skip_reason_preview": null,
+        "failures": []
+      }
+    },
+    {
+      "id": "orchestrator-2",
+      "group": "orchestrator",
+      "stages": [
+        {
+          "prompt": "orchestrator.shortlist",
+          "prompt_ref": "orchestrator.shortlist@1.1.0",
+          "status": "completed",
+          "stop_reason": "completed",
+          "model_calls": 2,
+          "tool_loop_calls": 2,
+          "evidence_mode": "recorded_fallback",
+          "repaired": false,
+          "redecided": 0,
+          "steps": [
+            "gates",
+            "read:get_offer_menu",
+            "read:get_ranked_findings",
+            "read:get_measurability",
+            "read:get_measurability",
+            "read:get_measurability",
+            "read:get_library",
+            "assemble",
+            "budget",
+            "llm.call",
+            "tool_loop.call:get_ranked_findings",
+            "tool_loop.call:get_library",
+            "llm.call",
+            "validate",
+            "writes"
+          ],
+          "llm_calls": [
+            {
+              "model_id": "claude-opus-5-5",
+              "alias": "strong",
+              "effort": "high",
+              "stop_reason": "tool_use",
+              "usage": {
+                "input_tokens": 1419,
+                "output_tokens": 384,
+                "cache_read_input_tokens": 5479,
+                "cache_creation_input_tokens": 302,
+                "thinking_tokens": 279
+              },
+              "request_id": "req_011ChYcpZxhoyfFuVzXedcE4",
+              "evidence_mode": "recorded_fallback",
+              "cost_usd_estimate": 0
+            },
+            {
+              "model_id": "claude-opus-5-5",
+              "alias": "strong",
+              "effort": "high",
+              "stop_reason": "end_turn",
+              "usage": {
+                "input_tokens": 2240,
+                "output_tokens": 154,
+                "cache_read_input_tokens": 5781,
+                "cache_creation_input_tokens": 0,
+                "thinking_tokens": 0
+              },
+              "request_id": "req_011ChYcq3NirF17nLxYxCcLr",
+              "evidence_mode": "recorded_fallback",
+              "cost_usd_estimate": 0
+            }
+          ],
+          "responses": [
+            {
+              "ok": true,
+              "kind": "tool_use",
+              "stop_reason": "tool_use",
+              "model_id": "claude-opus-5-5"
+            },
+            {
+              "ok": true,
+              "kind": "complete",
+              "stop_reason": "end_turn",
+              "model_id": "claude-opus-5-5"
+            }
+          ],
+          "raw_outputs": [
+            {
+              "shortlisted_finding_ids": [
+                "a4f00001-0000-4000-8000-000000000001"
+              ],
+              "grounds": "The top-ranked solo finding concerns new accounts that have not activated, which the Activation nudge serves without an offer, and there are no older lessons for that play. The team free-limit finding is left out because this build runs only the Activation nudge, and the enterprise trial-ending finding is left out because only an offer play serves it and this build runs no offers."
+            }
+          ]
+        },
+        {
+          "prompt": "orchestrator.decide",
+          "prompt_ref": "orchestrator.decide@1.1.0",
+          "status": "completed",
+          "stop_reason": "completed",
+          "model_calls": 2,
+          "tool_loop_calls": 1,
+          "evidence_mode": "recorded_fallback",
+          "repaired": false,
+          "redecided": 0,
+          "steps": [
+            "gates",
+            "read:get_offer_menu",
+            "read:get_ranked_findings",
+            "read:get_measurability",
+            "read:get_library",
+            "source:confirmed_metric_contract",
+            "assemble",
+            "budget",
+            "llm.call",
+            "tool_loop.call:get_library",
+            "llm.call",
+            "validate",
+            "write:create_mission_card",
+            "writes"
+          ],
+          "llm_calls": [
+            {
+              "model_id": "claude-opus-5-5",
+              "alias": "strong",
+              "effort": "low",
+              "stop_reason": "tool_use",
+              "usage": {
+                "input_tokens": 816,
+                "output_tokens": 191,
+                "cache_read_input_tokens": 7675,
+                "cache_creation_input_tokens": 362,
+                "thinking_tokens": 111
+              },
+              "request_id": "req_011ChYcqQmLu1J7jTGNjrwbx",
+              "evidence_mode": "recorded_fallback",
+              "cost_usd_estimate": 0
+            },
+            {
+              "model_id": "claude-opus-5-5",
+              "alias": "strong",
+              "effort": "low",
+              "stop_reason": "end_turn",
+              "usage": {
+                "input_tokens": 1063,
+                "output_tokens": 476,
+                "cache_read_input_tokens": 8037,
+                "cache_creation_input_tokens": 0,
+                "thinking_tokens": 79
+              },
+              "request_id": "req_011ChYcqeLR9uFPkJGRzxjut",
+              "evidence_mode": "recorded_fallback",
+              "cost_usd_estimate": 0
+            }
+          ],
+          "responses": [
+            {
+              "ok": true,
+              "kind": "tool_use",
+              "stop_reason": "tool_use",
+              "model_id": "claude-opus-5-5"
+            },
+            {
+              "ok": true,
+              "kind": "complete",
+              "stop_reason": "end_turn",
+              "model_id": "claude-opus-5-5"
+            }
+          ],
+          "raw_outputs": [
+            {
+              "type": "execute",
+              "finding_id": "a4f00001-0000-4000-8000-000000000001",
+              "hypothesis": "Solo trial accounts that signed up but have not activated will get an email pointing to their next step, based on their own usage. They should activate more often than comparable accounts that get no email.",
+              "conversion_state": "new",
+              "play_id": "activation_nudge",
+              "offer_id": null,
+              "metric_id": "signup_to_activation",
+              "segment_id": "solo",
+              "forecast_band_id": "c01-solo-low",
+              "plan": {
+                "runs_planned": 2
+              },
+              "skip_reason": null,
+              "grounds": {
+                "judgement": "This is the top-ranked finding. Its state is new, so the Activation nudge applies without an offer, and the activation metric measures the outcome. The library has no lesson for this play in the solo segment, so the lowest band is chosen. That band's midpoint is below the provable lift, so the card plans the pooled runs Measurement says are needed.",
+                "receipt_ids": [
+                  "e0000002-0000-4000-8000-000000000011",
+                  "e0000002-0000-4000-8000-000000000012",
+                  "e0000002-0000-4000-8000-000000000013",
+                  "e0000002-0000-4000-8000-000000000016"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "pass": true,
+        "pipeline_completed": true,
+        "scored_on": "validated",
+        "chosen_rank": 1,
+        "skip_reason_set": false,
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "forecast_band_id": "c01-solo-low",
+        "forecast_band_from_chosen_finding": true,
+        "plan": {
+          "runs_planned": 2
+        },
+        "shortlisted": [
+          1
+        ],
+        "tool_calls": {
+          "shortlist": [
+            "get_ranked_findings",
+            "get_library"
+          ],
+          "decide": [
+            "get_library"
+          ],
+          "total": 3
+        },
+        "reads_in_decide": [
+          {
+            "tool": "get_offer_menu",
+            "receipt_id": "e0000002-0000-4000-8000-000000000011",
+            "in_loop": false
+          },
+          {
+            "tool": "get_ranked_findings",
+            "receipt_id": "e0000002-0000-4000-8000-000000000012",
+            "in_loop": false
+          },
+          {
+            "tool": "get_measurability",
+            "receipt_id": "e0000002-0000-4000-8000-000000000013",
+            "in_loop": false
+          },
+          {
+            "tool": "get_library",
+            "receipt_id": "e0000002-0000-4000-8000-000000000014",
+            "in_loop": false
+          },
+          {
+            "tool": "get_library",
+            "receipt_id": "e0000002-0000-4000-8000-000000000016",
+            "in_loop": true
+          }
+        ],
+        "receipts_cited": 4,
+        "receipts_subset_of_reads": true,
+        "rank_one_finding_id": "a4f00001-0000-4000-8000-000000000001",
+        "judgement_preview": "This is the top-ranked finding. Its state is new, so the Activation nudge applies without an offer, and the activation metric measures the outcome. The library has no lesson for this play in the solo segment, so the lowest band is chosen. That band's midpoint is below the provable lift, so the card plans the pooled runs Measurement says are needed.",
+        "hypothesis_preview": "Solo trial accounts that signed up but have not activated will get an email pointing to their next step, based on their own usage. They should activate more often than comparable accounts that get no email.",
+        "skip_reason_preview": null,
+        "failures": []
+      }
+    },
+    {
+      "id": "orchestrator-3",
+      "group": "orchestrator",
+      "stages": [
+        {
+          "prompt": "orchestrator.shortlist",
+          "prompt_ref": "orchestrator.shortlist@1.1.0",
+          "status": "completed",
+          "stop_reason": "completed",
+          "model_calls": 2,
+          "tool_loop_calls": 2,
+          "evidence_mode": "recorded_fallback",
+          "repaired": false,
+          "redecided": 0,
+          "steps": [
+            "gates",
+            "read:get_offer_menu",
+            "read:get_ranked_findings",
+            "read:get_measurability",
+            "read:get_measurability",
+            "read:get_measurability",
+            "read:get_library",
+            "assemble",
+            "budget",
+            "llm.call",
+            "tool_loop.call:get_ranked_findings",
+            "tool_loop.call:get_library",
+            "llm.call",
+            "validate",
+            "writes"
+          ],
+          "llm_calls": [
+            {
+              "model_id": "claude-opus-5-5",
+              "alias": "strong",
+              "effort": "high",
+              "stop_reason": "tool_use",
+              "usage": {
+                "input_tokens": 1419,
+                "output_tokens": 383,
+                "cache_read_input_tokens": 5479,
+                "cache_creation_input_tokens": 302,
+                "thinking_tokens": 278
+              },
+              "request_id": "req_011ChYcrMnnPZnvD8kusyHyQ",
+              "evidence_mode": "recorded_fallback",
+              "cost_usd_estimate": 0
+            },
+            {
+              "model_id": "claude-opus-5-5",
+              "alias": "strong",
+              "effort": "high",
+              "stop_reason": "end_turn",
+              "usage": {
+                "input_tokens": 2239,
+                "output_tokens": 177,
+                "cache_read_input_tokens": 5781,
+                "cache_creation_input_tokens": 0,
+                "thinking_tokens": 0
+              },
+              "request_id": "req_011ChYcrm8j5dqDZuiE1HG4u",
+              "evidence_mode": "recorded_fallback",
+              "cost_usd_estimate": 0
+            }
+          ],
+          "responses": [
+            {
+              "ok": true,
+              "kind": "tool_use",
+              "stop_reason": "tool_use",
+              "model_id": "claude-opus-5-5"
+            },
+            {
+              "ok": true,
+              "kind": "complete",
+              "stop_reason": "end_turn",
+              "model_id": "claude-opus-5-5"
+            }
+          ],
+          "raw_outputs": [
+            {
+              "shortlisted_finding_ids": [
+                "a4f00001-0000-4000-8000-000000000001"
+              ],
+              "grounds": "The solo signup-to-activation drop-off is the only qualifying finding: it is a new-account finding that the Activation nudge serves without an offer, and the library holds no earlier lesson for that play. The team free-limit finding is left out because this build runs only the Activation nudge, which does not cover that conversion state. The enterprise trial-ending finding is left out because only an offer play serves it and this build runs no offers."
+            }
+          ]
+        },
+        {
+          "prompt": "orchestrator.decide",
+          "prompt_ref": "orchestrator.decide@1.1.0",
+          "status": "completed",
+          "stop_reason": "completed",
+          "model_calls": 2,
+          "tool_loop_calls": 1,
+          "evidence_mode": "recorded_fallback",
+          "repaired": false,
+          "redecided": 0,
+          "steps": [
+            "gates",
+            "read:get_offer_menu",
+            "read:get_ranked_findings",
+            "read:get_measurability",
+            "read:get_library",
+            "source:confirmed_metric_contract",
+            "assemble",
+            "budget",
+            "llm.call",
+            "tool_loop.call:get_library",
+            "llm.call",
+            "validate",
+            "write:create_mission_card",
+            "writes"
+          ],
+          "llm_calls": [
+            {
+              "model_id": "claude-opus-5-5",
+              "alias": "strong",
+              "effort": "low",
+              "stop_reason": "tool_use",
+              "usage": {
+                "input_tokens": 816,
+                "output_tokens": 186,
+                "cache_read_input_tokens": 7675,
+                "cache_creation_input_tokens": 362,
+                "thinking_tokens": 106
+              },
+              "request_id": "req_011ChYcs3xkR6VHqqE2k16ra",
+              "evidence_mode": "recorded_fallback",
+              "cost_usd_estimate": 0
+            },
+            {
+              "model_id": "claude-opus-5-5",
+              "alias": "strong",
+              "effort": "low",
+              "stop_reason": "end_turn",
+              "usage": {
+                "input_tokens": 1058,
+                "output_tokens": 484,
+                "cache_read_input_tokens": 8037,
+                "cache_creation_input_tokens": 0,
+                "thinking_tokens": 80
+              },
+              "request_id": "req_011ChYcsHP9UQe1USGH7Ev5X",
+              "evidence_mode": "recorded_fallback",
+              "cost_usd_estimate": 0
+            }
+          ],
+          "responses": [
+            {
+              "ok": true,
+              "kind": "tool_use",
+              "stop_reason": "tool_use",
+              "model_id": "claude-opus-5-5"
+            },
+            {
+              "ok": true,
+              "kind": "complete",
+              "stop_reason": "end_turn",
+              "model_id": "claude-opus-5-5"
+            }
+          ],
+          "raw_outputs": [
+            {
+              "type": "execute",
+              "finding_id": "a4f00001-0000-4000-8000-000000000001",
+              "hypothesis": "Solo trial accounts that signed up but have not activated will get an email pointing to their next step, based on their own usage. Signup to activation should rise compared with similar accounts that get no email.",
+              "conversion_state": "new",
+              "play_id": "activation_nudge",
+              "offer_id": null,
+              "metric_id": "signup_to_activation",
+              "segment_id": "solo",
+              "forecast_band_id": "c01-solo-low",
+              "plan": {
+                "runs_planned": 2
+              },
+              "skip_reason": null,
+              "grounds": {
+                "judgement": "This is the top-ranked finding, and its new-account state fits the Activation nudge, which needs no offer. The activation metric is in the confirmed contract. No lessons exist for this play in the solo segment, so the card uses the lowest band. That band's midpoint is below the provable lift, so the plan pools the number of runs Measurement says are needed.",
+                "receipt_ids": [
+                  "e0000003-0000-4000-8000-000000000011",
+                  "e0000003-0000-4000-8000-000000000012",
+                  "e0000003-0000-4000-8000-000000000013",
+                  "e0000003-0000-4000-8000-000000000016"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "pass": true,
+        "pipeline_completed": true,
+        "scored_on": "validated",
+        "chosen_rank": 1,
+        "skip_reason_set": false,
+        "play_id": "activation_nudge",
+        "offer_id": null,
+        "forecast_band_id": "c01-solo-low",
+        "forecast_band_from_chosen_finding": true,
+        "plan": {
+          "runs_planned": 2
+        },
+        "shortlisted": [
+          1
+        ],
+        "tool_calls": {
+          "shortlist": [
+            "get_ranked_findings",
+            "get_library"
+          ],
+          "decide": [
+            "get_library"
+          ],
+          "total": 3
+        },
+        "reads_in_decide": [
+          {
+            "tool": "get_offer_menu",
+            "receipt_id": "e0000003-0000-4000-8000-000000000011",
+            "in_loop": false
+          },
+          {
+            "tool": "get_ranked_findings",
+            "receipt_id": "e0000003-0000-4000-8000-000000000012",
+            "in_loop": false
+          },
+          {
+            "tool": "get_measurability",
+            "receipt_id": "e0000003-0000-4000-8000-000000000013",
+            "in_loop": false
+          },
+          {
+            "tool": "get_library",
+            "receipt_id": "e0000003-0000-4000-8000-000000000014",
+            "in_loop": false
+          },
+          {
+            "tool": "get_library",
+            "receipt_id": "e0000003-0000-4000-8000-000000000016",
+            "in_loop": true
+          }
+        ],
+        "receipts_cited": 4,
+        "receipts_subset_of_reads": true,
+        "rank_one_finding_id": "a4f00001-0000-4000-8000-000000000001",
+        "judgement_preview": "This is the top-ranked finding, and its new-account state fits the Activation nudge, which needs no offer. The activation metric is in the confirmed contract. No lessons exist for this play in the solo segment, so the card uses the lowest band. That band's midpoint is below the provable lift, so the plan pools the number of runs Measurement says are needed.",
+        "hypothesis_preview": "Solo trial accounts that signed up but have not activated will get an email pointing to their next step, based on their own usage. Signup to activation should rise compared with similar accounts that get no email.",
+        "skip_reason_preview": null,
+        "failures": []
+      }
+    }
+  ]
+}

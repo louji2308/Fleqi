@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f757807f4e911da8fe649bc996463ee1d4c7510cf379a2703a2ed4c5a58f64f2",
+  "promptRef": "orchestrator.shortlist@1.1.0",
+  "alias": "strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS2gUKEAgUGAI4AUIIdGhpbmtpbmcSDIPWNYhwb1KyCKeF6BoMMqjPB1KbMe12/9HNIjAOvzSFoNmPsvlMKy1LXd2I5OkxT/QoCLlFwqsusKzljfJC60k37rpzotZzwOKwy+Yq9wQ/wYi4I+P1lewmyv7NHl1CeJiAMsRgFyhgCnAgBSGdu/3yCEdgXrGQzi98vCheR0tMq1h5Jvp8BwMVTILk+AtwNTAGaM1jDxeYRvv+m7YqZKohIaPCLLmX+rNgQu8o3GcdGsPpheLA9xTd5ylA2zQfCXFTVWRzDJo7wN/kaxAkj0XtkaxaAWu6+FnHkbsA62Sh/X4zOkeVs3g3OtfWvwuN0eFSflzS2kJ7Pu4QihgziwWEmdtSLFxvBU4M6awNGIhIe29Tm1aaxt47s4Z9l1LnQExqZxrEJi8jIOl+ZhiugGBBjbDqybpLKCtE/9nxpg/ghMGXRtVHzd5aCFZtXMGh7sviskhmYcNY34oaakMs2WFYcfmMmEvCkwdU/YBSD5g4bA82ubg7GDsnUdAn2icaYg8CGiMY7YZGRwDoNsVLCj8BBAjkZ4edQP1Q+lHVxAQYd+dzyo/cX04uY8aA57TAJL+Qn3sNSur/BBBu1gq6aGk2ev3B2z+NzfZb0GuA7Am2r1wWirCDFKzVdQSvJkXye0iSjxd0J3tFn/8O7mtwlNgJtCm/gvO234SqRjkXPAJ7MeyCH0D0CtqGJsgNpXPs8U4ifAlBKwq3uFup8QwLwmT5ace90j2fqE82gJaa7Mgejh1XjAOXra67rTEc/lLKAry3bkpX9AzdgUmVvapzs97Ra9DiM7gUev3Bd+hExGy/fnZnSe3/7pZu57rsykZYgR2T2RVQC0KqunxzQcvEwK+nGh0FYY2xGQSPgx97r7yyyzwUD/NEjAWgOeiAzwH1I8jk+dteHDv1p0+oWdpPUWqXEpd6v4DtL8A+y+e2sVnlAV0b8cy0GAE="
+        },
+        {
+          "type": "text",
+          "text": "{\"shortlisted_finding_ids\":[\"a4f00001-0000-4000-8000-000000000001\"],\"grounds\":\"I shortlisted only the top-ranked finding, solo trials that drop off before activation, because it is the only one in the new state that the Activation nudge serves without an offer, and no lessons exist for that play in the solo segment. The team free-limit finding was left out because this build runs only the Activation nudge. The enterprise trial-ending finding was left out because only an offer play serves it and this build runs no offers.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 2328,
+        "output_tokens": 194,
+        "cache_read_input_tokens": 5781,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 21
+      },
+      "alias": "strong",
+      "effort": "high",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYcwgPr9dwqRjqMpmBWL",
+      "costUsdEstimate": 0.0143482,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "shortlisted_finding_ids": [
+          "a4f00001-0000-4000-8000-000000000001"
+        ],
+        "grounds": "I shortlisted only the top-ranked finding, solo trials that drop off before activation, because it is the only one in the new state that the Activation nudge serves without an offer, and no lessons exist for that play in the solo segment. The team free-limit finding was left out because this build runs only the Activation nudge. The enterprise trial-ending finding was left out because only an offer play serves it and this build runs no offers."
+      }
+    }
+  }
+}

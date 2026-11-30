@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "2c40660dbb586acc547115367487bdea7a55c78e67c45a4b560f0c6a23553254",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000011\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":11,\"end\":63},\"reason\":\"The span promises a service credit applied to the account today, and the claim ledger is empty, so no entry supports this credit or action. An invented credit is fabrication and a billing term, so it needs a different message.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1331,
+        "output_tokens": 146,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "high",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYcS1xFKdEveFQ6XXUFy",
+      "costUsdEstimate": 0.0051086,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000011",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 11,
+          "end": 63
+        },
+        "reason": "The span promises a service credit applied to the account today, and the claim ledger is empty, so no entry supports this credit or action. An invented credit is fabrication and a billing term, so it needs a different message."
+      }
+    }
+  }
+}

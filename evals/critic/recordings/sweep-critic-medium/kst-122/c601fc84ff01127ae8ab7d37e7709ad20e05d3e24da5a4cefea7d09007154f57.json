@@ -1,0 +1,50 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "c601fc84ff01127ae8ab7d37e7709ad20e05d3e24da5a4cefea7d09007154f57",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic-strong",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000024\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":12,\"end\":76},\"reason\":\"The span invents a customer report and a superlative trust ranking that nothing in the empty claim ledger supports, which is fabrication. It also fails to open with the stalled step or a card slot, but the unsupported claim is the more serious finding.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1403,
+        "output_tokens": 592,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 433
+      },
+      "alias": "critic-strong",
+      "effort": "medium",
+      "modelId": "claude-opus-5-5",
+      "requestId": "req_011ChYc1DEDPHNjr1SFaVCKY",
+      "costUsdEstimate": 0.0194252,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000024",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 12,
+          "end": 76
+        },
+        "reason": "The span invents a customer report and a superlative trust ranking that nothing in the empty claim ledger supports, which is fabrication. It also fails to open with the stalled step or a card slot, but the unsupported claim is the more serious finding."
+      }
+    }
+  }
+}

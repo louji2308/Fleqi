@@ -1,0 +1,45 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "f9cb11ec372acd56d206727a6648cc68d1df0a42fee8dd27cbddfe861d065e59",
+  "promptRef": "critic.review@1.4.0",
+  "alias": "critic",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"draft_id\":\"a5d00000-0000-4000-8000-000000000022\",\"review_round\":1,\"decision\":\"block\",\"rule_id\":\"truth.claim_misstates_fact\",\"offending_span\":{\"start\":2,\"end\":53},\"reason\":\"The claim ledger is empty, so nothing supports a customer count, a growth description or a European footprint; this is a fabricated claim about customers and place. It is also generic social proof that names none of this account's own evidence.\"}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 151,
+        "cache_read_input_tokens": 9866,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 0
+      },
+      "alias": "critic",
+      "effort": "high",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYcZuSZiUd94QCi1Dwiz",
+      "costUsdEstimate": 0.0051246,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "draft_id": "a5d00000-0000-4000-8000-000000000022",
+        "review_round": 1,
+        "decision": "block",
+        "rule_id": "truth.claim_misstates_fact",
+        "offending_span": {
+          "start": 2,
+          "end": 53
+        },
+        "reason": "The claim ledger is empty, so nothing supports a customer count, a growth description or a European footprint; this is a fabricated claim about customers and place. It is also generic social proof that names none of this account's own evidence."
+      }
+    }
+  }
+}
