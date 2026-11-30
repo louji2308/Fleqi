@@ -3,13 +3,13 @@
 **Date:** 2026-11-30  
 **Owner:** LN-02 implementation, LN-05 independent verification  
 **Lead/documentation owner:** LN-01 (DL-125 assigns the new `docs/superpowers` path)  
-**Status:** approved by user delegation; implementation not started
+**Status:** approved by user delegation; implementation present in the TD-1-18 worktree, pending forced replay and independent LN-05 verification
 
 ## Trace
 
 `packages/db/src/run-ledger/**` and `packages/db/src/index.ts` → TD-1-18 → S-M05, S-M08, S-M10 → K-03, K-07, K-08 → PROVISIONAL-IDEA, scope.md Re-anchor, BPF §§1–3 / OF §7.
 
-Accepted ports and schemas are frozen: `RunLedgerPort`, `OpenRunArgs`, `RunStepDetail` from `@fleqi/worker`; `AgentRun`, `RunStep`, `RunResult`, `RunStopReason`, `CONTRACT_VERSION`, `ContractResult` and `ContractError` from `@fleqi/domain` v0.2.0. No contract changes are in scope.
+Accepted ports and schemas are frozen: `RunLedgerPort`, `OpenRunArgs`, `RunStepDetail` from `@fleqi/worker`; `AgentRun`, `RunStep`, `RunResult`, `RunStopReason`, `CONTRACT_VERSION`, `ContractResult` and `ContractError` from `@fleqi/domain` v0.2.0. No contract changes are in scope. DL-126 authorises LN-01 to add `@fleqi/worker` as an internal workspace dependency and `zod ^3.24.1` as the strict parsing dependency of `@fleqi/db`, so source imports, the test harness and input validation all resolve through the project's frozen public contracts.
 
 ## Purpose and non-goals
 
@@ -18,7 +18,7 @@ Purpose: provide a real, deterministic implementation of `RunLedgerPort` that th
 Non-goals:
 
 - No EX-02 closure, phase-exit claim, production database, AWS/KMS/identity probe or external action.
-- No new dependency, network call, secret, migration or change to `@fleqi/domain`.
+- No new external service, network call, secret, migration or change to `@fleqi/domain`. The only manifest change is the LN-01/DL-126 workspace link and project-validator dependency needed to compile against the frozen public contracts.
 - No file-backed JSON store or direct Postgres implementation in this item. File-backed JSON adds concurrency and lifecycle risk without closing a gate; Postgres is blocked because the authorised `.fleqi` scope contains only `llm-key.txt` and `spend-ledger.jsonl`.
 - No changes to prompts, agent runtime, sender, web UI or demo copy.
 
@@ -36,12 +36,12 @@ Two small units under `packages/db/src/run-ledger/`:
    - Never trusts unvalidated caller objects: every input is parsed with the relevant frozen Zod schema before touching the store.
    - Returns `ContractResult` envelopes using `CONTRACT_VERSION`.
 
-`packages/db/src/index.ts` re-exports the factory, store factory and store type. No manifest change is needed.
+`packages/db/src/index.ts` re-exports the factory, store factory and store type. The manifest/lockfile change is LN-01's atomic DL-126 edit, not an adapter-owned contract change.
 
 ## Data flow and state machine
 
 1. `openRun(args)`: parse `OpenRunArgs`; reject a duplicate `run_id` with `E_STATE_CONFLICT`; create `AgentRun` with `contract_version`, `status: "open"`, and no `stop_reason`/`closed_at`.
-2. `appendStep(step, detail?)`: parse `RunStep`; reject if the run is absent (`E_STATE_CONFLICT`) or closed (`E_RUN_CLOSED`); require strictly increasing `step_index` values in insertion order (`E_STATE_CONFLICT`); store the step and a validated copy of any `RunStepDetail`.
+2. `appendStep(step, detail?)`: parse `RunStep`; reject if the run is absent (`E_STATE_CONFLICT`) or closed (`E_RUN_CLOSED`); require contiguous `step_index` values in insertion order, starting at 0 and increasing by one (`E_STATE_CONFLICT`); store the step and a validated copy of any `RunStepDetail`.
 3. `closeRun(args)`: parse the close input; reject absent run (`E_STATE_CONFLICT`) and duplicate close (`E_RUN_CLOSED`); with `stop_reason: "completed"`, reject if any step has `status: "failed"` (`E_STATE_CONFLICT`); build `RunResult` with `status: "closed"`, ordered steps and `closed_at`, then mark the run closed.
 4. All successful values are returned unchanged to the caller as validated domain objects. No business arithmetic is computed in the adapter.
 

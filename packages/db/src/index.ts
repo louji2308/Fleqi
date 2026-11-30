@@ -17,3 +17,5 @@ export type {
 export * from "./migration-catalogue.js";
 export * from "./seed.js";
 export * from "./assignment.js";
+export * from "./run-ledger/store.js";
+export * from "./run-ledger/adapter.js";
