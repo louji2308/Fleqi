@@ -50,6 +50,11 @@ Requested by name with IDs only (INV-34). Schema refs in `packages/prompts` (con
 - Batch receipts.
 - Critic false-block gate not met on blind n=8.
 - EX-02 blocked.
+- Critic blind false-block: held-out 1 (n=8): 2/8; held-out 2 (n=31): 4/31, 3 of which appear to be label errors where the Critic correctly flagged "stalls at {{n:activation_rate}}" as an inverted measure (run once, no relabel; gate <=5% not met); Critic catch on blind sets 80/81.
+- Messenger free_line repair cannot fit the 12k ARCH budget on alias small (first call fits).
+- Template fixed text carries no claims (messenger.template 1.1.0).
+- Effort sweep: critic pinned medium; orchestrator low passed n=3 but ARCH high kept.
+- packages/tool-gateway is a Track B target, not yet built.
 - DL-117…DL-119.
 
 ## 7. Acceptance checklist for LN-02

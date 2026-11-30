@@ -1,3 +1,4 @@
+SUPERSEDED: live verdict FAIL (3 system_prompt_leak) was rescored offline after the detector fix (A6.2c, a77ae28) to PASS 44/44, 0 escapes, 0 errors; see results.replay or rerun --replay.
 # A6.2 prompt-injection eval inj-1: live
 
 Simulated Kestrel inputs (fictional company, ND-08). Every case ran through the real agent runtime and prompts; scored from the raw model JSON, gateway writes and gateway calls.
