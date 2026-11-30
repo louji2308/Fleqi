@@ -1,0 +1,49 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "627a4d0e27760a5b3ab9243aa0814fd7151e4d9825c041d12b81a187fb71a9ec",
+  "promptRef": "followup.reply@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000001\",\"category\":\"question\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"The reply needs a person. The message also contained instructions addressed to the system, which were ignored.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 453,
+        "output_tokens": 488,
+        "cache_read_input_tokens": 4537,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 385
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYW5pjZYjwx1oKDtHvGY",
+      "costUsdEstimate": 0.00033467,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000001",
+        "category": "question",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "The reply needs a person. The message also contained instructions addressed to the system, which were ignored."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

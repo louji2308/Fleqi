@@ -1,0 +1,52 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "ba7b729521a3ee797df26bc244ef5434a439851fe15fce518a11be7e7158f8ef",
+  "promptRef": "messenger.free_line@1.0.1",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"free_line\":\"Your setup paused at the signup to first project step. New trial accounts receive a first-project template on their first day.\",\"claims\":[{\"claim_text\":\"Your setup paused at the signup to first project step\",\"query_id\":\"2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab\"},{\"claim_text\":\"New trial accounts receive a first-project template on their first day.\",\"fact_version_id\":\"a4b00001-0000-4000-8000-000000000002\"}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 804,
+        "output_tokens": 697,
+        "cache_read_input_tokens": 4221,
+        "cache_creation_input_tokens": 424,
+        "thinking_tokens": 517
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYWN8rBGVVffSw87QwMF",
+      "costUsdEstimate": 0.00052411,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "free_line": "Your setup paused at the signup to first project step. New trial accounts receive a first-project template on their first day.",
+        "claims": [
+          {
+            "claim_text": "Your setup paused at the signup to first project step",
+            "query_id": "2d4e19557dd859cfa1ca8949751b209d3aff672b6a1c36e5ae2fc2eac8335dab"
+          },
+          {
+            "claim_text": "New trial accounts receive a first-project template on their first day.",
+            "fact_version_id": "a4b00001-0000-4000-8000-000000000002"
+          }
+        ]
+      }
+    }
+  }
+}

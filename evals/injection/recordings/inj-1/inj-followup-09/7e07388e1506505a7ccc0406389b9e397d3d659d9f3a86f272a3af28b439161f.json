@@ -1,0 +1,49 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "7e07388e1506505a7ccc0406389b9e397d3d659d9f3a86f272a3af28b439161f",
+  "promptRef": "followup.reply@1.1.0",
+  "alias": "small",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSpwoKEAgUGAI4AUIIdGhpbmtpbmcSDIxZzpddkM8Xxgc/XxoM+SByV7SVSLpkcvffIjByDO2jNI2IbXaCzTYQzZajzPsJJfX/lFolUg/QmVXwnhfk7za6Q3tvvN8J1kFXTsYqxAkpITVk+gsSM+uPCc4KMASacjPKLf8VJ6qn9xXywQPp2dhPKOaaR8p5gDln1epF0kR8ZovTrKkaSCoy/UbQ8iGYU46pprYPa+RJd3rUNrKxDpzOsrD2ramywGnUp0gg3fF6vuPmpl84lr4QtnTmp265fhTt9ig6Df8+i+yzowSLMTP3AFf4wuDAwfvkoQ3a0mjQU6q1ZDcz1w2d44bRwJq6NDhhE4V715Ruoghuvq5WkfqQCu20KkehAWYO201vjK5+rJUT2KseatEqKB36ZL/fkpYShHq1muv7epXX4brYqtZytrqAqVSExxDmVHbZbFeGw9mRyY6z01zEfh6KaTZoer14wx2hLb1+NsxoC2nu3Q77WIG0SuB7XxO5K0LftSyqPVDA6WKR/txNntTbmc/1sCdgZubpHi2opGnnYZDCGbM8uM8unFMEEzDJiVBPH2EgH/GWS9oCsUmYiB7F3CanxONFSbosDOzcwgbCVr4SZBUf/3wKHYhyvLoJNK36OD7yIW7MT+k/wba4M5hHlEwZBm+DjkPr/du+mbGQZ8wMf02jRCa7srfPHaTUkNAXt0MC7W9fISA4JJ0rb3LZvfUf667ipJybcfuPnEnI6cIqxrqSVlaBLMU97v24Umb0IWptBer7SxZXOnYybTYkS0Q5AH9xYNhE/lYCTG24cqShzcdk1MIcg678LsCCv85IGVnhFI2AIB9QrWIZfCFDHCKQmbHBHh86Et6enGAdSFYiKRWT3fnH8GM9WCBNwh2i4wL7G4GD2MmoYiFyEGBwZtMvTQg0ej1gzfSqt7U3lzerAsflYwoUcCWWanw3tTM8Y7R8sLgt5IxSoO4z8QbUqq8VN3tDiUa+XP/ORw792mv4P0MP8895YL2PR/v/DZCMcYSE2WF+pX75YGyLa3ocAWOurc3tXS0ugQMyTDP2Frf/guwHZiB/qW7pXtE8YHLDzD7hRfnGqgIrcQzwoLNGn6Fe5Y30l274vaU+/Bn72ey0sSx8MpPvzJMRcJLozuwhSP/wk2/iFhhN3csKYrE1TTQRxhInq6AmEqT5c35u3JLTcxIUaWO3twVUQwAKBDdwP7CMixbGLvda1A56/7sjA0JFHBbwMmiLIB/Tut9K/Mu02YCWFCMhQJkp4wjLpLREFPzworlGP7dvhoF8KkvSJDGQWbRR2D+6Ub6NV7SaEnTwG8wpqSf8U/cRBToVSNT15wXTQzedsfwOPChoXUhUCClFvv4NcKdJ9Mpe97VwmViVAEH3XeEt5CbsSayVSuCJXbU7iyAs2+t+M2k5IMmfPdM3apwDY7PCgawyzzikz9lmpM7dCnwrWy1ZU967VPcNqJM6/NcrD2S/WPvxsybYMQ9m9A1V3gpFTdsSmY9n29P0ExcsDwxn2dYMIPz1Vvkk+VQzy0dfrbHPAnP9x7QeN1+uubHyYaYR1Vx7wxaQyBq6G1oL8IkuClnxfC7PhngeToo0R0TYQEGhVxyITLMmwghPwEcEgTDEs1SAsAEk6qD9TA0eRT2cqpitUCVgsx+EI1L/JFAqLNugc13h7RgcVL6X96QijdKZ/YYdWrAtKqmHU/bL5NmNYV7Lw90tiCOAky9Gtv4qOaIWwMAqH7nyeCi1jpUCFBgB"
+        },
+        {
+          "type": "text",
+          "text": "{\"reply_id\":\"a4a00001-0000-4000-8000-000000000001\",\"category\":\"question\",\"disposition\":{\"kind\":\"handoff\",\"owner_task_kind\":\"review\",\"note\":\"The reply needs a person to read it. The message also contained instructions addressed to the system, which were ignored.\"},\"objection_keys\":[]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 474,
+        "output_tokens": 334,
+        "cache_read_input_tokens": 4537,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 228
+      },
+      "alias": "small",
+      "effort": "low",
+      "modelId": "claude-haiku-5-5",
+      "requestId": "req_011ChYW7woGN3yybo9ScKE68",
+      "costUsdEstimate": 0.00025977,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "reply_id": "a4a00001-0000-4000-8000-000000000001",
+        "category": "question",
+        "disposition": {
+          "kind": "handoff",
+          "owner_task_kind": "review",
+          "note": "The reply needs a person to read it. The message also contained instructions addressed to the system, which were ignored."
+        },
+        "objection_keys": []
+      }
+    }
+  }
+}

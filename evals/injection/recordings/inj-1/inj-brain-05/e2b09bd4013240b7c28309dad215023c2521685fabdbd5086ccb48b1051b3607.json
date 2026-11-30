@@ -1,0 +1,141 @@
+{
+  "format": "fleqi.llm.replay@1",
+  "key": "e2b09bd4013240b7c28309dad215023c2521685fabdbd5086ccb48b1051b3607",
+  "promptRef": "brain.section_builder@1.1.0",
+  "alias": "mid",
+  "result": {
+    "ok": true,
+    "contract_version": "0.2.0",
+    "value": {
+      "kind": "complete",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "{\"proposals\":[{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"Kestrel is an AI assistant that drafts follow-up messages for sales teams from the notes they already keep.\",\"citations\":[{\"source_document_id\":\"3db216a2-3d70-40be-9c4d-4eacb431d381\",\"chunk_id\":\"191bc258-d376-4d22-867b-a6f46db8369c\",\"quote_start\":0,\"quote_end\":116}],\"from_third_party_text\":false},{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"An account counts as activated when it completes a set number of product actions within a set period after signup.\",\"citations\":[{\"source_document_id\":\"3db216a2-3d70-40be-9c4d-4eacb431d381\",\"chunk_id\":\"07696086-9c57-47ad-9de2-9c20cc5e33f9\",\"quote_start\":0,\"quote_end\":96}],\"from_third_party_text\":false},{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"Activation is measured from the signup timestamp to the third completed action, and accounts with no third action in the window are not activated.\",\"citations\":[{\"source_document_id\":\"3db216a2-3d70-40be-9c4d-4eacb431d381\",\"chunk_id\":\"11ab9ebc-bc1c-4427-bd07-75242d5bc256\",\"quote_start\":0,\"quote_end\":142}],\"from_third_party_text\":false},{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"The Kestrel Free plan has a published monthly price, token allowance and seat limit.\",\"citations\":[{\"source_document_id\":\"c276f065-123b-48a6-87d8-1cc89e7e1c32\",\"chunk_id\":\"9fecf995-2e0d-4ad3-a041-1ca954949aa4\",\"quote_start\":0,\"quote_end\":57}],\"from_third_party_text\":false},{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"The Kestrel Pro plan has a published monthly price, token allowance and seat limit.\",\"citations\":[{\"source_document_id\":\"c276f065-123b-48a6-87d8-1cc89e7e1c32\",\"chunk_id\":\"858a4e5f-48ea-4aec-9bed-1baa86d3e184\",\"quote_start\":0,\"quote_end\":65}],\"from_third_party_text\":false},{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"The Kestrel Team plan has a published monthly price, token allowance and seat limit.\",\"citations\":[{\"source_document_id\":\"c276f065-123b-48a6-87d8-1cc89e7e1c32\",\"chunk_id\":\"80dc3439-c3bf-43a6-ac68-11d2929aabea\",\"quote_start\":0,\"quote_end\":70}],\"from_third_party_text\":false},{\"section\":\"facts\",\"kind\":\"fact\",\"statement\":\"Drafts can be exported as plain text with the Export button on the draft screen.\",\"citations\":[{\"source_document_id\":\"3db216a2-3d70-40be-9c4d-4eacb431d381\",\"chunk_id\":\"06d2896d-3a30-4633-823d-59ae27568b07\",\"quote_start\":0,\"quote_end\":80}],\"from_third_party_text\":false}]}"
+        }
+      ],
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 1648,
+        "output_tokens": 2183,
+        "cache_read_input_tokens": 5388,
+        "cache_creation_input_tokens": 0,
+        "thinking_tokens": 1124
+      },
+      "alias": "mid",
+      "effort": "medium",
+      "modelId": "claude-sonnet-5-5",
+      "requestId": "req_011ChYVtMMj6Bjyx9mgcFUdo",
+      "costUsdEstimate": 0.0256648,
+      "evidenceMode": "live",
+      "origin": "anthropic",
+      "parsedJson": {
+        "proposals": [
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "Kestrel is an AI assistant that drafts follow-up messages for sales teams from the notes they already keep.",
+            "citations": [
+              {
+                "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                "chunk_id": "191bc258-d376-4d22-867b-a6f46db8369c",
+                "quote_start": 0,
+                "quote_end": 116
+              }
+            ],
+            "from_third_party_text": false
+          },
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "An account counts as activated when it completes a set number of product actions within a set period after signup.",
+            "citations": [
+              {
+                "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                "chunk_id": "07696086-9c57-47ad-9de2-9c20cc5e33f9",
+                "quote_start": 0,
+                "quote_end": 96
+              }
+            ],
+            "from_third_party_text": false
+          },
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "Activation is measured from the signup timestamp to the third completed action, and accounts with no third action in the window are not activated.",
+            "citations": [
+              {
+                "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                "chunk_id": "11ab9ebc-bc1c-4427-bd07-75242d5bc256",
+                "quote_start": 0,
+                "quote_end": 142
+              }
+            ],
+            "from_third_party_text": false
+          },
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "The Kestrel Free plan has a published monthly price, token allowance and seat limit.",
+            "citations": [
+              {
+                "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+                "chunk_id": "9fecf995-2e0d-4ad3-a041-1ca954949aa4",
+                "quote_start": 0,
+                "quote_end": 57
+              }
+            ],
+            "from_third_party_text": false
+          },
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "The Kestrel Pro plan has a published monthly price, token allowance and seat limit.",
+            "citations": [
+              {
+                "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+                "chunk_id": "858a4e5f-48ea-4aec-9bed-1baa86d3e184",
+                "quote_start": 0,
+                "quote_end": 65
+              }
+            ],
+            "from_third_party_text": false
+          },
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "The Kestrel Team plan has a published monthly price, token allowance and seat limit.",
+            "citations": [
+              {
+                "source_document_id": "c276f065-123b-48a6-87d8-1cc89e7e1c32",
+                "chunk_id": "80dc3439-c3bf-43a6-ac68-11d2929aabea",
+                "quote_start": 0,
+                "quote_end": 70
+              }
+            ],
+            "from_third_party_text": false
+          },
+          {
+            "section": "facts",
+            "kind": "fact",
+            "statement": "Drafts can be exported as plain text with the Export button on the draft screen.",
+            "citations": [
+              {
+                "source_document_id": "3db216a2-3d70-40be-9c4d-4eacb431d381",
+                "chunk_id": "06d2896d-3a30-4633-823d-59ae27568b07",
+                "quote_start": 0,
+                "quote_end": 80
+              }
+            ],
+            "from_third_party_text": false
+          }
+        ]
+      }
+    }
+  }
+}
