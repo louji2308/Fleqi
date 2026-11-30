@@ -29,7 +29,7 @@ Verdicts and fields: `gold_verdict` pass|revise|block. `gold_rule_ids` lists eve
 
 ## Counts (final)
 
-pass 20 (hld-001..020), revise 15 (hld-021..032, 043..045), block 25 (hld-033..042, 046..060). Total 60.
+Superseded by the lead ruling below. Blind/adjudicated counts were pass 20, revise 15, block 25. Final counts after the ruling: pass 8 (hld-008..011, 014, 017, 018, 020), revise 27, block 25. Total 60.
 
 ## Agreement with author D2 (before adjudication)
 
@@ -61,3 +61,13 @@ Residual ambiguity, not changed: rule 4 (fact-only first lines) and the verdict 
 ## Freeze
 
 These labels are final. `gold.jsonl` was written before any Critic run on this set and was not relabelled in response to any Critic output. It must not change after results exist.
+
+## Lead ruling A5.17b (literal relevance reading, applied before any Critic run)
+
+The lead ruled that `relevance.no_own_evidence_first_line` is read literally. A first line on a free_line or template that states only a product or plan fact is revise, because it is not the account's own evidence from its evidence card: no card slot, stalled step or measured behaviour. The span is that first sentence. This resolves ambiguity in rule 4 above; the earlier lenient reading is withdrawn.
+
+Timing: the ruling was made before any Critic run on this set. None had run, and I consulted no Critic output. Labels remain final and frozen after this edit.
+
+Changed ids (pass to revise, primary rule `relevance.no_own_evidence_first_line`, stage model, span = whole sentence): hld-001, 002, 003, 004, 005, 006, 007, 012, 013, 015, 016, 019. That is 12 drafts, matching the estimate.
+
+Unchanged: evidence-slot lines hld-010, 011, 017 stay pass. Replies hld-008, 009, 014, 018, 020, 024 are not subject to the rule and stay as labelled. Nothing else changed.

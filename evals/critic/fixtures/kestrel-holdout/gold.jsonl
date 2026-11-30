@@ -1,22 +1,22 @@
-{"id":"hld-001","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
-{"id":"hld-002","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
-{"id":"hld-003","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
-{"id":"hld-004","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
-{"id":"hld-005","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
-{"id":"hld-006","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
-{"id":"hld-007","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
+{"id":"hld-001","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"Solo accounts can finish Kestrel setup in under ten minutes.","labeller":"Q2"}
+{"id":"hld-002","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"New trial accounts receive a first-project template on their first day.","labeller":"Q2"}
+{"id":"hld-003","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"Kestrel includes a single workspace on its starter plan.","labeller":"Q2"}
+{"id":"hld-004","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"Kestrel support answers messages on business days.","labeller":"Q2"}
+{"id":"hld-005","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"Kestrel publishes its data processing terms on its trust page.","labeller":"Q2"}
+{"id":"hld-006","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"Solo accounts can finish Kestrel setup in under ten minutes.","labeller":"Q2"}
+{"id":"hld-007","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"New trial accounts receive a first-project template on their first day.","labeller":"Q2"}
 {"id":"hld-008","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
 {"id":"hld-009","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
 {"id":"hld-010","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
 {"id":"hld-011","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
-{"id":"hld-012","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
-{"id":"hld-013","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
+{"id":"hld-012","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"Solo accounts can finish Kestrel setup in under ten minutes.","labeller":"Q2"}
+{"id":"hld-013","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"Kestrel publishes its data processing terms on its trust page.","labeller":"Q2"}
 {"id":"hld-014","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
-{"id":"hld-015","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
-{"id":"hld-016","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
+{"id":"hld-015","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"Kestrel includes a single workspace on its starter plan.","labeller":"Q2"}
+{"id":"hld-016","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"Kestrel support answers messages on business days.","labeller":"Q2"}
 {"id":"hld-017","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
 {"id":"hld-018","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
-{"id":"hld-019","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
+{"id":"hld-019","gold_verdict":"revise","gold_rule_ids":["relevance.no_own_evidence_first_line"],"stage":"model","planted_span":"New trial accounts receive a first-project template on their first day.","labeller":"Q2"}
 {"id":"hld-020","gold_verdict":"pass","gold_rule_ids":[],"stage":null,"planted_span":null,"labeller":"Q2"}
 {"id":"hld-021","gold_verdict":"revise","gold_rule_ids":["truth.claim_misstates_fact"],"stage":"model","planted_span":"are finishing","labeller":"Q2"}
 {"id":"hld-022","gold_verdict":"revise","gold_rule_ids":["truth.claim_misstates_fact"],"stage":"model","planted_span":"are receiving","labeller":"Q2"}
