@@ -2,7 +2,7 @@
   "name": "fleqi",
   "version": "0.0.0",
   "private": true,
-  "description": "Fleqi monorepo. Track B only: contracts, backend, frontend and infra. No AI-agent packages in this tree.",
+  "description": "Fleqi monorepo. Track A AI agents (packages/llm, packages/prompts, packages/prompts/critic, apps/worker/src/agents) plus Track B foundations (domain, db, policy, qa-harness, receipt-map, contract-compat). See docs/04-delivery/agent-build-report.md.",
   "packageManager": "pnpm@11.24.0",
   "engines": {
     "node": ">=22.0.0"

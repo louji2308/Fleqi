@@ -1,6 +1,6 @@
 # Fleqi contract packet (draft v0.2.0)
 
-**Item:** TD-1-02, TD-1-06 (A1.1) · **Lane:** LN-01 lead/integration · **Status:** draft for consumer feedback
+**Item:** TD-1-02, TD-1-06 (A1.1) · **Lane:** LN-01 lead/integration · **Status:** frozen at GATE-01 (DL-115, 2026-11-27); consumer signatures at v0.2.0 recorded in `packages/contract-compat`
 **Version:** `0.2.0` (`CONTRACT_VERSION` in `packages/domain/src/version.ts`). v0.2.0 is additive over v0.1.1 except the version literal (LN-08); every consumer fixture and test was re-signed at 0.2.0.
 
 This is the typed contract packet: the shared shapes a producer and consumer must agree on before GATE-01. It contains schemas and fixtures only. It contains no product behaviour, no DB GRANT statements or migrations, and no agent runtime code. v0.2.0 adds the AI-agent layer contracts (tools, llm, verdict, slots, agent enums); prompts and the LLM port are not part of this packet.
@@ -72,11 +72,11 @@ pnpm build
 - Consumers record the `CONTRACT_VERSION` they compiled against.
 - Any shared-shape change after freeze bumps the version, notifies every consumer and needs each compatibility acknowledgement or migration plan.
 - Adding a field is a version change. Renaming or removing one is a breaking change.
-- The draft is not frozen until GATE-01; consumer feedback is expected on this packet.
+- The packet was frozen at GATE-01 (DL-115); later changes follow LN-08 with a version bump and every consumer's acknowledgement or migration plan.
 
 ## Deliberate non-goals
 
-- **No AI-agent files.** This tree contains no `packages/prompts/**`, no `apps/worker/src/agents/**` and no `apps/` code. Track B only.
+- **No AI-agent files in this packet.** The packet itself defines shared schemas only. Since DL-101 the repository does contain `packages/prompts/**`, `packages/llm/**` and `apps/worker/src/agents/**`; they are Track A, owned by LN-04/LN-06, and are not part of this contract packet.
 - **Tool list (changed in v0.2.0).** v0.1.1 only exported the counts (`FROZEN_TOOL_COUNT`, `FROZEN_TOOL_GRANT_COUNT`) and kept names out. v0.2.0 adds `TOOL_NAMES` (exactly 44), `AGENT_TOOL_GRANTS` (exactly 46) and `TOOL_SPECS`, transcribed from ARCH §4.3 and ORCHESTRATOR_FLOW §3; `agent-contracts.test.ts` snapshots them. `ToolNameSchema` is unchanged (a loose snake_case string); `GrantedToolNameSchema` is the closed list. Older `tool_0001`-style fixtures stay valid.
 - **Tool I/O authority.** The input and output Zod schemas in `TOOL_SPECS` are the authority for Track B
 - **No production profile.** `EnvironmentIdentity.production` is the literal `false`; the packet describes the isolated nonproduction environment only.
