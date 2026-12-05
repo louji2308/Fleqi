@@ -1,0 +1,478 @@
+/*
+ * Fleqi design tokens and shared component styles (packages/ui).
+ *
+ * Plain CSS on purpose: this package is consumed from dist by the SPA and from
+ * tests, so it must not depend on a Tailwind build of its own. Tailwind lives in
+ * apps/web for layout only; every shared component class is defined here.
+ *
+ * Labelling rule (INV-29, workflow-and-ui-demo rendering contract): simulated
+ * values carry both a persistent header and a per-value badge. The tone classes
+ * below are the only place those colours are defined.
+ */
+
+:root {
+  --fq-ink: #101828;
+  --fq-muted: #475467;
+  --fq-faint: #667085;
+  --fq-paper: #ffffff;
+  --fq-surface: #f9fafb;
+  --fq-surface-2: #f2f4f7;
+  --fq-border: #d0d5dd;
+  --fq-border-strong: #98a2b3;
+  --fq-accent: #4338ca;
+  --fq-accent-soft: #eef2ff;
+  --fq-ok: #067647;
+  --fq-ok-soft: #ecfdf3;
+  --fq-warn: #b54708;
+  --fq-warn-soft: #fffaeb;
+  --fq-danger: #b42318;
+  --fq-danger-soft: #fef3f2;
+  --fq-sim: #5925dc;
+  --fq-sim-soft: #f4f3ff;
+  --fq-focus: #155eef;
+  --fq-radius: 10px;
+  --fq-radius-sm: 6px;
+  --fq-gap: 16px;
+  --fq-font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --fq-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fq-font);
+  color: var(--fq-ink);
+  background: var(--fq-surface);
+}
+
+:focus-visible {
+  outline: 3px solid var(--fq-focus);
+  outline-offset: 2px;
+}
+
+.fq-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- cards and sections ---------- */
+
+.fq-card {
+  background: var(--fq-paper);
+  border: 1px solid var(--fq-border);
+  border-radius: var(--fq-radius);
+  padding: 20px;
+}
+
+.fq-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.fq-card__title {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.fq-card__subtitle {
+  margin: 4px 0 0;
+  color: var(--fq-muted);
+  font-size: 13px;
+}
+
+.fq-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fq-gap);
+}
+
+.fq-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fq-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--fq-gap);
+}
+
+@media (max-width: 760px) {
+  .fq-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- typography ---------- */
+
+.fq-h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.fq-h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.fq-lede {
+  margin: 0;
+  color: var(--fq-muted);
+  font-size: 15px;
+  max-width: 70ch;
+}
+
+.fq-small {
+  font-size: 12.5px;
+  color: var(--fq-muted);
+}
+
+.fq-mono {
+  font-family: var(--fq-mono);
+  font-size: 12.5px;
+  word-break: break-all;
+}
+
+/* ---------- buttons ---------- */
+
+.fq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: var(--fq-radius-sm);
+  border: 1px solid var(--fq-border-strong);
+  background: var(--fq-paper);
+  color: var(--fq-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fq-btn:hover:not(:disabled) {
+  background: var(--fq-surface-2);
+}
+
+.fq-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.fq-btn--primary {
+  background: var(--fq-accent);
+  border-color: var(--fq-accent);
+  color: #fff;
+}
+
+.fq-btn--primary:hover:not(:disabled) {
+  background: #3730a3;
+}
+
+.fq-btn--danger {
+  background: var(--fq-danger);
+  border-color: var(--fq-danger);
+  color: #fff;
+}
+
+.fq-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.fq-btn--link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fq-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- badges and status ---------- */
+
+.fq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--fq-border);
+  background: var(--fq-surface-2);
+  color: var(--fq-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.fq-badge--sim {
+  background: var(--fq-sim-soft);
+  border-color: #d9d6fe;
+  color: var(--fq-sim);
+}
+
+.fq-badge--ok {
+  background: var(--fq-ok-soft);
+  border-color: #abefc6;
+  color: var(--fq-ok);
+}
+
+.fq-badge--warn {
+  background: var(--fq-warn-soft);
+  border-color: #fedf89;
+  color: var(--fq-warn);
+}
+
+.fq-badge--danger {
+  background: var(--fq-danger-soft);
+  border-color: #fecdca;
+  color: var(--fq-danger);
+}
+
+.fq-badge--info {
+  background: var(--fq-accent-soft);
+  border-color: #c7d7fe;
+  color: var(--fq-accent);
+}
+
+.fq-sim-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px dashed #d9d6fe;
+  border-radius: var(--fq-radius-sm);
+  background: var(--fq-sim-soft);
+  color: var(--fq-sim);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* ---------- metric value ---------- */
+
+.fq-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--fq-border);
+  border-radius: var(--fq-radius-sm);
+  background: var(--fq-paper);
+  text-align: left;
+}
+
+.fq-metric__label {
+  color: var(--fq-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.fq-metric__value {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.fq-metric__unit {
+  margin-left: 4px;
+  color: var(--fq-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.fq-metric__receipt {
+  align-self: flex-start;
+}
+
+/* ---------- tables ---------- */
+
+.fq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.fq-table th,
+.fq-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--fq-border);
+  vertical-align: top;
+}
+
+.fq-table th {
+  color: var(--fq-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.fq-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- drawer and confirm sheet ---------- */
+
+.fq-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 24, 40, 0.45);
+  z-index: 40;
+}
+
+.fq-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100vw);
+  background: var(--fq-paper);
+  border-left: 1px solid var(--fq-border);
+  box-shadow: -12px 0 32px rgba(16, 24, 40, 0.14);
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+}
+
+.fq-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--fq-border);
+}
+
+.fq-drawer__title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.fq-drawer__body {
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+
+.fq-sheet {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  background: var(--fq-paper);
+  border-radius: var(--fq-radius);
+  border: 1px solid var(--fq-border);
+  box-shadow: 0 24px 64px rgba(16, 24, 40, 0.25);
+  z-index: 41;
+  padding: 22px;
+}
+
+.fq-sheet__title {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.fq-sheet__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+/* ---------- definition list ---------- */
+
+.fq-dl {
+  display: grid;
+  grid-template-columns: minmax(130px, max-content) 1fr;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.fq-dl dt {
+  color: var(--fq-muted);
+  font-weight: 600;
+}
+
+.fq-dl dd {
+  margin: 0;
+  min-width: 0;
+}
+
+/* ---------- callouts ---------- */
+
+.fq-callout {
+  border-left: 4px solid var(--fq-border-strong);
+  background: var(--fq-surface);
+  padding: 10px 14px;
+  border-radius: 0 var(--fq-radius-sm) var(--fq-radius-sm) 0;
+  font-size: 14px;
+}
+
+.fq-callout--warn {
+  border-left-color: var(--fq-warn);
+  background: var(--fq-warn-soft);
+}
+
+.fq-callout--danger {
+  border-left-color: var(--fq-danger);
+  background: var(--fq-danger-soft);
+}
+
+.fq-callout--ok {
+  border-left-color: var(--fq-ok);
+  background: var(--fq-ok-soft);
+}
+
+.fq-callout--sim {
+  border-left-color: var(--fq-sim);
+  background: var(--fq-sim-soft);
+}
+
+/* ---------- empty / error states ---------- */
+
+.fq-state {
+  padding: 28px 20px;
+  border: 1px dashed var(--fq-border-strong);
+  border-radius: var(--fq-radius);
+  text-align: center;
+  background: var(--fq-paper);
+}
+
+.fq-state__title {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.fq-state__hint {
+  margin: 0;
+  color: var(--fq-muted);
+  font-size: 14px;
+}

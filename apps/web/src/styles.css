@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "@fleqi/ui/styles.css";
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
