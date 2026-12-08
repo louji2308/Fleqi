@@ -15,6 +15,12 @@ coverage/
 .env.*
 !.env.example
 
+# local databases (seeded on first boot, never committed)
+*.db
+*.db-wal
+*.db-shm
+apps/api/data/
+
 # logs
 *.log
 npm-debug.log*

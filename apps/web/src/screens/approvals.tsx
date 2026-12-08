@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Badge, Callout, Card, DataTable, DefinitionList } from "@fleqi/ui";
+import { Badge, Callout, Card, DataTable, DefinitionList, EmptyState } from "@fleqi/ui";
 import { Screen } from "../components/screen";
 import { useWorkspace } from "../data/workspace";
 
@@ -16,19 +15,32 @@ function decisionTone(decision: "pass" | "revise" | "block") {
  */
 export function ApprovalsScreen() {
   const workspace = useWorkspace();
-  const draft = workspace.drafts[0]!;
-  const revision = draft.revision;
+  const draft = workspace.drafts[0];
+  const revision = draft?.revision;
   const passed = revision?.freshVerdict.decision === "pass";
+
+  if (!draft) {
+    return (
+      <Screen title="Draft review" lede="A revised render returns for independent review.">
+        <Card title="No draft yet">
+          <EmptyState
+            title="The writer has not produced a draft"
+            hint="Confirm the mission first. The writer only runs against the treatment arm of a confirmed mission."
+          />
+        </Card>
+      </Screen>
+    );
+  }
 
   return (
     <Screen
-      title="Approvals • draft inspection"
+      title="Draft review"
       lede="A revised render returns for independent review. No standalone Critic desk exists."
       actions={<Badge tone={passed ? "ok" : "warn"}>{passed ? "Passed" : "Revise"}</Badge>}
     >
       <Card
         title="Draft to treatment recipient"
-        subtitle={`Recipient alias ${draft.recipientAlias} • treatment arm only`}
+        subtitle={`Recipient alias ${draft.recipientAlias} • treatment arm only • receipt ${draft.receiptId}`}
       >
         <p style={{ marginTop: 0 }}>
           <strong>Subject:</strong> {draft.subject}
@@ -67,14 +79,14 @@ export function ApprovalsScreen() {
       >
         <DefinitionList
           items={[
-            { term: "Rule", detail: <span className="fq-mono">{draft.verdict.rule}</span> },
-            { term: "Offending phrase", detail: `“${draft.verdict.offending}”` },
+            { term: "Rule", detail: <span className="fq-mono">{draft.verdict.rule ?? "—"}</span> },
+            { term: "Offending phrase", detail: draft.verdict.offending ? `“${draft.verdict.offending}”` : "—" },
             { term: "Source excerpt", detail: draft.verdict.excerpt },
             { term: "Reviewed at", detail: draft.verdict.reviewedAt },
             {
               term: "Independence",
               detail:
-                "Independent Critic • stronger model than the writer • separate prompt • restricted evidence access. Writer reasoning and earlier drafts are unavailable to the reviewer."
+                "Independent Critic • separate prompt and restricted evidence access. Writer reasoning and earlier drafts are unavailable to the reviewer."
             }
           ]}
         />
@@ -100,7 +112,7 @@ export function ApprovalsScreen() {
         >
           <DefinitionList
             items={[
-              { term: "Rule", detail: <span className="fq-mono">{revision.freshVerdict.rule}</span> },
+              { term: "Rule", detail: <span className="fq-mono">{revision.freshVerdict.rule ?? "—"}</span> },
               { term: "Source excerpt", detail: revision.freshVerdict.excerpt },
               { term: "Reviewed at", detail: revision.freshVerdict.reviewedAt }
             ]}

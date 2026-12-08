@@ -127,6 +127,15 @@ export function seedWorkspace(
   const rng = mulberry32(`${SEED_VERSION}:kestrel`);
   const accounts = buildAccounts(rng);
   const ownTransaction = options.transaction !== false;
+  const nowMs = Date.parse(now);
+  // The current approval window is anchored to the seeding clock, so a fresh
+  // demo database always has a live, reviewable 48-hour approval. Historical
+  // rows for the prior mission keep their fixed dates.
+  const currentDraftAt = nowMs - 2 * 60 * 60 * 1000;
+  const currentReviewedAt = currentDraftAt + 6 * 60 * 1000;
+  const currentIssuedAt = nowMs - 60 * 60 * 1000;
+  const currentExpiresAt = currentIssuedAt + 48 * 60 * 60 * 1000;
+  const currentReminderAt = currentIssuedAt + 24 * 60 * 60 * 1000;
 
   if (ownTransaction) db.exec("BEGIN");
   try {
@@ -414,7 +423,7 @@ export function seedWorkspace(
       null,
       "",
       "Activation cohort, n=800 eligible trials, simulated sample; query q-activation-v1",
-      "2026-12-05T08:46:00.000Z",
+      iso(currentReviewedAt),
       JSON.stringify({
         changedLine: "Teams that create their first project in week one are 2x more likely to stay.",
         before: currentBefore,
@@ -424,10 +433,10 @@ export function seedWorkspace(
           rule: null,
           offending: "",
           excerpt: "Activation cohort, n=800 eligible trials, simulated sample; query q-activation-v1",
-          reviewedAt: "2026-12-05T08:46:00.000Z"
+          reviewedAt: iso(currentReviewedAt)
         }
       }),
-      "2026-12-05T08:40:00.000Z"
+      iso(currentDraftAt)
     );
 
     const insertApproval = db.prepare(
@@ -483,9 +492,9 @@ export function seedWorkspace(
       CURRENT_MISSION_ID,
       CURRENT_DRAFT_ID,
       currentBinding,
-      "2026-12-05T08:47:00.000Z",
-      "2026-12-07T08:47:00.000Z",
-      "2026-12-06T08:47:00.000Z",
+      iso(currentIssuedAt),
+      iso(currentExpiresAt),
+      iso(currentReminderAt),
       "queued",
       null,
       null,

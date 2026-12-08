@@ -4,7 +4,22 @@
 
 Navigation index only. This file adds no authority, criteria, evidence or claims. For rules, read `AGENTS.md`; for status, read `TODO.md`.
 
-**Current code shape (2026-11-30):** `packages/{domain,llm,prompts,prompts/critic,policy,db,qa-harness,receipt-map,contract-compat}`, `apps/worker/src/agents` and `evals/{agents,critic,chain,injection,sweep,cost,recordings-index}` are present. The authoritative workspace list is `pnpm-workspace.yaml`. Track B deliverables still absent: `packages/tool-gateway`, `apps/{web,api,sender,crawler}`, `packages/ui`, real workflow/measurement services. Delivery docs `agent-build-plan.md`, `agent-build-report.md`, `track-b-integration-pack.md` and `track-a-handoff.md` (superseded in part) live in `docs/04-delivery/`.
+**Current code shape (2026-12-08):** `packages/{domain,llm,prompts,prompts/critic,policy,db,qa-harness,receipt-map,contract-compat,tool-gateway,workspace}`, `apps/{api,web,worker}/src` and `evals/{agents,critic,chain,injection,sweep,cost,recordings-index}` are present. The authoritative workspace list is `pnpm-workspace.yaml`. `packages/workspace` is the only writer: versioned SQLite read model, command layer, derived queries and receipts. `apps/api` serves it over REST + SSE; `apps/web` renders it. Still absent: `apps/{sender,crawler}` real sender and crawler adapters (stubs only), and production hosting. Delivery docs `agent-build-plan.md`, `agent-build-report.md`, `track-b-integration-pack.md` and `track-a-handoff.md` (superseded in part) live in `docs/04-delivery/`.
+
+## Run the product
+
+```powershell
+pnpm install
+pnpm exec turbo run build                 # build every package once
+pnpm --filter @fleqi/api start            # API on :4000, SQLite at apps/api/data/workspace.db
+pnpm --filter @fleqi/web dev              # SPA on :5173, proxies /v1 to :4000
+node scripts/e2e.mjs                      # full walk twice from a clean database
+```
+
+The API seeds a fresh database with the Kestrel sample workspace on first boot
+(`FLEQI_DB_PATH`, `FLEQI_PORT`, `FLEQI_ORIGIN` override the defaults). Everything
+it produces is simulated and labelled. Product build status and evidence live in
+`PRODUCT-TODO.md`; the sealed execution ledger is `TODO.md`.
 
 ## Tree
 

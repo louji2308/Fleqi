@@ -215,7 +215,6 @@ export function buildView(db: DatabaseSync): WorkspaceView {
 
   const stats = activationStats(db, workspace.id, windowStart, windowEnd);
   const mission = latestMission(db);
-  const assignedMission = latestAssignedMission(db);
   const closedMission = latestClosedMission(db);
 
   const findingReceipt = issueReceipt(db, workspace.id, workspace.fixture_sha256, workspace.revision, {
@@ -331,6 +330,10 @@ export function buildView(db: DatabaseSync): WorkspaceView {
     };
   });
 
+  const assignedMission =
+    mission && (mission.status === "confirmed" || mission.status === "running" || mission.status === "closed")
+      ? mission
+      : undefined;
   const assignment = assignedMission
     ? (() => {
         const arms = armTotals(db, assignedMission.id, assignedMission.window_start, assignedMission.window_end);
@@ -500,7 +503,7 @@ export function buildView(db: DatabaseSync): WorkspaceView {
 
     return {
       hasResults: true,
-      window: closedMission.window_label,
+      window: `${closedMission.window_start.slice(0, 10)} → ${closedMission.window_end.slice(0, 10)}`,
       status: "Window closed • provisional" as const,
       closingAt: closedMission.closed_at ?? undefined,
       arms: [

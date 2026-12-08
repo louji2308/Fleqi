@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Badge, Callout, Card, MetricValue } from "@fleqi/ui";
-import type { QueryReceipt } from "../data/fixture";
+import type { QueryReceipt } from "@fleqi/workspace/contract";
 import { ReceiptDrawer } from "../components/receipt-drawer";
 import { Screen } from "../components/screen";
 import { useWorkspace } from "../data/workspace";
@@ -26,7 +26,7 @@ export function FindingsScreen() {
   return (
     <Screen
       title="Findings"
-      lede="The diagnosis opens here after Check 1. No second diagnostic is run from this screen."
+      lede="The diagnosis opens here once the facts are confirmed. No second diagnostic is run from this screen."
       actions={<Badge tone="info">Diagnosis receipt attached</Badge>}
     >
       <Card

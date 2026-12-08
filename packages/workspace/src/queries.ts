@@ -155,7 +155,7 @@ export function estimateEffect(
     value: Math.round((pt - pc) * n),
     low: Math.round((pt - pc - margin) * n),
     high: Math.round((pt - pc + margin) * n),
-    method: `OF §5: difference in paid rates between assigned arms, 95% Wald interval, scaled to ${n} assigned accounts. Recomputed from the arm counts by test/results-math.test.ts.`
+    method: `OF §5: difference in paid rates between assigned arms, 95% Wald interval, scaled to ${n} assigned accounts. Recomputed from the arm counts by packages/workspace/test/receipts.test.ts.`
   };
 }
 

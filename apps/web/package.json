@@ -13,6 +13,7 @@
   "dependencies": {
     "@fleqi/domain": "workspace:*",
     "@fleqi/ui": "workspace:*",
+    "@fleqi/workspace": "workspace:*",
     "@tanstack/react-query": "^5.62.0",
     "@tanstack/react-router": "^1.170.46",
     "react": "^19.0.0",

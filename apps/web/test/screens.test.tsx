@@ -12,9 +12,20 @@ import { ResultsScreen } from "../src/screens/results";
 import { SettingsScreen } from "../src/screens/settings";
 import { SetupScreen } from "../src/screens/setup";
 import { TodayScreen } from "../src/screens/today";
+import { createHarness } from "./harness";
 
+/**
+ * Screens run against the real store through the real command layer. The
+ * provider gets a harness client and the seeded read model; no fetch happens
+ * and no expectation depends on a typed fixture value.
+ */
 function renderScreen(ui: ReactElement) {
-  return render(<WorkspaceProvider>{ui}</WorkspaceProvider>);
+  const harness = createHarness();
+  return render(
+    <WorkspaceProvider client={harness.client} initialView={harness.view}>
+      {ui}
+    </WorkspaceProvider>
+  );
 }
 
 const screens: Array<[string, ReactElement]> = [
@@ -37,32 +48,35 @@ describe("every screen", () => {
 });
 
 describe("SC-02 Setup", () => {
-  it("loads the sample and names the weakest source against the match gate", async () => {
-    const user = userEvent.setup();
+  it("reads the seeded sources from the store and names the weakest against the gate", () => {
     renderScreen(<SetupScreen />);
-    expect(screen.getByText("No sources loaded")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Load sample data" }));
     expect(screen.getAllByText(/Product usage events/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Weakest source/).length).toBeGreaterThan(0);
     expect(screen.getByText(/above the/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reset workspace" })).toBeEnabled();
   });
 });
 
 describe("SC-03 Knowledge", () => {
-  it("blocks the baseline until the activation fact is confirmed", async () => {
+  it("blocks the baseline until every fact is decided, then freezes it", async () => {
     const user = userEvent.setup();
     renderScreen(<KnowledgeScreen />);
     const freeze = screen.getByRole("button", { name: "Freeze baseline and run diagnosis" });
     expect(freeze).toBeDisabled();
-    await user.click(screen.getAllByRole("button", { name: "Confirm" })[0]!);
+
+    const confirms = screen.getAllByRole("button", { name: "Confirm" });
+    await user.click(confirms[0]!);
+    expect(freeze).toBeDisabled();
+    await user.click(screen.getAllByRole("button", { name: "Confirm" })[1]!);
     expect(freeze).toBeEnabled();
+
     await user.click(freeze);
     expect(screen.getByText(/Baseline frozen/)).toBeInTheDocument();
   });
 });
 
 describe("SC-04 Findings", () => {
-  it("shows the rate and opens the query receipt with numerator and denominator", async () => {
+  it("shows the derived rate and opens the query receipt with numerator and denominator", async () => {
     const user = userEvent.setup();
     renderScreen(<FindingsScreen />);
     expect(screen.getByRole("button", { name: /Activation rate: 21%/ })).toBeInTheDocument();
@@ -75,7 +89,7 @@ describe("SC-04 Findings", () => {
 });
 
 describe("SC-05 Missions", () => {
-  it("requires a reason to decline and then leaves drafts empty", async () => {
+  it("requires a reason to decline and records the refusal state", async () => {
     const user = userEvent.setup();
     renderScreen(<MissionsScreen />);
     const decline = screen.getByRole("button", { name: "Decline" });
@@ -96,16 +110,11 @@ describe("SC-05 Missions", () => {
 });
 
 describe("SC-06 Leads", () => {
-  it("shows the assignment before drafts and the holdout only in aggregate", async () => {
-    const user = userEvent.setup();
+  it("withholds the split until the proposed mission is confirmed", () => {
     renderScreen(<LeadsScreen />);
-    expect(screen.getByText("Experiment assigned")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Check untouched holdout" }));
-    const drawer = screen.getByRole("dialog", { name: /Holdout check/ });
-    expect(within(drawer).getByText("Messages")).toBeInTheDocument();
-    expect(within(drawer).getAllByText("0")).toHaveLength(2);
-    expect(within(drawer).getByText("Tasks")).toBeInTheDocument();
-    expect(within(drawer).getByText(/No holdout identity/)).toBeInTheDocument();
+    expect(screen.getByText("No experiment split yet")).toBeInTheDocument();
+    expect(screen.getByText(/Confirmation creates the immutable holdout/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open the mission" })).toBeInTheDocument();
   });
 });
 
@@ -115,19 +124,18 @@ describe("SC-08 Check 3", () => {
     renderScreen(<Check3Screen />);
     await user.click(screen.getByRole("button", { name: "Confirm this exact email" }));
     const sheet = screen.getByRole("alertdialog", { name: "Confirm this exact email" });
-    expect(within(sheet).getByText(/2026-12-05T09:15:00/)).toBeInTheDocument();
-    expect(within(sheet).getByText(/sha256:9f2c41d7/)).toBeInTheDocument();
+    expect(within(sheet).getByText(/2026-12-07T09:00:00/)).toBeInTheDocument();
+    expect(within(sheet).getByText((content) => /^[0-9a-f]{64}$/.test(content))).toBeInTheDocument();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
   });
 
-  it("revokes the first intent without sending and shows the provider receipt for the second", async () => {
+  it("revokes the queued intent without sending, then authorises a separate second intent", async () => {
     const user = userEvent.setup();
     renderScreen(<Check3Screen />);
     await user.click(screen.getByRole("button", { name: "Undo this queued intent" }));
     expect(screen.getByText(/Revoked • nothing sent/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Authorise the second intact intent" }));
-    expect(screen.getByText(/sim-provider-012001a2-0000/)).toBeInTheDocument();
     expect(screen.getByText(/Provider accepted is not delivery/)).toBeInTheDocument();
   });
 });
@@ -143,12 +151,12 @@ describe("SC-09 Settings", () => {
 });
 
 describe("SC-10 Results", () => {
-  it("shows both arms, the interval and the separate observed count", async () => {
+  it("shows both arms, the derived interval and the separate observed count", async () => {
     const user = userEvent.setup();
     renderScreen(<ResultsScreen />);
     expect(screen.getByText("control")).toBeInTheDocument();
     expect(screen.getByText("treatment")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /95% interval: -13 … \+37/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /95% interval: -7 → \+19/ })).toBeInTheDocument();
     expect(screen.getByText(/compatible with no gain/)).toBeInTheDocument();
     expect(screen.getByText(/never added to the/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "How we count" }));

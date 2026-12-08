@@ -1,5 +1,5 @@
 import { Badge, DefinitionList, Drawer } from "@fleqi/ui";
-import type { QueryReceipt } from "../data/fixture";
+import type { QueryReceipt } from "@fleqi/workspace/contract";
 
 /**
  * Query-receipt drawer (rendering contract): query ID, mission/run, source and
@@ -22,6 +22,7 @@ export function ReceiptDrawer({
           </div>
           <DefinitionList
             items={[
+              { term: "Receipt", detail: <span className="fq-mono">{receipt.receiptId}</span> },
               { term: "Query ID", detail: <span className="fq-mono">{receipt.queryId}</span> },
               { term: "Subject", detail: receipt.subject },
               ...(receipt.missionId

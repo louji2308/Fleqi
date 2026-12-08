@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Badge, Button, Callout, Card } from "@fleqi/ui";
-import type { FactRow } from "../data/fixture";
+import type { FactRow } from "@fleqi/workspace/contract";
 import { Screen } from "../components/screen";
-import { useWorkspace } from "../data/workspace";
+import { useCommands, useWorkspace } from "../data/workspace";
 
 function statusTone(status: FactRow["status"]) {
   if (status === "confirmed") return "ok" as const;
@@ -13,33 +13,27 @@ function statusTone(status: FactRow["status"]) {
 /**
  * SC-03 Knowledge / Check 1 (BT-2). Confirm what Fleqi believes before any
  * diagnosis: fact → source excerpt → trust → mapping, with Confirm/Edit/Reject
- * and "Freeze baseline and run diagnosis" only when the required fact is confirmed.
+ * and "Freeze baseline and run diagnosis" only when every fact is decided and
+ * at least one is confirmed (the server enforces the same rule).
  */
 export function KnowledgeScreen() {
   const workspace = useWorkspace();
-  const [facts, setFacts] = useState<FactRow[]>(workspace.facts);
-  const [confirmed, setConfirmed] = useState<Record<string, string>>({});
+  const { run, pending, error } = useCommands();
+  const facts = workspace.facts;
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
-  const [frozen, setFrozen] = useState(false);
 
-  const required = facts.find((fact) => fact.id === "fact-activation");
-  const canFreeze = required?.status === "confirmed" && !frozen;
+  const frozen = workspace.workspace.baselineFrozen;
+  const canFreeze = workspace.capabilities.canFreezeBaseline;
+  const decided = facts.every((fact) => fact.status !== "proposed");
 
-  const confirm = (id: string) => {
-    setFacts((rows) => rows.map((row) => (row.id === id ? { ...row, status: "confirmed" } : row)));
-    setConfirmed((map) => ({ ...map, [id]: new Date().toISOString() }));
-  };
-  const reject = (id: string) => {
-    setFacts((rows) => rows.map((row) => (row.id === id ? { ...row, status: "rejected" } : row)));
-  };
-  const saveEdit = (id: string) => {
-    setFacts((rows) => rows.map((row) => (row.id === id ? { ...row, statement: draft, status: "proposed" } : row)));
-    setEditing(null);
+  const saveEdit = async (id: string) => {
+    const ok = await run({ type: "editFact", id, statement: draft });
+    if (ok) setEditing(null);
   };
 
   return (
-    <Screen title="Knowledge • Check 1" lede="Confirm what Fleqi believes before the diagnosis runs.">
+    <Screen title="Knowledge" lede="Confirm what Fleqi believes before the diagnosis runs.">
       {facts.map((fact) => (
         <Card
           key={fact.id}
@@ -62,11 +56,13 @@ export function KnowledgeScreen() {
               <Badge tone={fact.trust === "verified source" ? "ok" : fact.trust === "rejected source" ? "danger" : "warn"}>
                 {fact.trust}
               </Badge>
-              {confirmed[fact.id] && (
+              {fact.status !== "proposed" && (
                 <span className="fq-small">
-                  Confirmed by Priya (sample) at <time dateTime={confirmed[fact.id]}>{confirmed[fact.id]}</time>
+                  {fact.status === "confirmed" ? "Confirmed" : "Rejected"} by Priya (sample) at{" "}
+                  <time dateTime={fact.updatedAt}>{fact.updatedAt}</time>
                 </span>
               )}
+              {fact.receiptId && <span className="fq-small fq-mono">receipt {fact.receiptId.slice(0, 13)}…</span>}
             </div>
             <dl className="fq-dl">
               <dt>Activation field</dt>
@@ -89,15 +85,23 @@ export function KnowledgeScreen() {
                   style={{ padding: 8, borderRadius: 6, border: "1px solid var(--fq-border)" }}
                 />
                 <div className="fq-row">
-                  <Button variant="primary" onClick={() => saveEdit(fact.id)}>
-                    Save edit
+                  <Button
+                    variant="primary"
+                    disabled={pending !== null || draft.trim().length < 10}
+                    onClick={() => void saveEdit(fact.id)}
+                  >
+                    {pending === "editFact" ? "Saving…" : "Save edit"}
                   </Button>
                   <Button onClick={() => setEditing(null)}>Cancel</Button>
                 </div>
               </div>
             ) : (
               <div className="fq-row">
-                <Button variant="primary" onClick={() => confirm(fact.id)} disabled={fact.status === "confirmed"}>
+                <Button
+                  variant="primary"
+                  disabled={pending !== null || fact.status === "confirmed"}
+                  onClick={() => void run({ type: "decideFact", id: fact.id, decision: "confirmed" })}
+                >
                   Confirm
                 </Button>
                 <Button
@@ -108,7 +112,10 @@ export function KnowledgeScreen() {
                 >
                   Edit
                 </Button>
-                <Button onClick={() => reject(fact.id)} disabled={fact.status === "rejected"}>
+                <Button
+                  disabled={pending !== null || fact.status === "rejected"}
+                  onClick={() => void run({ type: "decideFact", id: fact.id, decision: "rejected" })}
+                >
                   Reject
                 </Button>
               </div>
@@ -119,17 +126,31 @@ export function KnowledgeScreen() {
 
       <Card title="Baseline">
         {!canFreeze && !frozen && (
-          <Callout tone="warn">The activation fact must be confirmed before the baseline can be frozen.</Callout>
+          <Callout tone="warn">
+            {decided
+              ? "At least one fact must be confirmed before the baseline can be frozen."
+              : "Every fact must be confirmed or rejected before the baseline can be frozen."}
+          </Callout>
         )}
         {frozen && (
           <Callout tone="ok">
-            Baseline frozen with {facts.filter((fact) => fact.status === "confirmed").length} confirmed fact(s).{" "}
+            Baseline frozen at {workspace.workspace.baselineFrozenAt} with{" "}
+            {facts.filter((fact) => fact.status === "confirmed").length} confirmed fact(s).{" "}
             <a href="#/findings">Open the diagnosis</a>.
           </Callout>
         )}
+        {error && (
+          <div style={{ marginTop: 12 }}>
+            <Callout tone="danger">{error.message}</Callout>
+          </div>
+        )}
         <div className="fq-row" style={{ marginTop: 12 }}>
-          <Button variant="primary" disabled={!canFreeze} onClick={() => setFrozen(true)}>
-            Freeze baseline and run diagnosis
+          <Button
+            variant="primary"
+            disabled={!canFreeze || pending !== null}
+            onClick={() => void run({ type: "freezeBaseline" })}
+          >
+            {pending === "freezeBaseline" ? "Freezing…" : "Freeze baseline and run diagnosis"}
           </Button>
         </div>
       </Card>

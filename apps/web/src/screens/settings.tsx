@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Badge, Button, Callout, Card, DataTable, DefinitionList, Drawer } from "@fleqi/ui";
+import type { PolicyRow } from "@fleqi/workspace/contract";
 import { Screen } from "../components/screen";
 import { useWorkspace } from "../data/workspace";
-
-type PolicyRow = { name: string; value: string; receipt: string };
 
 /**
  * SC-09 Settings (BT-4/7). Ask mode with plan, presence and worker state, and a

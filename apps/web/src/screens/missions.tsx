@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Badge, Button, Callout, Card, DefinitionList, Drawer } from "@fleqi/ui";
 import { Screen } from "../components/screen";
-import { useWorkspace } from "../data/workspace";
+import { useCommands, useWorkspace } from "../data/workspace";
 import { formatPercent } from "../lib/format";
 
 /**
@@ -11,16 +11,28 @@ import { formatPercent } from "../lib/format";
  */
 export function MissionsScreen() {
   const workspace = useWorkspace();
+  const { run, pending, error } = useCommands();
   const mission = workspace.mission;
-  const [status, setStatus] = useState<"proposed" | "confirmed" | "declined">(mission.status);
+  const status = mission.status;
   const [why, setWhy] = useState("");
   const [activity, setActivity] = useState(false);
 
+  const badge =
+    status === "proposed"
+      ? { tone: "warn" as const, label: "Waiting on you" }
+      : status === "declined"
+        ? { tone: "danger" as const, label: "Declined" }
+        : status === "running"
+          ? { tone: "info" as const, label: "Running" }
+          : status === "closed"
+            ? { tone: "ok" as const, label: "Closed" }
+            : { tone: "ok" as const, label: "Locked" };
+
   return (
     <Screen
-      title="Missions • Check 2"
+      title="Mission"
       lede="Review the goal, evidence, forecast and proposed contract. Nothing runs until you confirm."
-      actions={<Badge tone={status === "confirmed" ? "ok" : status === "declined" ? "danger" : "warn"}>{status === "proposed" ? "Waiting on you" : status === "confirmed" ? "Locked" : "Declined"}</Badge>}
+      actions={<Badge tone={badge.tone}>{badge.label}</Badge>}
     >
       <Card title="Mission trace" subtitle="Each field opens the underlying receipt.">
         <DefinitionList
@@ -48,23 +60,31 @@ export function MissionsScreen() {
             { term: "Comparison", detail: mission.comparison }
           ]}
         />
-        {status === "confirmed" && (
+        {(status === "confirmed" || status === "running" || status === "closed") && (
           <div style={{ marginTop: 12 }}>
             <Callout tone="ok">
-              Mission confirmed. Inputs are pinned and cannot change after Check 2. Eligible leads and drafts
-              proceed under the frozen contract.
+              Mission confirmed. Inputs are pinned and cannot change after confirmation. The split is{" "}
+              {workspace.assignment.arms.map((arm) => `${arm.assigned} ${arm.arm}`).join(" • ")}.{" "}
+              <a href="#/leads">Open leads</a>.
             </Callout>
           </div>
         )}
         {status === "declined" && (
           <div style={{ marginTop: 12 }}>
             <Callout tone="danger">
-              Mission declined{why ? `: “${why}”` : "."} No drafts were created.
+              Mission declined{mission.declineReason ? `: “${mission.declineReason}”` : "."} No drafts were
+              created.
             </Callout>
           </div>
         )}
         {status === "proposed" && (
           <div className="fq-stack" style={{ marginTop: 12 }}>
+            {!workspace.workspace.baselineFrozen && (
+              <Callout tone="warn">
+                The fact baseline is not frozen yet. <a href="#/knowledge">Finish the fact review</a> before
+                confirming this mission.
+              </Callout>
+            )}
             <label className="fq-small" htmlFor="decline-why">
               If you decline, record why (required)
             </label>
@@ -76,13 +96,25 @@ export function MissionsScreen() {
               style={{ padding: 8, borderRadius: 6, border: "1px solid var(--fq-border)" }}
             />
             <div className="fq-row">
-              <Button variant="primary" onClick={() => setStatus("confirmed")}>
-                Confirm mission
+              <Button
+                variant="primary"
+                disabled={pending !== null || !workspace.capabilities.canConfirmMission}
+                onClick={() => void run({ type: "confirmMission" })}
+              >
+                {pending === "confirmMission" ? "Confirming…" : "Confirm mission"}
               </Button>
-              <Button disabled={why.trim().length === 0} onClick={() => setStatus("declined")}>
-                Decline
+              <Button
+                disabled={pending !== null || why.trim().length === 0 || !workspace.capabilities.canDeclineMission}
+                onClick={() => void run({ type: "declineMission", reason: why })}
+              >
+                {pending === "declineMission" ? "Declining…" : "Decline"}
               </Button>
             </div>
+          </div>
+        )}
+        {error && (
+          <div style={{ marginTop: 12 }}>
+            <Callout tone="danger">{error.message}</Callout>
           </div>
         )}
       </Card>
@@ -93,7 +125,7 @@ export function MissionsScreen() {
             { term: "Run", detail: <span className="fq-mono">{workspace.finding.runId}</span> },
             { term: "Agent", detail: "conversion_orchestrator" },
             { term: "Step 1", detail: "Read diagnosis receipt (query q-activation-v1)" },
-            { term: "Step 2", detail: "Call tool_0001 • read-only usage summary • ok, 12 rows, 41 ms" },
+            { term: "Step 2", detail: `Call ${mission.tool} • ${mission.toolResult}` },
             { term: "Step 3", detail: "Record brain decision receipt and propose the contract" },
             { term: "Stop reason", detail: "completed (no autonomous send, no nested agent)" }
           ]}

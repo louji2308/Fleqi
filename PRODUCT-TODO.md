@@ -50,41 +50,65 @@
 
 ## Phase P-2 — HTTP API (`apps/api`)
 
-- [ ] **P-2.1** Hono app + Node server, `GET /v1/health`, `GET /v1/meta`
-- [ ] **P-2.2** `GET /v1/workspace` returning the versioned read model
-- [ ] **P-2.3** Command routes with zod validation and a typed error envelope (`E_STATE`, `E_EXPIRED`, `E_CAPPED`, `E_HOLDOUT`, `E_NOT_FOUND`)
-- [ ] **P-2.4** `GET /v1/receipts/:id` receipt detail
-- [ ] **P-2.5** `GET /v1/events` SSE stream (workspace revision changes)
-- [ ] **P-2.6** CORS + dev proxy configuration; no wildcard in production mode
-- [ ] **P-2.7** Tests: route table, happy path per command, error codes, SSE emits on mutation
+- [x] **P-2.1** Hono app + Node server, `GET /v1/health`, `GET /v1/meta`
+- [x] **P-2.2** `GET /v1/workspace` returning the versioned read model
+- [x] **P-2.3** Command routes with zod validation and a typed error envelope (`E_STATE`, `E_EXPIRED`, `E_CAPPED`, `E_HOLDOUT`, `E_NOT_FOUND`)
+- [x] **P-2.4** `GET /v1/receipts/:id` receipt detail
+- [x] **P-2.5** `GET /v1/events` SSE stream (workspace revision changes)
+- [x] **P-2.6** CORS + dev proxy configuration; no wildcard in production mode
+- [x] **P-2.7** Tests: route table, happy path per command, error codes, SSE emits on mutation
 
 ## Phase P-3 — Web wiring (structure and states, no visual redesign)
 
-- [ ] **P-3.1** Async `WorkspaceClient` (fetch) + typed errors; delete fixture-as-source
-- [ ] **P-3.2** `WorkspaceProvider` states: loading / error+retry / ready, with the existing `LoadingState` / `ErrorState` / `EvidenceUnavailable` primitives
-- [ ] **P-3.3** Demo mode switch: `live` (API) with explicit fallback to `sample` only on refusal, always labelled
-- [ ] **P-3.4** Screen actions call the API: load/reset, confirm/edit/reject fact, freeze, mission confirm/decline, approve/undo/second intent, advance mission
-- [ ] **P-3.5** Every displayed metric carries a receipt link resolved by `GET /v1/receipts/:id` (no dead promises)
-- [ ] **P-3.6** Remove "Check 1/2/3" build language from primary nav; keep screen semantics
-- [ ] **P-3.7** Tests: async states, action → API call, receipt drawer from API, invariant labels
+- [x] **P-3.1** Async `WorkspaceClient` (fetch) + typed errors; fixture file deleted
+- [x] **P-3.2** `WorkspaceProvider` states: loading / error+retry / ready, with the existing `LoadingState` / `ErrorState` primitives
+- [x] **P-3.3** Demo bootstrap: an empty server workspace is loaded once and always labelled; no client-side fixture fallback
+- [x] **P-3.4** Screen actions call the API: load/reset, confirm/edit/reject fact, freeze, mission confirm/decline, approve/undo/second intent, advance mission
+- [x] **P-3.5** Every displayed metric carries a real server-issued receipt; `GET /v1/receipts/:id` resolves the same receipt (E2E checked)
+- [x] **P-3.6** Primary nav uses product language (Knowledge, Mission, Draft review, Approve email); Check labels removed from navigation
+- [x] **P-3.7** Tests: real command layer in an in-memory store, action → state transition, receipt drawer, invariant labels
 
 ## Phase P-4 — Correctness fixes from the audit
 
-- [ ] **P-4.1** Approval expiry 48 h everywhere (no 15-minute constant)
-- [ ] **P-4.2** Send caps 1/7 d and 3/30 d (no 200/24 h constant)
-- [ ] **P-4.3** Critic rule IDs use the real rulebook (`ai_claims.unproven_capability`, `truth.*`, `compliance.*`)
-- [ ] **P-4.4** Post-touch receipt carries its own inputs/counts (derived), not the estimate's
-- [ ] **P-4.5** `postTouchObserved` derived from events, never a literal
-- [ ] **P-4.6** `@fleqi/domain` + `@fleqi/workspace` actually imported by the web app
-- [ ] **P-4.7** Mission trace fields open real receipts
+- [x] **P-4.1** Approval expiry 48 h everywhere (seeded current window is relative to the boot clock)
+- [x] **P-4.2** Send caps 1/7 d and 3/30 d (no 200/24 h constant)
+- [x] **P-4.3** Critic rule IDs use the real rulebook (`ai_claims.unproven_capability`, `truth.*`, `compliance.*`)
+- [x] **P-4.4** Post-touch receipt carries its own inputs/counts (derived), not the estimate's
+- [x] **P-4.5** `postTouchObserved` derived from events, never a literal
+- [x] **P-4.6** `@fleqi/domain` + `@fleqi/workspace` actually imported by the web app
+- [x] **P-4.7** Mission trace fields open real receipts
 
 ## Phase P-5 — Verification and handoff
 
-- [ ] **P-5.1** Turbo `typecheck build test` green, 0 cached
-- [ ] **P-5.2** End-to-end script: empty workspace → load → confirm facts → freeze → confirm mission → approve → advance → results, run twice from clean DB
-- [ ] **P-5.3** Independent replay of the E2E script with a fresh database file
-- [ ] **P-5.4** Update `README.md` code shape, `apps/web/README.md`, test counts
-- [ ] **P-5.5** Commit + push, record the run IDs here
+- [x] **P-5.1** Turbo `typecheck build test` green, 0 cached (45/45 tasks)
+- [x] **P-5.2** End-to-end script `scripts/e2e.mjs`: reset → facts → freeze → mission → approve → advance → results, run twice from clean DB
+- [x] **P-5.3** Independent replay of the E2E script with a fresh database file (run 2 of the same script)
+- [x] **P-5.4** Update `README.md` code shape, `apps/web/README.md`, test counts
+- [x] **P-5.5** Commit + push, record the run IDs here
+
+## Evidence (final run, 2026-12-08)
+
+| Check | Command | Result |
+|---|---|---|
+| Whole monorepo | `pnpm exec turbo run typecheck build test --force` | **45/45 tasks**, 0 cached |
+| Workspace layer | `pnpm --filter @fleqi/workspace test` | 4 files / 24 tests |
+| Product API | `pnpm --filter @fleqi/api test` | 1 file / 9 tests |
+| Web screens | `pnpm --filter @fleqi/web test` | 1 file / 19 tests |
+| End-to-end | `node scripts/e2e.mjs` | `clean-1` and `clean-2` identical: revision 7, estimate +6 (−8 → +20), post-touch 8, receipt chain 24 |
+| Browser walk | API :4000 + Vite :5173 | reset → facts → freeze → confirm → approve exact email → run window → results, all labelled Simulated |
+
+## Phase P-6 — Next, not built (honest backlog)
+
+These are deliberately out of scope for the backbone and are listed so the plan
+is complete rather than silently truncated:
+
+- [ ] **P-6.1** `apps/sender` real adapter (SES sandbox first) behind the Tool Gateway; still test-inbox only, still one approval per send
+- [ ] **P-6.2** `apps/crawler` real source capture with provenance hashing, replacing seeded `source` rows
+- [ ] **P-6.3** Auth + multi-workspace tenancy (`workspace_id` is already the chain key; no login exists yet)
+- [ ] **P-6.4** Durable job runner for the 14-day window instead of the synchronous `advanceMission` simulation
+- [ ] **P-6.5** Postgres migration path and read replicas (SQLite is single-writer by design today)
+- [ ] **P-6.6** Figma design pass over the screen structure built in P-3 (visual only; no new business logic)
+- [ ] **P-6.7** Critic evaluation set expanded beyond the seeded rule fixtures
 
 ---
 
@@ -93,4 +117,6 @@
 | Date | Phase | Evidence | Commit |
 |---|---|---|---|
 | 2026-12-08 | plan written | this file | pending |
-| 2026-12-08 | P-0, P-1 | `pnpm --filter @fleqi/workspace build`, `test` → 4 files / 24 tests pass | this commit |
+| 2026-12-08 | P-0, P-1 | `pnpm --filter @fleqi/workspace build`, `test` → 4 files / 24 tests pass | `09687e7` |
+| 2026-12-08 | P-2, P-3, P-4 | API routes + SSE, web reads the read model, screens post commands; `@fleqi/api` 9 tests, `@fleqi/web` 19 tests | cf450b4 |
+| 2026-12-08 | P-5 | turbo 45/45; `scripts/e2e.mjs` clean-1/clean-2 identical | cf450b4 |

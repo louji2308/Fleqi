@@ -116,7 +116,6 @@ describe("command layer", () => {
     const view = advanced.value;
     expect(view.mission.status).toBe("closed");
     expect(view.results.hasResults).toBe(true);
-    expect(view.results.window).toBe("next 14 days");
     const treatment = view.assignment.arms.find((a) => a.arm === "treatment");
     expect(countTouches(db, view.mission.id)).toBe(treatment?.assigned);
     const holdout = holdoutAggregate(db, view.mission.id);
@@ -128,6 +127,10 @@ describe("command layer", () => {
       "SELECT window_start, window_end FROM mission WHERE id = ?",
       missionId
     )!;
+    // The window is the mission's real dates, not a hand-typed label.
+    expect(view.results.window).toBe(
+      `${missionWindow.window_start.slice(0, 10)} → ${missionWindow.window_end.slice(0, 10)}`
+    );
     const arms = armTotals(db, missionId, missionWindow.window_start, missionWindow.window_end);
     expect(arms.find((a) => a.arm === "treatment")?.paid).toBeGreaterThan(0);
     expect(view.results.estimate.value).not.toBe(0);

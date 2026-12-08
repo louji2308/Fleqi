@@ -73,6 +73,7 @@ export function loadSample(db: DatabaseSync, options: CommandOptions = {}): Comm
       });
     }
     seedWorkspace(db, { databasePath: ":memory:", now: nowOf(options), transaction: false });
+    bump(db, nowOf(options), actorOf(options), "workspace.load", "Sample workspace loaded.");
     return view(db);
   });
 }
@@ -102,12 +103,7 @@ export function resetWorkspace(db: DatabaseSync, options: CommandOptions = {}): 
       db.exec(`DELETE FROM ${table}`);
     }
     seedWorkspace(db, { databasePath: ":memory:", now: at, transaction: false });
-    db.prepare("INSERT INTO decision_log (at, actor, action, detail) VALUES (?, ?, ?, ?)").run(
-      at,
-      actorOf(options),
-      "workspace.reset",
-      `Restricted reset to ${SEED_VERSION}; previous rows deleted.`
-    );
+    bump(db, at, actorOf(options), "workspace.reset", `Restricted reset to ${SEED_VERSION}; previous rows deleted.`);
     return view(db);
   });
 }

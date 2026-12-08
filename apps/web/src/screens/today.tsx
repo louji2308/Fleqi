@@ -1,4 +1,4 @@
-import { Card, DefinitionList, EmptyState } from "@fleqi/ui";
+import { Badge, Card, DefinitionList } from "@fleqi/ui";
 import { Screen } from "../components/screen";
 import { useWorkspace } from "../data/workspace";
 
@@ -8,22 +8,42 @@ import { useWorkspace } from "../data/workspace";
  */
 export function TodayScreen() {
   const workspace = useWorkspace();
+  const mission = workspace.mission;
+
   return (
-    <Screen title="Today" lede="Where do new trial teams stall? Kestrel • fictional AI startup.">
-      <Card title="The founder’s decision" subtitle="Priya decides which stalled trial team to nudge first.">
+    <Screen title="Today" lede="Where do new trial teams stall? Kestrel is a fictional AI startup.">
+      <Card title="The founder's decision" subtitle="Priya decides which stalled trial team to nudge first.">
         <p style={{ marginTop: 0 }}>
           Fleqi helps AI-startup founders find where trial teams stall and choose a follow-up worth testing.
         </p>
-        <a className="fq-btn fq-btn--primary" href="#/setup">
-          Open sample workspace
-        </a>
+        <div className="fq-row">
+          <a className="fq-btn fq-btn--primary" href="#/setup">
+            Open sample workspace
+          </a>
+          <a className="fq-btn" href="#/findings">
+            See the diagnosis
+          </a>
+        </div>
       </Card>
 
-      <Card title="Mission">
-        <EmptyState
-          title="No mission yet"
-          hint="Open the sample workspace, confirm what Fleqi believes, then run the diagnosis."
-        />
+      <Card
+        title="Mission"
+        actions={<Badge tone={mission.status === "proposed" ? "warn" : mission.status === "declined" ? "danger" : "ok"}>{mission.status}</Badge>}
+      >
+        <p style={{ marginTop: 0 }}>{mission.goal || "No mission has been proposed yet."}</p>
+        <p className="fq-small">
+          {mission.status === "proposed"
+            ? "The contract is waiting on the fact review and the mission."
+            : `Revision ${workspace.revision} • segment ${workspace.assignment.arms.reduce((n, arm) => n + arm.assigned, 0)} accounts assigned.`}
+        </p>
+        <div className="fq-row">
+          <a className="fq-btn" href="#/knowledge">
+            Review facts
+          </a>
+          <a className="fq-btn" href="#/missions">
+            Review mission
+          </a>
+        </div>
       </Card>
 
       <Card title="Review evidence" subtitle="Provenance, cost, limits and entry cards tied to this revision.">
@@ -31,12 +51,13 @@ export function TodayScreen() {
           items={[
             {
               term: "Provenance",
-              detail: `Fixture ${workspace.manifest.fixtureId} • sample site • frozen as-of ${workspace.manifest.asOf}`
+              detail: `Fixture ${workspace.manifest.fixtureId} • sample site • frozen as-of ${workspace.manifest.asOf} • revision ${workspace.revision}`
             },
+            { term: "Contract", detail: `View ${workspace.viewVersion} • domain ${workspace.domainContractVersion}` },
             { term: "Cost", detail: "Unknown for this sample revision (no run cost recorded here)." },
             {
               term: "Limits",
-              detail: "Ask mode • 200 messages / 24 h sandbox cap • approval expiry 15 min • simulated data only."
+              detail: `Ask mode • send caps ${workspace.settings.policy.find((row) => row.name === "Send cap (7 days)")?.value ?? "—"} / ${workspace.settings.policy.find((row) => row.name === "Send cap (30 days)")?.value ?? "—"} • approval expiry ${workspace.settings.policy.find((row) => row.name === "Approval expiry")?.value ?? "—"} • simulated data only.`
             },
             { term: "Entry", detail: "Unknown (entry provenance is not yet verified)." }
           ]}

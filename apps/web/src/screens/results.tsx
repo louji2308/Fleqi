@@ -1,25 +1,73 @@
 import { useState } from "react";
-import { Badge, Button, Callout, Card, DataTable, MetricValue } from "@fleqi/ui";
+import { Badge, Button, Callout, Card, DataTable, EmptyState, MetricValue } from "@fleqi/ui";
 import { Sim } from "../components/sim";
-import type { QueryReceipt } from "../data/fixture";
+import type { QueryReceipt } from "@fleqi/workspace/contract";
 import { ReceiptDrawer } from "../components/receipt-drawer";
 import { Screen } from "../components/screen";
-import { useWorkspace } from "../data/workspace";
+import { useCommands, useWorkspace } from "../data/workspace";
 import { formatNumber, formatPercent } from "../lib/format";
+
+function signed(value: number): string {
+  return value > 0 ? `+${value}` : String(value);
+}
 
 /**
  * SC-10 Results (BT-8/9). Both assigned arms, integrity checks, the estimate
  * with its interval and label, and the separately observed post-touch count.
+ *
+ * When the current mission is confirmed but no window has run yet, this is
+ * where the founder runs the simulated send/measure window. Real sends are
+ * disabled everywhere else.
  */
 export function ResultsScreen() {
   const workspace = useWorkspace();
+  const { run, pending, error } = useCommands();
   const results = workspace.results;
   const [receipt, setReceipt] = useState<QueryReceipt | null>(null);
   const [howOpen, setHowOpen] = useState(false);
 
+  if (!results.hasResults) {
+    return (
+      <Screen
+        title="Results"
+        lede="The estimate appears only after an assigned mission closes its window."
+        actions={<Badge tone="neutral">{results.status}</Badge>}
+      >
+        <Card title="No closed window yet">
+          <EmptyState
+            title="Nothing has been measured yet"
+            hint="Confirm the mission, approve the exact email, then run the simulated window here."
+          />
+          {error && (
+            <div style={{ marginTop: 12 }}>
+              <Callout tone="danger">{error.message}</Callout>
+            </div>
+          )}
+          <div className="fq-row" style={{ marginTop: 12 }}>
+            <Button
+              variant="primary"
+              disabled={pending !== null || !workspace.capabilities.canAdvance}
+              onClick={() => void run({ type: "advanceMission" })}
+            >
+              {pending === "advanceMission" ? "Running…" : "Run the window (simulated)"}
+            </Button>
+            <a className="fq-btn" href="#/check3">
+              Review the exact email first
+            </a>
+          </div>
+          <p className="fq-small" style={{ marginTop: 8 }}>
+            This step sends only to the treatment arm, records touches below the per-contact caps, and
+            closes the window. Everything it produces is simulated and labelled.
+          </p>
+        </Card>
+      </Screen>
+    );
+  }
+
   const estimate = results.estimate;
   const spansZero = estimate.low <= 0 && estimate.high >= 0;
   const comparisonValid = results.integrity.every((row) => row.result === "pass");
+  const canRunWindow = workspace.capabilities.canAdvance;
 
   return (
     <Screen
@@ -27,6 +75,35 @@ export function ResultsScreen() {
       lede="Same mission, closed window. The estimate is shown in accounts with its interval and label."
       actions={<Badge tone="warn">{results.status}</Badge>}
     >
+      {canRunWindow && (
+        <Card
+          title="The current mission is ready to measure"
+          subtitle="The numbers below are the last closed window. Running this window replaces them with the current mission."
+        >
+          {error && (
+            <div style={{ marginBottom: 12 }}>
+              <Callout tone="danger">{error.message}</Callout>
+            </div>
+          )}
+          <div className="fq-row">
+            <Button
+              variant="primary"
+              disabled={pending !== null}
+              onClick={() => void run({ type: "advanceMission" })}
+            >
+              {pending === "advanceMission" ? "Running…" : "Run the window (simulated)"}
+            </Button>
+            <a className="fq-btn" href="#/check3">
+              Review the exact email first
+            </a>
+          </div>
+          <p className="fq-small" style={{ marginTop: 8 }}>
+            Sends only to this mission's treatment arm, records touches below the per-contact caps, and closes
+            the window. Everything it produces is simulated and labelled.
+          </p>
+        </Card>
+      )}
+
       <Card title="Two assigned arms" subtitle={`Window ${results.window}. Every assigned account stays in its original arm.`}>
         {comparisonValid ? (
           <DataTable caption="Assigned and paid counts by arm with paid rate">
@@ -49,7 +126,7 @@ export function ResultsScreen() {
                     <Sim>{formatNumber(arm.paid)}</Sim>
                   </td>
                   <td>
-                    <Sim>{formatPercent(arm.paid / arm.assigned)}</Sim>
+                    <Sim>{formatPercent(arm.assigned === 0 ? 0 : arm.paid / arm.assigned)}</Sim>
                   </td>
                 </tr>
               ))}
@@ -87,17 +164,21 @@ export function ResultsScreen() {
         <div className="fq-grid-2">
           <MetricValue
             label="Estimated extra paid accounts"
-            value={estimate.value > 0 ? `+${estimate.value}` : String(estimate.value)}
+            value={signed(estimate.value)}
             unit="accounts"
             simulated
+            receiptAvailable={results.receipt !== null}
             onOpenReceipt={() => setReceipt(results.receipt)}
           />
           <MetricValue
             label="95% interval"
-            value={`${estimate.low} … +${estimate.high}`}
+            value={`${signed(estimate.low)} → ${signed(estimate.high)}`}
             unit="accounts"
             simulated
-            onOpenReceipt={() => setReceipt({ ...results.receipt, subject: "95% interval for the estimate" })}
+            receiptAvailable={results.receipt !== null}
+            onOpenReceipt={() =>
+              setReceipt(results.receipt ? { ...results.receipt, subject: "95% interval for the estimate" } : null)
+            }
           />
         </div>
         <div className="fq-row" style={{ marginTop: 12 }}>
@@ -118,6 +199,11 @@ export function ResultsScreen() {
             Open mission trace
           </a>
         </div>
+        {error && (
+          <div style={{ marginTop: 12 }}>
+            <Callout tone="danger">{error.message}</Callout>
+          </div>
+        )}
       </Card>
 
       <Card title="Paid after a touch • observed">
@@ -125,8 +211,18 @@ export function ResultsScreen() {
           label="Paid after a touch"
           value={formatNumber(results.postTouchObserved)}
           simulated
+          receiptAvailable={results.receipt !== null}
           onOpenReceipt={() =>
-            setReceipt({ ...results.receipt, subject: "Observed purchases after a touch", queryId: "q-post-touch-v1" })
+            setReceipt(
+              results.receipt
+                ? {
+                    ...results.receipt,
+                    subject: "Observed purchases after a touch",
+                    queryId: "q-post-touch-v1",
+                    receiptId: results.postTouchReceiptId ?? results.receipt.receiptId
+                  }
+                : null
+            )
           }
         />
         <p className="fq-small" style={{ marginTop: 8 }}>
@@ -137,13 +233,13 @@ export function ResultsScreen() {
 
       <ReceiptDrawer receipt={receipt} onClose={() => setReceipt(null)} />
 
-      {howOpen && (
+      {howOpen && results.receipt && (
         <div className="fq-card" style={{ borderStyle: "dashed" }}>
           <h2 className="fq-card__title">How we count</h2>
           <p>
             Every randomly assigned account stays in its original group, even if its email was cancelled. We
-            compare paid rates in the two arms and scale the difference to 800 assigned accounts. The interval
-            is a 95% Wald interval on that difference.
+            compare paid rates in the two arms and scale the difference to the assigned population. The
+            interval is a 95% Wald interval on that difference.
           </p>
           <p className="fq-small">
             Query <span className="fq-mono">{results.queryId}</span> • metric version {results.metricVersion} •
