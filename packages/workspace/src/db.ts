@@ -1,0 +1,305 @@
+import { DatabaseSync } from "node:sqlite";
+
+/**
+ * SQLite schema (real DDL) and idempotent migration runner.
+ *
+ * One writer per table is enforced by construction: the only writer is the
+ * command layer in `commands.ts` under a single connection. Tables carry the
+ * writer role in comments so a future multi-process deployment keeps the
+ * INV-19 boundary visible.
+ *
+ * The database is the product store, not a fixture: every seed row is inserted
+ * through `seed.ts`, and every displayed number is SELECTed through
+ * `queries.ts` (ND-04 / DQD-03).
+ */
+
+export type Migration = { version: number; name: string; sql: string };
+
+export const MIGRATIONS: Migration[] = [
+  {
+    version: 1,
+    name: "initial product schema",
+    sql: `
+      -- writer: workspace_owner (API command layer)
+      CREATE TABLE workspace (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        founder TEXT NOT NULL,
+        plan TEXT NOT NULL,
+        mode TEXT NOT NULL CHECK (mode IN ('sample','live')),
+        as_of TEXT NOT NULL,
+        revision INTEGER NOT NULL DEFAULT 0,
+        baseline_frozen_at TEXT,
+        fixture_id TEXT NOT NULL,
+        rng_seed TEXT NOT NULL,
+        fixture_sha256 TEXT NOT NULL,
+        database_path TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+
+      -- writer: connector_ingest
+      CREATE TABLE source (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        kind TEXT NOT NULL CHECK (kind IN ('crm','usage','billing')),
+        label TEXT NOT NULL,
+        row_count INTEGER NOT NULL,
+        match_rate REAL NOT NULL,
+        as_of TEXT NOT NULL,
+        position INTEGER NOT NULL,
+        weakest INTEGER NOT NULL DEFAULT 0
+      );
+
+      -- writer: connector_ingest
+      CREATE TABLE account (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        alias TEXT NOT NULL,
+        seats INTEGER NOT NULL CHECK (seats > 0),
+        signed_up_at TEXT NOT NULL,
+        activated_at TEXT,
+        cohort TEXT NOT NULL CHECK (cohort IN ('window','outside')),
+        source_as_of TEXT NOT NULL,
+        UNIQUE (workspace_id, alias)
+      );
+      CREATE INDEX idx_account_cohort ON account (workspace_id, cohort);
+      CREATE INDEX idx_account_signup ON account (workspace_id, signed_up_at);
+
+      -- writer: connector_ingest
+      CREATE TABLE usage_event (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        account_id TEXT NOT NULL REFERENCES account(id),
+        kind TEXT NOT NULL CHECK (kind IN ('signup','dashboard_open','project_created','paid','email_sent','email_replied')),
+        occurred_at TEXT NOT NULL,
+        metadata TEXT NOT NULL DEFAULT '{}'
+      );
+      CREATE INDEX idx_event_account_kind ON usage_event (account_id, kind, occurred_at);
+      CREATE INDEX idx_event_window ON usage_event (workspace_id, occurred_at);
+
+      -- writer: connector_ingest
+      CREATE TABLE invoice (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        account_id TEXT NOT NULL REFERENCES account(id),
+        amount_cents INTEGER NOT NULL,
+        period TEXT NOT NULL,
+        issued_at TEXT NOT NULL
+      );
+
+      -- writer: brain (fact versioning)
+      CREATE TABLE fact (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        position INTEGER NOT NULL,
+        statement TEXT NOT NULL,
+        source_label TEXT NOT NULL,
+        excerpt TEXT NOT NULL,
+        trust TEXT NOT NULL CHECK (trust IN ('verified source','inferred','rejected source')),
+        mapping_activation TEXT NOT NULL,
+        mapping_paid TEXT NOT NULL,
+        metric_version TEXT NOT NULL,
+        status TEXT NOT NULL CHECK (status IN ('proposed','confirmed','rejected')),
+        updated_at TEXT NOT NULL
+      );
+
+      -- writer: orchestrator
+      CREATE TABLE mission (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        position INTEGER NOT NULL,
+        status TEXT NOT NULL CHECK (status IN ('proposed','confirmed','declined','running','closed')),
+        goal TEXT NOT NULL,
+        trigger_code TEXT NOT NULL,
+        tool TEXT NOT NULL,
+        tool_args TEXT NOT NULL,
+        tool_result TEXT NOT NULL,
+        reason TEXT NOT NULL,
+        segment TEXT NOT NULL,
+        segment_rule TEXT NOT NULL,
+        metric TEXT NOT NULL,
+        window_label TEXT NOT NULL,
+        window_start TEXT NOT NULL,
+        window_end TEXT NOT NULL,
+        forecast_lift REAL NOT NULL,
+        detectable_lift REAL NOT NULL,
+        comparison TEXT NOT NULL,
+        holdout_share REAL NOT NULL,
+        decline_reason TEXT,
+        created_at TEXT NOT NULL,
+        confirmed_at TEXT,
+        declined_at TEXT,
+        closed_at TEXT
+      );
+
+      -- writer: measurement (split is written once, never reassigned)
+      CREATE TABLE assignment (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        mission_id TEXT NOT NULL REFERENCES mission(id),
+        account_id TEXT NOT NULL REFERENCES account(id),
+        arm TEXT NOT NULL CHECK (arm IN ('holdout','control','treatment')),
+        assigned_at TEXT NOT NULL,
+        UNIQUE (mission_id, account_id)
+      );
+      CREATE INDEX idx_assignment_arm ON assignment (mission_id, arm);
+
+      -- writer: lead_followup
+      CREATE TABLE task (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        mission_id TEXT NOT NULL REFERENCES mission(id),
+        account_id TEXT NOT NULL REFERENCES account(id),
+        kind TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+
+      -- writer: followup_writer
+      CREATE TABLE draft (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        mission_id TEXT NOT NULL REFERENCES mission(id),
+        recipient_alias TEXT NOT NULL,
+        subject TEXT NOT NULL,
+        body TEXT NOT NULL,
+        footer TEXT NOT NULL,
+        claim_ledger TEXT NOT NULL,
+        verdict_decision TEXT NOT NULL CHECK (verdict_decision IN ('pass','revise','block')),
+        verdict_rule TEXT,
+        verdict_offending TEXT NOT NULL DEFAULT '',
+        verdict_excerpt TEXT NOT NULL DEFAULT '',
+        verdict_reviewed_at TEXT NOT NULL,
+        revision_json TEXT,
+        created_at TEXT NOT NULL
+      );
+
+      -- writer: sender (approval record; the sender may only move state forward)
+      CREATE TABLE approval (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        mission_id TEXT NOT NULL REFERENCES mission(id),
+        draft_id TEXT NOT NULL REFERENCES draft(id),
+        binding_hash TEXT NOT NULL,
+        issued_at TEXT NOT NULL,
+        expires_at TEXT NOT NULL,
+        reminder_at TEXT NOT NULL,
+        state TEXT NOT NULL CHECK (state IN ('queued','approved','revoked','sent','expired')),
+        approved_at TEXT,
+        revoked_at TEXT,
+        sent_at TEXT,
+        undo_intent_id TEXT,
+        second_intent_id TEXT
+      );
+
+      -- writer: sender
+      CREATE TABLE approval_intent (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        approval_id TEXT NOT NULL REFERENCES approval(id),
+        kind TEXT NOT NULL CHECK (kind IN ('initial','undo','second')),
+        state TEXT NOT NULL,
+        provider_message_id TEXT,
+        created_at TEXT NOT NULL
+      );
+
+      -- writer: sender
+      CREATE TABLE touch (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        mission_id TEXT NOT NULL REFERENCES mission(id),
+        account_id TEXT NOT NULL REFERENCES account(id),
+        approval_id TEXT NOT NULL REFERENCES approval(id),
+        sent_at TEXT NOT NULL,
+        provider_message_id TEXT NOT NULL,
+        UNIQUE (approval_id, account_id)
+      );
+      CREATE INDEX idx_touch_account ON touch (account_id, sent_at);
+
+      -- writer: reply_intake
+      CREATE TABLE reply (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        account_id TEXT NOT NULL REFERENCES account(id),
+        touch_id TEXT REFERENCES touch(id),
+        kind TEXT NOT NULL CHECK (kind IN ('positive','neutral','unsubscribe','bounce','complaint')),
+        body TEXT,
+        occurred_at TEXT NOT NULL
+      );
+
+      -- writer: receipt_issuer (append-only hash chain)
+      CREATE TABLE receipt (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        kind TEXT NOT NULL,
+        query_key TEXT,
+        subject_json TEXT NOT NULL,
+        receipt_json TEXT NOT NULL,
+        payload_hash TEXT NOT NULL,
+        prev_hash TEXT,
+        chain_hash TEXT NOT NULL,
+        revision INTEGER NOT NULL,
+        issued_at TEXT NOT NULL,
+        simulated INTEGER NOT NULL
+      );
+      CREATE INDEX idx_receipt_chain ON receipt (workspace_id, chain_hash);
+      CREATE INDEX idx_receipt_query ON receipt (workspace_id, query_key);
+
+      -- writer: policy_owner
+      CREATE TABLE policy_config (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL,
+        source TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      -- writer: workspace_owner
+      CREATE TABLE decision_log (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        at TEXT NOT NULL,
+        actor TEXT NOT NULL,
+        action TEXT NOT NULL,
+        detail TEXT NOT NULL
+      );
+    `
+  }
+];
+
+export function migrate(db: DatabaseSync): number {
+  db.exec(`CREATE TABLE IF NOT EXISTS schema_migration (
+    version INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    applied_at TEXT NOT NULL
+  );`);
+  const applied = new Set(
+    (db.prepare("SELECT version FROM schema_migration").all() as Array<{ version: number }>).map(
+      (r) => r.version
+    )
+  );
+  let count = 0;
+  for (const migration of MIGRATIONS) {
+    if (applied.has(migration.version)) continue;
+    db.exec("BEGIN");
+    try {
+      db.exec(migration.sql);
+      db.prepare("INSERT INTO schema_migration (version, name, applied_at) VALUES (?, ?, ?)").run(
+        migration.version,
+        migration.name,
+        new Date().toISOString()
+      );
+      db.exec("COMMIT");
+      count += 1;
+    } catch (error) {
+      db.exec("ROLLBACK");
+      throw error;
+    }
+  }
+  return count;
+}
+
+export function openDatabase(path: string): DatabaseSync {
+  const db = new DatabaseSync(path);
+  db.exec("PRAGMA foreign_keys = ON;");
+  if (path !== ":memory:") db.exec("PRAGMA journal_mode = WAL;");
+  migrate(db);
+  return db;
+}

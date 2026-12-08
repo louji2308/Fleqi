@@ -1,0 +1,32 @@
+{
+  "name": "@fleqi/workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Product workspace: versioned read-model contract, real SQLite store, deterministic seed, derived queries, receipts and command layer. Consumed by apps/api and apps/web.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "seed": "node ./dist/cli/seed.js"
+  },
+  "dependencies": {
+    "@fleqi/domain": "workspace:*",
+    "@fleqi/policy": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
