@@ -110,6 +110,14 @@ is complete rather than silently truncated:
 - [ ] **P-6.6** Figma design pass over the screen structure built in P-3 (visual only; no new business logic)
 - [ ] **P-6.7** Critic evaluation set expanded beyond the seeded rule fixtures
 
+## Phase P-7 — Screen blueprint (documentation, not code)
+
+- [x] **P-7.1** `docs/04-delivery/screen-blueprint.md`: 10 routes, 5 overlays, every element, every control, command → HTTP route, state change, navigation, refusal and honest gap, verified against `apps/web/src`, `packages/workspace/src` and `apps/api/src` at `17d0427`
+- [x] **P-7.2** Ownership logged: `docs/04-delivery/screen-blueprint.md` assigned to lead (LN-01); unlisted delivery path, no new directory or runtime code
+- [ ] **P-7.3** Blueprint gaps from §17 triaged into P-6 items where they are product work (auth, sender, reminder job, receipt splits); the rest stay documented as present limitations
+
+Blueprint is a description of the current build, not a claim that the §17 gaps are fixed.
+
 ---
 
 ## Progress log
@@ -120,3 +128,4 @@ is complete rather than silently truncated:
 | 2026-12-08 | P-0, P-1 | `pnpm --filter @fleqi/workspace build`, `test` → 4 files / 24 tests pass | `09687e7` |
 | 2026-12-08 | P-2, P-3, P-4 | API routes + SSE, web reads the read model, screens post commands; `@fleqi/api` 9 tests, `@fleqi/web` 19 tests | cf450b4 |
 | 2026-12-08 | P-5 | turbo 45/45; `scripts/e2e.mjs` clean-1/clean-2 identical | cf450b4 |
+| 2026-12-08 | P-7 | `docs/04-delivery/screen-blueprint.md` written from the code at `17d0427`; 10 screens, 5 overlays, 11 commands, 23 honest gaps | pending |
