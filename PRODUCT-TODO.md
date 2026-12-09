@@ -185,5 +185,5 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-08 | P-2, P-3, P-4 | API routes + SSE, web reads the read model, screens post commands; `@fleqi/api` 9 tests, `@fleqi/web` 19 tests | cf450b4 |
 | 2026-12-08 | P-5 | turbo 45/45; `scripts/e2e.mjs` clean-1/clean-2 identical | cf450b4 |
 | 2026-12-08 | P-7 | `docs/04-delivery/screen-blueprint.md` written from the code at `17d0427`; 10 screens, 5 overlays, 11 commands, 23 honest gaps | `eff0a98` |
-| 2026-12-09 | PRODUCT MODE | §0 rule added; P-6 redefined as the real-product build (auth, ingestion, analysis, send, measurement, runner, storage, design pass); demo fixtures explicitly labelled | pending |
-| 2026-12-09 | P-6.9 (in progress) | tokens, type, nav rail and Today rebuilt from the PDF; fonts self-hosted (Archivo + IBM Plex Mono); pnpm exec turbo run typecheck build test --force 45/45, 0 cached | e9d5c |
+| 2026-12-09 | PRODUCT MODE | §0 rule added; P-6 redefined as the real-product build (auth, ingestion, analysis, send, measurement, runner, storage, design pass); demo fixtures explicitly labelled | `00b299f` |
+| 2026-12-09 | P-6.9 (in progress) | tokens, type, nav rail and Today rebuilt from the PDF; fonts self-hosted (Archivo + IBM Plex Mono); `pnpm exec turbo run typecheck build test --force` 45/45, 0 cached | `d76ef19` |
