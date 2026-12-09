@@ -157,11 +157,14 @@ active path and a real run is attached.
   labelled set passes.
 - [ ] **P-6.9 Visual pass** — apply the founder-supplied design/animation
   template to the screen structure built in P-3; visual only, no new business
-  logic, no simulated behaviour introduced by the template. *(Started
-  2026-12-09: palette, type, shell and Today rebuilt from the PDF geometry;
-  remaining screens still to be checked against their frames. No template files
-  supplied yet; font family is not embedded in the PDF — see
-  `docs/design/design-system.md` and `remaining.md`.)*
+  logic, no simulated behaviour introduced by the template. *(Frame-level pass
+  done 2026-12-09: palette, type, shell, nav and all 10 screens checked against
+  their PDF frames. Findings and Results now lead with the hero figure at the
+  PDF's display sizes; Draft review is the two-column draft/ledger layout;
+  Approve email renders the exact MIME body as a bound document block; Setup,
+  Knowledge, Mission and Settings use the same card, table and mono-label
+  system. No animation template supplied yet; the font family is not embedded
+  in the PDF — see `docs/design/design-system.md` and `remaining.md`.)*
 - [ ] **P-6.10 Remove demo-only defaults** — production boot never seeds Kestrel
   or preloads a workspace; fixture code stays behind an explicit sample/demo
   flag with the Simulated label intact.
@@ -187,3 +190,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-08 | P-7 | `docs/04-delivery/screen-blueprint.md` written from the code at `17d0427`; 10 screens, 5 overlays, 11 commands, 23 honest gaps | `eff0a98` |
 | 2026-12-09 | PRODUCT MODE | §0 rule added; P-6 redefined as the real-product build (auth, ingestion, analysis, send, measurement, runner, storage, design pass); demo fixtures explicitly labelled | `00b299f` |
 | 2026-12-09 | P-6.9 (in progress) | tokens, type, nav rail and Today rebuilt from the PDF; fonts self-hosted (Archivo + IBM Plex Mono); `pnpm exec turbo run typecheck build test --force` 45/45, 0 cached | `d76ef19` |
+| 2026-12-09 | P-6.9 (frame pass) | all 10 screens checked against their frames; hero figures on Findings/Results, two-column draft review, bound exact-email document, shared card/table/label system across the rest; turbo 45/45, 0 cached; `node scripts/e2e.mjs` passed twice from a clean database | pending |

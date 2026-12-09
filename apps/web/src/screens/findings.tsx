@@ -9,6 +9,10 @@ import { formatNumber, formatPercent } from "../lib/format";
 /**
  * SC-04 Findings (BT-3). Stalled step, eligible denominator, completions,
  * window, rate and the query receipt beside each value.
+ *
+ * Layout follows frame 04: the finding and its one number are the page's
+ * figure (title at display size, rate at 112 px), with the supporting counts
+ * underneath. Every value still opens its receipt and carries its badge.
  */
 export function FindingsScreen() {
   const workspace = useWorkspace();
@@ -29,16 +33,37 @@ export function FindingsScreen() {
       lede="The diagnosis opens here once the facts are confirmed. No second diagnostic is run from this screen."
       actions={<Badge tone="info">Diagnosis receipt attached</Badge>}
     >
-      <Card
-        title={finding.title}
-        subtitle={`Stalled step: ${finding.stalledStep} • Window ${finding.window}`}
-        actions={
-          <a className="fq-btn fq-btn--primary" href="#/missions">
-            Inspect proposed mission
-          </a>
-        }
-      >
-        <div className="fq-grid-2">
+      <section className="fq-figure fq-figure--metric" aria-labelledby="finding-title">
+        <div className="fq-figure__row">
+          <div>
+            <p className="fq-eyebrow">01 / THE DIAGNOSIS</p>
+            <h2 className="fq-display" id="finding-title">
+              {finding.title}
+            </h2>
+            <MetricValue
+              label="Activation rate"
+              value={formatPercent(rate)}
+              simulated
+              onOpenReceipt={() => setReceipt(rateReceipt)}
+            />
+          </div>
+          <div className="fq-figure__side">
+            <p className="fq-eyebrow">STALLED STEP / WINDOW</p>
+            <p className="fq-h2" style={{ marginBottom: 16 }}>
+              {finding.stalledStep}
+            </p>
+            <p className="fq-small fq-mono" style={{ marginBottom: 16 }}>
+              {finding.window}
+            </p>
+            <a className="fq-btn fq-btn--primary" href="#/missions">
+              Inspect proposed mission
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <Card title="Metric inputs" subtitle="Every count below is read from rows; the receipt resolves the arithmetic.">
+        <div className="fq-grid-3">
           <MetricValue
             label="Eligible trials"
             value={formatNumber(finding.eligible)}
@@ -50,12 +75,6 @@ export function FindingsScreen() {
             value={formatNumber(finding.completed)}
             simulated
             onOpenReceipt={() => setReceipt({ ...rateReceipt, subject: "Activated trials (numerator)" })}
-          />
-          <MetricValue
-            label="Activation rate"
-            value={formatPercent(rate)}
-            simulated
-            onOpenReceipt={() => setReceipt(rateReceipt)}
           />
           <MetricValue
             label="Metric version"

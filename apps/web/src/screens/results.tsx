@@ -68,6 +68,9 @@ export function ResultsScreen() {
   const spansZero = estimate.low <= 0 && estimate.high >= 0;
   const comparisonValid = results.integrity.every((row) => row.result === "pass");
   const canRunWindow = workspace.capabilities.canAdvance;
+  const openEstimate = () => setReceipt(results.receipt);
+  const openInterval = () =>
+    setReceipt(results.receipt ? { ...results.receipt, subject: "95% interval for the estimate" } : null);
 
   return (
     <Screen
@@ -75,6 +78,40 @@ export function ResultsScreen() {
       lede="Same mission, closed window. The estimate is shown in accounts with its interval and label."
       actions={<Badge tone="warn">{results.status}</Badge>}
     >
+      <section className="fq-figure" aria-label="Estimate">
+        <div className="fq-figure__row">
+          <div>
+            <p className="fq-eyebrow">PRIOR CLOSED WINDOW / {results.window}</p>
+            <MetricValue
+              label="Estimated extra paid accounts"
+              value={signed(estimate.value)}
+              unit="accounts"
+              simulated
+              receiptAvailable={results.receipt !== null}
+              onOpenReceipt={openEstimate}
+            />
+          </div>
+          <div className="fq-figure__side">
+            <MetricValue
+              label="95% interval"
+              value={`${signed(estimate.low)} → ${signed(estimate.high)}`}
+              unit="accounts"
+              simulated
+              receiptAvailable={results.receipt !== null}
+              onOpenReceipt={openInterval}
+            />
+            <p className="fq-small" style={{ marginTop: 8 }}>
+              {spansZero ? "Zero sits inside the interval." : "Zero sits outside the interval."}
+            </p>
+          </div>
+        </div>
+        <div className="fq-figure__badges">
+          <Badge tone={spansZero ? "warn" : "ok"}>{estimate.label}</Badge>
+          <Badge tone="ok">Guardrails: {estimate.guardrails}</Badge>
+          <Badge tone="neutral">Retention: {estimate.retention}</Badge>
+        </div>
+      </section>
+
       {canRunWindow && (
         <Card
           title="The current mission is ready to measure"
@@ -160,35 +197,8 @@ export function ResultsScreen() {
         </DataTable>
       </Card>
 
-      <Card title="Estimated extra paid accounts">
-        <div className="fq-grid-2">
-          <MetricValue
-            label="Estimated extra paid accounts"
-            value={signed(estimate.value)}
-            unit="accounts"
-            simulated
-            receiptAvailable={results.receipt !== null}
-            onOpenReceipt={() => setReceipt(results.receipt)}
-          />
-          <MetricValue
-            label="95% interval"
-            value={`${signed(estimate.low)} → ${signed(estimate.high)}`}
-            unit="accounts"
-            simulated
-            receiptAvailable={results.receipt !== null}
-            onOpenReceipt={() =>
-              setReceipt(results.receipt ? { ...results.receipt, subject: "95% interval for the estimate" } : null)
-            }
-          />
-        </div>
-        <div className="fq-row" style={{ marginTop: 12 }}>
-          <Badge tone="warn">{estimate.label}</Badge>
-          <Badge tone="ok">Guardrails: {estimate.guardrails}</Badge>
-          <Badge tone="neutral">Retention: {estimate.retention}</Badge>
-        </div>
-        <p className="fq-small" style={{ marginTop: 10 }}>
-          {estimate.forecastComparison}
-        </p>
+      <Card title="Interpretation">
+        <p style={{ marginTop: 0 }}>{estimate.forecastComparison}</p>
         {spansZero && (
           <Callout tone="warn">The sample is compatible with no gain: the interval spans zero.</Callout>
         )}

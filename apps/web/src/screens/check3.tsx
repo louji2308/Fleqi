@@ -63,21 +63,10 @@ export function Check3Screen() {
             { term: "Footer", detail: approval.footer }
           ]}
         />
-        <h3 className="fq-h2" style={{ marginTop: 16 }}>
-          MIME-rendered body
-        </h3>
-        <pre
-          style={{
-            whiteSpace: "pre-wrap",
-            background: "var(--fq-surface)",
-            border: "1px solid var(--fq-border)",
-            borderRadius: 6,
-            padding: 12,
-            fontSize: 13
-          }}
-        >
-          {approval.body}
-        </pre>
+        <div className="fq-doc" style={{ marginTop: 16 }}>
+          <p className="fq-doc__meta">MIME-rendered body / exact text from approval record</p>
+          <p className="fq-doc__body">{approval.body}</p>
+        </div>
         <div className="fq-row">
           <Button onClick={() => setHashShown((shown) => !shown)}>
             {hashShown ? "Hide full binding hash" : "Show full binding hash"}

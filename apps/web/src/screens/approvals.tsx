@@ -38,40 +38,41 @@ export function ApprovalsScreen() {
       lede="A revised render returns for independent review. No standalone Critic desk exists."
       actions={<Badge tone={passed ? "ok" : "warn"}>{passed ? "Passed" : "Revise"}</Badge>}
     >
-      <Card
-        title="Draft to treatment recipient"
-        subtitle={`Recipient alias ${draft.recipientAlias} • treatment arm only • receipt ${draft.receiptId}`}
-      >
-        <p style={{ marginTop: 0 }}>
-          <strong>Subject:</strong> {draft.subject}
-        </p>
-        <p>{draft.body}</p>
-        <p className="fq-small" style={{ borderTop: "1px solid var(--fq-border)", paddingTop: 8 }}>
-          {draft.footer}
-        </p>
-      </Card>
+      <div className="fq-grid-2">
+        <Card
+          title="Draft to treatment recipient"
+          subtitle={`Recipient alias ${draft.recipientAlias} • treatment arm only • receipt ${draft.receiptId}`}
+        >
+          <div className="fq-doc">
+            <p className="fq-doc__meta">Subject</p>
+            <p className="fq-doc__subject">{draft.subject}</p>
+            <p className="fq-doc__body">{draft.body}</p>
+            <p className="fq-doc__footer">Footer / {draft.footer}</p>
+          </div>
+        </Card>
 
-      <Card title="Claim ledger" subtitle="Every claim in the draft resolves to its evidence and query.">
-        <DataTable caption="Claims with their evidence and query IDs">
-          <thead>
-            <tr>
-              <th scope="col">Claim</th>
-              <th scope="col">Evidence</th>
-            </tr>
-          </thead>
-          <tbody>
-            {draft.claimLedger.map((row) => (
-              <tr key={row.claim}>
-                <td>{row.claim}</td>
-                <td>
-                  {row.evidence} <Badge tone="sim">Simulated</Badge>
-                  <div className="fq-mono">{row.queryId}</div>
-                </td>
+        <Card title="Claim ledger" subtitle="Every claim in the draft resolves to its evidence and query.">
+          <DataTable caption="Claims with their evidence and query IDs">
+            <thead>
+              <tr>
+                <th scope="col">Claim</th>
+                <th scope="col">Evidence</th>
               </tr>
-            ))}
-          </tbody>
-        </DataTable>
-      </Card>
+            </thead>
+            <tbody>
+              {draft.claimLedger.map((row) => (
+                <tr key={row.claim}>
+                  <td>{row.claim}</td>
+                  <td>
+                    {row.evidence} <Badge tone="sim">Simulated</Badge>
+                    <div className="fq-mono">{row.queryId}</div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </DataTable>
+        </Card>
+      </div>
 
       <Card
         title="Current verdict"

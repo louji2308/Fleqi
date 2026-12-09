@@ -33,43 +33,45 @@ export function TodayScreen() {
         </div>
       </section>
 
-      <Card
-        title="01 / Mission"
-        actions={<Badge tone={mission.status === "proposed" ? "warn" : mission.status === "declined" ? "danger" : "ok"}>{mission.status}</Badge>}
-      >
-        <p style={{ marginTop: 0 }}>{mission.goal || "No mission has been proposed yet."}</p>
-        <p className="fq-small">
-          {mission.status === "proposed"
-            ? "The contract is waiting on the fact review and the mission."
-            : `Revision ${workspace.revision} · segment ${workspace.assignment.arms.reduce((n, arm) => n + arm.assigned, 0)} accounts assigned.`}
-        </p>
-        <div className="fq-row">
-          <a className="fq-btn" href="#/knowledge">
-            Review facts
-          </a>
-          <a className="fq-btn" href="#/missions">
-            Review mission
-          </a>
-        </div>
-      </Card>
+      <div className="fq-grid-2">
+        <Card
+          title="Mission"
+          actions={<Badge tone={mission.status === "proposed" ? "warn" : mission.status === "declined" ? "danger" : "ok"}>{mission.status}</Badge>}
+        >
+          <p style={{ marginTop: 0 }}>{mission.goal || "No mission has been proposed yet."}</p>
+          <p className="fq-small">
+            {mission.status === "proposed"
+              ? "The contract is waiting on the fact review and the mission."
+              : `Revision ${workspace.revision} · segment ${workspace.assignment.arms.reduce((n, arm) => n + arm.assigned, 0)} accounts assigned.`}
+          </p>
+          <div className="fq-row">
+            <a className="fq-btn" href="#/knowledge">
+              Review facts
+            </a>
+            <a className="fq-btn" href="#/missions">
+              Review mission
+            </a>
+          </div>
+        </Card>
 
-      <Card title="02 / Review evidence" subtitle="Provenance, cost, limits and entry cards tied to this revision.">
-        <DefinitionList
-          items={[
-            {
-              term: "Provenance",
-              detail: `Fixture ${workspace.manifest.fixtureId} · sample site · frozen as-of ${workspace.manifest.asOf} · revision ${workspace.revision}`
-            },
-            { term: "Contract", detail: `View ${workspace.viewVersion} · domain ${workspace.domainContractVersion}` },
-            { term: "Cost", detail: "Unknown for this sample revision (no run cost recorded here)." },
-            {
-              term: "Limits",
-              detail: `Ask mode · send caps ${workspace.settings.policy.find((row) => row.name === "Send cap (7 days)")?.value ?? "—"} / ${workspace.settings.policy.find((row) => row.name === "Send cap (30 days)")?.value ?? "—"} · approval expiry ${workspace.settings.policy.find((row) => row.name === "Approval expiry")?.value ?? "—"} · simulated data only.`
-            },
-            { term: "Entry", detail: "Unknown (entry provenance is not yet verified)." }
-          ]}
-        />
-      </Card>
+        <Card title="Review evidence" subtitle="Provenance, cost, limits and entry cards tied to this revision.">
+          <DefinitionList
+            items={[
+              {
+                term: "Provenance",
+                detail: `Fixture ${workspace.manifest.fixtureId} · sample site · frozen as-of ${workspace.manifest.asOf} · revision ${workspace.revision}`
+              },
+              { term: "Contract", detail: `View ${workspace.viewVersion} · domain ${workspace.domainContractVersion}` },
+              { term: "Cost", detail: "Unknown for this sample revision (no run cost recorded here)." },
+              {
+                term: "Limits",
+                detail: `Ask mode · send caps ${workspace.settings.policy.find((row) => row.name === "Send cap (7 days)")?.value ?? "—"} / ${workspace.settings.policy.find((row) => row.name === "Send cap (30 days)")?.value ?? "—"} · approval expiry ${workspace.settings.policy.find((row) => row.name === "Approval expiry")?.value ?? "—"} · simulated data only.`
+              },
+              { term: "Entry", detail: "Unknown (entry provenance is not yet verified)." }
+            ]}
+          />
+        </Card>
+      </div>
     </Screen>
   );
 }

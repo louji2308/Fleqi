@@ -79,8 +79,8 @@ describe("SC-04 Findings", () => {
   it("shows the derived rate and opens the query receipt with numerator and denominator", async () => {
     const user = userEvent.setup();
     renderScreen(<FindingsScreen />);
-    expect(screen.getByRole("button", { name: /Activation rate: 21%/ })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Activation rate: 21%/ }));
+    expect(screen.getByRole("button", { name: /Activation rate: 21\.0%/ })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Activation rate: 21\.0%/ }));
     const drawer = screen.getByRole("dialog", { name: "Query receipt" });
     expect(within(drawer).getByText("Numerator")).toBeInTheDocument();
     expect(within(drawer).getByText("168")).toBeInTheDocument();

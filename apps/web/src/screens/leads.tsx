@@ -17,7 +17,7 @@ export function LeadsScreen() {
 
   return (
     <Screen
-      title="Leads"
+      title={assigned ? "Leads" : "No experiment"}
       lede="The split already exists before any draft. Only eligible treatment accounts reach the writer."
       actions={<Badge tone={assigned ? "ok" : "warn"}>{assigned ? "Experiment assigned" : "Not assigned yet"}</Badge>}
     >
