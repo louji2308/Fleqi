@@ -8,6 +8,26 @@
 **Owner:** lead (product lane) · **Created:** 2026-12-08 · **Base revision:** `805e027`
 **Companion docs:** `docs/04-delivery/implementation-plan.md` (waves), `docs/04-delivery/workflow-and-ui-demo.md` (screens), `docs/03-architecture/Architecture.md` (invariants).
 
+## §0 Product mode (binding from 2026-12-09)
+
+**Build the real, final product, not a simulated test company.**
+
+- A user signs up, belongs to a workspace, connects their real tools, and sees
+  data that came from those tools. Sends go through a real provider to real
+  recipients. Results come from real reply and payment events.
+- The Kestrel seed, the prefilled demo workspace, `loadSample` and the
+  synchronous `advanceMission` sink are **test fixtures inside the product**.
+  They may run only when explicitly labelled Simulated. They are never the
+  default path and never the only path.
+- A future user-supplied template (design/animation) is a **visual reference
+  only**. It does not license simulated business behaviour.
+- Phases P-0–P-7 built the labelled demo scaffolding and proved the backbone.
+  Phase P-6 is now the **real-product build** that replaces those fixtures with
+  real ingestion, real execution and real measurement. Statuses there are
+  honest: an item is `[x]` only with a real integration and a passing run.
+- Do not claim completion of a real capability while its simulated fixture is
+  still the active path. Record the gap instead.
+
 ## Trace line (DG-01)
 
 `workspace read model + SQLite store + HTTP API + web wiring` → `TD-RULE-01 product path` → `S-M09/S-M10 (measurement, clean rerun)` → `K-02/K-05` → `PROVISIONAL-IDEA, scope.md Re-anchor, BPF §§1–3 / OF §7`.
@@ -30,7 +50,7 @@
 - [x] **P-0.1** `packages/workspace` package scaffold (`package.json`, tsconfig, build/test scripts) — `pnpm --filter @fleqi/workspace build` + `test`
 - [x] **P-0.2** Versioned workspace read-model contract (`WorkspaceView`, `WORKSPACE_VIEW_VERSION`) — single source of truth, consumed by API and web (kills the duplicated fixture types)
 - [x] **P-0.3** Real SQLite schema + migration runner (`node:sqlite`): workspace, source, account, usage_event, invoice, fact, mission, assignment, task, draft, approval, approval_intent, touch, reply, receipt, policy_config, decision_log — `test/db.test.ts`
-- [x] **P-0.4** Deterministic Kestrel seed: 1,240 accounts; 800 eligible trials in window; exactly 168 activated (solo 60/400, team 108/400); 632 stalled; prior closed mission splits the 292 stalled team accounts 58 holdout / 117 control / 117 treatment (14 convert during the window); current proposed mission segments the 340 stalled solo accounts; 310 invoices — `test/seed.test.ts`
+- [x] **P-0.4** *(demo fixture; live path arrives in P-6.2)* Deterministic Kestrel seed: 1,240 accounts; 800 eligible trials in window; exactly 168 activated (solo 60/400, team 108/400); 632 stalled; prior closed mission splits the 292 stalled team accounts 58 holdout / 117 control / 117 treatment (14 convert during the window); current proposed mission segments the 340 stalled solo accounts; 310 invoices — `test/seed.test.ts`
 - [x] **P-0.5** Query layer: activation rate, arm totals, paid conversion, difference-in-rates + 95 % Wald CI, post-touch count — all from rows — `test/receipts.test.ts`, `test/commands.test.ts`
 - [x] **P-0.6** Receipt issuance with canonical payload hash + append-only hash chain per workspace — `test/receipts.test.ts` (idempotent, chained, domain-valid)
 - [x] **P-0.7** Policy config seeded from Architecture: **48 h approval expiry (24 h reminder)**, **1 send / 7 days, 3 / 30 days per contact**, suppression, stale-hold — `src/policy.ts`
@@ -44,7 +64,7 @@
 - [x] **P-1.4** `confirmMission` (requires frozen baseline; splits the segment into holdout/control/treatment once) / `declineMission(reason)`
 - [x] **P-1.5** `approveDraft` (Check 3): binding hash over recipient/subject/body/footer/claim refs, 48 h expiry, per-contact cap check (1/7 d, 3/30 d)
 - [x] **P-1.6** `undoApproval` (only before pickup) and `secondIntent` (separate review, same binding must still match)
-- [x] **P-1.7** `advanceMission` (simulated send sink): sends to the treatment arm only, records touches, replies, payments, closes the window
+- [x] **P-1.7** *(demo fixture; replaced on the live path by P-6.4/P-6.5/P-6.6)* `advanceMission` (simulated send sink): sends to the treatment arm only, records touches, replies, payments, closes the window
 - [x] **P-1.8** Invariant guards: holdout never receives a touch; expired approval refuses; cap overrun refuses; binding mismatch revokes; every refusal is a typed error with no partial write
 - [x] **P-1.9** Tests: one test per transition + every refusal path (expired, capped, double-confirm, undo-then-second-intent, advance-without-approval) — 11 passing
 
@@ -97,18 +117,50 @@
 | End-to-end | `node scripts/e2e.mjs` | `clean-1` and `clean-2` identical: revision 7, estimate +6 (−8 → +20), post-touch 8, receipt chain 24 |
 | Browser walk | API :4000 + Vite :5173 | reset → facts → freeze → confirm → approve exact email → run window → results, all labelled Simulated |
 
-## Phase P-6 — Next, not built (honest backlog)
+## Phase P-6 — Real product build (PRODUCT MODE, started 2026-12-09)
 
-These are deliberately out of scope for the backbone and are listed so the plan
-is complete rather than silently truncated:
+This phase replaces the demo scaffolding with the real product. Order follows
+dependency: identity → ingestion → execution → measurement → durability →
+visual pass. An item is `[x]` only when the simulated path is no longer the
+active path and a real run is attached.
 
-- [ ] **P-6.1** `apps/sender` real adapter (SES sandbox first) behind the Tool Gateway; still test-inbox only, still one approval per send
-- [ ] **P-6.2** `apps/crawler` real source capture with provenance hashing, replacing seeded `source` rows
-- [ ] **P-6.3** Auth + multi-workspace tenancy (`workspace_id` is already the chain key; no login exists yet)
-- [ ] **P-6.4** Durable job runner for the 14-day window instead of the synchronous `advanceMission` simulation
-- [ ] **P-6.5** Postgres migration path and read replicas (SQLite is single-writer by design today)
-- [ ] **P-6.6** Figma design pass over the screen structure built in P-3 (visual only; no new business logic)
-- [ ] **P-6.7** Critic evaluation set expanded beyond the seeded rule fixtures
+- [ ] **P-6.1 Auth + tenancy** — real sign-up/sign-in (session cookies), user and
+  workspace membership tables, every route and query scoped by `workspace_id`
+  from the session (never from the request body). Demo workspace accessible
+  only through an explicit, labelled sample action.
+- [ ] **P-6.2 Real source ingestion** — `Connector` interface plus working
+  adapters that pull real data and store provenance hashes: CSV/JSON import
+  (trials, usage, invoices), Stripe (customers, subscriptions, invoices) and a
+  product-events endpoint/webhook. Seeded `source` rows stop being the only
+  input; a live workspace can be created and filled from a real source.
+- [ ] **P-6.3 Real analysis** — Buyer Brain, Conversion Analyst and Orchestrator
+  run on ingested data through `packages/llm` with a configured provider key;
+  facts/missions store evidence references back to the ingested rows; no
+  hard-coded Kestrel numbers in the live path.
+- [ ] **P-6.4 Real send** — `apps/sender` adapter (SMTP first, SES v2 behind the
+  same port) that delivers the approved message with a real provider credential,
+  re-checks approval, binding hash, expiry, caps, suppression and holdout
+  immediately before send, and archives the exact MIME. Test inbox or verified
+  domain only until the founder authorises production sending (ES-01).
+- [ ] **P-6.5 Real measurement** — inbound replies (IMAP or provider webhook) and
+  payment/subscription events are ingested as real rows; the difference-in-rates
+  and receipts are computed from those events, not from a generated sink.
+- [ ] **P-6.6 Durable runner** — job table plus `apps/worker` loop for source
+  sync, approval reminders, the mission window, send retries and measurement
+  polling; survives restart; replaces synchronous `advanceMission` on the live
+  path.
+- [ ] **P-6.7 Storage and deployment** — env validation and secrets, SQLite WAL
+  for single-node, Postgres migration path for multi-workspace, health/readiness,
+  and a documented one-command local run against real providers.
+- [ ] **P-6.8 Critic on real output** — evaluate the Critic against real writer
+  outputs, not only seeded rule fixtures; keep the failed gate recorded until a
+  labelled set passes.
+- [ ] **P-6.9 Visual pass** — apply the founder-supplied design/animation
+  template to the screen structure built in P-3; visual only, no new business
+  logic, no simulated behaviour introduced by the template.
+- [ ] **P-6.10 Remove demo-only defaults** — production boot never seeds Kestrel
+  or preloads a workspace; fixture code stays behind an explicit sample/demo
+  flag with the Simulated label intact.
 
 ## Phase P-7 — Screen blueprint (documentation, not code)
 
@@ -128,4 +180,5 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-08 | P-0, P-1 | `pnpm --filter @fleqi/workspace build`, `test` → 4 files / 24 tests pass | `09687e7` |
 | 2026-12-08 | P-2, P-3, P-4 | API routes + SSE, web reads the read model, screens post commands; `@fleqi/api` 9 tests, `@fleqi/web` 19 tests | cf450b4 |
 | 2026-12-08 | P-5 | turbo 45/45; `scripts/e2e.mjs` clean-1/clean-2 identical | cf450b4 |
-| 2026-12-08 | P-7 | `docs/04-delivery/screen-blueprint.md` written from the code at `17d0427`; 10 screens, 5 overlays, 11 commands, 23 honest gaps | pending |
+| 2026-12-08 | P-7 | `docs/04-delivery/screen-blueprint.md` written from the code at `17d0427`; 10 screens, 5 overlays, 11 commands, 23 honest gaps | `eff0a98` |
+| 2026-12-09 | PRODUCT MODE | §0 rule added; P-6 redefined as the real-product build (auth, ingestion, analysis, send, measurement, runner, storage, design pass); demo fixtures explicitly labelled | pending |

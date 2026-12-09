@@ -4,7 +4,9 @@
 
 Navigation index only. This file adds no authority, criteria, evidence or claims. For rules, read `AGENTS.md`; for status, read `TODO.md`.
 
-**Current code shape (2026-12-08):** `packages/{domain,llm,prompts,prompts/critic,policy,db,qa-harness,receipt-map,contract-compat,tool-gateway,workspace}`, `apps/{api,web,worker}/src` and `evals/{agents,critic,chain,injection,sweep,cost,recordings-index}` are present. The authoritative workspace list is `pnpm-workspace.yaml`. `packages/workspace` is the only writer: versioned SQLite read model, command layer, derived queries and receipts. `apps/api` serves it over REST + SSE; `apps/web` renders it. Still absent: `apps/{sender,crawler}` real sender and crawler adapters (stubs only), and production hosting. Delivery docs `agent-build-plan.md`, `agent-build-report.md`, `track-b-integration-pack.md` and `track-a-handoff.md` (superseded in part) live in `docs/04-delivery/`.
+> **PRODUCT MODE (2026-12-09).** We are building the **real final product**, not a simulated test company. Real users, real workspace tenancy, real connected sources, real provider sends and real measured events. The Kestrel sample workspace is a labelled test fixture inside the product, never the product itself. `PRODUCT-TODO.md` §0 and phase P-6 are the live plan.
+
+**Current code shape (2026-12-09):** `packages/{domain,llm,prompts,prompts/critic,policy,db,qa-harness,receipt-map,contract-compat,tool-gateway,workspace}`, `apps/{api,web,worker}/src` and `evals/{agents,critic,chain,injection,sweep,cost,recordings-index}` are present. The authoritative workspace list is `pnpm-workspace.yaml`. `packages/workspace` is the only writer: versioned SQLite read model, command layer, derived queries and receipts. `apps/api` serves it over REST + SSE; `apps/web` renders it. The demo workspace (Kestrel seed + simulated `advanceMission`) is scaffolding; the real product work — auth/tenancy, real connectors, real send/measurement, durable runner, design pass — is tracked in `PRODUCT-TODO.md` P-6. Still absent: `apps/{sender,crawler}` real adapters and production hosting.
 
 ## Run the product
 
@@ -17,8 +19,10 @@ node scripts/e2e.mjs                      # full walk twice from a clean databas
 ```
 
 The API seeds a fresh database with the Kestrel sample workspace on first boot
-(`FLEQI_DB_PATH`, `FLEQI_PORT`, `FLEQI_ORIGIN` override the defaults). Everything
-it produces is simulated and labelled. Product build status and evidence live in
+(`FLEQI_DB_PATH`, `FLEQI_PORT`, `FLEQI_ORIGIN` override the defaults). That
+workspace is **labelled sample data**, not the product. The real-product path
+(auth, connected sources, real send and measurement) is the active build in
+`PRODUCT-TODO.md` P-6. Product build status and evidence live in
 `PRODUCT-TODO.md`; the sealed execution ledger is `TODO.md`.
 
 ## Tree

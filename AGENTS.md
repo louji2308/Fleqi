@@ -2,6 +2,8 @@
 
 ## Re-anchor digest
 
+> **PRODUCT MODE (NON-NEGOTIABLE, added 2026-12-09).** Build the **real, final product**, not another simulated test company. A demo/sample workspace may exist only as **labelled test data inside a real product**, never as the product itself. The final product must run against real configured sources, real users/tenancy, real policy enforcement and real external actions where the task calls for them. See `PRODUCT-TODO.md` §0 for the current rule and the honest distinction between real product code and still-missing integrations. A future user-supplied template (design/animation) is a visual reference only; it does not license simulated business behaviour.
+
 On compaction, resume, new session, lane switch or forgotten task, follow **RA-01** in order. Read this file → read the five companion digests → inspect TODO Now/Next/Blocked and the latest phase → identify lane, item and last evidence → write a re-anchor note → run the drift check. Resolve those pointers before editing code.
 
 **Trace:** change → TODO item → MUST/SHOULD → judging criterion → product intent. **Lanes:** lead (contracts/integration), backend (runtime/data), frontend (web/UI), AI (writer/runtime prompts), QA (independent checks), security (policy/sender/Critic evaluation), demo (rehearsal and claims). All ECC mappings pending. **Done:** build, behaviour, numbers, labelling, safety, docs, ledger, independent rerun. **Escalate:** irreversible or external effect, unavoidable invariant violation, unresolved conflict, legal doubt, HD override.
