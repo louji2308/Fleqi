@@ -157,7 +157,11 @@ active path and a real run is attached.
   labelled set passes.
 - [ ] **P-6.9 Visual pass** — apply the founder-supplied design/animation
   template to the screen structure built in P-3; visual only, no new business
-  logic, no simulated behaviour introduced by the template.
+  logic, no simulated behaviour introduced by the template. *(Started
+  2026-12-09: palette, type, shell and Today rebuilt from the PDF geometry;
+  remaining screens still to be checked against their frames. No template files
+  supplied yet; font family is not embedded in the PDF — see
+  `docs/design/design-system.md` and `remaining.md`.)*
 - [ ] **P-6.10 Remove demo-only defaults** — production boot never seeds Kestrel
   or preloads a workspace; fixture code stays behind an explicit sample/demo
   flag with the Simulated label intact.
@@ -182,3 +186,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-08 | P-5 | turbo 45/45; `scripts/e2e.mjs` clean-1/clean-2 identical | cf450b4 |
 | 2026-12-08 | P-7 | `docs/04-delivery/screen-blueprint.md` written from the code at `17d0427`; 10 screens, 5 overlays, 11 commands, 23 honest gaps | `eff0a98` |
 | 2026-12-09 | PRODUCT MODE | §0 rule added; P-6 redefined as the real-product build (auth, ingestion, analysis, send, measurement, runner, storage, design pass); demo fixtures explicitly labelled | pending |
+| 2026-12-09 | P-6.9 (in progress) | tokens, type, nav rail and Today rebuilt from the PDF; fonts self-hosted (Archivo + IBM Plex Mono); pnpm exec turbo run typecheck build test --force 45/45, 0 cached | e9d5c |

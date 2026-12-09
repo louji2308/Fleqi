@@ -1,4 +1,4 @@
-import { Link, Outlet } from "@tanstack/react-router";
+import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useWorkspace } from "./data/workspace";
 
 const NAV = [
@@ -14,39 +14,61 @@ const NAV = [
   { to: "/results", label: "Results" }
 ] as const;
 
+function clockLabel(iso: string): string {
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return iso.replace("T", " ").replace(".000Z", " UTC");
+  return `${parsed.toISOString().slice(0, 16).replace("T", " ")} UTC`;
+}
+
 export function AppShell() {
   const workspace = useWorkspace();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const activeIndex = Math.max(
+    0,
+    NAV.findIndex((item) => item.to === pathname)
+  );
+  const screenNumber = String(activeIndex + 1).padStart(2, "0");
+  const workspaceKind = workspace.mode === "sample" ? "SAMPLE WORKSPACE" : "LIVE WORKSPACE";
+
   return (
-    <div style={{ display: "flex", minHeight: "100vh" }}>
-      <aside
-        style={{
-          width: 210,
-          flexShrink: 0,
-          borderRight: "1px solid var(--fq-border)",
-          background: "var(--fq-paper)",
-          padding: "18px 14px"
-        }}
-      >
-        <div style={{ fontWeight: 800, fontSize: 18 }}>Fleqi</div>
-        <div className="fq-small" style={{ marginBottom: 16 }}>
-          Kestrel • sample workspace • rev {workspace.revision}
-        </div>
-        <nav aria-label="Screens" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          {NAV.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              activeOptions={{ exact: item.to === "/" }}
-              style={{ padding: "7px 9px", borderRadius: 6, fontSize: 14, textDecoration: "none", color: "inherit" }}
-              activeProps={{ style: { background: "var(--fq-accent-soft)", color: "var(--fq-accent)", fontWeight: 700 } }}
-            >
-              {item.label}
-            </Link>
-          ))}
+    <div className="fq-shell">
+      <aside className="fq-nav" aria-label="Workspace">
+        <Link to="/" className="fq-nav__brand" aria-label="Fleqi home">
+          fleqi.
+        </Link>
+        <p className="fq-nav__meta">
+          {workspace.workspace.name.toUpperCase()} / {workspaceKind} / {screenNumber} OF 10
+        </p>
+        <p className="fq-nav__meta">WORKSPACE · REV {workspace.revision}</p>
+        <p className="fq-nav__meta">FROZEN AS-OF {clockLabel(workspace.workspace.asOf)}</p>
+
+        <nav aria-label="Screens">
+          <ul className="fq-nav__links">
+            {NAV.map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  activeOptions={{ exact: item.to === "/" }}
+                  className="fq-nav__link"
+                  activeProps={{ className: "fq-nav__link is-active" }}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
+
+        <div className="fq-nav__foot">
+          <span>{workspace.mode === "sample" ? "ASK MODE / SIMULATED" : "ASK MODE / LIVE"}</span>
+          <span>EVIDENCE IN MOTION</span>
+        </div>
       </aside>
-      <main style={{ flex: 1, minWidth: 0, padding: "24px 28px", maxWidth: 1120 }}>
-        <Outlet />
+
+      <main className="fq-main">
+        <div className="fq-main__inner">
+          <Outlet />
+        </div>
       </main>
     </div>
   );
