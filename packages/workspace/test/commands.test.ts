@@ -4,11 +4,13 @@ import { AS_OF, CURRENT_APPROVAL_ID, seedWorkspace } from "../src/seed.js";
 import {
   advanceMission,
   approveDraft,
+  clearSample,
   confirmMission,
   decideFact,
   declineMission,
   editFact,
   freezeBaseline,
+  loadSample,
   resetWorkspace,
   secondIntent,
   undoApproval
@@ -171,5 +173,24 @@ describe("command layer", () => {
       expect(reset.value.workspace.baselineFrozen).toBe(false);
       expect(reset.value.facts.some((f) => f.status === "proposed")).toBe(true);
     }
+  });
+
+  it("clears only the sample, leaving an empty live workspace, and refuses on live data", () => {
+    const db = store();
+    const cleared = clearSample(db, { now: AS_OF });
+    expect(cleared.ok).toBe(true);
+    const workspace = one<{ mode: string }>(db, "SELECT mode FROM workspace");
+    expect(workspace?.mode).toBe("live");
+    expect(Number((one<{ n: number }>(db, "SELECT COUNT(*) AS n FROM account"))?.n)).toBe(0);
+    expect(Number((one<{ n: number }>(db, "SELECT COUNT(*) AS n FROM fact"))?.n)).toBe(0);
+
+    const again = clearSample(db, { now: AS_OF });
+    expect(again.ok).toBe(false);
+    if (!again.ok) expect(again.error.code).toBe("E_STATE");
+
+    // The labelled sample can be loaded again explicitly after clearing.
+    const reloaded = loadSample(db, { now: AS_OF });
+    expect(reloaded.ok).toBe(true);
+    if (reloaded.ok) expect(reloaded.value.mode).toBe("sample");
   });
 });

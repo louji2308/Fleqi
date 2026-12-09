@@ -255,3 +255,76 @@ export function revokeSession(db: DatabaseSync, token: string): void {
   if (!token) return;
   db.prepare("DELETE FROM session WHERE token_hash = ?").run(sha256Hex(token));
 }
+
+/* ---------- ingest keys (machine credentials for the events endpoint) ---------- */
+
+export type IngestKeyInfo = {
+  id: string;
+  label: string;
+  prefix: string;
+  createdAt: string;
+  lastUsedAt: string | null;
+};
+
+/** Create a key and return the secret exactly once; only its hash is stored. */
+export function createIngestKey(
+  db: DatabaseSync,
+  input: { workspaceId: string; label: string; now?: string }
+): IngestKeyInfo & { key: string } {
+  const now = input.now ?? new Date().toISOString();
+  const label = input.label.trim();
+  if (label.length < 2) throw new Error("Give the key a label of at least 2 characters.");
+  const secret = randomBytes(32).toString("base64url");
+  const key = `fqk_${secret}`;
+  const id = uuidFromHex(sha256Hex(`fleqi/ingest-key/${key}`));
+  const prefix = `fqk_${secret.slice(0, 6)}`;
+  db.prepare(
+    `INSERT INTO ingest_key (id, workspace_id, label, prefix, token_hash, created_at)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  ).run(id, input.workspaceId, label, prefix, sha256Hex(key), now);
+  return { id, label, prefix, createdAt: now, lastUsedAt: null, key };
+}
+
+export function listIngestKeys(db: DatabaseSync, workspaceId: string): IngestKeyInfo[] {
+  const rows = db
+    .prepare(
+      `SELECT id, label, prefix, created_at, last_used_at FROM ingest_key
+        WHERE workspace_id = ? AND revoked_at IS NULL ORDER BY created_at`
+    )
+    .all(workspaceId) as Array<{
+    id: string;
+    label: string;
+    prefix: string;
+    created_at: string;
+    last_used_at: string | null;
+  }>;
+  return rows.map((row) => ({
+    id: row.id,
+    label: row.label,
+    prefix: row.prefix,
+    createdAt: row.created_at,
+    lastUsedAt: row.last_used_at
+  }));
+}
+
+export function revokeIngestKey(db: DatabaseSync, workspaceId: string, id: string, now = new Date().toISOString()): boolean {
+  const result = db
+    .prepare("UPDATE ingest_key SET revoked_at = ? WHERE id = ? AND workspace_id = ? AND revoked_at IS NULL")
+    .run(now, id, workspaceId);
+  return Number(result.changes) > 0;
+}
+
+/** Resolve a bearer key to its workspace, refreshing last-used. */
+export function verifyIngestKey(
+  db: DatabaseSync,
+  key: string,
+  now = new Date().toISOString()
+): { workspaceId: string; keyId: string } | undefined {
+  if (!key.startsWith("fqk_")) return undefined;
+  const row = db
+    .prepare("SELECT id, workspace_id FROM ingest_key WHERE token_hash = ? AND revoked_at IS NULL")
+    .get(sha256Hex(key)) as { id: string; workspace_id: string } | undefined;
+  if (!row) return undefined;
+  db.prepare("UPDATE ingest_key SET last_used_at = ? WHERE id = ?").run(now, row.id);
+  return { workspaceId: row.workspace_id, keyId: row.id };
+}

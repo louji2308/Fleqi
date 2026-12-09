@@ -1,0 +1,200 @@
+import { describe, expect, it } from "vitest";
+import {
+  createEmptyWorkspace,
+  openDatabase,
+  seedWorkspace,
+  WORKSPACE_ID
+} from "@fleqi/workspace";
+import {
+  ConnectorError,
+  importRows,
+  ingestEvents,
+  normalizeRows,
+  parseCsv
+} from "../src/index.js";
+
+const NOW = "2026-12-09T10:00:00.000Z";
+const WS = "11111111-1111-4111-8111-111111111111";
+
+function live() {
+  const db = openDatabase(":memory:");
+  createEmptyWorkspace(db, { workspaceId: WS, name: "Acme", founder: "Ada", now: NOW });
+  return db;
+}
+
+const CRM_CSV = `external_id,email,seats,signed_up_at,activated_at
+cus_1,ada@acme.test,2,2026-11-20T09:00:00.000Z,2026-11-21T09:00:00.000Z
+cus_2,grace@acme.test,1,2026-11-22T09:00:00.000Z,`;
+
+describe("CSV import", () => {
+  it("parses quoted fields and ingests CRM rows with provenance", () => {
+    const db = live();
+    const summary = importRows(db, {
+      workspaceId: WS,
+      kind: "crm",
+      label: "Acme CRM export",
+      format: "csv",
+      content: CRM_CSV,
+      now: NOW
+    });
+    expect(summary.rows).toBe(2);
+    expect(summary.inserted).toBe(2);
+    expect(summary.unmatched).toBe(0);
+    expect(summary.matchRate).toBe(1);
+    expect(summary.contentSha256).toMatch(/^[0-9a-f]{64}$/);
+
+    const accounts = db.prepare("SELECT alias, external_id, seats FROM account ORDER BY alias").all() as Array<{
+      alias: string;
+      external_id: string;
+      seats: number;
+    }>;
+    expect(accounts).toEqual([
+      { alias: "ada@acme.test", external_id: "cus_1", seats: 2 },
+      { alias: "grace@acme.test", external_id: "cus_2", seats: 1 }
+    ]);
+
+    const source = db.prepare("SELECT provider, content_sha256, row_count FROM source").get() as {
+      provider: string;
+      content_sha256: string;
+      row_count: number;
+    };
+    expect(source.provider).toBe("csv-import");
+    expect(source.content_sha256).toBe(summary.contentSha256);
+    expect(source.row_count).toBe(2);
+  });
+
+  it("is idempotent: the same rows again update instead of duplicating", () => {
+    const db = live();
+    const first = importRows(db, {
+      workspaceId: WS,
+      kind: "crm",
+      label: "Acme CRM export",
+      format: "csv",
+      content: CRM_CSV,
+      now: NOW
+    });
+    const second = importRows(db, {
+      workspaceId: WS,
+      kind: "crm",
+      label: "Acme CRM export",
+      format: "csv",
+      content: CRM_CSV,
+      now: NOW
+    });
+    expect(second.inserted).toBe(0);
+    expect(second.updated).toBe(2);
+    expect(second.sourceId).toBe(first.sourceId);
+    const count = db.prepare("SELECT COUNT(*) AS n FROM account").get() as { n: number };
+    expect(Number(count.n)).toBe(2);
+  });
+
+  it("ingests usage and billing against imported accounts and counts unmatched rows", () => {
+    const db = live();
+    importRows(db, {
+      workspaceId: WS,
+      kind: "crm",
+      label: "Acme CRM export",
+      format: "csv",
+      content: CRM_CSV,
+      now: NOW
+    });
+    const usage = importRows(db, {
+      workspaceId: WS,
+      kind: "usage",
+      label: "Usage export",
+      format: "json",
+      content: JSON.stringify([
+        { event_id: "evt_1", account: "ada@acme.test", kind: "dashboard_open", occurred_at: "2026-11-21T10:00:00.000Z" },
+        { event_id: "evt_2", account: "cus_2", kind: "project_created", occurred_at: "2026-11-23T10:00:00.000Z" },
+        { event_id: "evt_3", account: "nobody@acme.test", kind: "signup", occurred_at: "2026-11-24T10:00:00.000Z" }
+      ]),
+      now: NOW
+    });
+    expect(usage.inserted).toBe(2);
+    expect(usage.unmatched).toBe(1);
+
+    const invoices = importRows(db, {
+      workspaceId: WS,
+      kind: "billing",
+      label: "Invoice export",
+      format: "json",
+      content: JSON.stringify([
+        { invoice_id: "in_1", account: "ada@acme.test", amount_cents: 4900, period: "2026-12", issued_at: "2026-12-01T00:00:00.000Z" }
+      ]),
+      now: NOW
+    });
+    expect(invoices.inserted).toBe(1);
+    const invoice = db.prepare("SELECT amount_cents, external_id FROM invoice").get() as {
+      amount_cents: number;
+      external_id: string;
+    };
+    expect(invoice).toEqual({ amount_cents: 4900, external_id: "in_1" });
+  });
+
+  it("refuses to mix real rows into the labelled sample", () => {
+    const db = openDatabase(":memory:");
+    seedWorkspace(db, { now: NOW });
+    expect(() =>
+      importRows(db, {
+        workspaceId: WORKSPACE_ID,
+        kind: "crm",
+        label: "Acme CRM export",
+        format: "csv",
+        content: CRM_CSV,
+        now: NOW
+      })
+    ).toThrow(ConnectorError);
+  });
+
+  it("names every rejected row instead of dropping it", () => {
+    const db = live();
+    try {
+      importRows(db, {
+        workspaceId: WS,
+        kind: "crm",
+        label: "Broken export",
+        format: "csv",
+        content: "email,signed_up_at\nada@acme.test,not-a-date\n,2026-11-01T00:00:00.000Z\n",
+        now: NOW
+      });
+      throw new Error("expected a ConnectorError");
+    } catch (error) {
+      expect(error).toBeInstanceOf(ConnectorError);
+      const connector = error as ConnectorError;
+      expect(connector.rows).toEqual([1, 2]);
+    }
+  });
+
+  it("parses a quoted CSV header and CRLF", () => {
+    const rows = parseCsv('"email","seats"\r\n"a@b.test","3"\r\n');
+    expect(rows).toEqual([{ email: "a@b.test", seats: "3" }]);
+  });
+
+  it("rejects an unknown event kind with the row number", () => {
+    expect(() => normalizeRows("usage", [{ event_id: "e", account: "a", kind: "teleported", occurred_at: NOW }])).toThrow(
+      /unknown event kind/
+    );
+  });
+});
+
+describe("product events", () => {
+  it("ingests a webhook batch and deduplicates by external id", () => {
+    const db = live();
+    importRows(db, {
+      workspaceId: WS,
+      kind: "crm",
+      label: "Acme CRM export",
+      format: "csv",
+      content: CRM_CSV,
+      now: NOW
+    });
+    const events = [
+      { externalId: "evt_a", account: "ada@acme.test", kind: "dashboard_open", occurredAt: "2026-11-21T10:00:00.000Z" }
+    ];
+    const first = ingestEvents(db, { workspaceId: WS, events, now: NOW });
+    expect(first.inserted).toBe(1);
+    const second = ingestEvents(db, { workspaceId: WS, events, now: NOW });
+    expect(second.duplicates).toBe(1);
+    expect(second.inserted).toBe(0);
+  });
+});

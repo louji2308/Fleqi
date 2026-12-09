@@ -184,6 +184,22 @@ export function createEmptyWorkspace(
     input.databasePath ?? ":memory:",
     now
   );
+  // A live workspace starts with the architecture's policy values; the
+  // analysis window is the last 30 days up to the creation time. Loading the
+  // labelled sample later replaces these with the sample's frozen window.
+  const windowStart = new Date(Date.parse(now) - 30 * 24 * 60 * 60 * 1000).toISOString();
+  for (const policy of POLICY_DEFAULTS) {
+    const value =
+      policy.key === "finding.window_start"
+        ? windowStart
+        : policy.key === "finding.window_end"
+          ? now
+          : policy.value;
+    db.prepare(
+      `INSERT INTO policy_config (key, value, source, updated_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT (key) DO UPDATE SET value = excluded.value, source = excluded.source, updated_at = excluded.updated_at`
+    ).run(policy.key, value, policy.source, now);
+  }
 }
 
 /**

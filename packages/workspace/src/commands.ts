@@ -107,6 +107,60 @@ export function resetWorkspace(db: DatabaseSync, options: CommandOptions = {}): 
   });
 }
 
+/**
+ * Leave the simulation: delete the labelled sample rows and return the
+ * workspace to an empty live state, ready for a real source import.
+ *
+ * Only synthetic sample rows can be cleared; a live workspace is refused.
+ */
+export function clearSample(
+  db: DatabaseSync,
+  options: CommandOptions = {}
+): CommandResult<{ workspaceId: string }> {
+  return transaction(db, () => {
+    const at = nowOf(options);
+    const workspaceId = wsOf(options);
+    const workspace = one<{ mode: string }>(db, "SELECT mode FROM workspace WHERE id = ?", workspaceId);
+    if (!workspace) return fail("E_NOT_FOUND", "Workspace not found.");
+    if (workspace.mode !== "sample") {
+      return fail("E_STATE", "This workspace is already live; there is no sample to clear.");
+    }
+    for (const table of [
+      "reply",
+      "touch",
+      "approval_intent",
+      "approval",
+      "draft",
+      "task",
+      "assignment",
+      "mission",
+      "invoice",
+      "usage_event",
+      "account",
+      "source",
+      "fact",
+      "receipt"
+    ]) {
+      db.prepare(`DELETE FROM ${table} WHERE workspace_id = ?`).run(workspaceId);
+    }
+    db.prepare(
+      `UPDATE workspace SET mode = 'live', as_of = ?, baseline_frozen_at = NULL,
+        fixture_id = 'none', rng_seed = '', fixture_sha256 = ?
+       WHERE id = ?`
+    ).run(at, sha256Hex("fleqi/workspace/empty"), workspaceId);
+    const windowStart = new Date(Date.parse(at) - 30 * 24 * 60 * 60 * 1000).toISOString();
+    db.prepare("UPDATE policy_config SET value = ?, updated_at = ? WHERE key = 'finding.window_start'").run(
+      windowStart,
+      at
+    );
+    db.prepare("UPDATE policy_config SET value = ?, updated_at = ? WHERE key = 'finding.window_end'").run(at, at);
+    bump(db, workspaceId, at, actorOf(options), "workspace.clear_sample", "Sample rows deleted; workspace is live and empty.");
+    // No read model: an empty workspace has no denominators, so the caller
+    // re-resolves the gate instead of rendering a zeroed shell.
+    return { ok: true, value: { workspaceId } };
+  });
+}
+
 export function editFact(
   db: DatabaseSync,
   factId: string,

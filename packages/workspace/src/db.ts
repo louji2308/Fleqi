@@ -299,6 +299,37 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX idx_session_user ON session (user_id);
       CREATE INDEX idx_session_expiry ON session (expires_at);
     `
+  },
+  {
+    version: 3,
+    name: "source provenance, external ids and ingest keys",
+    sql: `
+      -- writer: connector_ingest (provenance for every imported source)
+      ALTER TABLE source ADD COLUMN provider TEXT NOT NULL DEFAULT 'sample';
+      ALTER TABLE source ADD COLUMN content_sha256 TEXT;
+      ALTER TABLE source ADD COLUMN fetched_at TEXT;
+
+      -- writer: connector_ingest (provider identity for idempotent upserts)
+      ALTER TABLE account ADD COLUMN external_id TEXT;
+      ALTER TABLE usage_event ADD COLUMN external_id TEXT;
+      ALTER TABLE invoice ADD COLUMN external_id TEXT;
+      CREATE UNIQUE INDEX idx_account_external ON account (workspace_id, external_id) WHERE external_id IS NOT NULL;
+      CREATE UNIQUE INDEX idx_event_external ON usage_event (workspace_id, external_id) WHERE external_id IS NOT NULL;
+      CREATE UNIQUE INDEX idx_invoice_external ON invoice (workspace_id, external_id) WHERE external_id IS NOT NULL;
+
+      -- writer: identity (only the SHA-256 hash of an ingest key is stored)
+      CREATE TABLE ingest_key (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        label TEXT NOT NULL,
+        prefix TEXT NOT NULL,
+        token_hash TEXT NOT NULL UNIQUE,
+        created_at TEXT NOT NULL,
+        last_used_at TEXT,
+        revoked_at TEXT
+      );
+      CREATE INDEX idx_ingest_key_workspace ON ingest_key (workspace_id);
+    `
   }
 ];
 

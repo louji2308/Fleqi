@@ -11,29 +11,35 @@ import {
   advanceMission,
   approveDraft,
   buildView,
+  clearSample,
   confirmMission,
   countUsers,
   createAccount,
+  createIngestKey,
   currentRevision,
   declineMission,
   decideFact,
   editFact,
   freezeBaseline,
+  listIngestKeys,
   loadSample,
   readReceipt,
   readSession,
   readWorkspaceRow,
   receiptChainLength,
   resetWorkspace,
+  revokeIngestKey,
   revokeSession,
   secondIntent,
   signIn,
   undoApproval,
+  verifyIngestKey,
   type CommandResult,
   type SessionContext,
   type WorkspaceError,
   type WorkspaceView
 } from "@fleqi/workspace";
+import { ConnectorError, importRows, ingestEvents } from "@fleqi/connectors-core";
 
 /**
  * Product API (ARCH §13.8: the server owns state; the SPA only renders it).
@@ -113,6 +119,20 @@ const signinSchema = z.object({
 const declineSchema = z.object({ reason: z.string().trim().min(3).max(500) });
 const decisionSchema = z.object({ decision: z.enum(["confirmed", "rejected"]) });
 const editSchema = z.object({ statement: z.string().trim().min(10).max(2000) });
+const importSchema = z.object({
+  kind: z.enum(["crm", "usage", "billing"]),
+  label: z.string().trim().min(1).max(120),
+  format: z.enum(["csv", "json"]),
+  content: z.string().min(1).max(5_000_000)
+});
+const ingestKeySchema = z.object({ label: z.string().trim().min(2).max(120) });
+const eventSchema = z.object({
+  externalId: z.string().trim().min(1).max(200),
+  account: z.string().trim().min(1).max(320),
+  kind: z.string().trim().min(1).max(80),
+  occurredAt: z.string().trim().min(10).max(40)
+});
+const eventsSchema = z.object({ events: z.array(eventSchema).min(1).max(10_000) });
 
 function failure(
   code: WorkspaceError["code"],
@@ -137,7 +157,7 @@ export function createApp(options: ApiOptions) {
       cors({
         origin: options.allowedOrigins,
         credentials: true,
-        allowMethods: ["GET", "POST", "PATCH", "OPTIONS"],
+        allowMethods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allowHeaders: ["content-type", "accept"],
         maxAge: 600
       })
@@ -166,10 +186,10 @@ export function createApp(options: ApiOptions) {
     return c.get("session");
   }
 
-  // Public: auth endpoints and liveness. Everything else needs a session.
+  // Public: auth endpoints, liveness and the key-authenticated ingest endpoint.
   app.use("/v1/*", async (c, next) => {
     const path = c.req.path;
-    if (path.startsWith("/v1/auth/") || path === "/v1/health") {
+    if (path.startsWith("/v1/auth/") || path === "/v1/health" || path === "/v1/ingest/events") {
       return next();
     }
     const token = getCookie(c, SESSION_COOKIE) ?? "";
@@ -275,6 +295,92 @@ export function createApp(options: ApiOptions) {
 
   app.post("/v1/workspace/load", (c) => complete(c, loadSample(db, scoped(c))));
   app.post("/v1/workspace/reset", (c) => complete(c, resetWorkspace(db, scoped(c))));
+  app.post("/v1/workspace/clear-sample", (c) => {
+    const result = clearSample(db, scoped(c));
+    if (!result.ok) return c.json({ error: result.error }, STATUS[result.error.code]);
+    const workspaceId = sessionOf(c).workspaceId;
+    bus.publish({ workspaceId, revision: currentRevision(db, workspaceId), at: now(), mode: "live" });
+    return c.json({ ok: true, cleared: true });
+  });
+
+  function connectorFailure(c: Context<AppEnv>, error: unknown): Response {
+    if (error instanceof ConnectorError) {
+      return c.json(
+        failure(
+          error.code,
+          error.message,
+          error.rows.length > 0 ? { rows: error.rows.join(",") } : undefined
+        ),
+        error.code === "E_STATE" ? 409 : 400
+      );
+    }
+    throw error;
+  }
+
+  app.post("/v1/sources/import", async (c) => {
+    const body = await readJson(c.req.raw);
+    const parsed = importSchema.safeParse(body);
+    if (!parsed.success) return invalid(c, parsed.error);
+    const { workspaceId } = sessionOf(c);
+    try {
+      const summary = importRows(db, { workspaceId, ...parsed.data, now: now() });
+      bus.publish({ workspaceId, revision: currentRevision(db, workspaceId), at: now(), mode: "live" });
+      return c.json({ ...buildView(db, workspaceId), import: summary });
+    } catch (error) {
+      return connectorFailure(c, error);
+    }
+  });
+
+  app.get("/v1/ingest-keys", (c) => c.json({ keys: listIngestKeys(db, sessionOf(c).workspaceId) }));
+
+  app.post("/v1/ingest-keys", async (c) => {
+    const body = await readJson(c.req.raw);
+    const parsed = ingestKeySchema.safeParse(body);
+    if (!parsed.success) return invalid(c, parsed.error);
+    const created = createIngestKey(db, {
+      workspaceId: sessionOf(c).workspaceId,
+      label: parsed.data.label,
+      now: now()
+    });
+    // The secret is returned exactly once; only its hash is stored.
+    return c.json(created, 201);
+  });
+
+  app.delete("/v1/ingest-keys/:id", (c) => {
+    const revoked = revokeIngestKey(db, sessionOf(c).workspaceId, c.req.param("id"), now());
+    if (!revoked) return c.json(failure("E_NOT_FOUND", "Unknown ingest key."), 404);
+    return c.body(null, 204);
+  });
+
+  app.post("/v1/ingest/events", async (c) => {
+    const header = c.req.header("authorization") ?? "";
+    const key = header.toLowerCase().startsWith("bearer ")
+      ? header.slice(7).trim()
+      : (c.req.header("x-fleqi-ingest-key") ?? "");
+    const verified = verifyIngestKey(db, key, now());
+    if (!verified) {
+      return c.json(failure("E_UNAUTHORIZED", "A valid ingest key is required."), 401);
+    }
+    const body = await readJson(c.req.raw);
+    const parsed = eventsSchema.safeParse(body);
+    if (!parsed.success) return invalid(c, parsed.error);
+    try {
+      const summary = ingestEvents(db, {
+        workspaceId: verified.workspaceId,
+        events: parsed.data.events,
+        now: now()
+      });
+      bus.publish({
+        workspaceId: verified.workspaceId,
+        revision: currentRevision(db, verified.workspaceId),
+        at: now(),
+        mode: "live"
+      });
+      return c.json({ ok: true, ingest: summary }, 202);
+    } catch (error) {
+      return connectorFailure(c, error);
+    }
+  });
 
   app.get("/v1/receipts/:id", (c) => {
     const receipt = readReceipt(db, c.req.param("id"), sessionOf(c).workspaceId);

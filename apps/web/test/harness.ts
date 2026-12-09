@@ -48,6 +48,19 @@ export function createHarness(): Harness {
           return loadSample(db, { now: TEST_NOW });
         case "resetWorkspace":
           return resetWorkspace(db, { now: TEST_NOW });
+        case "clearSample":
+          // The provider resolves this through `WorkspaceClient.clearSample`;
+          // the harness has no empty read model to return.
+          return {
+            ok: false,
+            error: { code: "E_STATE", message: "clearSample is resolved by the provider." }
+          } as const;
+        case "importSource":
+          // The screen harness has no connector; the API tests cover real imports.
+          return {
+            ok: false,
+            error: { code: "E_STATE", message: "The test harness has no connector." }
+          } as const;
         case "decideFact":
           return decideFact(db, command.id, command.decision, { now: TEST_NOW });
         case "editFact":

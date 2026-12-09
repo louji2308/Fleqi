@@ -136,11 +136,19 @@ active path and a real run is attached.
   `node scripts/e2e.mjs` twice from a clean database. Limit: one owner per
   install; invitations and multi-workspace membership are not built yet and
   sign-up says so.
-- [ ] **P-6.2 Real source ingestion** — `Connector` interface plus working
-  adapters that pull real data and store provenance hashes: CSV/JSON import
-  (trials, usage, invoices), Stripe (customers, subscriptions, invoices) and a
-  product-events endpoint/webhook. Seeded `source` rows stop being the only
-  input; a live workspace can be created and filled from a real source.
+- [x] **P-6.2a Connector core + real ingestion** — `packages/connectors-core`:
+  canonical records, CSV/JSON parsing with per-row rejection, idempotent
+  ingestion by external id, payload-hash provenance on `source`, and the
+  product-events webhook (`POST /v1/ingest/events`) authenticated by revocable
+  per-workspace ingest keys (only hashes stored). Imports are session-scoped and
+  the workspace is derived from the session. A live workspace is created at
+  sign-up; the labelled sample can be cleared back to an empty live workspace.
+  Evidence: 8 connector tests, 14 API tests, 25 workspace tests, turbo 48/48,
+  `node scripts/e2e.mjs` twice.
+- [ ] **P-6.2b Provider pulls** — Stripe (customers, subscriptions, invoices) and
+  a second provider pull (HubSpot/PostHog) behind the same canonical records.
+  Blocked: no read-only provider key is configured yet; nothing is faked in its
+  place.
 - [ ] **P-6.3 Real analysis** — Buyer Brain, Conversion Analyst and Orchestrator
   run on ingested data through `packages/llm` with a configured provider key;
   facts/missions store evidence references back to the ingested rows; no
@@ -200,3 +208,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-09 | P-6.9 (in progress) | tokens, type, nav rail and Today rebuilt from the PDF; fonts self-hosted (Archivo + IBM Plex Mono); `pnpm exec turbo run typecheck build test --force` 45/45, 0 cached | `d76ef19` |
 | 2026-12-09 | P-6.9 (frame pass) | all 10 screens checked against their frames; hero figures on Findings/Results, two-column draft review, bound exact-email document, shared card/table/label system across the rest; turbo 45/45, 0 cached; `node scripts/e2e.mjs` passed twice from a clean database | pending |
 | 2026-12-09 | P-6.1 | real accounts, sessions and tenancy: migration 2, session-scoped API, empty live workspace by default, labelled sample only on demand; `@fleqi/api` 12 tests, turbo 45/45, `node scripts/e2e.mjs` twice | pending |
+| 2026-12-09 | P-6.2a | `@fleqi/connectors-core`: CSV/JSON import, idempotent external-id ingestion, payload-hash provenance, product-events webhook with revocable ingest keys; turbo 48/48, e2e twice. Stripe/HubSpot pulls remain blocked on a provider key (P-6.2b) | pending |

@@ -274,4 +274,89 @@ describe("product API", () => {
     const after = await h.request("/v1/workspace");
     expect(after.status).toBe(401);
   });
+
+  it("clears the labelled sample and then accepts real imports", async () => {
+    const cleared = await h.request("/v1/workspace/clear-sample", { method: "POST" });
+    expect(cleared.status).toBe(200);
+    expect((await json<{ cleared: boolean }>(cleared)).cleared).toBe(true);
+    expect((await h.request("/v1/workspace")).status).toBe(409);
+
+    const imported = await h.request("/v1/sources/import", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        kind: "crm",
+        label: "CRM export",
+        format: "json",
+        content: JSON.stringify([
+          { external_id: "cus_9", email: "linus@acme.test", seats: 3, signed_up_at: "2026-11-25T09:00:00.000Z" }
+        ])
+      })
+    });
+    expect(imported.status).toBe(200);
+  });
+
+  it("imports real rows into a live workspace and accepts product events with an ingest key", async () => {
+    const fresh = harness();
+    await fresh.signup();
+
+    const imported = await fresh.request("/v1/sources/import", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        kind: "crm",
+        label: "CRM export",
+        format: "csv",
+        content:
+          "external_id,email,seats,signed_up_at\ncus_1,ada@acme.test,2,2026-11-20T09:00:00.000Z\n"
+      })
+    });
+    expect(imported.status).toBe(200);
+    const view = await json<WorkspaceView & { import: { inserted: number; provider: string } }>(imported);
+    expect(view.import.inserted).toBe(1);
+    expect(view.import.provider).toBe("csv-import");
+    expect(view.simulated).toBe(false);
+    expect(view.sources.length).toBe(1);
+
+    const keyResponse = await fresh.request("/v1/ingest-keys", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ label: "Product events" })
+    });
+    expect(keyResponse.status).toBe(201);
+    const key = await json<{ id: string; key: string; prefix: string }>(keyResponse);
+    expect(key.key.startsWith("fqk_")).toBe(true);
+
+    const send = (token: string | null) =>
+      fresh.app.request("/v1/ingest/events", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          ...(token ? { authorization: `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({
+          events: [
+            {
+              externalId: "evt_1",
+              account: "ada@acme.test",
+              kind: "dashboard_open",
+              occurredAt: "2026-11-21T10:00:00.000Z"
+            }
+          ]
+        })
+      });
+
+    const anonymous = await send(null);
+    expect(anonymous.status).toBe(401);
+
+    const accepted = await send(key.key);
+    expect(accepted.status).toBe(202);
+    const receipt = await json<{ ingest: { inserted: number; provider: string } }>(accepted);
+    expect(receipt.ingest.inserted).toBe(1);
+    expect(receipt.ingest.provider).toBe("product-events");
+
+    const revoked = await fresh.request(`/v1/ingest-keys/${key.id}`, { method: "DELETE" });
+    expect(revoked.status).toBe(204);
+    expect((await send(key.key)).status).toBe(401);
+  });
 });

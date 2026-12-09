@@ -16,6 +16,14 @@ import type { WorkspaceError, WorkspaceView } from "@fleqi/workspace/contract";
 export type WorkspaceCommand =
   | { type: "loadSample" }
   | { type: "resetWorkspace" }
+  | { type: "clearSample" }
+  | {
+      type: "importSource";
+      kind: "crm" | "usage" | "billing";
+      label: string;
+      format: "csv" | "json";
+      content: string;
+    }
   | { type: "decideFact"; id: string; decision: "confirmed" | "rejected" }
   | { type: "editFact"; id: string; statement: string }
   | { type: "freezeBaseline" }
@@ -43,6 +51,14 @@ export type AuthInput = {
   workspaceName?: string;
 };
 
+export type IngestKeyInfo = {
+  id: string;
+  label: string;
+  prefix: string;
+  createdAt: string;
+  lastUsedAt: string | null;
+};
+
 export type WorkspaceClient = {
   initial(): Promise<WorkspaceView>;
   /** Current signed-in session, or null when there is none. */
@@ -52,6 +68,11 @@ export type WorkspaceClient = {
   signup?(input: AuthInput & { name: string }): Promise<SessionInfo>;
   signin?(input: AuthInput): Promise<SessionInfo>;
   signout?(): Promise<void>;
+  /** Delete the labelled sample and return to an empty live workspace. */
+  clearSample?(): Promise<void>;
+  ingestKeys?(): Promise<IngestKeyInfo[]>;
+  createIngestKey?(label: string): Promise<IngestKeyInfo & { key: string }>;
+  revokeIngestKey?(id: string): Promise<void>;
   run(command: WorkspaceCommand): Promise<CommandOutcome>;
   /** Revision stream. Returns an unsubscribe function. */
   subscribe(onRevision: (revision: number) => void): () => void;
@@ -84,6 +105,21 @@ function commandPath(command: WorkspaceCommand): { method: string; path: string;
       return { method: "POST", path: "/v1/workspace/load" };
     case "resetWorkspace":
       return { method: "POST", path: "/v1/workspace/reset" };
+    case "clearSample":
+      // Resolved by the provider through `WorkspaceClient.clearSample`, since
+      // the response is not a read model.
+      throw new Error("clearSample is handled by the provider");
+    case "importSource":
+      return {
+        method: "POST",
+        path: "/v1/sources/import",
+        body: {
+          kind: command.kind,
+          label: command.label,
+          format: command.format,
+          content: command.content
+        }
+      };
     case "decideFact":
       return {
         method: "POST",
@@ -239,6 +275,42 @@ export function createHttpClient(base = import.meta.env.VITE_API_BASE ?? ""): Wo
 
     async signout() {
       await request("/v1/auth/signout", { method: "POST" });
+    },
+
+    async clearSample() {
+      const response = await request("/v1/workspace/clear-sample", { method: "POST" });
+      const payload = await parse(response);
+      if (isFailure(payload)) {
+        throw new ApiError(payload.error.message, payload.error.code, response.status);
+      }
+      if (!response.ok) {
+        throw new ApiError(`Could not clear the sample (HTTP ${response.status}).`, "E_STATE", response.status);
+      }
+    },
+
+    async ingestKeys() {
+      const response = await request("/v1/ingest-keys");
+      const payload = await parse(response);
+      if (!response.ok || !payload || typeof payload !== "object" || !("keys" in payload)) {
+        return [];
+      }
+      return (payload as { keys: IngestKeyInfo[] }).keys;
+    },
+
+    async createIngestKey(label: string) {
+      const response = await request("/v1/ingest-keys", {
+        method: "POST",
+        body: JSON.stringify({ label })
+      });
+      const payload = await parse(response);
+      if (isFailure(payload)) {
+        throw new ApiError(payload.error.message, payload.error.code, response.status);
+      }
+      return payload as IngestKeyInfo & { key: string };
+    },
+
+    async revokeIngestKey(id: string) {
+      await request(`/v1/ingest-keys/${encodeURIComponent(id)}`, { method: "DELETE" });
     },
 
     run,

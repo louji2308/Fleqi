@@ -11,6 +11,7 @@ import {
 import { Button, ErrorState, LoadingState } from "@fleqi/ui";
 import type { WorkspaceError, WorkspaceView } from "@fleqi/workspace/contract";
 import { AuthScreen } from "../auth";
+import { ImportSourceForm } from "../components/import-source";
 import {
   ApiError,
   createHttpClient,
@@ -126,6 +127,16 @@ export function WorkspaceProvider({
       setPending(command.type);
       setError(null);
       try {
+        if (command.type === "clearSample") {
+          if (!api.clearSample) {
+            setError({ code: "E_STATE", message: "This client cannot clear the sample." });
+            return false;
+          }
+          await api.clearSample();
+          // The empty workspace has no read model: re-resolve the gate.
+          await refresh();
+          return true;
+        }
         const outcome = await api.run(command);
         if (outcome.ok) {
           enter(outcome.view);
@@ -135,7 +146,7 @@ export function WorkspaceProvider({
         return false;
       } catch (cause) {
         setError({
-          code: "E_STATE",
+          code: cause instanceof ApiError ? cause.code : "E_STATE",
           message: cause instanceof Error ? cause.message : "The command could not be sent."
         });
         return false;
@@ -143,7 +154,7 @@ export function WorkspaceProvider({
         setPending(null);
       }
     },
-    [api, enter]
+    [api, enter, refresh]
   );
 
   const signOut = useCallback(async () => {
@@ -205,6 +216,10 @@ export function WorkspaceProvider({
               {error.message}
             </p>
           ) : null}
+          <p className="fq-eyebrow" style={{ margin: 0 }}>
+            Or import real rows
+          </p>
+          <ImportSourceForm run={run} pending={pending} error={error} />
         </div>
       </main>
     );
