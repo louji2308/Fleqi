@@ -5,8 +5,9 @@ import { join } from "node:path";
 
 /**
  * End-to-end product walk, run against a real API process and a real SQLite
- * file: reset → decide facts → freeze → confirm mission → approve exact email
- * → run the simulated window → assert the derived results.
+ * file: sign up → empty workspace → load labelled sample → decide facts →
+ * freeze → confirm mission → approve exact email → run the simulated window →
+ * assert the derived results.
  *
  * Run twice from a clean database to prove the walk is repeatable:
  *   node scripts/e2e.mjs
@@ -15,6 +16,13 @@ import { join } from "node:path";
 const PORT = Number(process.env.FLEQI_E2E_PORT ?? 4180);
 const BASE = `http://127.0.0.1:${PORT}`;
 const START_TIMEOUT_MS = 20_000;
+const OWNER = {
+  email: "e2e-owner@fleqi.test",
+  name: "E2E Owner",
+  password: "e2e-correct-horse-battery",
+  workspaceName: "E2E workspace"
+};
+let cookie = "";
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -23,9 +31,20 @@ function assert(condition, message) {
 async function call(method, path, body) {
   const response = await fetch(`${BASE}${path}`, {
     method,
-    headers: body === undefined ? { accept: "application/json" } : { accept: "application/json", "content-type": "application/json" },
+    headers: {
+      accept: "application/json",
+      ...(cookie ? { cookie } : {}),
+      ...(body === undefined ? {} : { "content-type": "application/json" })
+    },
     ...(body === undefined ? {} : { body: JSON.stringify(body) })
   });
+  const setCookies = response.headers.getSetCookie?.() ?? [];
+  for (const value of setCookies) {
+    const pair = value.split(";")[0];
+    if (pair.startsWith("fq_session=")) {
+      cookie = pair.endsWith("=") ? "" : pair;
+    }
+  }
   const text = await response.text();
   const payload = text.trim().length > 0 ? JSON.parse(text) : null;
   return { status: response.status, payload };
@@ -72,6 +91,7 @@ function recomputeEstimate(arms) {
 }
 
 async function runOnce(label, databasePath) {
+  cookie = "";
   const child = spawn(process.execPath, ["apps/api/dist/server.js"], {
     env: {
       ...process.env,
@@ -89,9 +109,14 @@ async function runOnce(label, databasePath) {
   try {
     await waitForHealth(child);
 
-    const seeded = await expectOk("GET", "/v1/workspace");
+    await expectOk("POST", "/v1/auth/signup", OWNER);
+    const empty = await call("GET", "/v1/workspace");
+    assert(empty.status === 409, "a fresh workspace must hold no data and refuse the read model");
+    assert(empty.payload.error.code === "E_STATE", "the empty workspace must answer E_STATE");
+
+    const seeded = await expectOk("POST", "/v1/workspace/load");
     assert(seeded.manifest.isSimulated === true, "workspace must be labelled simulated");
-    assert(seeded.mission.status === "proposed", "seed must start with a proposed mission");
+    assert(seeded.mission.status === "proposed", "sample must start with a proposed mission");
     const revisionAfterSeed = seeded.revision;
 
     const reset = await expectOk("POST", "/v1/workspace/reset");
@@ -140,8 +165,9 @@ async function runOnce(label, databasePath) {
     assert(resolved.query?.query_version === receipt.queryId, "resolved receipt must name the same query");
 
     const health = await expectOk("GET", "/v1/health");
-    assert(health.simulated === true, "health must report a simulated workspace");
-    assert(health.receiptChain >= 0, "health must report the receipt chain length");
+    assert(health.ok === true, "health must report the API is up");
+    assert(health.viewVersion === "1.0.0", "health must name the read-model version");
+    assert(!("simulated" in health) && !("receiptChain" in health), "public health must not leak tenant state");
 
     console.log(
       JSON.stringify(
@@ -151,8 +177,7 @@ async function runOnce(label, databasePath) {
           arms: view.results.arms,
           estimate: view.results.estimate,
           check: estimate,
-          postTouchObserved: view.results.postTouchObserved,
-          receiptChain: health.receiptChain
+          postTouchObserved: view.results.postTouchObserved
         },
         null,
         2

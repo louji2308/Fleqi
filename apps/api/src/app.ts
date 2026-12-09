@@ -1,28 +1,36 @@
 import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
+import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { DatabaseSync } from "node:sqlite";
 import { z } from "zod";
 import { CONTRACT_VERSION } from "@fleqi/domain";
 import {
+  SESSION_COOKIE,
+  SESSION_TTL_MS,
   WORKSPACE_VIEW_VERSION,
   advanceMission,
   approveDraft,
   buildView,
   confirmMission,
+  countUsers,
+  createAccount,
   currentRevision,
   declineMission,
   decideFact,
   editFact,
   freezeBaseline,
-  isSeeded,
   loadSample,
   readReceipt,
+  readSession,
   readWorkspaceRow,
   receiptChainLength,
   resetWorkspace,
+  revokeSession,
   secondIntent,
+  signIn,
   undoApproval,
   type CommandResult,
+  type SessionContext,
   type WorkspaceError,
   type WorkspaceView
 } from "@fleqi/workspace";
@@ -30,12 +38,19 @@ import {
 /**
  * Product API (ARCH §13.8: the server owns state; the SPA only renders it).
  *
- * Every command route runs the workspace command layer exactly once, writes no
- * partial state on refusal, and returns either the rebuilt read model or a
- * typed error envelope. The SPA never receives a number that was not queried.
+ * Identity is the outer boundary: every non-auth route resolves its workspace
+ * from the session cookie, never from a request field. A command is rejected
+ * with `E_UNAUTHORIZED` before any workspace code runs. A stored workspace id
+ * is therefore the only tenant key in play, and `complete()` can only publish
+ * revisions for the caller's own workspace.
  */
 
-export type RevisionEvent = { revision: number; at: string; mode: WorkspaceView["mode"] };
+export type RevisionEvent = {
+  workspaceId: string;
+  revision: number;
+  at: string;
+  mode: WorkspaceView["mode"];
+};
 
 export type EventBus = {
   subscribe(listener: (event: RevisionEvent) => void): () => void;
@@ -67,11 +82,15 @@ export type ApiOptions = {
   allowedOrigins?: string[];
   /** SSE heartbeat; 0 disables it (tests). */
   heartbeatMs?: number;
-  actor?: string;
+  /** Mark the session cookie `Secure` when served over HTTPS. */
+  secureCookies?: boolean;
 };
 
-const STATUS: Record<WorkspaceError["code"], 400 | 403 | 404 | 409 | 410 | 429> = {
+type AppEnv = { Variables: { session: SessionContext } };
+
+const STATUS: Record<WorkspaceError["code"], 400 | 401 | 403 | 404 | 409 | 410 | 429> = {
   E_VALIDATION: 400,
+  E_UNAUTHORIZED: 401,
   E_FORBIDDEN: 403,
   E_HOLDOUT: 403,
   E_NOT_FOUND: 404,
@@ -81,6 +100,16 @@ const STATUS: Record<WorkspaceError["code"], 400 | 403 | 404 | 409 | 410 | 429> 
   E_CAPPED: 429
 };
 
+const signupSchema = z.object({
+  email: z.string().trim().min(3).max(254),
+  name: z.string().trim().min(2).max(120),
+  password: z.string().min(10).max(200),
+  workspaceName: z.string().trim().min(2).max(120).optional()
+});
+const signinSchema = z.object({
+  email: z.string().trim().min(3).max(254),
+  password: z.string().min(1).max(200)
+});
 const declineSchema = z.object({ reason: z.string().trim().min(3).max(500) });
 const decisionSchema = z.object({ decision: z.enum(["confirmed", "rejected"]) });
 const editSchema = z.object({ statement: z.string().trim().min(10).max(2000) });
@@ -96,17 +125,18 @@ function failure(
 export function createApp(options: ApiOptions) {
   const { db } = options;
   const now = options.now ?? (() => new Date().toISOString());
-  const actor = options.actor ?? "actor:founder";
   const bus = createEventBus();
   const heartbeatMs = options.heartbeatMs ?? 0;
+  const secureCookies = options.secureCookies ?? false;
 
-  const app = new Hono();
+  const app = new Hono<AppEnv>();
 
   if (options.allowedOrigins && options.allowedOrigins.length > 0) {
     app.use(
       "/v1/*",
       cors({
         origin: options.allowedOrigins,
+        credentials: true,
         allowMethods: ["GET", "POST", "PATCH", "OPTIONS"],
         allowHeaders: ["content-type", "accept"],
         maxAge: 600
@@ -122,47 +152,132 @@ export function createApp(options: ApiOptions) {
     return c.json(failure("E_STATE", "The request could not be completed.", { reason: message }), 500);
   });
 
-  function complete(c: Context, result: CommandResult<WorkspaceView>): Response {
+  function issueSessionCookie(c: Context<AppEnv>, token: string) {
+    setCookie(c, SESSION_COOKIE, token, {
+      httpOnly: true,
+      sameSite: "Lax",
+      secure: secureCookies,
+      path: "/",
+      maxAge: Math.floor(SESSION_TTL_MS / 1000)
+    });
+  }
+
+  function sessionOf(c: Context<AppEnv>): SessionContext {
+    return c.get("session");
+  }
+
+  // Public: auth endpoints and liveness. Everything else needs a session.
+  app.use("/v1/*", async (c, next) => {
+    const path = c.req.path;
+    if (path.startsWith("/v1/auth/") || path === "/v1/health") {
+      return next();
+    }
+    const token = getCookie(c, SESSION_COOKIE) ?? "";
+    const session = readSession(db, token, now());
+    if (!session) {
+      if (token) deleteCookie(c, SESSION_COOKIE, { path: "/" });
+      return c.json(failure("E_UNAUTHORIZED", "Sign in to continue."), 401);
+    }
+    c.set("session", session);
+    await next();
+  });
+
+  app.get("/v1/health", (c) =>
+    c.json({
+      ok: true,
+      viewVersion: WORKSPACE_VIEW_VERSION,
+      domainContractVersion: CONTRACT_VERSION,
+      at: now()
+    })
+  );
+
+  app.get("/v1/auth/status", (c) => c.json({ signupOpen: countUsers(db) === 0 }));
+
+  app.get("/v1/auth/session", (c) => {
+    const token = getCookie(c, SESSION_COOKIE) ?? "";
+    const session = readSession(db, token, now());
+    if (!session) return c.json(failure("E_UNAUTHORIZED", "No active session."), 401);
+    return c.json({ user: session.user, workspaceId: session.workspaceId, expiresAt: session.expiresAt });
+  });
+
+  app.post("/v1/auth/signup", async (c) => {
+    const body = await readJson(c.req.raw);
+    const parsed = signupSchema.safeParse(body);
+    if (!parsed.success) return invalid(c, parsed.error);
+    const created = createAccount(db, { ...parsed.data, now: now() });
+    if (!created.ok) return c.json({ error: created.error }, STATUS[created.error.code]);
+    const signed = signIn(db, { email: parsed.data.email, password: parsed.data.password, now: now() });
+    if (!signed.ok) return c.json({ error: signed.error }, STATUS[signed.error.code]);
+    issueSessionCookie(c, signed.value.token);
+    return c.json(
+      {
+        user: signed.value.user,
+        workspaceId: signed.value.workspaceId,
+        expiresAt: signed.value.expiresAt
+      },
+      201
+    );
+  });
+
+  app.post("/v1/auth/signin", async (c) => {
+    const body = await readJson(c.req.raw);
+    const parsed = signinSchema.safeParse(body);
+    if (!parsed.success) return invalid(c, parsed.error);
+    const signed = signIn(db, { ...parsed.data, now: now() });
+    if (!signed.ok) return c.json({ error: signed.error }, STATUS[signed.error.code]);
+    issueSessionCookie(c, signed.value.token);
+    return c.json({
+      user: signed.value.user,
+      workspaceId: signed.value.workspaceId,
+      expiresAt: signed.value.expiresAt
+    });
+  });
+
+  app.post("/v1/auth/signout", (c) => {
+    const token = getCookie(c, SESSION_COOKIE) ?? "";
+    revokeSession(db, token);
+    deleteCookie(c, SESSION_COOKIE, { path: "/" });
+    return c.body(null, 204);
+  });
+
+  function complete(c: Context<AppEnv>, result: CommandResult<WorkspaceView>): Response {
     if (!result.ok) {
       return c.json({ error: result.error }, STATUS[result.error.code]);
     }
     const view = result.value;
-    bus.publish({ revision: view.revision, at: now(), mode: view.mode });
+    bus.publish({ workspaceId: sessionOf(c).workspaceId, revision: view.revision, at: now(), mode: view.mode });
     return c.json(view);
   }
 
-  app.get("/v1/health", (c) => {
-    const workspace = readWorkspaceRow(db);
-    return c.json({
-      ok: true,
-      viewVersion: WORKSPACE_VIEW_VERSION,
-      domainContractVersion: CONTRACT_VERSION,
-      seeded: workspace !== undefined,
-      revision: workspace?.revision ?? 0,
-      mode: workspace?.mode ?? null,
-      simulated: workspace ? workspace.mode === "sample" : null,
-      receiptChain: workspace ? receiptChainLength(db, workspace.id) : 0,
-      at: now()
-    });
-  });
-
   app.get("/v1/workspace", (c) => {
-    if (!isSeeded(db)) {
+    const workspaceId = sessionOf(c).workspaceId;
+    const workspace = readWorkspaceRow(db, workspaceId);
+    if (!workspace) {
+      return c.json(failure("E_STATE", "The workspace no longer exists."), 409);
+    }
+    const hasData = db
+      .prepare("SELECT COUNT(*) AS n FROM account WHERE workspace_id = ?")
+      .get(workspaceId) as { n: number } | undefined;
+    if (Number(hasData?.n ?? 0) === 0) {
       return c.json(
-        failure("E_STATE", "The workspace is empty. Load the sample first.", {
-          hint: "POST /v1/workspace/load"
+        failure("E_STATE", "This workspace has no data yet.", {
+          hint: "Load the labelled sample, or connect a source when ingestion ships.",
+          name: workspace.name,
+          mode: workspace.mode
         }),
         409
       );
     }
-    return c.json(buildView(db));
+    return c.json(buildView(db, workspaceId));
   });
 
-  app.post("/v1/workspace/load", (c) => complete(c, loadSample(db, { now: now(), actor })));
-  app.post("/v1/workspace/reset", (c) => complete(c, resetWorkspace(db, { now: now(), actor })));
+  const scoped = (c: Context<AppEnv>) => ({ now: now(), actor: `user:${sessionOf(c).user.id}`, workspaceId: sessionOf(c).workspaceId });
+
+  app.post("/v1/workspace/load", (c) => complete(c, loadSample(db, scoped(c))));
+  app.post("/v1/workspace/reset", (c) => complete(c, resetWorkspace(db, scoped(c))));
 
   app.get("/v1/receipts/:id", (c) => {
-    const receipt = readReceipt(db, c.req.param("id"));
+    const receipt = readReceipt(db, c.req.param("id"), sessionOf(c).workspaceId);
     if (!receipt) return c.json(failure("E_NOT_FOUND", "Unknown receipt."), 404);
     return c.json(receipt);
   });
@@ -171,40 +286,36 @@ export function createApp(options: ApiOptions) {
     const body = await readJson(c.req.raw);
     const parsed = editSchema.safeParse(body);
     if (!parsed.success) return invalid(c, parsed.error);
-    return complete(c, editFact(db, c.req.param("id"), parsed.data.statement, { now: now(), actor }));
+    return complete(c, editFact(db, c.req.param("id"), parsed.data.statement, scoped(c)));
   });
 
   app.post("/v1/facts/:id/decision", async (c) => {
     const body = await readJson(c.req.raw);
     const parsed = decisionSchema.safeParse(body);
     if (!parsed.success) return invalid(c, parsed.error);
-    return complete(c, decideFact(db, c.req.param("id"), parsed.data.decision, { now: now(), actor }));
+    return complete(c, decideFact(db, c.req.param("id"), parsed.data.decision, scoped(c)));
   });
 
-  app.post("/v1/baseline/freeze", (c) => complete(c, freezeBaseline(db, { now: now(), actor })));
-
-  app.post("/v1/mission/confirm", (c) => complete(c, confirmMission(db, { now: now(), actor })));
+  app.post("/v1/baseline/freeze", (c) => complete(c, freezeBaseline(db, scoped(c))));
+  app.post("/v1/mission/confirm", (c) => complete(c, confirmMission(db, scoped(c))));
 
   app.post("/v1/mission/decline", async (c) => {
     const body = await readJson(c.req.raw);
     const parsed = declineSchema.safeParse(body);
     if (!parsed.success) return invalid(c, parsed.error);
-    return complete(c, declineMission(db, parsed.data.reason, { now: now(), actor }));
+    return complete(c, declineMission(db, parsed.data.reason, scoped(c)));
   });
 
-  app.post("/v1/mission/advance", (c) => complete(c, advanceMission(db, { now: now(), actor })));
+  app.post("/v1/mission/advance", (c) => complete(c, advanceMission(db, scoped(c))));
 
-  app.post("/v1/approvals/:id/approve", (c) =>
-    complete(c, approveDraft(db, c.req.param("id"), { now: now(), actor }))
-  );
-  app.post("/v1/approvals/:id/undo", (c) =>
-    complete(c, undoApproval(db, c.req.param("id"), { now: now(), actor }))
-  );
+  app.post("/v1/approvals/:id/approve", (c) => complete(c, approveDraft(db, c.req.param("id"), scoped(c))));
+  app.post("/v1/approvals/:id/undo", (c) => complete(c, undoApproval(db, c.req.param("id"), scoped(c))));
   app.post("/v1/approvals/:id/second-intent", (c) =>
-    complete(c, secondIntent(db, c.req.param("id"), { now: now(), actor }))
+    complete(c, secondIntent(db, c.req.param("id"), scoped(c)))
   );
 
   app.get("/v1/events", (c) => {
+    const workspaceId = sessionOf(c).workspaceId;
     const encoder = new TextEncoder();
     let closed = false;
     let heartbeat: ReturnType<typeof setInterval> | undefined;
@@ -213,14 +324,15 @@ export function createApp(options: ApiOptions) {
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
         const write = (event: RevisionEvent) => {
-          if (closed) return;
+          if (closed || event.workspaceId !== workspaceId) return;
           controller.enqueue(encoder.encode(`event: revision\ndata: ${JSON.stringify(event)}\n\n`));
         };
-        const workspace = readWorkspaceRow(db);
+        const workspace = readWorkspaceRow(db, workspaceId);
         write({
-          revision: workspace ? currentRevision(db) : 0,
+          workspaceId,
+          revision: workspace ? currentRevision(db, workspaceId) : 0,
           at: now(),
-          mode: workspace?.mode ?? "sample"
+          mode: workspace?.mode ?? "live"
         });
         unsubscribe = bus.subscribe(write);
         const stop = () => {

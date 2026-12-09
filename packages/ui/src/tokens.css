@@ -668,6 +668,77 @@ body {
   background: none;
 }
 
+/* ---------- forms (auth, settings) ---------- */
+
+.fq-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fq-label {
+  font-family: var(--fq-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fq-slate);
+}
+
+.fq-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid var(--fq-black);
+  border-radius: var(--fq-radius-sm);
+  background: var(--fq-paper);
+  color: var(--fq-ink);
+  font-family: var(--fq-font-ui);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.fq-input:focus-visible {
+  outline: 2px solid var(--fq-black);
+  outline-offset: 2px;
+}
+
+.fq-form-note {
+  margin: 0;
+  color: var(--fq-slate);
+  font-family: var(--fq-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.fq-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--fq-gutter);
+}
+
+.fq-auth__panel {
+  width: min(460px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 36px;
+  background: var(--fq-paper);
+  border: 1px solid var(--fq-black);
+}
+
+.fq-auth__brand {
+  font-family: var(--fq-font-display);
+  font-stretch: 78%;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
 /* ---------- badges and status ---------- */
 
 .fq-badge {

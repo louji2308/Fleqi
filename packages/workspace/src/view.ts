@@ -113,19 +113,46 @@ type ApprovalDbRow = {
 
 export type ViewOptions = { now?: string };
 
-export function readWorkspaceRow(db: DatabaseSync): WorkspaceRow | undefined {
-  return one<WorkspaceRow>(db, "SELECT * FROM workspace LIMIT 1");
+export function readWorkspaceRow(db: DatabaseSync, workspaceId?: string): WorkspaceRow | undefined {
+  if (workspaceId) {
+    return one<WorkspaceRow>(db, "SELECT * FROM workspace WHERE id = ?", workspaceId);
+  }
+  return one<WorkspaceRow>(db, "SELECT * FROM workspace ORDER BY created_at LIMIT 1");
 }
 
-export function latestMission(db: DatabaseSync): MissionRow | undefined {
+export function latestMission(db: DatabaseSync, workspaceId?: string): MissionRow | undefined {
+  if (workspaceId) {
+    return one<MissionRow>(
+      db,
+      "SELECT * FROM mission WHERE workspace_id = ? ORDER BY position DESC LIMIT 1",
+      workspaceId
+    );
+  }
   return one<MissionRow>(db, "SELECT * FROM mission ORDER BY position DESC LIMIT 1");
 }
 
-export function latestClosedMission(db: DatabaseSync): MissionRow | undefined {
+export function latestClosedMission(db: DatabaseSync, workspaceId?: string): MissionRow | undefined {
+  if (workspaceId) {
+    return one<MissionRow>(
+      db,
+      "SELECT * FROM mission WHERE workspace_id = ? AND status = 'closed' ORDER BY position DESC LIMIT 1",
+      workspaceId
+    );
+  }
   return one<MissionRow>(db, "SELECT * FROM mission WHERE status = 'closed' ORDER BY position DESC LIMIT 1");
 }
 
-export function latestAssignedMission(db: DatabaseSync): MissionRow | undefined {
+export function latestAssignedMission(db: DatabaseSync, workspaceId?: string): MissionRow | undefined {
+  if (workspaceId) {
+    return one<MissionRow>(
+      db,
+      `SELECT m.* FROM mission m
+       WHERE m.workspace_id = ?
+         AND EXISTS (SELECT 1 FROM assignment a WHERE a.mission_id = m.id)
+       ORDER BY m.position DESC LIMIT 1`,
+      workspaceId
+    );
+  }
   return one<MissionRow>(
     db,
     `SELECT m.* FROM mission m
@@ -170,8 +197,8 @@ function factReceipt(
   return receipt.receipt_id;
 }
 
-export function buildView(db: DatabaseSync): WorkspaceView {
-  const workspace = readWorkspaceRow(db);
+export function buildView(db: DatabaseSync, workspaceId?: string): WorkspaceView {
+  const workspace = readWorkspaceRow(db, workspaceId);
   if (!workspace) throw new Error("workspace is not seeded");
 
   const metricVersion = readPolicy(db, "metric.version");
@@ -187,7 +214,7 @@ export function buildView(db: DatabaseSync): WorkspaceView {
     match_rate: number;
     as_of: string;
     weakest: number;
-  }>(db, "SELECT id, kind, label, match_rate, as_of, weakest FROM source ORDER BY position").map((row) => ({
+  }>(db, "SELECT id, kind, label, match_rate, as_of, weakest FROM source WHERE workspace_id = ? ORDER BY position", workspace.id).map((row) => ({
     id: row.id,
     kind: row.kind,
     label: row.label,
@@ -197,7 +224,7 @@ export function buildView(db: DatabaseSync): WorkspaceView {
     ...(row.weakest ? { weakest: true } : {})
   }));
 
-  const factRows = rows<FactDbRow>(db, "SELECT * FROM fact ORDER BY position").map<FactRow>((fact) => ({
+  const factRows = rows<FactDbRow>(db, "SELECT * FROM fact WHERE workspace_id = ? ORDER BY position", workspace.id).map<FactRow>((fact) => ({
     id: fact.id,
     statement: fact.statement,
     sourceLabel: fact.source_label,
@@ -214,8 +241,8 @@ export function buildView(db: DatabaseSync): WorkspaceView {
   }));
 
   const stats = activationStats(db, workspace.id, windowStart, windowEnd);
-  const mission = latestMission(db);
-  const closedMission = latestClosedMission(db);
+  const mission = latestMission(db, workspace.id);
+  const closedMission = latestClosedMission(db, workspace.id);
 
   const findingReceipt = issueReceipt(db, workspace.id, workspace.fixture_sha256, workspace.revision, {
     kind: "query",
@@ -692,7 +719,7 @@ function policyLabel(key: string): string {
   return labels[key] ?? key;
 }
 
-export function capabilitySnapshot(db: DatabaseSync): Record<string, boolean> {
-  const view = buildView(db);
+export function capabilitySnapshot(db: DatabaseSync, workspaceId?: string): Record<string, boolean> {
+  const view = buildView(db, workspaceId);
   return view.capabilities;
 }

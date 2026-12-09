@@ -242,6 +242,7 @@ export type WorkspaceErrorCode =
   | "E_HOLDOUT"
   | "E_VALIDATION"
   | "E_FORBIDDEN"
+  | "E_UNAUTHORIZED"
   | "E_CONFLICT";
 
 export type WorkspaceError = {

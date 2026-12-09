@@ -118,10 +118,12 @@ export function issueReceipt(
   return receipt;
 }
 
-export function readReceipt(db: DatabaseSync, receiptId: string): Receipt | null {
-  const row = db.prepare("SELECT receipt_json FROM receipt WHERE id = ?").get(receiptId) as
-    | { receipt_json: string }
-    | undefined;
+export function readReceipt(db: DatabaseSync, receiptId: string, workspaceId?: string): Receipt | null {
+  const row = (
+    workspaceId
+      ? db.prepare("SELECT receipt_json FROM receipt WHERE id = ? AND workspace_id = ?").get(receiptId, workspaceId)
+      : db.prepare("SELECT receipt_json FROM receipt WHERE id = ?").get(receiptId)
+  ) as { receipt_json: string } | undefined;
   return row ? ReceiptSchema.parse(JSON.parse(row.receipt_json)) : null;
 }
 

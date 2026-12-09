@@ -261,6 +261,44 @@ export const MIGRATIONS: Migration[] = [
         detail TEXT NOT NULL
       );
     `
+  },
+  {
+    version: 2,
+    name: "accounts, memberships and sessions",
+    sql: `
+      -- writer: identity
+      CREATE TABLE app_user (
+        id TEXT PRIMARY KEY,
+        email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+        name TEXT NOT NULL,
+        password_hash TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+
+      -- writer: identity (membership grants a user access to a workspace)
+      CREATE TABLE workspace_membership (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
+        role TEXT NOT NULL CHECK (role IN ('owner','member')),
+        created_at TEXT NOT NULL,
+        UNIQUE (user_id, workspace_id)
+      );
+      CREATE INDEX idx_membership_workspace ON workspace_membership (workspace_id);
+
+      -- writer: identity (only the SHA-256 hash of the cookie token is stored)
+      CREATE TABLE session (
+        id TEXT PRIMARY KEY,
+        token_hash TEXT NOT NULL UNIQUE,
+        user_id TEXT NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
+        created_at TEXT NOT NULL,
+        expires_at TEXT NOT NULL,
+        last_seen_at TEXT NOT NULL
+      );
+      CREATE INDEX idx_session_user ON session (user_id);
+      CREATE INDEX idx_session_expiry ON session (expires_at);
+    `
   }
 ];
 

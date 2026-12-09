@@ -11,7 +11,7 @@ import {
   countTouches
 } from "./queries.js";
 import { buildView, latestMission } from "./view.js";
-import { SEED_VERSION, WORKSPACE_ID, seedWorkspace, isSeeded } from "./seed.js";
+import { SEED_VERSION, WORKSPACE_ID, fillWorkspaceWithSample } from "./seed.js";
 import { canonicalJson, sha256Hex, uuidFromHex } from "./hash.js";
 
 /**
@@ -23,22 +23,23 @@ import { canonicalJson, sha256Hex, uuidFromHex } from "./hash.js";
  * apply.
  */
 
-export type CommandOptions = { now?: string; actor?: string };
+export type CommandOptions = { now?: string; actor?: string; workspaceId?: string };
 
 const nowOf = (options: CommandOptions) => options.now ?? new Date().toISOString();
 const actorOf = (options: CommandOptions) => options.actor ?? "actor:founder";
+const wsOf = (options: CommandOptions) => options.workspaceId ?? WORKSPACE_ID;
 
 function fail(code: WorkspaceError["code"], message: string, detail?: WorkspaceError["detail"]): CommandResult<never> {
   return { ok: false, error: { code, message, ...(detail ? { detail } : {}) } };
 }
 
-function workspaceRevision(db: DatabaseSync): number {
-  const row = one<{ revision: number }>(db, "SELECT revision FROM workspace LIMIT 1");
+function workspaceRevision(db: DatabaseSync, workspaceId: string): number {
+  const row = one<{ revision: number }>(db, "SELECT revision FROM workspace WHERE id = ?", workspaceId);
   return row?.revision ?? 0;
 }
 
-function bump(db: DatabaseSync, at: string, actor: string, action: string, detail: string): void {
-  db.prepare("UPDATE workspace SET revision = revision + 1 WHERE id = ?").run(WORKSPACE_ID);
+function bump(db: DatabaseSync, workspaceId: string, at: string, actor: string, action: string, detail: string): void {
+  db.prepare("UPDATE workspace SET revision = revision + 1 WHERE id = ?").run(workspaceId);
   db.prepare("INSERT INTO decision_log (at, actor, action, detail) VALUES (?, ?, ?, ?)").run(
     at,
     actor,
@@ -60,51 +61,49 @@ function transaction<T>(db: DatabaseSync, work: () => CommandResult<T>): Command
   }
 }
 
-function view(db: DatabaseSync): CommandResult<WorkspaceView> {
-  return { ok: true, value: buildView(db) };
+function view(db: DatabaseSync, workspaceId: string): CommandResult<WorkspaceView> {
+  return { ok: true, value: buildView(db, workspaceId) };
 }
 
-/** Idempotent bootstrap: seeds only when the database is empty. */
+/** Fill the current workspace with the labelled sample; refuses if it holds data. */
 export function loadSample(db: DatabaseSync, options: CommandOptions = {}): CommandResult<WorkspaceView> {
   return transaction(db, () => {
-    if (isSeeded(db)) {
-      return fail("E_STATE", "The workspace already holds a sample dataset.", {
-        hint: "Use reset to replace it."
+    const at = nowOf(options);
+    const workspaceId = wsOf(options);
+    const exists = one<{ id: string }>(db, "SELECT id FROM workspace WHERE id = ?", workspaceId);
+    if (!exists) return fail("E_NOT_FOUND", "Workspace not found.");
+    const existing = one<{ n: number }>(
+      db,
+      "SELECT COUNT(*) AS n FROM account WHERE workspace_id = ?",
+      workspaceId
+    );
+    if (Number(existing?.n ?? 0) > 0) {
+      return fail("E_STATE", "This workspace already holds data.", {
+        hint: "Use reset for the sample, or connect a source."
       });
     }
-    seedWorkspace(db, { databasePath: ":memory:", now: nowOf(options), transaction: false });
-    bump(db, nowOf(options), actorOf(options), "workspace.load", "Sample workspace loaded.");
-    return view(db);
+    fillWorkspaceWithSample(db, { workspaceId, now: at });
+    bump(db, workspaceId, at, actorOf(options), "workspace.load", `Labelled sample ${SEED_VERSION} loaded.`);
+    return view(db, workspaceId);
   });
 }
 
+/**
+ * Reset the labelled sample. A live workspace is never wiped here: real rows
+ * are deleted only through an authorised data action (DR-05 / ES-01).
+ */
 export function resetWorkspace(db: DatabaseSync, options: CommandOptions = {}): CommandResult<WorkspaceView> {
   return transaction(db, () => {
     const at = nowOf(options);
-    for (const table of [
-      "reply",
-      "touch",
-      "approval_intent",
-      "approval",
-      "draft",
-      "task",
-      "assignment",
-      "mission",
-      "invoice",
-      "usage_event",
-      "account",
-      "source",
-      "fact",
-      "receipt",
-      "policy_config",
-      "decision_log",
-      "workspace"
-    ]) {
-      db.exec(`DELETE FROM ${table}`);
+    const workspaceId = wsOf(options);
+    const workspace = one<{ mode: string }>(db, "SELECT mode FROM workspace WHERE id = ?", workspaceId);
+    if (!workspace) return fail("E_NOT_FOUND", "Workspace not found.");
+    if (workspace.mode !== "sample") {
+      return fail("E_STATE", "Only the labelled sample can be reset; a live workspace is never wiped here.");
     }
-    seedWorkspace(db, { databasePath: ":memory:", now: at, transaction: false });
-    bump(db, at, actorOf(options), "workspace.reset", `Restricted reset to ${SEED_VERSION}; previous rows deleted.`);
-    return view(db);
+    fillWorkspaceWithSample(db, { workspaceId, now: at });
+    bump(db, workspaceId, at, actorOf(options), "workspace.reset", `Restricted reset to ${SEED_VERSION}.`);
+    return view(db, workspaceId);
   });
 }
 
@@ -116,7 +115,11 @@ export function editFact(
 ): CommandResult<WorkspaceView> {
   return transaction(db, () => {
     const at = nowOf(options);
-    const ws = one<{ baseline_frozen_at: string | null }>(db, "SELECT baseline_frozen_at FROM workspace LIMIT 1");
+    const ws = one<{ baseline_frozen_at: string | null }>(
+      db,
+      "SELECT baseline_frozen_at FROM workspace WHERE id = ?",
+      wsOf(options)
+    );
     if (ws?.baseline_frozen_at) {
       return fail("E_STATE", "The baseline is frozen; edits would break the confirmed facts.", {
         hint: "Reset the workspace to run a new analysis."
@@ -126,15 +129,18 @@ export function editFact(
     if (trimmed.length < 10) {
       return fail("E_VALIDATION", "A fact statement needs at least 10 characters.");
     }
-    const existing = one<{ id: string }>(db, "SELECT id FROM fact WHERE id = ?", factId);
-    if (!existing) return fail("E_NOT_FOUND", `Unknown fact: ${factId}`);
-    db.prepare("UPDATE fact SET statement = ?, status = 'proposed', updated_at = ? WHERE id = ?").run(
-      trimmed,
-      at,
-      factId
+    const existing = one<{ id: string }>(
+      db,
+      "SELECT id FROM fact WHERE id = ? AND workspace_id = ?",
+      factId,
+      wsOf(options)
     );
-    bump(db, at, actorOf(options), "fact.edit", `${factId} edited; requires re-confirmation.`);
-    return view(db);
+    if (!existing) return fail("E_NOT_FOUND", `Unknown fact: ${factId}`);
+    db.prepare(
+      "UPDATE fact SET statement = ?, status = 'proposed', updated_at = ? WHERE id = ? AND workspace_id = ?"
+    ).run(trimmed, at, factId, wsOf(options));
+    bump(db, wsOf(options), at, actorOf(options), "fact.edit", `${factId} edited; requires re-confirmation.`);
+    return view(db, wsOf(options));
   });
 }
 
@@ -146,57 +152,86 @@ export function decideFact(
 ): CommandResult<WorkspaceView> {
   return transaction(db, () => {
     const at = nowOf(options);
-    const ws = one<{ baseline_frozen_at: string | null }>(db, "SELECT baseline_frozen_at FROM workspace LIMIT 1");
+    const ws = one<{ baseline_frozen_at: string | null }>(
+      db,
+      "SELECT baseline_frozen_at FROM workspace WHERE id = ?",
+      wsOf(options)
+    );
     if (ws?.baseline_frozen_at) {
       return fail("E_STATE", "The baseline is frozen; facts can no longer change.");
     }
-    const existing = one<{ id: string; status: string }>(db, "SELECT id, status FROM fact WHERE id = ?", factId);
+    const existing = one<{ id: string; status: string }>(
+      db,
+      "SELECT id, status FROM fact WHERE id = ? AND workspace_id = ?",
+      factId,
+      wsOf(options)
+    );
     if (!existing) return fail("E_NOT_FOUND", `Unknown fact: ${factId}`);
-    if (existing.status === decision) return view(db);
-    db.prepare("UPDATE fact SET status = ?, updated_at = ? WHERE id = ?").run(decision, at, factId);
-    bump(db, at, actorOf(options), `fact.${decision}`, factId);
-    return view(db);
+    if (existing.status === decision) return view(db, wsOf(options));
+    db.prepare(
+      "UPDATE fact SET status = ?, updated_at = ? WHERE id = ? AND workspace_id = ?"
+    ).run(decision, at, factId, wsOf(options));
+    bump(db, wsOf(options), at, actorOf(options), `fact.${decision}`, factId);
+    return view(db, wsOf(options));
   });
 }
 
 export function freezeBaseline(db: DatabaseSync, options: CommandOptions = {}): CommandResult<WorkspaceView> {
   return transaction(db, () => {
     const at = nowOf(options);
-    const ws = one<{ baseline_frozen_at: string | null }>(db, "SELECT baseline_frozen_at FROM workspace LIMIT 1");
+    const workspaceId = wsOf(options);
+    const ws = one<{ baseline_frozen_at: string | null }>(
+      db,
+      "SELECT baseline_frozen_at FROM workspace WHERE id = ?",
+      workspaceId
+    );
     if (ws?.baseline_frozen_at) {
       return fail("E_STATE", "The baseline is already frozen.");
     }
-    const pending = one<{ n: number }>(db, "SELECT COUNT(*) AS n FROM fact WHERE status = 'proposed'");
+    const pending = one<{ n: number }>(
+      db,
+      "SELECT COUNT(*) AS n FROM fact WHERE workspace_id = ? AND status = 'proposed'",
+      workspaceId
+    );
     if (Number(pending?.n ?? 0) > 0) {
       return fail("E_STATE", "Every fact must be confirmed or rejected before the baseline freezes.", {
         pendingFacts: Number(pending?.n ?? 0)
       });
     }
-    const confirmed = one<{ n: number }>(db, "SELECT COUNT(*) AS n FROM fact WHERE status = 'confirmed'");
+    const confirmed = one<{ n: number }>(
+      db,
+      "SELECT COUNT(*) AS n FROM fact WHERE workspace_id = ? AND status = 'confirmed'",
+      workspaceId
+    );
     if (Number(confirmed?.n ?? 0) === 0) {
       return fail("E_STATE", "At least one fact must be confirmed.");
     }
-    db.prepare("UPDATE workspace SET baseline_frozen_at = ? WHERE id = ?").run(at, WORKSPACE_ID);
-    bump(db, at, actorOf(options), "baseline.freeze", "Fact baseline frozen.");
-    return view(db);
+    db.prepare("UPDATE workspace SET baseline_frozen_at = ? WHERE id = ?").run(at, workspaceId);
+    bump(db, workspaceId, at, actorOf(options), "baseline.freeze", "Fact baseline frozen.");
+    return view(db, workspaceId);
   });
 }
 
 export function confirmMission(db: DatabaseSync, options: CommandOptions = {}): CommandResult<WorkspaceView> {
   return transaction(db, () => {
     const at = nowOf(options);
-    const mission = latestMission(db);
+    const workspaceId = wsOf(options);
+    const mission = latestMission(db, workspaceId);
     if (!mission) return fail("E_NOT_FOUND", "No mission exists.");
     if (mission.status !== "proposed") {
       return fail("E_STATE", `Mission is ${mission.status}; only a proposed mission can be confirmed.`);
     }
-    const ws = one<{ baseline_frozen_at: string | null }>(db, "SELECT baseline_frozen_at FROM workspace LIMIT 1");
+    const ws = one<{ baseline_frozen_at: string | null }>(
+      db,
+      "SELECT baseline_frozen_at FROM workspace WHERE id = ?",
+      workspaceId
+    );
     if (!ws?.baseline_frozen_at) {
       return fail("E_STATE", "Confirm the fact baseline before locking a mission.");
     }
     const windowStart = readPolicy(db, "finding.window_start");
     const windowEnd = readPolicy(db, "finding.window_end");
-    const segment = segmentAccounts(db, WORKSPACE_ID, mission.segment_rule, windowStart, windowEnd);
+    const segment = segmentAccounts(db, workspaceId, mission.segment_rule, windowStart, windowEnd);
     if (segment.length < 4) {
       return fail("E_STATE", `The segment has only ${segment.length} accounts; a split is not possible.`);
     }
@@ -208,7 +243,7 @@ export function confirmMission(db: DatabaseSync, options: CommandOptions = {}): 
     for (const item of split) {
       insert.run(
         uuidFromHex(sha256Hex(`assignment/${mission.id}/${item.account.id}`)),
-        WORKSPACE_ID,
+        workspaceId,
         mission.id,
         item.account.id,
         item.arm,
@@ -218,12 +253,13 @@ export function confirmMission(db: DatabaseSync, options: CommandOptions = {}): 
     db.prepare("UPDATE mission SET status = 'confirmed', confirmed_at = ? WHERE id = ?").run(at, mission.id);
     bump(
       db,
+      workspaceId,
       at,
       actorOf(options),
       "mission.confirm",
       `${mission.id}: ${split.length} accounts split ${split.filter((s) => s.arm === "holdout").length} holdout / ${split.filter((s) => s.arm === "control").length} control / ${split.filter((s) => s.arm === "treatment").length} treatment.`
     );
-    return view(db);
+    return view(db, workspaceId);
   });
 }
 
@@ -234,7 +270,7 @@ export function declineMission(
 ): CommandResult<WorkspaceView> {
   return transaction(db, () => {
     const at = nowOf(options);
-    const mission = latestMission(db);
+    const mission = latestMission(db, wsOf(options));
     if (!mission) return fail("E_NOT_FOUND", "No mission exists.");
     if (mission.status !== "proposed") {
       return fail("E_STATE", `Mission is ${mission.status}; only a proposed mission can be declined.`);
@@ -246,8 +282,8 @@ export function declineMission(
       trimmed,
       mission.id
     );
-    bump(db, at, actorOf(options), "mission.decline", `${mission.id}: ${trimmed}`);
-    return view(db);
+    bump(db, wsOf(options), at, actorOf(options), "mission.decline", `${mission.id}: ${trimmed}`);
+    return view(db, wsOf(options));
   });
 }
 
@@ -261,11 +297,16 @@ type ApprovalContext = {
   state: string;
 };
 
-function readApproval(db: DatabaseSync, approvalId: string): ApprovalContext | undefined {
-  return one<ApprovalContext>(db, "SELECT * FROM approval WHERE id = ?", approvalId);
+function readApproval(db: DatabaseSync, approvalId: string, workspaceId: string): ApprovalContext | undefined {
+  return one<ApprovalContext>(
+    db,
+    "SELECT * FROM approval WHERE id = ? AND workspace_id = ?",
+    approvalId,
+    workspaceId
+  );
 }
 
-function approvalPayload(db: DatabaseSync, approval: ApprovalContext) {
+function approvalPayload(db: DatabaseSync, approval: ApprovalContext, workspaceId: string) {
   const draft = one<{
     id: string;
     mission_id: string;
@@ -274,7 +315,7 @@ function approvalPayload(db: DatabaseSync, approval: ApprovalContext) {
     body: string;
     footer: string;
     claim_ledger: string;
-  }>(db, "SELECT * FROM draft WHERE id = ?", approval.draft_id);
+  }>(db, "SELECT * FROM draft WHERE id = ? AND workspace_id = ?", approval.draft_id, workspaceId);
   if (!draft) return null;
   return {
     draft_id: draft.id,
@@ -290,8 +331,8 @@ function approvalPayload(db: DatabaseSync, approval: ApprovalContext) {
 }
 
 /** Verify that the stored approval hash still covers the draft the reviewer will see. */
-function bindingStillValid(db: DatabaseSync, approval: ApprovalContext): boolean {
-  const payload = approvalPayload(db, approval);
+function bindingStillValid(db: DatabaseSync, approval: ApprovalContext, workspaceId: string): boolean {
+  const payload = approvalPayload(db, approval, workspaceId);
   return payload !== null && computeBindingHash(payload) === approval.binding_hash;
 }
 
@@ -302,23 +343,29 @@ export function approveDraft(
 ): CommandResult<WorkspaceView> {
   return transaction(db, () => {
     const at = nowOf(options);
-    const approval = readApproval(db, approvalId);
+    const workspaceId = wsOf(options);
+    const approval = readApproval(db, approvalId, workspaceId);
     if (!approval) return fail("E_NOT_FOUND", `Unknown approval: ${approvalId}`);
     if (approval.state === "revoked") return fail("E_STATE", "This approval was revoked. A second intent is required.");
     if (approval.state === "sent") return fail("E_STATE", "This approval was already sent.");
-    if (approval.state === "approved") return view(db);
+    if (approval.state === "approved") return view(db, workspaceId);
     if (Date.parse(at) >= Date.parse(approval.expires_at)) {
       db.prepare("UPDATE approval SET state = 'expired' WHERE id = ?").run(approval.id);
       return fail("E_EXPIRED", "The approval window has expired; review the email again.", {
         expiresAt: approval.expires_at
       });
     }
-    if (!bindingStillValid(db, approval)) {
+    if (!bindingStillValid(db, approval, workspaceId)) {
       db.prepare("UPDATE approval SET state = 'revoked' WHERE id = ?").run(approval.id);
       return fail("E_CONFLICT", "An approved field changed after review; the send is blocked.");
     }
-    const payload = approvalPayload(db, approval)!;
-    const account = one<{ id: string }>(db, "SELECT id FROM account WHERE alias = ?", payload.recipient_alias);
+    const payload = approvalPayload(db, approval, workspaceId)!;
+    const account = one<{ id: string }>(
+      db,
+      "SELECT id FROM account WHERE alias = ? AND workspace_id = ?",
+      payload.recipient_alias,
+      workspaceId
+    );
     if (!account) return fail("E_NOT_FOUND", "The recipient is not in this workspace.");
     const caps = sendCaps(db);
     const usage = capUsage(db, account.id, at);
@@ -332,10 +379,10 @@ export function approveDraft(
     db.prepare(
       `INSERT INTO approval_intent (id, workspace_id, approval_id, kind, state, provider_message_id, created_at)
        VALUES (?, ?, ?, 'initial', 'approved', NULL, ?)`
-    ).run(intentId, WORKSPACE_ID, approval.id, at);
+    ).run(intentId, workspaceId, approval.id, at);
     db.prepare("UPDATE approval SET state = 'approved', approved_at = ? WHERE id = ?").run(at, approval.id);
-    bump(db, at, actorOf(options), "approval.approve", `${approval.id} bound to ${payload.recipient_alias}.`);
-    return view(db);
+    bump(db, workspaceId, at, actorOf(options), "approval.approve", `${approval.id} bound to ${payload.recipient_alias}.`);
+    return view(db, workspaceId);
   });
 }
 
@@ -346,13 +393,14 @@ export function undoApproval(
 ): CommandResult<WorkspaceView> {
   return transaction(db, () => {
     const at = nowOf(options);
-    const approval = readApproval(db, approvalId);
+    const workspaceId = wsOf(options);
+    const approval = readApproval(db, approvalId, workspaceId);
     if (!approval) return fail("E_NOT_FOUND", `Unknown approval: ${approvalId}`);
     const sent = countTouches(db, approval.mission_id);
     if (sent > 0 && approval.state === "sent") {
       return fail("E_STATE", "The message was already picked up by the sender; undo is no longer possible.");
     }
-    if (approval.state === "revoked") return view(db);
+    if (approval.state === "revoked") return view(db, workspaceId);
     if (approval.state === "sent") {
       return fail("E_STATE", "The message was already sent; use the suppression path instead.");
     }
@@ -360,14 +408,14 @@ export function undoApproval(
     db.prepare(
       `INSERT INTO approval_intent (id, workspace_id, approval_id, kind, state, provider_message_id, created_at)
        VALUES (?, ?, ?, 'undo', 'revoked', NULL, ?)`
-    ).run(intentId, WORKSPACE_ID, approval.id, at);
+    ).run(intentId, workspaceId, approval.id, at);
     db.prepare("UPDATE approval SET state = 'revoked', revoked_at = ?, undo_intent_id = ? WHERE id = ?").run(
       at,
       intentId,
       approval.id
     );
-    bump(db, at, actorOf(options), "approval.undo", `${approval.id} revoked before pickup.`);
-    return view(db);
+    bump(db, workspaceId, at, actorOf(options), "approval.undo", `${approval.id} revoked before pickup.`);
+    return view(db, workspaceId);
   });
 }
 
@@ -378,7 +426,8 @@ export function secondIntent(
 ): CommandResult<WorkspaceView> {
   return transaction(db, () => {
     const at = nowOf(options);
-    const approval = readApproval(db, approvalId);
+    const workspaceId = wsOf(options);
+    const approval = readApproval(db, approvalId, workspaceId);
     if (!approval) return fail("E_NOT_FOUND", `Unknown approval: ${approvalId}`);
     if (approval.state !== "revoked") {
       return fail("E_STATE", "A second intent is only available after an undo.");
@@ -389,11 +438,16 @@ export function secondIntent(
         expiresAt: approval.expires_at
       });
     }
-    if (!bindingStillValid(db, approval)) {
+    if (!bindingStillValid(db, approval, workspaceId)) {
       return fail("E_CONFLICT", "The draft changed after the second review started.");
     }
-    const payload = approvalPayload(db, approval)!;
-    const account = one<{ id: string }>(db, "SELECT id FROM account WHERE alias = ?", payload.recipient_alias);
+    const payload = approvalPayload(db, approval, workspaceId)!;
+    const account = one<{ id: string }>(
+      db,
+      "SELECT id FROM account WHERE alias = ? AND workspace_id = ?",
+      payload.recipient_alias,
+      workspaceId
+    );
     if (!account) return fail("E_NOT_FOUND", "The recipient is not in this workspace.");
     const caps = sendCaps(db);
     const usage = capUsage(db, account.id, at);
@@ -407,12 +461,12 @@ export function secondIntent(
     db.prepare(
       `INSERT INTO approval_intent (id, workspace_id, approval_id, kind, state, provider_message_id, created_at)
        VALUES (?, ?, ?, 'second', 'approved', NULL, ?)`
-    ).run(intentId, WORKSPACE_ID, approval.id, at);
+    ).run(intentId, workspaceId, approval.id, at);
     db.prepare(
       "UPDATE approval SET state = 'approved', approved_at = ?, second_intent_id = ? WHERE id = ?"
     ).run(at, intentId, approval.id);
-    bump(db, at, actorOf(options), "approval.second_intent", `${approval.id} re-approved by a second review.`);
-    return view(db);
+    bump(db, workspaceId, at, actorOf(options), "approval.second_intent", `${approval.id} re-approved by a second review.`);
+    return view(db, workspaceId);
   });
 }
 
@@ -425,7 +479,8 @@ export function secondIntent(
 export function advanceMission(db: DatabaseSync, options: CommandOptions = {}): CommandResult<WorkspaceView> {
   return transaction(db, () => {
     const at = nowOf(options);
-    const mission = latestMission(db);
+    const workspaceId = wsOf(options);
+    const mission = latestMission(db, workspaceId);
     if (!mission) return fail("E_NOT_FOUND", "No mission exists.");
     if (mission.status !== "confirmed" && mission.status !== "running") {
       return fail("E_STATE", `Mission is ${mission.status}; confirm it before running the window.`);
@@ -474,7 +529,7 @@ export function advanceMission(db: DatabaseSync, options: CommandOptions = {}): 
       const sentAt = new Date(Date.parse(at) + index * 1500).toISOString();
       insertTouch.run(
         uuidFromHex(sha256Hex(`touch/${mission.id}/${account.account_id}/${approval.id}`)),
-        WORKSPACE_ID,
+        workspaceId,
         mission.id,
         account.account_id,
         approval.id,
@@ -516,14 +571,14 @@ export function advanceMission(db: DatabaseSync, options: CommandOptions = {}): 
       const paidAt = new Date(Date.parse(at) + (1 + Math.floor(next() * 10)) * 24 * 60 * 60 * 1000).toISOString();
       insertEvent.run(
         uuidFromHex(sha256Hex(`paid/${mission.id}/${target.accountId}`)),
-        WORKSPACE_ID,
+        workspaceId,
         target.accountId,
         paidAt,
         JSON.stringify({ simulated: true })
       );
       insertInvoice.run(
         uuidFromHex(sha256Hex(`invoice/${mission.id}/${target.accountId}`)),
-        WORKSPACE_ID,
+        workspaceId,
         target.accountId,
         4900,
         "2027-01",
@@ -538,7 +593,7 @@ export function advanceMission(db: DatabaseSync, options: CommandOptions = {}): 
     treatment.slice(0, 5).forEach((account, index) => {
       insertReply.run(
         uuidFromHex(sha256Hex(`reply/${mission.id}/${account.account_id}`)),
-        WORKSPACE_ID,
+        workspaceId,
         account.account_id,
         uuidFromHex(sha256Hex(`touch/${mission.id}/${account.account_id}/${approval.id}`)),
         index < 2 ? "positive" : "neutral",
@@ -550,20 +605,21 @@ export function advanceMission(db: DatabaseSync, options: CommandOptions = {}): 
     db.prepare("UPDATE mission SET status = 'closed', closed_at = ? WHERE id = ?").run(at, mission.id);
     bump(
       db,
+      workspaceId,
       at,
       actorOf(options),
       "mission.advance",
       `${mission.id}: ${sent} simulated sends, ${capped} cap refusals, ${targets.length} simulated purchase attempts.`
     );
-    return view(db);
+    return view(db, workspaceId);
   });
 }
 
 /** Exposed for the API health/read paths. */
-export function currentRevision(db: DatabaseSync): number {
-  return workspaceRevision(db);
+export function currentRevision(db: DatabaseSync, workspaceId: string): number {
+  return workspaceRevision(db, workspaceId);
 }
 
-export function currentPayloadHash(db: DatabaseSync, draftId: string): string {
-  return sha256Hex(canonicalJson({ draftId, revision: workspaceRevision(db) }));
+export function currentPayloadHash(db: DatabaseSync, draftId: string, workspaceId: string): string {
+  return sha256Hex(canonicalJson({ draftId, revision: workspaceRevision(db, workspaceId) }));
 }

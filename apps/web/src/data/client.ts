@@ -8,8 +8,9 @@ import type { WorkspaceError, WorkspaceView } from "@fleqi/workspace/contract";
  * view the server returns. A refused command leaves the previous view intact
  * and surfaces a typed error.
  *
- * `initial()` performs the "empty workspace" bootstrap once: if the store has
- * no workspace yet, it loads the versioned sample and returns it.
+ * `initial()` never loads data by itself. An empty workspace answers 409 and a
+ * missing session answers 401; both are surfaced to the caller so the UI can
+ * render onboarding or the sign-in screen instead of defaulting to a sample.
  */
 
 export type WorkspaceCommand =
@@ -29,8 +30,28 @@ export type CommandOutcome =
   | { ok: true; view: WorkspaceView }
   | { ok: false; error: WorkspaceError };
 
+export type SessionInfo = {
+  user: { id: string; email: string; name: string };
+  workspaceId: string;
+  expiresAt: string;
+};
+
+export type AuthInput = {
+  email: string;
+  password: string;
+  name?: string;
+  workspaceName?: string;
+};
+
 export type WorkspaceClient = {
   initial(): Promise<WorkspaceView>;
+  /** Current signed-in session, or null when there is none. */
+  session?(): Promise<SessionInfo | null>;
+  /** Whether the first-account sign-up is still open. */
+  status?(): Promise<{ signupOpen: boolean }>;
+  signup?(input: AuthInput & { name: string }): Promise<SessionInfo>;
+  signin?(input: AuthInput): Promise<SessionInfo>;
+  signout?(): Promise<void>;
   run(command: WorkspaceCommand): Promise<CommandOutcome>;
   /** Revision stream. Returns an unsubscribe function. */
   subscribe(onRevision: (revision: number) => void): () => void;
@@ -39,12 +60,19 @@ export type WorkspaceClient = {
 export class ApiError extends Error {
   readonly code: WorkspaceError["code"];
   readonly status: number;
+  readonly detail: WorkspaceError["detail"];
 
-  constructor(message: string, code: WorkspaceError["code"] = "E_STATE", status = 0) {
+  constructor(
+    message: string,
+    code: WorkspaceError["code"] = "E_STATE",
+    status = 0,
+    detail: WorkspaceError["detail"] = undefined
+  ) {
     super(message);
     this.name = "ApiError";
     this.code = code;
     this.status = status;
+    this.detail = detail;
   }
 }
 
@@ -96,6 +124,17 @@ function isFailure(value: unknown): value is ApiFailure {
   );
 }
 
+async function finishAuth(response: Response): Promise<SessionInfo> {
+  const payload = await parse(response);
+  if (isFailure(payload)) {
+    throw new ApiError(payload.error.message, payload.error.code, response.status, payload.error.detail);
+  }
+  if (!response.ok || !payload || typeof payload !== "object" || !("user" in payload)) {
+    throw new ApiError(`The sign-in request failed (HTTP ${response.status}).`, "E_STATE", response.status);
+  }
+  return payload as SessionInfo;
+}
+
 async function parse(response: Response): Promise<unknown> {
   const text = await response.text();
   if (text.trim().length === 0) return null;
@@ -117,6 +156,7 @@ export function createHttpClient(base = import.meta.env.VITE_API_BASE ?? ""): Wo
   async function request(path: string, init?: RequestInit): Promise<Response> {
     return fetch(`${prefix}${path}`, {
       ...init,
+      credentials: "include",
       headers: {
         accept: "application/json",
         ...(init?.body ? { "content-type": "application/json" } : {}),
@@ -155,20 +195,57 @@ export function createHttpClient(base = import.meta.env.VITE_API_BASE ?? ""): Wo
       if (response.ok && payload && typeof payload === "object" && "viewVersion" in payload) {
         return payload as WorkspaceView;
       }
-      if (response.status === 409 && isFailure(payload) && payload.error.code === "E_STATE") {
-        const loaded = await run({ type: "loadSample" });
-        if (loaded.ok) return loaded.view;
-        throw new ApiError(loaded.error.message, loaded.error.code, response.status);
+      if (isFailure(payload)) {
+        throw new ApiError(payload.error.message, payload.error.code, response.status, payload.error.detail);
       }
-      if (isFailure(payload)) throw new ApiError(payload.error.message, payload.error.code, response.status);
       throw new ApiError(`Could not load the workspace (HTTP ${response.status}).`, "E_STATE", response.status);
+    },
+
+    async session() {
+      const response = await request("/v1/auth/session");
+      if (response.status === 401) return null;
+      const payload = await parse(response);
+      if (isFailure(payload)) throw new ApiError(payload.error.message, payload.error.code, response.status);
+      if (!response.ok || !payload || typeof payload !== "object" || !("user" in payload)) {
+        throw new ApiError(`Could not read the session (HTTP ${response.status}).`, "E_STATE", response.status);
+      }
+      return payload as SessionInfo;
+    },
+
+    async status() {
+      const response = await request("/v1/auth/status");
+      const payload = await parse(response);
+      if (!response.ok || !payload || typeof payload !== "object" || !("signupOpen" in payload)) {
+        return { signupOpen: false };
+      }
+      return { signupOpen: Boolean((payload as { signupOpen: unknown }).signupOpen) };
+    },
+
+    async signup(input) {
+      const response = await request("/v1/auth/signup", {
+        method: "POST",
+        body: JSON.stringify(input)
+      });
+      return finishAuth(response);
+    },
+
+    async signin(input) {
+      const response = await request("/v1/auth/signin", {
+        method: "POST",
+        body: JSON.stringify(input)
+      });
+      return finishAuth(response);
+    },
+
+    async signout() {
+      await request("/v1/auth/signout", { method: "POST" });
     },
 
     run,
 
     subscribe(onRevision) {
       if (typeof EventSource === "undefined") return () => {};
-      const source = new EventSource(`${prefix}/v1/events`);
+      const source = new EventSource(`${prefix}/v1/events`, { withCredentials: true });
       const handler = (event: MessageEvent<string>) => {
         try {
           const data = JSON.parse(event.data) as { revision?: number };

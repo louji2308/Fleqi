@@ -3,6 +3,7 @@ import {
   approveDraft,
   buildView,
   confirmMission,
+  createEmptyWorkspace,
   decideFact,
   declineMission,
   editFact,
@@ -11,7 +12,8 @@ import {
   openDatabase,
   resetWorkspace,
   secondIntent,
-  undoApproval
+  undoApproval,
+  WORKSPACE_ID
 } from "@fleqi/workspace";
 import type { WorkspaceView } from "@fleqi/workspace/contract";
 import type { CommandOutcome, WorkspaceClient, WorkspaceCommand } from "../src/data/client";
@@ -33,6 +35,7 @@ export type Harness = {
 
 export function createHarness(): Harness {
   const db = openDatabase(":memory:");
+  createEmptyWorkspace(db, { workspaceId: WORKSPACE_ID, name: "Kestrel", founder: "Priya", now: TEST_NOW });
   const seeded = loadSample(db, { now: TEST_NOW });
   if (!seeded.ok) throw new Error(seeded.error.message);
 

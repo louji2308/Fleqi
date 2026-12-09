@@ -1,6 +1,7 @@
 export * from "./contract.js";
 export * from "./hash.js";
 export * from "./db.js";
+export * from "./auth.js";
 export * from "./policy.js";
 export * from "./queries.js";
 export * from "./seed.js";

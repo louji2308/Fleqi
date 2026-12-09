@@ -124,10 +124,18 @@ dependency: identity → ingestion → execution → measurement → durability 
 visual pass. An item is `[x]` only when the simulated path is no longer the
 active path and a real run is attached.
 
-- [ ] **P-6.1 Auth + tenancy** — real sign-up/sign-in (session cookies), user and
-  workspace membership tables, every route and query scoped by `workspace_id`
-  from the session (never from the request body). Demo workspace accessible
-  only through an explicit, labelled sample action.
+- [x] **P-6.1 Auth + tenancy** — real sign-up/sign-in (session cookies, scrypt
+  password hashes, only token hashes stored), `app_user` / `workspace_membership`
+  / `session` tables (migration 2), every route and query scoped by `workspace_id`
+  from the session (never from the request body), SSE filtered per workspace.
+  The first account owns a real **empty** workspace (`mode = live`,
+  `fixture_id = none`); the Kestrel sample is loaded only by the explicit,
+  labelled "Load the labelled sample" action, and reset refuses a live
+  workspace. No sample is seeded at boot. Evidence: `@fleqi/api` 12 tests
+  (session required, signup, empty workspace, cross-tenant SSE filter, signout),
+  `node scripts/e2e.mjs` twice from a clean database. Limit: one owner per
+  install; invitations and multi-workspace membership are not built yet and
+  sign-up says so.
 - [ ] **P-6.2 Real source ingestion** — `Connector` interface plus working
   adapters that pull real data and store provenance hashes: CSV/JSON import
   (trials, usage, invoices), Stripe (customers, subscriptions, invoices) and a
@@ -191,3 +199,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-09 | PRODUCT MODE | §0 rule added; P-6 redefined as the real-product build (auth, ingestion, analysis, send, measurement, runner, storage, design pass); demo fixtures explicitly labelled | `00b299f` |
 | 2026-12-09 | P-6.9 (in progress) | tokens, type, nav rail and Today rebuilt from the PDF; fonts self-hosted (Archivo + IBM Plex Mono); `pnpm exec turbo run typecheck build test --force` 45/45, 0 cached | `d76ef19` |
 | 2026-12-09 | P-6.9 (frame pass) | all 10 screens checked against their frames; hero figures on Findings/Results, two-column draft review, bound exact-email document, shared card/table/label system across the rest; turbo 45/45, 0 cached; `node scripts/e2e.mjs` passed twice from a clean database | pending |
+| 2026-12-09 | P-6.1 | real accounts, sessions and tenancy: migration 2, session-scoped API, empty live workspace by default, labelled sample only on demand; `@fleqi/api` 12 tests, turbo 45/45, `node scripts/e2e.mjs` twice | pending |

@@ -118,15 +118,144 @@ export function isSeeded(db: DatabaseSync): boolean {
   return Number(row.n) > 0;
 }
 
-export function seedWorkspace(
+export function workspaceExists(db: DatabaseSync, workspaceId: string): boolean {
+  const row = db.prepare("SELECT COUNT(*) AS n FROM workspace WHERE id = ?").get(workspaceId) as { n: number };
+  return Number(row.n) > 0;
+}
+
+export type SeedOptions = {
+  databasePath?: string;
+  now?: string;
+  transaction?: boolean;
+  /** Fill this workspace instead of the default Kestrel id. */
+  workspaceId?: string;
+  /** Workspace display name when the sample creates the row itself. */
+  name?: string;
+};
+
+function insertWorkspaceRow(
   db: DatabaseSync,
-  options: { databasePath?: string; now?: string; transaction?: boolean } = {}
+  workspaceId: string,
+  name: string,
+  databasePath: string,
+  now: string
 ): void {
-  if (isSeeded(db)) throw new Error("workspace already seeded");
+  db.prepare(
+    `INSERT INTO workspace (id, name, founder, plan, mode, as_of, revision, baseline_frozen_at,
+      fixture_id, rng_seed, fixture_sha256, database_path, created_at)
+     VALUES (?, ?, ?, ?, 'sample', ?, 0, NULL, ?, ?, ?, ?, ?)`
+  ).run(
+    workspaceId,
+    name,
+    "Priya",
+    "Pro • sample plan",
+    AS_OF,
+    `SD-02-kestrel-${SEED_VERSION}`,
+    "kestrel-demo-2026-12-05",
+    sha256Hex(`${SEED_VERSION}|kestrel`),
+    databasePath,
+    now
+  );
+}
+
+/**
+ * Create a real, empty workspace owned by a new account.
+ *
+ * No sample rows are written: the workspace starts with zero accounts, zero
+ * facts and zero missions until the owner connects a source (P-6.2) or
+ * explicitly loads the labelled sample. `fixture_id` records `none` so a
+ * reader can tell an empty real workspace from a simulation.
+ */
+export function createEmptyWorkspace(
+  db: DatabaseSync,
+  input: { workspaceId: string; name: string; founder: string; now?: string; databasePath?: string }
+): void {
+  const now = input.now ?? new Date().toISOString();
+  db.prepare(
+    `INSERT INTO workspace (id, name, founder, plan, mode, as_of, revision, baseline_frozen_at,
+      fixture_id, rng_seed, fixture_sha256, database_path, created_at)
+     VALUES (?, ?, ?, 'Trial', 'live', ?, 0, NULL, 'none', '', ?, ?, ?)`
+  ).run(
+    input.workspaceId,
+    input.name,
+    input.founder,
+    now,
+    sha256Hex("fleqi/workspace/empty"),
+    input.databasePath ?? ":memory:",
+    now
+  );
+}
+
+/**
+ * Replace this workspace's rows with the labelled Kestrel sample.
+ *
+ * The workspace row and its memberships survive, so an authenticated owner
+ * keeps their account. Every row is written under the same workspace id and
+ * the workspace flips to `sample`, which is what the Simulated header reads.
+ */
+export function fillWorkspaceWithSample(
+  db: DatabaseSync,
+  options: { workspaceId: string; now?: string; databasePath?: string }
+): void {
   const now = options.now ?? AS_OF;
+  for (const table of [
+    "reply",
+    "touch",
+    "approval_intent",
+    "approval",
+    "draft",
+    "task",
+    "assignment",
+    "mission",
+    "invoice",
+    "usage_event",
+    "account",
+    "source",
+    "fact",
+    "receipt"
+  ]) {
+    db.prepare(`DELETE FROM ${table} WHERE workspace_id = ?`).run(options.workspaceId);
+  }
+  db.prepare(
+    `UPDATE workspace SET mode = 'sample', as_of = ?, baseline_frozen_at = NULL,
+      fixture_id = ?, rng_seed = ?, fixture_sha256 = ?, database_path = ?
+     WHERE id = ?`
+  ).run(
+    AS_OF,
+    `SD-02-kestrel-${SEED_VERSION}`,
+    "kestrel-demo-2026-12-05",
+    sha256Hex(`${SEED_VERSION}|kestrel`),
+    options.databasePath ?? ":memory:",
+    options.workspaceId
+  );
+  insertSampleRows(db, options.workspaceId, now);
+}
+
+export function seedWorkspace(db: DatabaseSync, options: SeedOptions = {}): void {
+  if (isSeeded(db)) throw new Error("workspace already seeded");
+  const workspaceId = options.workspaceId ?? WORKSPACE_ID;
+  const now = options.now ?? AS_OF;
+  const ownTransaction = options.transaction !== false;
+  if (ownTransaction) db.exec("BEGIN");
+  try {
+    insertWorkspaceRow(
+      db,
+      workspaceId,
+      options.name ?? "Kestrel",
+      options.databasePath ?? ":memory:",
+      now
+    );
+    insertSampleRows(db, workspaceId, now);
+    if (ownTransaction) db.exec("COMMIT");
+  } catch (error) {
+    if (ownTransaction) db.exec("ROLLBACK");
+    throw error;
+  }
+}
+
+function insertSampleRows(db: DatabaseSync, workspaceId: string, now: string): void {
   const rng = mulberry32(`${SEED_VERSION}:kestrel`);
   const accounts = buildAccounts(rng);
-  const ownTransaction = options.transaction !== false;
   const nowMs = Date.parse(now);
   // The current approval window is anchored to the seeding clock, so a fresh
   // demo database always has a live, reviewable 48-hour approval. Historical
@@ -137,37 +266,14 @@ export function seedWorkspace(
   const currentExpiresAt = currentIssuedAt + 48 * 60 * 60 * 1000;
   const currentReminderAt = currentIssuedAt + 24 * 60 * 60 * 1000;
 
-  if (ownTransaction) db.exec("BEGIN");
-  try {
+  for (const policy of POLICY_DEFAULTS) {
     db.prepare(
-      `INSERT INTO workspace (id, name, founder, plan, mode, as_of, revision, baseline_frozen_at,
-        fixture_id, rng_seed, fixture_sha256, database_path, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    ).run(
-      WORKSPACE_ID,
-      "Kestrel",
-      "Priya",
-      "Pro • sample plan",
-      "sample",
-      AS_OF,
-      0,
-      null,
-      `SD-02-kestrel-${SEED_VERSION}`,
-      "kestrel-demo-2026-12-05",
-      sha256Hex(`${SEED_VERSION}|kestrel|${accounts.length}`),
-      options.databasePath ?? ":memory:",
-      now
-    );
+      `INSERT INTO policy_config (key, value, source, updated_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT (key) DO UPDATE SET value = excluded.value, source = excluded.source, updated_at = excluded.updated_at`
+    ).run(policy.key, policy.value, policy.source, now);
+  }
 
-    for (const policy of POLICY_DEFAULTS) {
-      db.prepare("INSERT INTO policy_config (key, value, source, updated_at) VALUES (?, ?, ?, ?)").run(
-        policy.key,
-        policy.value,
-        policy.source,
-        now
-      );
-    }
-
+  {
     const insertAccount = db.prepare(
       `INSERT INTO account (id, workspace_id, alias, seats, signed_up_at, activated_at, cohort, source_as_of)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
@@ -180,7 +286,7 @@ export function seedWorkspace(
     for (const account of accounts) {
       insertAccount.run(
         account.id,
-        WORKSPACE_ID,
+        workspaceId,
         account.alias,
         account.seats,
         account.signedUpAt,
@@ -190,7 +296,7 @@ export function seedWorkspace(
       );
       insertEvent.run(
         eventId(`${account.id}:signup`),
-        WORKSPACE_ID,
+        workspaceId,
         account.id,
         "signup",
         account.signedUpAt,
@@ -199,7 +305,7 @@ export function seedWorkspace(
       if (account.activatedAt) {
         insertEvent.run(
           eventId(`${account.id}:dashboard`),
-          WORKSPACE_ID,
+          workspaceId,
           account.id,
           "dashboard_open",
           account.activatedAt,
@@ -208,7 +314,7 @@ export function seedWorkspace(
         if (rng() < 0.6) {
           insertEvent.run(
             eventId(`${account.id}:project`),
-            WORKSPACE_ID,
+            workspaceId,
             account.id,
             "project_created",
             iso(Date.parse(account.activatedAt) + DAY),
@@ -259,7 +365,7 @@ export function seedWorkspace(
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       ).run(
         fact.id,
-        WORKSPACE_ID,
+        workspaceId,
         position,
         fact.statement,
         fact.sourceLabel,
@@ -283,7 +389,7 @@ export function seedWorkspace(
 
     insertMission.run(
       PRIOR_MISSION_ID,
-      WORKSPACE_ID,
+      workspaceId,
       0,
       "closed",
       "Nudge stalled team trials to create their first project.",
@@ -311,7 +417,7 @@ export function seedWorkspace(
 
     insertMission.run(
       CURRENT_MISSION_ID,
-      WORKSPACE_ID,
+      workspaceId,
       1,
       "proposed",
       "Nudge invited solo accounts to open their first project dashboard.",
@@ -342,12 +448,12 @@ export function seedWorkspace(
        VALUES (?, ?, ?, ?, ?, ?)`
     );
 
-    const teamSegment = segmentAccounts(db, WORKSPACE_ID, "team_stalled", WINDOW_START, WINDOW_END);
+    const teamSegment = segmentAccounts(db, workspaceId, "team_stalled", WINDOW_START, WINDOW_END);
     const priorSplit = planSplit(teamSegment, 0.2);
     for (const item of priorSplit) {
       insertAssignment.run(
         uuidFromHex(sha256Hex(`fleqi/assignment/${PRIOR_MISSION_ID}/${item.account.id}`)),
-        WORKSPACE_ID,
+        workspaceId,
         PRIOR_MISSION_ID,
         item.account.id,
         item.arm,
@@ -357,7 +463,7 @@ export function seedWorkspace(
 
     const treatmentAccounts = priorSplit.filter((item) => item.arm === "treatment").map((item) => item.account);
     const priorLead = treatmentAccounts[0];
-    const currentSegment = segmentAccounts(db, WORKSPACE_ID, "solo_stalled", WINDOW_START, WINDOW_END);
+    const currentSegment = segmentAccounts(db, workspaceId, "solo_stalled", WINDOW_START, WINDOW_END);
     const currentLead = currentSegment[0];
 
     // Drafts and approvals are inserted before the touches that reference them
@@ -376,7 +482,7 @@ export function seedWorkspace(
 
     insertDraft.run(
       PRIOR_DRAFT_ID,
-      WORKSPACE_ID,
+      workspaceId,
       PRIOR_MISSION_ID,
       priorLead?.alias ?? accountAlias(0),
       "A quicker first project",
@@ -405,7 +511,7 @@ export function seedWorkspace(
 
     insertDraft.run(
       CURRENT_DRAFT_ID,
-      WORKSPACE_ID,
+      workspaceId,
       CURRENT_MISSION_ID,
       currentLead?.alias ?? accountAlias(799),
       "A quicker first project",
@@ -459,7 +565,7 @@ export function seedWorkspace(
 
     insertApproval.run(
       PRIOR_APPROVAL_ID,
-      WORKSPACE_ID,
+      workspaceId,
       PRIOR_MISSION_ID,
       PRIOR_DRAFT_ID,
       priorBinding,
@@ -488,7 +594,7 @@ export function seedWorkspace(
 
     insertApproval.run(
       CURRENT_APPROVAL_ID,
-      WORKSPACE_ID,
+      workspaceId,
       CURRENT_MISSION_ID,
       CURRENT_DRAFT_ID,
       currentBinding,
@@ -507,7 +613,7 @@ export function seedWorkspace(
     // second, separately approved message to the same contact, not a reuse.
     insertApproval.run(
       PRIOR_SECOND_APPROVAL_ID,
-      WORKSPACE_ID,
+      workspaceId,
       PRIOR_MISSION_ID,
       PRIOR_DRAFT_ID,
       priorBinding,
@@ -531,7 +637,7 @@ export function seedWorkspace(
       const first = Date.parse("2026-11-21T09:05:00.000Z") + index * 20_000;
       insertTouch.run(
         uuidFromHex(sha256Hex(`fleqi/touch/${account.id}/1`)),
-        WORKSPACE_ID,
+        workspaceId,
         PRIOR_MISSION_ID,
         account.id,
         PRIOR_APPROVAL_ID,
@@ -542,7 +648,7 @@ export function seedWorkspace(
       // gap is respected (ARCH INV-08 / §10.6). It carries its own approval.
       insertTouch.run(
         uuidFromHex(sha256Hex(`fleqi/touch/${account.id}/2`)),
-        WORKSPACE_ID,
+        workspaceId,
         PRIOR_MISSION_ID,
         account.id,
         PRIOR_SECOND_APPROVAL_ID,
@@ -588,7 +694,7 @@ export function seedWorkspace(
       const at = Math.min(Date.parse(entry.from) + (index % 9) * 3600_000, ceiling);
       insertEvent.run(
         eventId(`${entry.account.id}:paid`),
-        WORKSPACE_ID,
+        workspaceId,
         entry.account.id,
         "paid",
         iso(at),
@@ -596,7 +702,7 @@ export function seedWorkspace(
       );
       insertInvoice.run(
         uuidFromHex(sha256Hex(`fleqi/invoice/${entry.account.id}`)),
-        WORKSPACE_ID,
+        workspaceId,
         entry.account.id,
         4900,
         "2026-12",
@@ -614,7 +720,7 @@ export function seedWorkspace(
       const at = Date.parse("2026-11-22T11:00:00.000Z") + index * 6 * 3600_000;
       insertReply.run(
         uuidFromHex(sha256Hex(`fleqi/reply/${account.id}`)),
-        WORKSPACE_ID,
+        workspaceId,
         account.id,
         uuidFromHex(sha256Hex(`fleqi/touch/${account.id}/1`)),
         kind,
@@ -623,14 +729,14 @@ export function seedWorkspace(
       );
     });
 
-    const counts = sourceRowCounts(db, WORKSPACE_ID);
+    const counts = sourceRowCounts(db, workspaceId);
     const insertSource = db.prepare(
       `INSERT INTO source (id, workspace_id, kind, label, row_count, match_rate, as_of, position, weakest)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
     );
-    insertSource.run("src-crm", WORKSPACE_ID, "crm", "CRM accounts", counts.crm, 0.982, AS_OF, 0, 0);
-    insertSource.run("src-usage", WORKSPACE_ID, "usage", "Product usage events", counts.usage, 0.914, AS_OF, 1, 1);
-    insertSource.run("src-billing", WORKSPACE_ID, "billing", "Billing invoices", counts.billing, 0.997, AS_OF, 2, 0);
+    insertSource.run("src-crm", workspaceId, "crm", "CRM accounts", counts.crm, 0.982, AS_OF, 0, 0);
+    insertSource.run("src-usage", workspaceId, "usage", "Product usage events", counts.usage, 0.914, AS_OF, 1, 1);
+    insertSource.run("src-billing", workspaceId, "billing", "Billing invoices", counts.billing, 0.997, AS_OF, 2, 0);
 
     db.prepare("INSERT INTO decision_log (at, actor, action, detail) VALUES (?, ?, ?, ?)").run(
       now,
@@ -641,10 +747,5 @@ export function seedWorkspace(
 
     const holdout = holdoutAggregate(db, PRIOR_MISSION_ID);
     if (holdout.messages !== 0) throw new Error("seed produced a holdout message");
-
-    if (ownTransaction) db.exec("COMMIT");
-  } catch (error) {
-    if (ownTransaction) db.exec("ROLLBACK");
-    throw error;
   }
 }

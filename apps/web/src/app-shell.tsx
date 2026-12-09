@@ -1,5 +1,5 @@
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { useWorkspace } from "./data/workspace";
+import { useCommands, useWorkspace } from "./data/workspace";
 
 const NAV = [
   { to: "/", label: "Today" },
@@ -22,6 +22,7 @@ function clockLabel(iso: string): string {
 
 export function AppShell() {
   const workspace = useWorkspace();
+  const { signOut } = useCommands();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const activeIndex = Math.max(
     0,
@@ -62,6 +63,9 @@ export function AppShell() {
         <div className="fq-nav__foot">
           <span>{workspace.mode === "sample" ? "ASK MODE / SIMULATED" : "ASK MODE / LIVE"}</span>
           <span>EVIDENCE IN MOTION</span>
+          <button type="button" className="fq-btn fq-btn--link" onClick={() => void signOut()}>
+            SIGN OUT
+          </button>
         </div>
       </aside>
 
