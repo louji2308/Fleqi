@@ -23,6 +23,7 @@ import {
   freezeBaseline,
   listIngestKeys,
   loadSample,
+  MIGRATIONS,
   readReceipt,
   readSession,
   readWorkspaceRow,
@@ -189,7 +190,12 @@ export function createApp(options: ApiOptions) {
   // Public: auth endpoints, liveness and the key-authenticated ingest endpoint.
   app.use("/v1/*", async (c, next) => {
     const path = c.req.path;
-    if (path.startsWith("/v1/auth/") || path === "/v1/health" || path === "/v1/ingest/events") {
+    if (
+      path.startsWith("/v1/auth/") ||
+      path === "/v1/health" ||
+      path === "/v1/ready" ||
+      path === "/v1/ingest/events"
+    ) {
       return next();
     }
     const token = getCookie(c, SESSION_COOKIE) ?? "";
@@ -210,6 +216,33 @@ export function createApp(options: ApiOptions) {
       at: now()
     })
   );
+
+  app.get("/v1/ready", (c) => {
+    try {
+      db.prepare("SELECT 1").get();
+      const applied = Number(
+        (db.prepare("SELECT COUNT(*) AS n FROM schema_migration").get() as { n: number }).n
+      );
+      const users = Number((db.prepare("SELECT COUNT(*) AS n FROM app_user").get() as { n: number }).n);
+      if (applied !== MIGRATIONS.length) {
+        return c.json(
+          { ready: false, reason: `schema at ${applied} of ${MIGRATIONS.length} migrations` },
+          503
+        );
+      }
+      return c.json({
+        ready: true,
+        schemaVersion: applied,
+        signupOpen: users === 0,
+        at: now()
+      });
+    } catch (error) {
+      return c.json(
+        { ready: false, reason: error instanceof Error ? error.message : "database unavailable" },
+        503
+      );
+    }
+  });
 
   app.get("/v1/auth/status", (c) => c.json({ signupOpen: countUsers(db) === 0 }));
 

@@ -174,9 +174,16 @@ active path and a real run is attached.
   run real adapters in the queue, and the live path stops using synchronous
   `advanceMission`. Blocked on P-6.2b provider keys, P-6.4 sender and P-6.5
   inbound measurement.
-- [ ] **P-6.7 Storage and deployment** — env validation and secrets, SQLite WAL
-  for single-node, Postgres migration path for multi-workspace, health/readiness,
-  and a documented one-command local run against real providers.
+- [x] **P-6.7a Local runtime and readiness** — validated environment
+  (`apps/api/src/config.ts`: port, DB path, origins, secure cookies, SSE
+  heartbeat; every problem listed at once and exit 2 on invalid config), SQLite
+  WAL with a 5 s busy timeout, `/v1/health` liveness plus `/v1/ready` (database
+  reachable, all migrations applied, sign-up state), and a one-command local run
+  (`pnpm dev` → build servers, then API + durable worker + SPA with clean
+  shutdown). Verified in the running app.
+- [ ] **P-6.7b Postgres and hosted deployment** — the Postgres migration path
+  and a deployed HTTPS instance. Blocked: the RDS security group does not admit
+  the current IP yet, and no deployment target/domain is chosen.
 - [ ] **P-6.8 Critic on real output** — evaluate the Critic against real writer
   outputs, not only seeded rule fixtures; keep the failed gate recorded until a
   labelled set passes.
@@ -221,3 +228,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-09 | P-6.1 | real accounts, sessions and tenancy: migration 2, session-scoped API, empty live workspace by default, labelled sample only on demand; `@fleqi/api` 12 tests, turbo 45/45, `node scripts/e2e.mjs` twice | pending |
 | 2026-12-09 | P-6.2a | `@fleqi/connectors-core`: CSV/JSON import, idempotent external-id ingestion, payload-hash provenance, product-events webhook with revocable ingest keys; turbo 48/48, e2e twice. Stripe/HubSpot pulls remain blocked on a provider key (P-6.2b) | pending |
 | 2026-12-10 | P-6.6a, P-6.10 | durable `job` queue + worker loop (leases, stale release, retry/backoff, expiry/reminder/window handlers); boot no longer seeds and the sample is explicit-only; workspace 31 tests, worker 153 tests | pending |
+| 2026-12-10 | P-6.7a | validated API config, WAL busy timeout, `/v1/ready`, `pnpm dev` one-command run (API + worker + SPA) verified; API 18 tests | pending |

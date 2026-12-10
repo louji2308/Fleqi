@@ -12,17 +12,21 @@ Navigation index only. This file adds no authority, criteria, evidence or claims
 
 ```powershell
 pnpm install
-pnpm exec turbo run build                 # build every package once
-pnpm --filter @fleqi/api start            # API on :4000, SQLite at apps/api/data/workspace.db
-pnpm --filter @fleqi/web dev              # SPA on :5173, proxies /v1 to :4000
-node scripts/e2e.mjs                      # full walk twice from a clean database
+pnpm dev                                 # build servers, then API :4000 + worker + SPA :5173
+node scripts/e2e.mjs                     # full walk twice from a clean database
 ```
 
-The API seeds a fresh database with the Kestrel sample workspace on first boot
-(`FLEQI_DB_PATH`, `FLEQI_PORT`, `FLEQI_ORIGIN` override the defaults). That
-workspace is **labelled sample data**, not the product. The real-product path
-(auth, connected sources, real send and measurement) is the active build in
-`PRODUCT-TODO.md` P-6. Product build status and evidence live in
+`pnpm dev` is a one-command local run (`scripts/dev.mjs`): it builds `@fleqi/api`
+and `@fleqi/worker`, starts the API, the durable job worker and the Vite SPA with
+prefixed output, and stops all three on Ctrl+C.
+
+The API starts from an empty database: the first account signs up in the SPA and
+owns an empty live workspace. The Kestrel sample is loaded only by the explicit,
+labelled action, so production never begins simulated. Configuration is validated
+at boot (`FLEQI_DB_PATH`, `FLEQI_PORT`, `FLEQI_ORIGIN`, `FLEQI_SECURE_COOKIES`,
+`FLEQI_SSE_HEARTBEAT_MS`); `/v1/health` is liveness and `/v1/ready` checks the
+database and applied schema. Provider credentials live outside the repository
+(see `remaining.md`). Product build status and evidence live in
 `PRODUCT-TODO.md`; the sealed execution ledger is `TODO.md`.
 
 ## Tree

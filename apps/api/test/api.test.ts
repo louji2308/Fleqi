@@ -134,6 +134,15 @@ describe("product API", () => {
     expect(body.at).toBe("2026-12-05T10:00:00.000Z");
   });
 
+  it("reports readiness with the applied schema version", async () => {
+    const response = await h.app.request("/v1/ready");
+    expect(response.status).toBe(200);
+    const body = await json<{ ready: boolean; schemaVersion: number; signupOpen: boolean }>(response);
+    expect(body.ready).toBe(true);
+    expect(body.schemaVersion).toBeGreaterThanOrEqual(4);
+    expect(body.signupOpen).toBe(false);
+  });
+
   it("serves the read model and resolves a receipt by id", async () => {
     const view = await json<WorkspaceView>(await h.request("/v1/workspace"));
     expect(view.viewVersion).toBe("1.0.0");
