@@ -41,7 +41,7 @@ import {
   type WorkspaceError,
   type WorkspaceView
 } from "@fleqi/workspace";
-import { ConnectorError, importRows, ingestEvents, pullHubSpot, pullStripe } from "@fleqi/connectors-core";
+import { ConnectorError, importRows, ingestEvents, pullHubSpot, pullPostHog, pullStripe } from "@fleqi/connectors-core";
 import { configureSender, sendApproval } from "@fleqi/sender";
 
 /**
@@ -416,6 +416,34 @@ export function createApp(options: ApiOptions) {
     const workspaceId = sessionOf(c).workspaceId;
     try {
       const pull = await pullHubSpot(db, { workspaceId, token, now: now() });
+      bus.publish({ workspaceId, revision: currentRevision(db, workspaceId), at: now(), mode: "live" });
+      return c.json({ ok: true, pull });
+    } catch (error) {
+      return connectorFailure(c, error);
+    }
+  });
+
+  /**
+   * Pull PostHog product events into usage rows. Unknown event names are
+   * skipped and counted. The key is never returned, logged or stored.
+   */
+  app.post("/v1/sources/pull/posthog", async (c) => {
+    const apiKey = providerKey("POSTHOG_API_KEY", "FLEQI_POSTHOG_KEY_FILE");
+    if (!apiKey) {
+      return c.json(
+        failure("E_STATE", "PostHog is not configured: set POSTHOG_API_KEY or FLEQI_POSTHOG_KEY_FILE."),
+        503
+      );
+    }
+    const workspaceId = sessionOf(c).workspaceId;
+    try {
+      const pull = await pullPostHog(db, {
+        workspaceId,
+        apiKey,
+        now: now(),
+        host: process.env["POSTHOG_HOST"],
+        projectId: process.env["POSTHOG_PROJECT_ID"]
+      });
       bus.publish({ workspaceId, revision: currentRevision(db, workspaceId), at: now(), mode: "live" });
       return c.json({ ok: true, pull });
     } catch (error) {

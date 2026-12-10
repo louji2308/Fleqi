@@ -12,6 +12,7 @@ import {
   normalizeRows,
   parseCsv,
   pullHubSpot,
+  pullPostHog,
   pullStripe
 } from "../src/index.js";
 
@@ -337,6 +338,89 @@ describe("HubSpot pull", () => {
     } catch (error) {
       expect(error).toBeInstanceOf(ConnectorError);
       expect((error as Error).message).not.toContain(token);
+      expect((error as Error).message).toMatch(/401/);
+    }
+  });
+});
+
+describe("PostHog pull", () => {
+  const key = "phx_do_not_leak_me";
+
+  function posthogFetch(routes: Record<string, unknown>): typeof fetch {
+    return (async (url: string | URL) => {
+      const path = new URL(String(url)).pathname;
+      return new Response(JSON.stringify(routes[path] ?? { results: [] }), {
+        status: 200,
+        headers: { "content-type": "application/json" }
+      });
+    }) as typeof fetch;
+  }
+
+  it("resolves the project, maps known events and skips unknown ones", async () => {
+    const db = live();
+    importRows(db, {
+      workspaceId: WS,
+      kind: "crm",
+      label: "Acme CRM export",
+      format: "csv",
+      content: CRM_CSV,
+      now: NOW
+    });
+    const result = await pullPostHog(db, {
+      workspaceId: WS,
+      apiKey: key,
+      now: NOW,
+      fetchImpl: posthogFetch({
+        "/api/projects/": { results: [{ id: 805459, name: "Default project" }] },
+        "/api/projects/805459/events/": {
+          results: [
+            {
+              id: "evt-1",
+              distinct_id: "ada@acme.test",
+              event: "dashboard_open",
+              timestamp: "2026-11-21T10:00:00.000Z"
+            },
+            {
+              id: "evt-2",
+              distinct_id: "ada@acme.test",
+              event: "$pageview",
+              timestamp: "2026-11-21T11:00:00.000Z"
+            }
+          ],
+          next: "cursor-2"
+        }
+      })
+    });
+    expect(result).toMatchObject({ projectId: "805459", events: 2, skipped: 1, hasMore: true });
+    expect(result.usage?.provider).toBe("posthog");
+    const event = db.prepare("SELECT external_id, kind FROM usage_event WHERE external_id IS NOT NULL").get() as {
+      external_id: string;
+      kind: string;
+    };
+    expect(event).toEqual({ external_id: "evt-1", kind: "dashboard_open" });
+  });
+
+  it("reports an empty project without writing a source row", async () => {
+    const db = live();
+    const result = await pullPostHog(db, {
+      workspaceId: WS,
+      apiKey: key,
+      now: NOW,
+      projectId: "805459",
+      fetchImpl: posthogFetch({})
+    });
+    expect(result).toMatchObject({ projectId: "805459", events: 0, skipped: 0, hasMore: false, usage: null });
+  });
+
+  it("never puts the key in an error", async () => {
+    const db = live();
+    const unauthorized = (async () => new Response("Unauthorized", { status: 401 })) as unknown as typeof fetch;
+    try {
+      await pullPostHog(db, { workspaceId: WS, apiKey: key, now: NOW, fetchImpl: unauthorized });
+      throw new Error("expected a ConnectorError");
+    } catch (error) {
+      expect(error).toBeInstanceOf(ConnectorError);
+      expect((error as Error).message).not.toContain(key);
       expect((error as Error).message).toMatch(/401/);
     }
   });
