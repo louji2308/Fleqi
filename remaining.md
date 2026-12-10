@@ -39,14 +39,11 @@
 | 7 | Optional product website URL | answer in chat | crawler |
 | 8 | Design template (if any files accompany the PDF) | `docs/design/` | visual pass (P-6.9) |
 
-**Font limitation.** The supplied PDF outlines every glyph as Figma Type3
-paths and embeds no family name, so the exact typeface cannot be recovered. The
-build uses self-hosted Archivo (variable width: 70 % display, 78 % wordmark,
-100 % UI) and IBM Plex Mono (receipts), matched against measured glyph widths.
-If the founder has the original family, drop the woff2 in
-`apps/web/public/fonts` and change `--fq-font-*` in
-`packages/ui/src/tokens.css`. Extracted geometry and frame inventory:
-`docs/design/design-system.md`.
+**Fonts.** Resolved 2026-12-10: the founder's HTML prototype embeds the real
+families, Figtree (UI/display) and Red Hat Mono (receipts), and both are now
+self-hosted in `apps/web/public/fonts` with their OFL licence. The earlier PDF
+outlined every glyph and named no family, which is why it was unrecoverable from
+the PDF alone. Design tokens and the type scale: `docs/design/design-system.md`.
 
 Not needed: auth passwords (own session auth), SMTP username/password (SES v2 uses the IAM key), Figma access (design comes from the PDF).
 

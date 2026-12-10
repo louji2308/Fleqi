@@ -214,14 +214,12 @@ active path and a real run is attached.
   labelled set passes.
 - [ ] **P-6.9 Visual pass** — apply the founder-supplied design/animation
   template to the screen structure built in P-3; visual only, no new business
-  logic, no simulated behaviour introduced by the template. *(Frame-level pass
-  done 2026-12-09: palette, type, shell, nav and all 10 screens checked against
-  their PDF frames. Findings and Results now lead with the hero figure at the
-  PDF's display sizes; Draft review is the two-column draft/ledger layout;
-  Approve email renders the exact MIME body as a bound document block; Setup,
-  Knowledge, Mission and Settings use the same card, table and mono-label
-  system. No animation template supplied yet; the font family is not embedded
-  in the PDF — see `docs/design/design-system.md` and `remaining.md`.)*
+  logic, no simulated behaviour introduced by the template. *(2026-12-10: the
+  HTML prototype arrived and its design system was adopted - Figtree + Red Hat
+  Mono self-hosted from the file, peacock/ink/mist palette, §2.3 type scale,
+  4-128 px space scale, 12/16/24 radii, pill buttons, mist cards. Every `fq-`
+  component was re-styled without changing behaviour; `docs/design/design-system.md`
+  was rewritten from the prototype. No animation template supplied yet.)*
 - [x] **P-6.10 Remove demo-only defaults** — production boot never seeds Kestrel
   or preloads a workspace (`apps/api/src/server.ts` opens the database only);
   fixture code runs only through the explicit sample action, and the Simulated
@@ -258,3 +256,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-10 | P-6.4b (test send) | one founder-authorised SES v2 test message delivered through the product sender port to a verified sandbox inbox; message id `012001a25de784bd-ea03cc30-8196-48bf-a31f-8973748ff18d-000000`. Production sending still blocked on domain verification | pending |
 | 2026-12-10 | P-6.2b | Stripe pull adapter + `POST /v1/sources/pull/stripe`, real authenticated pull against the supplied test key (empty test account). HubSpot value rejected (401) → P-6.2c blocked; PostHog key verified. connectors 11 tests | pending |
 | 2026-12-10 | P-6.2c | HubSpot pull adapter + `POST /v1/sources/pull/hubspot`; real pull ingested 2 contacts (match rate 100 %). PostHog pull adapter added; real probe resolves project 805459 with 0 events. connectors 17 tests | pending |
+| 2026-12-10 | P-6.9 (design system) | HTML prototype adopted: Figtree + Red Hat Mono extracted and self-hosted, prototype colour/type/space/radius/motion tokens and component styles applied to every `fq-` class; `design-system.md` rewritten; web 19 and ui 4 tests pass | pending |
