@@ -5,17 +5,17 @@ import { runLoop, tick } from "../src/jobs/loop.js";
 const HOUR = 60 * 60 * 1000;
 
 describe("worker job loop", () => {
-  it("runs due jobs once and sees nothing left after a restart", () => {
+  it("runs due jobs once and sees nothing left after a restart", async () => {
     const db = openDatabase(":memory:");
     seedWorkspace(db, { now: AS_OF });
     const later = new Date(Date.parse(AS_OF) + 49 * HOUR).toISOString();
 
-    const results = tick({ db, workerId: "w1", now: () => later });
+    const results = await tick({ db, workerId: "w1", now: () => later });
     const expiry = results.find((result) => result.kind === "approval_expiry");
     expect(expiry?.outcome).toBe("done");
 
     // A new process with a new worker id finds no claimable work.
-    expect(tick({ db, workerId: "w2", now: () => later })).toEqual([]);
+    expect(await tick({ db, workerId: "w2", now: () => later })).toEqual([]);
   });
 
   it("runs exactly maxTicks ticks then stops", async () => {

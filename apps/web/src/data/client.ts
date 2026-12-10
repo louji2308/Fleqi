@@ -31,6 +31,7 @@ export type WorkspaceCommand =
   | { type: "declineMission"; reason: string }
   | { type: "advanceMission" }
   | { type: "approve"; id: string }
+  | { type: "sendApproval"; id: string }
   | { type: "undo"; id: string }
   | { type: "secondIntent"; id: string };
 
@@ -142,6 +143,8 @@ function commandPath(command: WorkspaceCommand): { method: string; path: string;
       return { method: "POST", path: "/v1/mission/advance" };
     case "approve":
       return { method: "POST", path: `/v1/approvals/${encodeURIComponent(command.id)}/approve` };
+    case "sendApproval":
+      return { method: "POST", path: `/v1/approvals/${encodeURIComponent(command.id)}/send` };
     case "undo":
       return { method: "POST", path: `/v1/approvals/${encodeURIComponent(command.id)}/undo` };
     case "secondIntent":

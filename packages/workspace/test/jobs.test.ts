@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import { openDatabase } from "../src/db.js";
 import { AS_OF, CURRENT_APPROVAL_ID, seedWorkspace } from "../src/seed.js";
 import { WORKSPACE_ID } from "../src/seed.js";
@@ -32,9 +32,9 @@ describe("durable job queue", () => {
     expect(jobs.every((job) => job.subject === CURRENT_APPROVAL_ID)).toBe(true);
   });
 
-  it("expires a queued approval when its window ends and leaves sent ones alone", () => {
+  it("expires a queued approval when its window ends and leaves sent ones alone", async () => {
     const db = store();
-    const results = runDueJobs(db, { workspaceId: WORKSPACE_ID, workerId: "w1", now: at(49) });
+    const results = await runDueJobs(db, { workspaceId: WORKSPACE_ID, workerId: "w1", now: at(49) });
     const expiry = results.find((result) => result.kind === "approval_expiry");
     expect(expiry?.outcome).toBe("done");
     const approval = db.prepare("SELECT state FROM approval WHERE id = ?").get(CURRENT_APPROVAL_ID) as {
@@ -45,7 +45,7 @@ describe("durable job queue", () => {
     expect(sent.state).toBe("sent");
 
     // A second tick does not re-run the finished jobs.
-    const again = runDueJobs(db, { workspaceId: WORKSPACE_ID, workerId: "w1", now: at(50) });
+    const again = await runDueJobs(db, { workspaceId: WORKSPACE_ID, workerId: "w1", now: at(50) });
     expect(again).toEqual([]);
   });
 
@@ -63,7 +63,7 @@ describe("durable job queue", () => {
     expect(second.every((job) => job.attempts === 2)).toBe(true);
   });
 
-  it("retries a job that ran early and backs off", () => {
+  it("retries a job that ran early and backs off", async () => {
     const db = store();
     const id = enqueueJob(db, {
       workspaceId: WORKSPACE_ID,
@@ -72,7 +72,7 @@ describe("durable job queue", () => {
       runAt: AS_OF,
       now: AS_OF
     });
-    const result = runDueJobs(db, { workspaceId: WORKSPACE_ID, workerId: "w1", now: at(1) }).find(
+    const result = (await runDueJobs(db, { workspaceId: WORKSPACE_ID, workerId: "w1", now: at(1) })).find(
       (item) => item.jobId === id
     );
     expect(result?.outcome).toBe("retried");
@@ -88,7 +88,7 @@ describe("durable job queue", () => {
     expect(job.last_error).toMatch(/not yet due/);
   });
 
-  it("fails a job whose adapter is not configured instead of pretending", () => {
+  it("fails a job whose adapter is not configured instead of pretending", async () => {
     const db = store();
     const id = enqueueJob(db, {
       workspaceId: WORKSPACE_ID,
@@ -97,7 +97,7 @@ describe("durable job queue", () => {
       runAt: AS_OF,
       now: AS_OF
     });
-    const results = runDueJobs(db, { workspaceId: WORKSPACE_ID, workerId: "w1", now: at(1) });
+    const results = await runDueJobs(db, { workspaceId: WORKSPACE_ID, workerId: "w1", now: at(1) });
     const result = results.find((item) => item.jobId === id);
     expect(result?.outcome).toBe("failed");
     expect(result?.note).toMatch(/No provider credential/);
@@ -105,7 +105,7 @@ describe("durable job queue", () => {
     expect(job.state).toBe("failed");
   });
 
-  it("keeps a completed job's outcome and never runs it twice", () => {
+  it("keeps a completed job's outcome and never runs it twice", async () => {
     const db = store();
     const id = enqueueJob(db, {
       workspaceId: WORKSPACE_ID,
@@ -116,7 +116,7 @@ describe("durable job queue", () => {
     });
     const claimed = claimJobs(db, { workerId: "w1", now: at(49), limit: 1 })[0]!;
     expect(claimed.id).toBe(id);
-    const result = runJob(db, claimed, at(49));
+    const result = await runJob(db, claimed, at(49));
     expect(result.outcome).toBe("done");
     const job = db.prepare("SELECT state, note FROM job WHERE id = ?").get(id) as {
       state: string;
@@ -127,3 +127,5 @@ describe("durable job queue", () => {
     expect(claimJobs(db, { workerId: "w2", now: at(60), limit: 1 })).toEqual([]);
   });
 });
+
+

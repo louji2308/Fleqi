@@ -153,11 +153,21 @@ active path and a real run is attached.
   run on ingested data through `packages/llm` with a configured provider key;
   facts/missions store evidence references back to the ingested rows; no
   hard-coded Kestrel numbers in the live path.
-- [ ] **P-6.4 Real send** — `apps/sender` adapter (SMTP first, SES v2 behind the
-  same port) that delivers the approved message with a real provider credential,
-  re-checks approval, binding hash, expiry, caps, suppression and holdout
-  immediately before send, and archives the exact MIME. Test inbox or verified
-  domain only until the founder authorises production sending (ES-01).
+- [x] **P-6.4a Sender pipeline** — `apps/sender`: exact MIME construction
+  (header-injection stripped, base64 body), immutable archive in the `message`
+  table before any transport, and a pre-send re-check of approval state, expiry,
+  binding hash, recipient workspace, holdout arm, suppression and per-contact
+  caps. The delivery port defaults to a dry run that archives but never marks
+  the approval sent; SES v2 is implemented with SigV4 and can only run when
+  `FLEQI_SEND_MODE=ses`, `FLEQI_ALLOW_LIVE_SEND=1`, `FLEQI_FROM_ADDRESS` and a
+  non-empty `FLEQI_SEND_ALLOWLIST` are all set (ES-01 gate). Wired to
+  `POST /v1/approvals/:id/send`, the `send_retry` worker job on live workspaces,
+  and the Approve-email screen. Evidence: 9 sender tests, 19 API tests, worker
+  suite 153.
+- [ ] **P-6.4b Live delivery** — one real SES send to a verified test inbox with
+  founder authorisation, then production sending after the domain is verified
+  and SES leaves the sandbox. Blocked: external action needs explicit human
+  authorisation, and only sandbox recipients are verified today.
 - [ ] **P-6.5 Real measurement** — inbound replies (IMAP or provider webhook) and
   payment/subscription events are ingested as real rows; the difference-in-rates
   and receipts are computed from those events, not from a generated sink.
@@ -229,3 +239,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-09 | P-6.2a | `@fleqi/connectors-core`: CSV/JSON import, idempotent external-id ingestion, payload-hash provenance, product-events webhook with revocable ingest keys; turbo 48/48, e2e twice. Stripe/HubSpot pulls remain blocked on a provider key (P-6.2b) | pending |
 | 2026-12-10 | P-6.6a, P-6.10 | durable `job` queue + worker loop (leases, stale release, retry/backoff, expiry/reminder/window handlers); boot no longer seeds and the sample is explicit-only; workspace 31 tests, worker 153 tests | pending |
 | 2026-12-10 | P-6.7a | validated API config, WAL busy timeout, `/v1/ready`, `pnpm dev` one-command run (API + worker + SPA) verified; API 18 tests | pending |
+| 2026-12-10 | P-6.4a | `apps/sender`: exact MIME + immutable archive, pre-send re-checks (state, expiry, binding, holdout, suppression, caps), dry-run default, SES v2 with SigV4 behind an explicit live gate; API route, worker job and Approve-email action wired; sender 9 tests, API 19, worker 153 | pending |

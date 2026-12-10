@@ -33,6 +33,7 @@
     "@fleqi/prompts": "workspace:*",
     "@fleqi/critic-prompts": "workspace:*",
     "@fleqi/policy": "workspace:*",
+    "@fleqi/sender": "workspace:*",
     "@fleqi/workspace": "workspace:*",
     "zod": "^3.24.1"
   },

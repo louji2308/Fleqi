@@ -391,6 +391,50 @@ function bindingStillValid(db: DatabaseSync, approval: ApprovalContext, workspac
   return payload !== null && computeBindingHash(payload) === approval.binding_hash;
 }
 
+export type ApprovalEnvelope = {
+  approvalId: string;
+  draftId: string;
+  missionId: string;
+  recipientAlias: string;
+  subject: string;
+  body: string;
+  footer: string;
+  claimRefs: string[];
+  state: string;
+  expiresAt: string;
+  /** True when the stored binding hash still covers the current draft. */
+  bindingValid: boolean;
+};
+
+/**
+ * The reviewed email plus the state a sender must re-check immediately before
+ * delivery. One reader owns the binding-hash definition, so the sender cannot
+ * drift from the approval command.
+ */
+export function readApprovalEnvelope(
+  db: DatabaseSync,
+  approvalId: string,
+  workspaceId: string
+): ApprovalEnvelope | undefined {
+  const approval = readApproval(db, approvalId, workspaceId);
+  if (!approval) return undefined;
+  const payload = approvalPayload(db, approval, workspaceId);
+  if (!payload) return undefined;
+  return {
+    approvalId: approval.id,
+    draftId: payload.draft_id,
+    missionId: payload.mission_id,
+    recipientAlias: payload.recipient_alias,
+    subject: payload.subject,
+    body: payload.body,
+    footer: payload.footer,
+    claimRefs: payload.claim_refs,
+    state: approval.state,
+    expiresAt: approval.expires_at,
+    bindingValid: computeBindingHash(payload) === approval.binding_hash
+  };
+}
+
 export function approveDraft(
   db: DatabaseSync,
   approvalId: string,

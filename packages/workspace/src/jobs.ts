@@ -138,6 +138,26 @@ export function syncDueJobs(db: DatabaseSync, workspaceId: string, now: string):
     });
     queued += 1;
   }
+  // Sending exists only on the live path: the labelled sample keeps its
+  // synchronous simulated window in advanceMission.
+  const workspace = one<{ mode: string }>(db, "SELECT mode FROM workspace WHERE id = ?", workspaceId);
+  if (workspace?.mode === "live") {
+    const approved = all<{ id: string; approved_at: string | null }>(
+      db,
+      "SELECT id, approved_at FROM approval WHERE workspace_id = ? AND state = 'approved'",
+      workspaceId
+    );
+    for (const approval of approved) {
+      enqueueJob(db, {
+        workspaceId,
+        kind: "send_retry",
+        subject: approval.id,
+        runAt: approval.approved_at ?? now,
+        now
+      });
+      queued += 1;
+    }
+  }
   return queued;
 }
 
@@ -215,8 +235,26 @@ function failJob(
 
 type HandlerOutcome = { note: string } | { error: string; terminal?: boolean };
 
-function handle(db: DatabaseSync, job: JobRow, now: string): HandlerOutcome {
-  const payload = JSON.parse(job.payload || "{}") as Record<string, unknown>;
+/**
+ * Adapter-provided handlers. The queue in this package owns scheduling and
+ * state; a deployable can register the handler that needs its own credentials
+ * (for example the sender) without making the workspace package depend on it.
+ */
+export type JobHandler = (
+  db: DatabaseSync,
+  job: JobRow,
+  now: string
+) => HandlerOutcome | Promise<HandlerOutcome>;
+export type JobHandlerMap = Partial<Record<JobKind, JobHandler>>;
+
+async function handle(
+  db: DatabaseSync,
+  job: JobRow,
+  now: string,
+  handlers?: JobHandlerMap
+): Promise<HandlerOutcome> {
+  const custom = handlers?.[job.kind];
+  if (custom) return custom(db, job, now);
   switch (job.kind) {
     case "approval_expiry": {
       const approval = one<{ id: string; state: string; expires_at: string }>(
@@ -294,8 +332,13 @@ function handle(db: DatabaseSync, job: JobRow, now: string): HandlerOutcome {
 }
 
 /** Run one claimed job and persist its outcome. */
-export function runJob(db: DatabaseSync, job: JobRow, now: string): JobResult {
-  const outcome = handle(db, job, now);
+export async function runJob(
+  db: DatabaseSync,
+  job: JobRow,
+  now: string,
+  handlers?: JobHandlerMap
+): Promise<JobResult> {
+  const outcome = await handle(db, job, now, handlers);
   if ("note" in outcome) {
     finishJob(db, job.id, now, outcome.note);
     return { jobId: job.id, kind: job.kind, subject: job.subject, outcome: "done", note: outcome.note };
@@ -314,10 +357,17 @@ export function runJob(db: DatabaseSync, job: JobRow, now: string): JobResult {
  * One scheduler tick: release stale leases, derive jobs, claim and run.
  * Returns what happened so the caller can log or assert it.
  */
-export function runDueJobs(
+export async function runDueJobs(
   db: DatabaseSync,
-  input: { workspaceId: string; workerId: string; now: string; limit?: number; leaseMs?: number }
-): JobResult[] {
+  input: {
+    workspaceId: string;
+    workerId: string;
+    now: string;
+    limit?: number;
+    leaseMs?: number;
+    handlers?: JobHandlerMap;
+  }
+): Promise<JobResult[]> {
   releaseStaleJobs(db, input.now, input.leaseMs ?? 5 * 60 * 1000);
   syncDueJobs(db, input.workspaceId, input.now);
   const claimed = claimJobs(db, {
@@ -325,24 +375,37 @@ export function runDueJobs(
     now: input.now,
     limit: input.limit ?? 20
   });
-  return claimed.map((job) => runJob(db, job, input.now));
+  const results: JobResult[] = [];
+  for (const job of claimed) results.push(await runJob(db, job, input.now, input.handlers));
+  return results;
 }
 
 /** One scheduler tick across every workspace on this node. */
-export function runSchedulerTick(
+export async function runSchedulerTick(
   db: DatabaseSync,
-  input: { workerId: string; now: string; limitPerWorkspace?: number; leaseMs?: number }
-): JobResult[] {
+  input: {
+    workerId: string;
+    now: string;
+    limitPerWorkspace?: number;
+    leaseMs?: number;
+    handlers?: JobHandlerMap;
+  }
+): Promise<JobResult[]> {
   const workspaces = all<{ id: string }>(db, "SELECT id FROM workspace ORDER BY created_at");
-  return workspaces.flatMap((workspace) =>
-    runDueJobs(db, {
-      workspaceId: workspace.id,
-      workerId: input.workerId,
-      now: input.now,
-      limit: input.limitPerWorkspace ?? 20,
-      leaseMs: input.leaseMs
-    })
-  );
+  const results: JobResult[] = [];
+  for (const workspace of workspaces) {
+    results.push(
+      ...(await runDueJobs(db, {
+        workspaceId: workspace.id,
+        workerId: input.workerId,
+        now: input.now,
+        limit: input.limitPerWorkspace ?? 20,
+        leaseMs: input.leaseMs,
+        handlers: input.handlers
+      }))
+    );
+  }
+  return results;
 }
 
 /** Read jobs for tests and diagnostics (newest first). */

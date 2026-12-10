@@ -102,9 +102,19 @@ export function Check3Screen() {
                 Run the window
               </a>
             ) : (
-              <p className="fq-small" style={{ margin: 0 }}>
-                No live sender is configured, so the approved intent is not delivered yet.
-              </p>
+              <div className="fq-row">
+                <Button
+                  variant="primary"
+                  disabled={pending !== null}
+                  onClick={() => void run({ type: "sendApproval", id: approval.id })}
+                >
+                  {pending === "sendApproval" ? "Delivering…" : "Deliver this exact email"}
+                </Button>
+                <span className="fq-small">
+                  Dry run unless the deployment sets the live send gate; a dry run archives the exact MIME and
+                  marks nothing as sent.
+                </span>
+              </div>
             )}
           </div>
         ) : state === "sent" ? (

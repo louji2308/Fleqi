@@ -233,6 +233,32 @@ describe("product API", () => {
     expect(body.error.code).toBe("E_EXPIRED");
   });
 
+  it("delivers an approved email through the dry-run port by default", async () => {
+    const approvalId = buildView(h.db, h.workspaceId).approvals[0]!.id;
+    const approved = await h.request(`/v1/approvals/${approvalId}/approve`, { method: "POST" });
+    expect(approved.status).toBe(200);
+
+    const sent = await h.request(`/v1/approvals/${approvalId}/send`, { method: "POST" });
+    expect(sent.status).toBe(200);
+    const body = await json<{ delivery: { ok: boolean; provider: string; delivered: boolean; mimeSha256: string } }>(sent);
+    expect(body.delivery.ok).toBe(true);
+    expect(body.delivery.provider).toBe("dry-run");
+    expect(body.delivery.delivered).toBe(false);
+
+    const message = h.db.prepare("SELECT state, mime_sha256, provider FROM message").get() as {
+      state: string;
+      mime_sha256: string;
+      provider: string;
+    };
+    expect(message.state).toBe("archived");
+    expect(message.provider).toBe("dry-run");
+    expect(message.mime_sha256).toBe(body.delivery.mimeSha256);
+
+    // The dry run did not consume the approval.
+    const approval = h.db.prepare("SELECT state FROM approval WHERE id = ?").get(approvalId) as { state: string };
+    expect(approval.state).toBe("approved");
+  });
+
   it("rejects an invalid body and an unknown fact with typed errors", async () => {
     const invalidBody = await h.request("/v1/mission/decline", {
       method: "POST",

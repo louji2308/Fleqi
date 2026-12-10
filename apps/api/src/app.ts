@@ -41,6 +41,7 @@ import {
   type WorkspaceView
 } from "@fleqi/workspace";
 import { ConnectorError, importRows, ingestEvents } from "@fleqi/connectors-core";
+import { configureSender, sendApproval } from "@fleqi/sender";
 
 /**
  * Product API (ARCH §13.8: the server owns state; the SPA only renders it).
@@ -452,6 +453,29 @@ export function createApp(options: ApiOptions) {
   app.post("/v1/approvals/:id/second-intent", (c) =>
     complete(c, secondIntent(db, c.req.param("id"), scoped(c)))
   );
+
+  /**
+   * Deliver one approved email. The default port is a dry run (exact MIME
+   * archived, no external message). A live SES send requires the explicit
+   * environment gate in `configureSender`; without it this route never leaves
+   * the machine.
+   */
+  app.post("/v1/approvals/:id/send", async (c) => {
+    const configured = configureSender(process.env);
+    if (!configured.ok) {
+      return c.json(failure("E_STATE", configured.error, { hint: "The send stayed local; nothing was delivered." }), 503);
+    }
+    const workspaceId = sessionOf(c).workspaceId;
+    const delivery = await sendApproval(db, {
+      workspaceId,
+      approvalId: c.req.param("id"),
+      now: now(),
+      ...configured.config
+    });
+    if (!delivery.ok) return c.json({ error: delivery.error }, STATUS[delivery.error.code]);
+    bus.publish({ workspaceId, revision: currentRevision(db, workspaceId), at: now(), mode: "live" });
+    return c.json({ ...buildView(db, workspaceId), delivery });
+  });
 
   app.get("/v1/events", (c) => {
     const workspaceId = sessionOf(c).workspaceId;

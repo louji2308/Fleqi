@@ -75,6 +75,12 @@ export function createHarness(): Harness {
           return advanceMission(db, { now: TEST_NOW });
         case "approve":
           return approveDraft(db, command.id, { now: TEST_NOW });
+        case "sendApproval":
+          // Delivery is covered by @fleqi/sender and @fleqi/api tests.
+          return {
+            ok: false,
+            error: { code: "E_STATE", message: "The harness does not script live sends." }
+          } as const;
         case "undo":
           return undoApproval(db, command.id, { now: TEST_NOW });
         case "secondIntent":

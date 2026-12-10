@@ -357,6 +357,31 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX idx_job_due ON job (workspace_id, state, run_at);
       CREATE UNIQUE INDEX idx_job_identity ON job (workspace_id, kind, subject, run_at);
     `
+  },
+  {
+    version: 5,
+    name: "archived outbound messages",
+    sql: `
+      -- writer: sender (the exact MIME is archived before any delivery attempt)
+      CREATE TABLE message (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        approval_id TEXT NOT NULL REFERENCES approval(id),
+        account_id TEXT NOT NULL REFERENCES account(id),
+        to_address TEXT NOT NULL,
+        subject TEXT NOT NULL,
+        mime TEXT NOT NULL,
+        mime_sha256 TEXT NOT NULL,
+        provider TEXT NOT NULL,
+        provider_message_id TEXT,
+        state TEXT NOT NULL CHECK (state IN ('archived','sent','failed')),
+        error TEXT,
+        created_at TEXT NOT NULL,
+        sent_at TEXT
+      );
+      CREATE INDEX idx_message_workspace ON message (workspace_id, created_at);
+      CREATE INDEX idx_message_approval ON message (approval_id);
+    `
   }
 ];
 

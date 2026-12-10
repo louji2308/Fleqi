@@ -29,6 +29,9 @@ importers:
       '@fleqi/domain':
         specifier: workspace:*
         version: link:../../packages/domain
+      '@fleqi/sender':
+        specifier: workspace:*
+        version: link:../sender
       '@fleqi/workspace':
         specifier: workspace:*
         version: link:../../packages/workspace
@@ -41,6 +44,25 @@ importers:
       zod:
         specifier: ^3.24.1
         version: 3.25.76
+    devDependencies:
+      '@types/node':
+        specifier: ^22.10.0
+        version: 22.20.5
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.0
+        version: 3.2.7(@types/node@22.20.5)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)
+
+  apps/sender:
+    dependencies:
+      '@fleqi/policy':
+        specifier: workspace:*
+        version: link:../../packages/policy
+      '@fleqi/workspace':
+        specifier: workspace:*
+        version: link:../../packages/workspace
     devDependencies:
       '@types/node':
         specifier: ^22.10.0
@@ -130,6 +152,9 @@ importers:
       '@fleqi/prompts':
         specifier: workspace:*
         version: link:../../packages/prompts
+      '@fleqi/sender':
+        specifier: workspace:*
+        version: link:../sender
       '@fleqi/workspace':
         specifier: workspace:*
         version: link:../../packages/workspace
