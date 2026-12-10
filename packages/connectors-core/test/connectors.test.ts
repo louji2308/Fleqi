@@ -11,6 +11,7 @@ import {
   ingestEvents,
   normalizeRows,
   parseCsv,
+  pullHubSpot,
   pullStripe
 } from "../src/index.js";
 
@@ -278,6 +279,64 @@ describe("Stripe pull", () => {
     } catch (error) {
       expect(error).toBeInstanceOf(ConnectorError);
       expect((error as Error).message).not.toContain(key);
+      expect((error as Error).message).toMatch(/401/);
+    }
+  });
+});
+
+describe("HubSpot pull", () => {
+  const token = "pat-do-not-leak-me";
+
+  const contactFetch = (page: unknown): typeof fetch =>
+    (async () =>
+      new Response(JSON.stringify(page), {
+        status: 200,
+        headers: { "content-type": "application/json" }
+      })) as typeof fetch;
+
+  it("maps contacts to accounts, skips missing emails and reports paging", async () => {
+    const db = live();
+    const result = await pullHubSpot(db, {
+      workspaceId: WS,
+      token,
+      now: NOW,
+      fetchImpl: contactFetch({
+        results: [
+          { id: "901", properties: { email: "Ada@Acme.test", createdate: "2026-11-01T10:00:00.000Z" } },
+          { id: "902", properties: { email: null } }
+        ],
+        paging: { next: { after: "903" } }
+      })
+    });
+    expect(result).toMatchObject({ contacts: 2, skipped: 1, hasMore: true });
+    expect(result.accounts?.provider).toBe("hubspot");
+    const account = db.prepare("SELECT alias, external_id FROM account").get() as {
+      alias: string;
+      external_id: string;
+    };
+    expect(account).toEqual({ alias: "ada@acme.test", external_id: "901" });
+  });
+
+  it("reports an empty pull without writing a source row", async () => {
+    const db = live();
+    const result = await pullHubSpot(db, {
+      workspaceId: WS,
+      token,
+      now: NOW,
+      fetchImpl: contactFetch({ results: [] })
+    });
+    expect(result).toMatchObject({ contacts: 0, skipped: 0, hasMore: false, accounts: null });
+  });
+
+  it("never puts the token in an error", async () => {
+    const db = live();
+    const unauthorized = (async () => new Response("Unauthorized", { status: 401 })) as unknown as typeof fetch;
+    try {
+      await pullHubSpot(db, { workspaceId: WS, token, now: NOW, fetchImpl: unauthorized });
+      throw new Error("expected a ConnectorError");
+    } catch (error) {
+      expect(error).toBeInstanceOf(ConnectorError);
+      expect((error as Error).message).not.toContain(token);
       expect((error as Error).message).toMatch(/401/);
     }
   });

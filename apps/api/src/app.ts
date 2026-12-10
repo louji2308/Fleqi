@@ -41,7 +41,7 @@ import {
   type WorkspaceError,
   type WorkspaceView
 } from "@fleqi/workspace";
-import { ConnectorError, importRows, ingestEvents, pullStripe } from "@fleqi/connectors-core";
+import { ConnectorError, importRows, ingestEvents, pullHubSpot, pullStripe } from "@fleqi/connectors-core";
 import { configureSender, sendApproval } from "@fleqi/sender";
 
 /**
@@ -366,21 +366,25 @@ export function createApp(options: ApiOptions) {
     }
   });
 
+  /** Read a provider key from a direct env var or a file named by another. */
+  function providerKey(direct: string, fileEnv: string): string {
+    const fromEnv = process.env[direct];
+    if (fromEnv) return fromEnv.trim();
+    const path = process.env[fileEnv];
+    if (!path) return "";
+    try {
+      return readFileSync(path, "utf8").trim();
+    } catch {
+      return "";
+    }
+  }
+
   /**
-   * Pull Stripe customers, subscriptions and invoices. The key is read from
-   * STRIPE_API_KEY or a file named by FLEQI_STRIPE_KEY_FILE; it is never
+   * Pull Stripe customers, subscriptions and invoices. The key is never
    * returned, logged or written to the database.
    */
   app.post("/v1/sources/pull/stripe", async (c) => {
-    const keyFile = process.env["FLEQI_STRIPE_KEY_FILE"];
-    let apiKey = process.env["STRIPE_API_KEY"] ?? "";
-    if (!apiKey && keyFile) {
-      try {
-        apiKey = readFileSync(keyFile, "utf8").trim();
-      } catch {
-        return c.json(failure("E_STATE", "The Stripe key file could not be read."), 503);
-      }
-    }
+    const apiKey = providerKey("STRIPE_API_KEY", "FLEQI_STRIPE_KEY_FILE");
     if (!apiKey) {
       return c.json(
         failure("E_STATE", "Stripe is not configured: set STRIPE_API_KEY or FLEQI_STRIPE_KEY_FILE."),
@@ -390,6 +394,28 @@ export function createApp(options: ApiOptions) {
     const workspaceId = sessionOf(c).workspaceId;
     try {
       const pull = await pullStripe(db, { workspaceId, apiKey, now: now() });
+      bus.publish({ workspaceId, revision: currentRevision(db, workspaceId), at: now(), mode: "live" });
+      return c.json({ ok: true, pull });
+    } catch (error) {
+      return connectorFailure(c, error);
+    }
+  });
+
+  /**
+   * Pull HubSpot CRM contacts as account rows. The token is never returned,
+   * logged or written to the database.
+   */
+  app.post("/v1/sources/pull/hubspot", async (c) => {
+    const token = providerKey("HUBSPOT_TOKEN", "FLEQI_HUBSPOT_KEY_FILE");
+    if (!token) {
+      return c.json(
+        failure("E_STATE", "HubSpot is not configured: set HUBSPOT_TOKEN or FLEQI_HUBSPOT_KEY_FILE."),
+        503
+      );
+    }
+    const workspaceId = sessionOf(c).workspaceId;
+    try {
+      const pull = await pullHubSpot(db, { workspaceId, token, now: now() });
       bus.publish({ workspaceId, revision: currentRevision(db, workspaceId), at: now(), mode: "live" });
       return c.json({ ok: true, pull });
     } catch (error) {

@@ -152,9 +152,13 @@ active path and a real run is attached.
   is session-scoped and labels test-mode rows. Evidence: 3 pull tests (mapping,
   empty pull, no key in errors) and a real authenticated pull through the API
   against the supplied test key (0 customers, so no source rows yet).
-- [ ] **P-6.2c HubSpot pull** — blocked: the supplied HubSpot value returns 401,
-  so it is not a usable bearer token. PostHog's key works, but its pull adapter
-  is not built; pushed events already arrive through the events webhook.
+- [x] **P-6.2c HubSpot pull** — `pullHubSpot` reads CRM contacts
+  (email, createdate) into canonical accounts, skips contacts without an email
+  and reports paging. `POST /v1/sources/pull/hubspot` is session-scoped, reading
+  `HUBSPOT_TOKEN` or `FLEQI_HUBSPOT_KEY_FILE`; the token is never stored or
+  logged. Evidence: 3 pull tests and a real authenticated pull through the API
+  (2 contacts ingested, source match rate 100 %). The PostHog key is verified
+  but no pull adapter exists: pushed events use the events webhook.
 - [ ] **P-6.3 Real analysis** — Buyer Brain, Conversion Analyst and Orchestrator
   run on ingested data through `packages/llm` with a configured provider key;
   facts/missions store evidence references back to the ingested rows; no
@@ -251,3 +255,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-10 | P-6.4a | `apps/sender`: exact MIME + immutable archive, pre-send re-checks (state, expiry, binding, holdout, suppression, caps), dry-run default, SES v2 with SigV4 behind an explicit live gate; API route, worker job and Approve-email action wired; sender 9 tests, API 19, worker 153 | pending |
 | 2026-12-10 | P-6.4b (test send) | one founder-authorised SES v2 test message delivered through the product sender port to a verified sandbox inbox; message id `012001a25de784bd-ea03cc30-8196-48bf-a31f-8973748ff18d-000000`. Production sending still blocked on domain verification | pending |
 | 2026-12-10 | P-6.2b | Stripe pull adapter + `POST /v1/sources/pull/stripe`, real authenticated pull against the supplied test key (empty test account). HubSpot value rejected (401) → P-6.2c blocked; PostHog key verified. connectors 11 tests | pending |
+| 2026-12-10 | P-6.2c | HubSpot pull adapter + `POST /v1/sources/pull/hubspot`; real pull ingested 2 contacts (match rate 100 %). connectors 14 tests | pending |
