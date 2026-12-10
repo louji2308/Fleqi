@@ -166,8 +166,11 @@ active path and a real run is attached.
   suite 153.
 - [ ] **P-6.4b Live delivery** — one real SES send to a verified test inbox with
   founder authorisation, then production sending after the domain is verified
-  and SES leaves the sandbox. Blocked: external action needs explicit human
-  authorisation, and only sandbox recipients are verified today.
+  and SES leaves the sandbox. **Test send done 2026-12-10** through the product
+  sender port (MIME 444 bytes, SES v2 message id
+  `012001a25de784bd-ea03cc30-8196-48bf-a31f-8973748ff18d-000000`, to a verified
+  sandbox inbox). Production sending is still blocked: only sandbox recipients
+  are verified and no domain is verified yet.
 - [ ] **P-6.5 Real measurement** — inbound replies (IMAP or provider webhook) and
   payment/subscription events are ingested as real rows; the difference-in-rates
   and receipts are computed from those events, not from a generated sink.
@@ -240,3 +243,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-10 | P-6.6a, P-6.10 | durable `job` queue + worker loop (leases, stale release, retry/backoff, expiry/reminder/window handlers); boot no longer seeds and the sample is explicit-only; workspace 31 tests, worker 153 tests | pending |
 | 2026-12-10 | P-6.7a | validated API config, WAL busy timeout, `/v1/ready`, `pnpm dev` one-command run (API + worker + SPA) verified; API 18 tests | pending |
 | 2026-12-10 | P-6.4a | `apps/sender`: exact MIME + immutable archive, pre-send re-checks (state, expiry, binding, holdout, suppression, caps), dry-run default, SES v2 with SigV4 behind an explicit live gate; API route, worker job and Approve-email action wired; sender 9 tests, API 19, worker 153 | pending |
+| 2026-12-10 | P-6.4b (test send) | one founder-authorised SES v2 test message delivered through the product sender port to a verified sandbox inbox; message id `012001a25de784bd-ea03cc30-8196-48bf-a31f-8973748ff18d-000000`. Production sending still blocked on domain verification | pending |
