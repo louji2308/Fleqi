@@ -145,10 +145,16 @@ active path and a real run is attached.
   sign-up; the labelled sample can be cleared back to an empty live workspace.
   Evidence: 8 connector tests, 14 API tests, 25 workspace tests, turbo 48/48,
   `node scripts/e2e.mjs` twice.
-- [ ] **P-6.2b Provider pulls** — Stripe (customers, subscriptions, invoices) and
-  a second provider pull (HubSpot/PostHog) behind the same canonical records.
-  Blocked: no read-only provider key is configured yet; nothing is faked in its
-  place.
+- [x] **P-6.2b Stripe pull** — `pullStripe` in `@fleqi/connectors-core` reads
+  customers, subscriptions (seat counts) and invoices and feeds the same
+  canonical ingestion; the key comes from `STRIPE_API_KEY` or
+  `FLEQI_STRIPE_KEY_FILE` and is never stored or logged. `POST /v1/sources/pull/stripe`
+  is session-scoped and labels test-mode rows. Evidence: 3 pull tests (mapping,
+  empty pull, no key in errors) and a real authenticated pull through the API
+  against the supplied test key (0 customers, so no source rows yet).
+- [ ] **P-6.2c HubSpot pull** — blocked: the supplied HubSpot value returns 401,
+  so it is not a usable bearer token. PostHog's key works, but its pull adapter
+  is not built; pushed events already arrive through the events webhook.
 - [ ] **P-6.3 Real analysis** — Buyer Brain, Conversion Analyst and Orchestrator
   run on ingested data through `packages/llm` with a configured provider key;
   facts/missions store evidence references back to the ingested rows; no
@@ -244,3 +250,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-10 | P-6.7a | validated API config, WAL busy timeout, `/v1/ready`, `pnpm dev` one-command run (API + worker + SPA) verified; API 18 tests | pending |
 | 2026-12-10 | P-6.4a | `apps/sender`: exact MIME + immutable archive, pre-send re-checks (state, expiry, binding, holdout, suppression, caps), dry-run default, SES v2 with SigV4 behind an explicit live gate; API route, worker job and Approve-email action wired; sender 9 tests, API 19, worker 153 | pending |
 | 2026-12-10 | P-6.4b (test send) | one founder-authorised SES v2 test message delivered through the product sender port to a verified sandbox inbox; message id `012001a25de784bd-ea03cc30-8196-48bf-a31f-8973748ff18d-000000`. Production sending still blocked on domain verification | pending |
+| 2026-12-10 | P-6.2b | Stripe pull adapter + `POST /v1/sources/pull/stripe`, real authenticated pull against the supplied test key (empty test account). HubSpot value rejected (401) → P-6.2c blocked; PostHog key verified. connectors 11 tests | pending |

@@ -8,8 +8,11 @@
 |---|---|---|---|
 | AWS sandbox IAM key, profile `fleqi-sandbox` | `~/.fleqi/fleqi-sandbox_accessKeys.csv` (AWS CLI profile) | `sts get-caller-identity` OK | SES v2, KMS, S3, CloudWatch |
 | SES sandbox sending, region `ap-south-2`, account `079569675620` | same IAM user | Sending enabled, sandbox (not production) | real send adapter (P-6.4) |
-| SES verified identities | `louji2308@gmail.com`, `loujanb.cse2025@citchennai.net` | confirmed | sender identity + test inbox only |
+| SES verified identities | `louji2308@gmail.com`, `loujanb.cse2025@citchennai.net` | confirmed; one authorised test send delivered 2026-12-10 (message id `012001a25de784bd-…-000000`) | sender identity + test inbox only |
 | Anthropic LLM key | `~/.fleqi/llm-key.txt` (`FLEQI_LLM_KEY_FILE`) | `/v1/models` OK | Buyer Brain, Analyst, Orchestrator, writer, Critic |
+| Stripe restricted key (test mode) | `~/.fleqi/stripe-readonly.txt` (`FLEQI_STRIPE_KEY_FILE`) | customers endpoint OK; test account is empty | Stripe pull (P-6.2b) |
+| PostHog personal API key | `~/.fleqi/posthog-api-key.txt` | `/api/projects/` OK (1 project, US host) | product events (pull adapter not built; the webhook covers pushes) |
+| HubSpot developer key | `~/.fleqi/hubspot-dev-key.txt` | **401 Unauthorized** - not a usable bearer token | blocked until a valid token exists |
 | Temporal Cloud key + namespace `fleqi-ex02.d4gli` | `~/.fleqi/temporal-api-key.txt`; address in `cloud-probes.json` | present, not exercised yet | durable mission/sync jobs (P-6.6) |
 | KMS key `alias/fleqi-sandbox-ex02` | `cloud-probes.json` | present | credential envelope |
 | S3 bucket `fleqi-ex02-probe-079569675620` | `cloud-probes.json` | present | MIME archive / raw lake |
@@ -26,6 +29,8 @@
 | # | What | Where to put it | Needed for |
 |---|---|---|---|
 | 1 | One real source connector: Stripe restricted **read-only** key (`rk_...`), or HubSpot private-app read token, or PostHog/Mixpanel read credentials | `~/.fleqi/stripe-key.txt`, `~/.fleqi/hubspot-token.txt`, or `~/.fleqi/posthog.json` | real ingestion (P-6.2) — customers, trials, usage, invoices |
+
+*Update 2026-12-10:* the Stripe test key, PostHog key and HubSpot key arrived. Stripe and PostHog work; the HubSpot value is rejected (401) and a valid private-app/developer token is still needed. Stripe is in **test mode**, so its rows are labelled as such.
 | 2 | Inbound mailbox for real replies: `{ "host", "port", "user", "password", "mailbox", "tls" }` (app password) | `~/.fleqi/imap.json` | reply measurement (P-6.5); alternative is SES inbound + SNS setup |
 | 3 | Sending scope: stay sandbox/test-inbox **or** provide a domain to verify for SES | answer in chat; DNS access if domain | production sending |
 | 4 | Stripe webhook signing secret, once the endpoint exists | `~/.fleqi/stripe-webhook-secret.txt` | event-driven measurement (optional; polling works first) |

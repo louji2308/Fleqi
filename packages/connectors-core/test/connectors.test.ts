@@ -10,7 +10,8 @@ import {
   importRows,
   ingestEvents,
   normalizeRows,
-  parseCsv
+  parseCsv,
+  pullStripe
 } from "../src/index.js";
 
 const NOW = "2026-12-09T10:00:00.000Z";
@@ -196,5 +197,88 @@ describe("product events", () => {
     const second = ingestEvents(db, { workspaceId: WS, events, now: NOW });
     expect(second.duplicates).toBe(1);
     expect(second.inserted).toBe(0);
+  });
+});
+
+describe("Stripe pull", () => {
+  const key = "rk_test_do_not_leak_me";
+
+  function stripeFetch(pages: Record<string, unknown>): typeof fetch {
+    return (async (url: string | URL) => {
+      const path = new URL(String(url)).pathname;
+      return new Response(JSON.stringify(pages[path] ?? { data: [], has_more: false }), {
+        status: 200,
+        headers: { "content-type": "application/json" }
+      });
+    }) as typeof fetch;
+  }
+
+  it("maps customers, seats and invoices into canonical records", async () => {
+    const db = live();
+    const result = await pullStripe(db, {
+      workspaceId: WS,
+      apiKey: key,
+      now: NOW,
+      fetchImpl: stripeFetch({
+        "/v1/customers": {
+          data: [{ id: "cus_1", email: "Ada@Acme.test", created: 1_700_000_000 }],
+          has_more: false
+        },
+        "/v1/subscriptions": {
+          data: [{ id: "sub_1", customer: "cus_1", status: "active", items: { data: [{ quantity: 3 }] } }],
+          has_more: false
+        },
+        "/v1/invoices": {
+          data: [
+            {
+              id: "in_1",
+              customer: "cus_1",
+              amount_paid: 4900,
+              amount_due: 4900,
+              created: 1_700_000_000,
+              period_start: 1_700_000_000,
+              status: "paid"
+            }
+          ],
+          has_more: false
+        }
+      })
+    });
+    expect(result.customers).toBe(1);
+    expect(result.invoices).toBe(1);
+    expect(result.accounts?.provider).toBe("stripe");
+    expect(result.billing?.provider).toBe("stripe");
+    const account = db.prepare("SELECT alias, seats, external_id FROM account").get() as {
+      alias: string;
+      seats: number;
+      external_id: string;
+    };
+    expect(account).toEqual({ alias: "ada@acme.test", seats: 3, external_id: "cus_1" });
+  });
+
+  it("reports an empty pull without writing a source row", async () => {
+    const db = live();
+    const result = await pullStripe(db, {
+      workspaceId: WS,
+      apiKey: key,
+      now: NOW,
+      fetchImpl: stripeFetch({})
+    });
+    expect(result).toMatchObject({ customers: 0, invoices: 0, hasMore: false, accounts: null, billing: null });
+    const sources = db.prepare("SELECT COUNT(*) AS n FROM source").get() as { n: number };
+    expect(Number(sources.n)).toBe(0);
+  });
+
+  it("never puts the key in an error", async () => {
+    const db = live();
+    const unauthorized = (async () => new Response("Unauthorized", { status: 401 })) as unknown as typeof fetch;
+    try {
+      await pullStripe(db, { workspaceId: WS, apiKey: key, now: NOW, fetchImpl: unauthorized });
+      throw new Error("expected a ConnectorError");
+    } catch (error) {
+      expect(error).toBeInstanceOf(ConnectorError);
+      expect((error as Error).message).not.toContain(key);
+      expect((error as Error).message).toMatch(/401/);
+    }
   });
 });

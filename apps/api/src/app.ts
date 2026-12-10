@@ -1,6 +1,7 @@
 import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
+import { readFileSync } from "node:fs";
 import type { DatabaseSync } from "node:sqlite";
 import { z } from "zod";
 import { CONTRACT_VERSION } from "@fleqi/domain";
@@ -40,7 +41,7 @@ import {
   type WorkspaceError,
   type WorkspaceView
 } from "@fleqi/workspace";
-import { ConnectorError, importRows, ingestEvents } from "@fleqi/connectors-core";
+import { ConnectorError, importRows, ingestEvents, pullStripe } from "@fleqi/connectors-core";
 import { configureSender, sendApproval } from "@fleqi/sender";
 
 /**
@@ -365,9 +366,38 @@ export function createApp(options: ApiOptions) {
     }
   });
 
-  app.get("/v1/ingest-keys", (c) => c.json({ keys: listIngestKeys(db, sessionOf(c).workspaceId) }));
+  /**
+   * Pull Stripe customers, subscriptions and invoices. The key is read from
+   * STRIPE_API_KEY or a file named by FLEQI_STRIPE_KEY_FILE; it is never
+   * returned, logged or written to the database.
+   */
+  app.post("/v1/sources/pull/stripe", async (c) => {
+    const keyFile = process.env["FLEQI_STRIPE_KEY_FILE"];
+    let apiKey = process.env["STRIPE_API_KEY"] ?? "";
+    if (!apiKey && keyFile) {
+      try {
+        apiKey = readFileSync(keyFile, "utf8").trim();
+      } catch {
+        return c.json(failure("E_STATE", "The Stripe key file could not be read."), 503);
+      }
+    }
+    if (!apiKey) {
+      return c.json(
+        failure("E_STATE", "Stripe is not configured: set STRIPE_API_KEY or FLEQI_STRIPE_KEY_FILE."),
+        503
+      );
+    }
+    const workspaceId = sessionOf(c).workspaceId;
+    try {
+      const pull = await pullStripe(db, { workspaceId, apiKey, now: now() });
+      bus.publish({ workspaceId, revision: currentRevision(db, workspaceId), at: now(), mode: "live" });
+      return c.json({ ok: true, pull });
+    } catch (error) {
+      return connectorFailure(c, error);
+    }
+  });
 
-  app.post("/v1/ingest-keys", async (c) => {
+  app.get("/v1/ingest-keys", (c) => c.json({ keys: listIngestKeys(db, sessionOf(c).workspaceId) }));  app.post("/v1/ingest-keys", async (c) => {
     const body = await readJson(c.req.raw);
     const parsed = ingestKeySchema.safeParse(body);
     if (!parsed.success) return invalid(c, parsed.error);
