@@ -51,7 +51,7 @@ export function LeadsScreen() {
                   <tr key={arm.arm}>
                     <td>{arm.arm}</td>
                     <td>
-                      <Sim>{formatNumber(arm.assigned)}</Sim>
+                      {workspace.simulated ? <Sim>{formatNumber(arm.assigned)}</Sim> : formatNumber(arm.assigned)}
                     </td>
                   </tr>
                 ))}

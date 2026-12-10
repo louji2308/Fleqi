@@ -41,7 +41,9 @@ export function AppShell() {
           {workspace.workspace.name.toUpperCase()} / {workspaceKind} / {screenNumber} OF 10
         </p>
         <p className="fq-nav__meta">WORKSPACE · REV {workspace.revision}</p>
-        <p className="fq-nav__meta">FROZEN AS-OF {clockLabel(workspace.workspace.asOf)}</p>
+        <p className="fq-nav__meta">
+          {workspace.mode === "sample" ? "FROZEN AS-OF" : "DATA AS-OF"} {clockLabel(workspace.workspace.asOf)}
+        </p>
 
         <nav aria-label="Screens">
           <ul className="fq-nav__links">

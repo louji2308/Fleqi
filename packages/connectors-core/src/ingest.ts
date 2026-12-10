@@ -225,7 +225,7 @@ export function ingestBundle(
         WHERE id = (SELECT id FROM source WHERE workspace_id = ? ORDER BY match_rate ASC, position ASC LIMIT 1)`
     ).run(workspaceId);
 
-    db.prepare("UPDATE workspace SET as_of = ? WHERE id = ?").run(now, workspaceId);
+    db.prepare("UPDATE workspace SET as_of = ?, revision = revision + 1 WHERE id = ?").run(now, workspaceId);
     db.prepare("INSERT INTO decision_log (at, actor, action, detail) VALUES (?, ?, ?, ?)").run(
       now,
       `connector:${bundle.provider}`,

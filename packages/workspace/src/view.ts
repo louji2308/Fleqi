@@ -670,7 +670,7 @@ export function buildView(db: DatabaseSync, workspaceId?: string): WorkspaceView
         }
       : {
           id: "",
-          status: "declined" as const,
+          status: "none" as const,
           goal: "",
           trigger: "",
           tool: "",
@@ -692,7 +692,7 @@ export function buildView(db: DatabaseSync, workspaceId?: string): WorkspaceView
       mode: "Ask mode",
       plan: workspace.plan,
       lastPresence: workspace.as_of,
-      workerEvent: "worker heartbeat ok • simulated",
+      workerEvent: simulated ? "worker heartbeat ok • simulated" : "worker heartbeat ok • durable queue",
       safetyReceipt: policyRows.find((p) => (p as PolicyRow & { key: string }).key === "send.cap_per_7_days")?.receipt ?? "",
       policy: policyRows
     },

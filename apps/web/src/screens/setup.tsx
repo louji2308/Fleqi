@@ -33,7 +33,7 @@ export function SetupScreen() {
       {workspace.sources.length > 0 ? (
         <Card
           title="Workspace sources"
-          subtitle={`Frozen as-of ${workspace.workspace.asOf}. Every import stores the payload hash it came from.`}
+          subtitle={`${isSample ? "Frozen" : "Data"} as-of ${workspace.workspace.asOf}. Every import stores the payload hash it came from.`}
           actions={
             <a className="fq-btn" href="#/knowledge">
               Review extracted facts

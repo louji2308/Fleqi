@@ -36,29 +36,42 @@ export function ResultsScreen() {
         <Card title="No closed window yet">
           <EmptyState
             title="Nothing has been measured yet"
-            hint="Confirm the mission, approve the exact email, then run the simulated window here."
+            hint={
+              workspace.simulated
+                ? "Confirm the mission, approve the exact email, then run the simulated window here."
+                : "The estimate appears once a window closes and its replies and payments are measured."
+            }
           />
           {error && (
             <div style={{ marginTop: 12 }}>
               <Callout tone="danger">{error.message}</Callout>
             </div>
           )}
-          <div className="fq-row" style={{ marginTop: 12 }}>
-            <Button
-              variant="primary"
-              disabled={pending !== null || !workspace.capabilities.canAdvance}
-              onClick={() => void run({ type: "advanceMission" })}
-            >
-              {pending === "advanceMission" ? "Running…" : "Run the window (simulated)"}
-            </Button>
-            <a className="fq-btn" href="#/check3">
-              Review the exact email first
-            </a>
-          </div>
-          <p className="fq-small" style={{ marginTop: 8 }}>
-            This step sends only to the treatment arm, records touches below the per-contact caps, and
-            closes the window. Everything it produces is simulated and labelled.
-          </p>
+          {workspace.simulated ? (
+            <>
+              <div className="fq-row" style={{ marginTop: 12 }}>
+                <Button
+                  variant="primary"
+                  disabled={pending !== null || !workspace.capabilities.canAdvance}
+                  onClick={() => void run({ type: "advanceMission" })}
+                >
+                  {pending === "advanceMission" ? "Running…" : "Run the window (simulated)"}
+                </Button>
+                <a className="fq-btn" href="#/check3">
+                  Review the exact email first
+                </a>
+              </div>
+              <p className="fq-small" style={{ marginTop: 8 }}>
+                This step sends only to the treatment arm, records touches below the per-contact caps, and
+                closes the window. Everything it produces is simulated and labelled.
+              </p>
+            </>
+          ) : (
+            <Callout tone="warn">
+              No live send or inbound measurement channel is configured yet, so this workspace cannot run a
+              window. The sender and reply intake are separate, unbuilt integrations.
+            </Callout>
+          )}
         </Card>
       </Screen>
     );
@@ -67,7 +80,7 @@ export function ResultsScreen() {
   const estimate = results.estimate;
   const spansZero = estimate.low <= 0 && estimate.high >= 0;
   const comparisonValid = results.integrity.every((row) => row.result === "pass");
-  const canRunWindow = workspace.capabilities.canAdvance;
+  const canRunWindow = workspace.simulated && workspace.capabilities.canAdvance;
   const openEstimate = () => setReceipt(results.receipt);
   const openInterval = () =>
     setReceipt(results.receipt ? { ...results.receipt, subject: "95% interval for the estimate" } : null);
@@ -86,7 +99,7 @@ export function ResultsScreen() {
               label="Estimated extra paid accounts"
               value={signed(estimate.value)}
               unit="accounts"
-              simulated
+              simulated={workspace.simulated}
               receiptAvailable={results.receipt !== null}
               onOpenReceipt={openEstimate}
             />
@@ -96,7 +109,7 @@ export function ResultsScreen() {
               label="95% interval"
               value={`${signed(estimate.low)} → ${signed(estimate.high)}`}
               unit="accounts"
-              simulated
+              simulated={workspace.simulated}
               receiptAvailable={results.receipt !== null}
               onOpenReceipt={openInterval}
             />
@@ -157,13 +170,17 @@ export function ResultsScreen() {
                 <tr key={arm.arm}>
                   <td>{arm.arm}</td>
                   <td>
-                    <Sim>{formatNumber(arm.assigned)}</Sim>
+                    {workspace.simulated ? <Sim>{formatNumber(arm.assigned)}</Sim> : formatNumber(arm.assigned)}
                   </td>
                   <td>
-                    <Sim>{formatNumber(arm.paid)}</Sim>
+                    {workspace.simulated ? <Sim>{formatNumber(arm.paid)}</Sim> : formatNumber(arm.paid)}
                   </td>
                   <td>
-                    <Sim>{formatPercent(arm.assigned === 0 ? 0 : arm.paid / arm.assigned)}</Sim>
+                    {workspace.simulated ? (
+                      <Sim>{formatPercent(arm.assigned === 0 ? 0 : arm.paid / arm.assigned)}</Sim>
+                    ) : (
+                      formatPercent(arm.assigned === 0 ? 0 : arm.paid / arm.assigned)
+                    )}
                   </td>
                 </tr>
               ))}
@@ -220,7 +237,7 @@ export function ResultsScreen() {
         <MetricValue
           label="Paid after a touch"
           value={formatNumber(results.postTouchObserved)}
-          simulated
+          simulated={workspace.simulated}
           receiptAvailable={results.receipt !== null}
           onOpenReceipt={() =>
             setReceipt(

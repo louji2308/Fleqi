@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Button, Callout, Card, DefinitionList, Drawer } from "@fleqi/ui";
+import { Badge, Button, Callout, Card, DefinitionList, Drawer, EmptyState } from "@fleqi/ui";
 import { Screen } from "../components/screen";
 import { useCommands, useWorkspace } from "../data/workspace";
 import { formatPercent } from "../lib/format";
@@ -18,15 +18,17 @@ export function MissionsScreen() {
   const [activity, setActivity] = useState(false);
 
   const badge =
-    status === "proposed"
-      ? { tone: "warn" as const, label: "Waiting on you" }
-      : status === "declined"
-        ? { tone: "danger" as const, label: "Declined" }
-        : status === "running"
-          ? { tone: "info" as const, label: "Running" }
-          : status === "closed"
-            ? { tone: "ok" as const, label: "Closed" }
-            : { tone: "ok" as const, label: "Locked" };
+    status === "none"
+      ? { tone: "info" as const, label: "No mission" }
+      : status === "proposed"
+        ? { tone: "warn" as const, label: "Waiting on you" }
+        : status === "declined"
+          ? { tone: "danger" as const, label: "Declined" }
+          : status === "running"
+            ? { tone: "info" as const, label: "Running" }
+            : status === "closed"
+              ? { tone: "ok" as const, label: "Closed" }
+              : { tone: "ok" as const, label: "Locked" };
 
   return (
     <Screen
@@ -37,29 +39,38 @@ export function MissionsScreen() {
       <Card title="Mission trace" subtitle="Each field opens the underlying receipt.">
         <DefinitionList
           items={[
-            { term: "Desired outcome", detail: mission.goal },
-            { term: "Code trigger", detail: <span className="fq-mono">{mission.trigger}</span> },
-            { term: "Allowed tool", detail: mission.tool },
-            { term: "Arguments (redacted)", detail: <span className="fq-mono">{mission.toolArgs}</span> },
-            { term: "Tool result", detail: <span className="fq-mono">{mission.toolResult}</span> },
-            { term: "Why this nudge", detail: mission.reason }
+            { term: "Desired outcome", detail: mission.goal || "No mission yet." },
+            { term: "Code trigger", detail: <span className="fq-mono">{mission.trigger || "—"}</span> },
+            { term: "Allowed tool", detail: mission.tool || "—" },
+            { term: "Arguments (redacted)", detail: <span className="fq-mono">{mission.toolArgs || "—"}</span> },
+            { term: "Tool result", detail: <span className="fq-mono">{mission.toolResult || "—"}</span> },
+            { term: "Why this nudge", detail: mission.reason || "Nothing has been proposed yet." }
           ]}
         />
-        <div className="fq-row" style={{ marginTop: 12 }}>
-          <Button onClick={() => setActivity(true)}>Mission activity</Button>
-        </div>
+        {mission.id ? (
+          <div className="fq-row" style={{ marginTop: 12 }}>
+            <Button onClick={() => setActivity(true)}>Mission activity</Button>
+          </div>
+        ) : null}
       </Card>
 
       <Card title="Proposed contract">
-        <DefinitionList
-          items={[
-            { term: "Segment", detail: mission.segment },
-            { term: "Metric / window", detail: `${mission.metric} • ${mission.window}` },
-            { term: "Forecast lift", detail: formatPercent(mission.forecastLift) },
-            { term: "Detectable lift", detail: formatPercent(mission.detectableLift) },
-            { term: "Comparison", detail: mission.comparison }
-          ]}
-        />
+        {status === "none" ? (
+          <EmptyState
+            title="No mission proposed"
+            hint="A mission is proposed once a finding and a confirmed baseline exist."
+          />
+        ) : (
+          <>
+            <DefinitionList
+              items={[
+                { term: "Segment", detail: mission.segment },
+                { term: "Metric / window", detail: `${mission.metric} • ${mission.window}` },
+                { term: "Forecast lift", detail: formatPercent(mission.forecastLift) },
+                { term: "Detectable lift", detail: formatPercent(mission.detectableLift) },
+                { term: "Comparison", detail: mission.comparison }
+              ]}
+            />
         {(status === "confirmed" || status === "running" || status === "closed") && (
           <div style={{ marginTop: 12 }}>
             <Callout tone="ok">
@@ -116,6 +127,8 @@ export function MissionsScreen() {
           <div style={{ marginTop: 12 }}>
             <Callout tone="danger">{error.message}</Callout>
           </div>
+        )}
+          </>
         )}
       </Card>
 

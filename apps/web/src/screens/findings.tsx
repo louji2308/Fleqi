@@ -43,7 +43,7 @@ export function FindingsScreen() {
             <MetricValue
               label="Activation rate"
               value={formatPercent(rate)}
-              simulated
+              simulated={workspace.simulated}
               onOpenReceipt={() => setReceipt(rateReceipt)}
             />
           </div>
@@ -67,13 +67,13 @@ export function FindingsScreen() {
           <MetricValue
             label="Eligible trials"
             value={formatNumber(finding.eligible)}
-            simulated
+            simulated={workspace.simulated}
             onOpenReceipt={() => setReceipt(finding.receipt)}
           />
           <MetricValue
             label="Activated"
             value={formatNumber(finding.completed)}
-            simulated
+            simulated={workspace.simulated}
             onOpenReceipt={() => setReceipt({ ...rateReceipt, subject: "Activated trials (numerator)" })}
           />
           <MetricValue

@@ -17,7 +17,7 @@ export function ReceiptDrawer({
       {receipt && (
         <div className="fq-stack">
           <div className="fq-row">
-            <Badge tone="sim">Simulated</Badge>
+            {receipt.simulated && <Badge tone="sim">Simulated</Badge>}
             <Badge tone="info">Query</Badge>
           </div>
           <DefinitionList

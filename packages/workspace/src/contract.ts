@@ -21,7 +21,7 @@ export type Arm = "holdout" | "control" | "treatment";
 export type FactStatus = "proposed" | "confirmed" | "rejected";
 export type FactTrust = "verified source" | "inferred" | "rejected source";
 export type VerdictDecision = "pass" | "revise" | "block";
-export type MissionStatus = "proposed" | "confirmed" | "declined" | "running" | "closed";
+export type MissionStatus = "none" | "proposed" | "confirmed" | "declined" | "running" | "closed";
 export type ApprovalState = "queued" | "approved" | "revoked" | "sent" | "expired";
 
 export type SourceRow = {

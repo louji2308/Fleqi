@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@fleqi/ui";
 import type { SessionInfo, WorkspaceClient } from "./data/client";
 
@@ -25,6 +25,12 @@ export function AuthScreen({
   const [workspaceName, setWorkspaceName] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // The sign-up status arrives after the first render; open the first-account
+  // form once it is known, unless the visitor already chose to sign in.
+  useEffect(() => {
+    if (signupOpen) setMode((current) => (current === "signin" ? "signup" : current));
+  }, [signupOpen]);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();

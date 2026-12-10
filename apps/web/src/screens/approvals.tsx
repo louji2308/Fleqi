@@ -64,7 +64,7 @@ export function ApprovalsScreen() {
                 <tr key={row.claim}>
                   <td>{row.claim}</td>
                   <td>
-                    {row.evidence} <Badge tone="sim">Simulated</Badge>
+                    {row.evidence} {workspace.simulated && <Badge tone="sim">Simulated</Badge>}
                     <div className="fq-mono">{row.queryId}</div>
                   </td>
                 </tr>

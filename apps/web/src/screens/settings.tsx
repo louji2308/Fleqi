@@ -64,7 +64,7 @@ export function SettingsScreen() {
       <Drawer open={receipt !== null} title="Configuration receipt" onClose={() => setReceipt(null)}>
         {receipt && (
           <div className="fq-stack">
-            <Badge tone="sim">Simulated</Badge>
+            {workspace.simulated && <Badge tone="sim">Simulated</Badge>}
             <DefinitionList
               items={[
                 { term: "Receipt", detail: <span className="fq-mono">{receipt.receipt}</span> },

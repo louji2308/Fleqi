@@ -41,7 +41,7 @@ export function Check3Screen() {
     state === "approved"
       ? { tone: "ok" as const, label: "Approved" }
       : state === "sent"
-        ? { tone: "info" as const, label: "Sent (simulated)" }
+        ? { tone: "info" as const, label: workspace.simulated ? "Sent (simulated)" : "Sent" }
         : state === "revoked"
           ? { tone: "danger" as const, label: "Revoked" }
           : state === "expired"
@@ -97,14 +97,21 @@ export function Check3Screen() {
               Approved and bound to the exact email. The sender will only use this intent inside the send window
               and the per-contact caps.
             </Callout>
-            <a className="fq-btn fq-btn--primary" href="#/results">
-              Run the window
-            </a>
+            {workspace.simulated ? (
+              <a className="fq-btn fq-btn--primary" href="#/results">
+                Run the window
+              </a>
+            ) : (
+              <p className="fq-small" style={{ margin: 0 }}>
+                No live sender is configured, so the approved intent is not delivered yet.
+              </p>
+            )}
           </div>
         ) : state === "sent" ? (
           <Callout tone="neutral">
-            Sent to the treatment arm only. The message is simulated; provider acceptance is not an inbox
-            receipt.
+            {workspace.simulated
+              ? "Sent to the treatment arm only. The message is simulated; provider acceptance is not an inbox receipt."
+              : "Sent to the treatment arm only. Provider acceptance is not an inbox receipt."}
           </Callout>
         ) : state === "revoked" ? (
           <div className="fq-stack">
