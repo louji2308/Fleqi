@@ -130,6 +130,9 @@ importers:
       '@fleqi/prompts':
         specifier: workspace:*
         version: link:../../packages/prompts
+      '@fleqi/workspace':
+        specifier: workspace:*
+        version: link:../../packages/workspace
       zod:
         specifier: ^3.24.1
         version: 3.25.76

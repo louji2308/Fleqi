@@ -126,6 +126,7 @@ export function clearSample(
       return fail("E_STATE", "This workspace is already live; there is no sample to clear.");
     }
     for (const table of [
+      "job",
       "reply",
       "touch",
       "approval_intent",

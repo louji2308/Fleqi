@@ -215,6 +215,7 @@ export function fillWorkspaceWithSample(
 ): void {
   const now = options.now ?? AS_OF;
   for (const table of [
+    "job",
     "reply",
     "touch",
     "approval_intent",

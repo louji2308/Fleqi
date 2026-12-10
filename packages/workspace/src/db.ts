@@ -330,6 +330,33 @@ export const MIGRATIONS: Migration[] = [
       );
       CREATE INDEX idx_ingest_key_workspace ON ingest_key (workspace_id);
     `
+  },
+  {
+    version: 4,
+    name: "durable job queue",
+    sql: `
+      -- writer: job_runner (claims with a lease; one row per unit of work)
+      CREATE TABLE job (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        kind TEXT NOT NULL CHECK (kind IN
+          ('approval_expiry','approval_reminder','mission_window','source_sync','send_retry','measurement_poll')),
+        subject TEXT NOT NULL,
+        payload TEXT NOT NULL DEFAULT '{}',
+        state TEXT NOT NULL CHECK (state IN ('queued','running','done','failed','cancelled')),
+        run_at TEXT NOT NULL,
+        attempts INTEGER NOT NULL DEFAULT 0,
+        max_attempts INTEGER NOT NULL DEFAULT 3,
+        locked_at TEXT,
+        locked_by TEXT,
+        last_error TEXT,
+        note TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE INDEX idx_job_due ON job (workspace_id, state, run_at);
+      CREATE UNIQUE INDEX idx_job_identity ON job (workspace_id, kind, subject, run_at);
+    `
   }
 ];
 

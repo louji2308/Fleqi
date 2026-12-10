@@ -161,10 +161,19 @@ active path and a real run is attached.
 - [ ] **P-6.5 Real measurement** — inbound replies (IMAP or provider webhook) and
   payment/subscription events are ingested as real rows; the difference-in-rates
   and receipts are computed from those events, not from a generated sink.
-- [ ] **P-6.6 Durable runner** — job table plus `apps/worker` loop for source
-  sync, approval reminders, the mission window, send retries and measurement
-  polling; survives restart; replaces synchronous `advanceMission` on the live
-  path.
+- [x] **P-6.6a Durable job queue + worker loop** — `job` table (migration 4) and
+  `packages/workspace/src/jobs.ts`: content-addressed idempotent enqueue,
+  lease-based claims, stale-lease release, bounded exponential retry, and
+  handlers for approval reminders/expiry and mission-window checks. `apps/worker`
+  runs the loop (`pnpm --filter @fleqi/worker jobs`) across every workspace;
+  state is in SQLite so a restart loses only the in-flight lease. Unconfigured
+  adapters (source sync, send retry, measurement poll) fail explicitly rather
+  than pretending to run. Evidence: 6 queue tests + 3 worker-loop tests, worker
+  suite 153 passing.
+- [ ] **P-6.6b Live handlers** — source sync, send retry and measurement polling
+  run real adapters in the queue, and the live path stops using synchronous
+  `advanceMission`. Blocked on P-6.2b provider keys, P-6.4 sender and P-6.5
+  inbound measurement.
 - [ ] **P-6.7 Storage and deployment** — env validation and secrets, SQLite WAL
   for single-node, Postgres migration path for multi-workspace, health/readiness,
   and a documented one-command local run against real providers.
@@ -181,9 +190,11 @@ active path and a real run is attached.
   Knowledge, Mission and Settings use the same card, table and mono-label
   system. No animation template supplied yet; the font family is not embedded
   in the PDF — see `docs/design/design-system.md` and `remaining.md`.)*
-- [ ] **P-6.10 Remove demo-only defaults** — production boot never seeds Kestrel
-  or preloads a workspace; fixture code stays behind an explicit sample/demo
-  flag with the Simulated label intact.
+- [x] **P-6.10 Remove demo-only defaults** — production boot never seeds Kestrel
+  or preloads a workspace (`apps/api/src/server.ts` opens the database only);
+  fixture code runs only through the explicit sample action, and the Simulated
+  header stays on every screen while `mode = sample`. The sample can be cleared
+  back to an empty live workspace, and reset refuses live data.
 
 ## Phase P-7 — Screen blueprint (documentation, not code)
 
@@ -209,3 +220,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-09 | P-6.9 (frame pass) | all 10 screens checked against their frames; hero figures on Findings/Results, two-column draft review, bound exact-email document, shared card/table/label system across the rest; turbo 45/45, 0 cached; `node scripts/e2e.mjs` passed twice from a clean database | pending |
 | 2026-12-09 | P-6.1 | real accounts, sessions and tenancy: migration 2, session-scoped API, empty live workspace by default, labelled sample only on demand; `@fleqi/api` 12 tests, turbo 45/45, `node scripts/e2e.mjs` twice | pending |
 | 2026-12-09 | P-6.2a | `@fleqi/connectors-core`: CSV/JSON import, idempotent external-id ingestion, payload-hash provenance, product-events webhook with revocable ingest keys; turbo 48/48, e2e twice. Stripe/HubSpot pulls remain blocked on a provider key (P-6.2b) | pending |
+| 2026-12-10 | P-6.6a, P-6.10 | durable `job` queue + worker loop (leases, stale release, retry/backoff, expiry/reminder/window handlers); boot no longer seeds and the sample is explicit-only; workspace 31 tests, worker 153 tests | pending |
