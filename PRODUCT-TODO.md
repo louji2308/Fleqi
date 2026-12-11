@@ -254,8 +254,13 @@ active path and a real run is attached.
   (`pnpm dev` → build servers, then API + durable worker + SPA with clean
   shutdown). Verified in the running app.
 - [ ] **P-6.7b Postgres and hosted deployment** — the Postgres migration path
-  and a deployed HTTPS instance. Blocked: the RDS security group does not admit
-  the current IP yet, and no deployment target/domain is chosen.
+  and a deployed HTTPS instance. SQLite-backed hosting is ready: one image serves
+  the API and SPA on one origin, runs the durable loop in-process, and keeps the
+  database and spend ledger on a mounted volume (`Dockerfile`, `fly.toml`).
+  Deployment target: **Fly.io** (`fleqi-prod`, region `bom`, 512 MB, 1 GB
+  volume), chosen 2026-12-11. Blocked on the founder completing Fly login and
+  the org's payment method. RDS still does not admit the current IP
+  (`223.239.60.13`), so the Postgres path remains unproven.
 - [x] **P-6.8a Critic on real output** — `reviewDraft` in `@fleqi/analysis`
   makes a separate Critic call that receives only the exact draft, its claim
   ledger and the stored evidence numbers (no writer prompt or reasoning). It

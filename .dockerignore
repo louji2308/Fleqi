@@ -1,0 +1,11 @@
+node_modules
+**/node_modules
+**/dist
+apps/api/data
+.git
+.venv
+*.db
+*.db-wal
+*.db-shm
+evidence
+~/.fleqi

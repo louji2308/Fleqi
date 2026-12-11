@@ -1,0 +1,41 @@
+# Fleqi on Fly.io.
+#
+# One machine, one image: API + built SPA + durable job loop in one process
+# (single SQLite writer, /data volume). The machine stays running because the
+# worker must tick even when no browser is open.
+app = "fleqi-prod"
+primary_region = "bom"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  FLEQI_PORT = "8080"
+  FLEQI_DB_PATH = "/data/workspace.db"
+  FLEQI_SPEND_LEDGER = "/data/spend-ledger.jsonl"
+  FLEQI_WEB_DIR = "apps/web/dist"
+  FLEQI_WORKER = "1"
+  FLEQI_JOB_INTERVAL = "15000"
+  FLEQI_SECURE_COOKIES = "1"
+
+[mounts]
+  source = "fleqi_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "15s"
+    method = "GET"
+    path = "/v1/ready"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
