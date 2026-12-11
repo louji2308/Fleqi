@@ -4,7 +4,7 @@
 # (single SQLite writer, /data volume). The machine stays running because the
 # worker must tick even when no browser is open.
 app = "fleqi-prod"
-primary_region = "bom"
+primary_region = "sin"
 
 [build]
   dockerfile = "Dockerfile"
