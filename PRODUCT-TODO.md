@@ -150,8 +150,10 @@ active path and a real run is attached.
   canonical ingestion; the key comes from `STRIPE_API_KEY` or
   `FLEQI_STRIPE_KEY_FILE` and is never stored or logged. `POST /v1/sources/pull/stripe`
   is session-scoped and labels test-mode rows. Evidence: 3 pull tests (mapping,
-  empty pull, no key in errors) and a real authenticated pull through the API
-  against the supplied test key (0 customers, so no source rows yet).
+  empty pull, no key in errors) and a real authenticated pull through the API:
+  3 customers and 2 invoices ingested at 100 % match after test-mode rows were
+  created in the sandbox. Note: the supplied restricted key can also write in
+  test mode, so its permissions should be tightened in Stripe.
 - [x] **P-6.2c HubSpot + PostHog pulls** — `pullHubSpot` reads CRM contacts
   (email, createdate) into canonical accounts, skips contacts without an email
   and reports paging; `pullPostHog` resolves the project, maps known event names
@@ -296,3 +298,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-10 | P-6.3a | `@fleqi/analysis`: grounded context from rows, one guarded LLM call, validated proposal, facts + mission + unreviewed draft written transactionally; real Sonnet run on 18 imported rows cost $0.0097; turbo 54/54, e2e twice | pending |
 | 2026-12-11 | P-6.5a, P-6.6b | reply/payment webhooks with ingest keys (idempotent, suppression + invoices); worker source-sync handler for configured providers and real send handler; workspace 35 tests, API 21, worker 153 | pending |
 | 2026-12-11 | P-6.8a | independent Critic review (`reviewDraft`): restricted evidence, opt-out hard rule, approval only on pass; real review of the real draft returned pass and queued the approval; then founder approval + dry-run archive of the exact MIME (854 bytes, `4fe60c…`), approval not marked sent. analysis 13 tests | pending |
+| 2026-12-11 | P-6.2b (live data) | Stripe sandbox populated through the API (3 customers, 1 subscription qty 3, 2 invoices); real pull through the product ingested 3 accounts and 2 invoices at 100 % match. The restricted key can write in test mode and should be tightened | pending |

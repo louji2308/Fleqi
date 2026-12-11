@@ -10,7 +10,7 @@
 | SES sandbox sending, region `ap-south-2`, account `079569675620` | same IAM user | Sending enabled, sandbox (not production) | real send adapter (P-6.4) |
 | SES verified identities | `louji2308@gmail.com`, `loujanb.cse2025@citchennai.net` | confirmed; one authorised test send delivered 2026-12-10 (message id `012001a25de784bd-…-000000`) | sender identity + test inbox only |
 | Anthropic LLM key | `~/.fleqi/llm-key.txt` (`FLEQI_LLM_KEY_FILE`) | `/v1/models` OK | Buyer Brain, Analyst, Orchestrator, writer, Critic |
-| Stripe restricted key (test mode) | `~/.fleqi/stripe-readonly.txt` (`FLEQI_STRIPE_KEY_FILE`) | customers endpoint OK; test account is empty | Stripe pull (P-6.2b) |
+| Stripe restricted key (test mode) | `~/.fleqi/stripe-readonly.txt` (`FLEQI_STRIPE_KEY_FILE`) | customers endpoint OK; test account now holds 3 customers, 1 subscription (qty 3) and 2 invoices created 2026-12-11 | Stripe pull (P-6.2b) |
 | PostHog personal API key | `~/.fleqi/posthog-api-key.txt` (`FLEQI_POSTHOG_KEY_FILE`) | `/api/projects/` OK (project 805459, US host; 0 events) | PostHog pull (P-6.2c) |
 | HubSpot private-app token | `~/.fleqi/hubspot-dev-key.txt` (`FLEQI_HUBSPOT_KEY_FILE`) | contacts endpoint OK (2 contacts) | HubSpot pull (P-6.2c) |
 | Temporal Cloud key + namespace `fleqi-ex02.d4gli` | `~/.fleqi/temporal-api-key.txt`; address in `cloud-probes.json` | present, not exercised yet | durable mission/sync jobs (P-6.6) |
