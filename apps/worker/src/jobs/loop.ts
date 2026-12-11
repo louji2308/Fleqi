@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
 import {
   openDatabase,
   runSchedulerTick,
@@ -6,6 +7,7 @@ import {
   type JobResult
 } from "@fleqi/workspace";
 import { configureSender, sendApproval } from "@fleqi/sender";
+import { pullHubSpot, pullPostHog, pullStripe } from "@fleqi/connectors-core";
 
 /**
  * Worker loop for the durable job queue (P-6.6).
@@ -53,6 +55,18 @@ function sleep(ms: number, signal?: AbortSignal): Promise<void> {
  * the explicit environment gate in `configureSender`.
  */
 export function senderHandlers(env: NodeJS.ProcessEnv = process.env): JobHandlerMap {
+  const key = (direct: string, fileEnv: string): string => {
+    const fromEnv = env[direct];
+    if (fromEnv) return fromEnv.trim();
+    const path = env[fileEnv];
+    if (!path) return "";
+    try {
+      return readFileSync(path, "utf8").trim();
+    } catch {
+      return "";
+    }
+  };
+
   return {
     async send_retry(db, job, now) {
       const configured = configureSender(env);
@@ -75,8 +89,53 @@ export function senderHandlers(env: NodeJS.ProcessEnv = process.env): JobHandler
           ? `Delivered to ${outcome.to} via ${outcome.provider} (${outcome.providerMessageId}).`
           : `Archived for ${outcome.to} (dry run, nothing delivered; ${outcome.providerMessageId}).`
       };
+    },
+    async source_sync(db, job, now) {
+      const workspaceId = job.workspace_id;
+      if (job.subject === "stripe") {
+        const apiKey = key("STRIPE_API_KEY", "FLEQI_STRIPE_KEY_FILE");
+        if (!apiKey) return { error: "Stripe is not configured.", terminal: true };
+        const pull = await pullStripe(db, { workspaceId, apiKey, now });
+        return {
+          note: `Stripe: ${pull.customers} customers, ${pull.invoices} invoices${pull.hasMore ? " (more pages exist)" : ""}.`
+        };
+      }
+      if (job.subject === "hubspot") {
+        const token = key("HUBSPOT_TOKEN", "FLEQI_HUBSPOT_KEY_FILE");
+        if (!token) return { error: "HubSpot is not configured.", terminal: true };
+        const pull = await pullHubSpot(db, { workspaceId, token, now });
+        return {
+          note: `HubSpot: ${pull.contacts} contacts, ${pull.skipped} skipped${pull.hasMore ? " (more pages exist)" : ""}.`
+        };
+      }
+      if (job.subject === "posthog") {
+        const apiKey = key("POSTHOG_API_KEY", "FLEQI_POSTHOG_KEY_FILE");
+        if (!apiKey) return { error: "PostHog is not configured.", terminal: true };
+        const pull = await pullPostHog(db, {
+          workspaceId,
+          apiKey,
+          now,
+          host: env["POSTHOG_HOST"],
+          projectId: env["POSTHOG_PROJECT_ID"]
+        });
+        return {
+          note: `PostHog: ${pull.events} events, ${pull.skipped} skipped${pull.hasMore ? " (more pages exist)" : ""}.`
+        };
+      }
+      return { error: `Unknown source ${job.subject}.`, terminal: true };
     }
   };
+}
+
+/** Providers configured in this environment, for the sync scheduler. */
+export function configuredSources(env: NodeJS.ProcessEnv = process.env): string[] {
+  const present = (direct: string, fileEnv: string) =>
+    Boolean(env[direct]) || Boolean(env[fileEnv]);
+  return [
+    ...(present("STRIPE_API_KEY", "FLEQI_STRIPE_KEY_FILE") ? ["stripe"] : []),
+    ...(present("HUBSPOT_TOKEN", "FLEQI_HUBSPOT_KEY_FILE") ? ["hubspot"] : []),
+    ...(present("POSTHOG_API_KEY", "FLEQI_POSTHOG_KEY_FILE") ? ["posthog"] : [])
+  ];
 }
 
 /** One tick, exported so tests run the real scheduler without timers. */
@@ -87,7 +146,8 @@ export async function tick(
   return runSchedulerTick(options.db, {
     workerId: options.workerId,
     now: now(),
-    handlers: options.handlers ?? senderHandlers()
+    handlers: options.handlers ?? senderHandlers(),
+    sourceProviders: configuredSources()
   });
 }
 

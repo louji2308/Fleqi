@@ -28,6 +28,7 @@
     "jobs": "node dist/jobs/main.js"
   },
   "dependencies": {
+    "@fleqi/connectors-core": "workspace:*",
     "@fleqi/domain": "workspace:*",
     "@fleqi/llm": "workspace:*",
     "@fleqi/prompts": "workspace:*",

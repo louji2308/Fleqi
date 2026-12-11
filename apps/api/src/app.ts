@@ -22,6 +22,8 @@ import {
   decideFact,
   editFact,
   freezeBaseline,
+  ingestPayments,
+  ingestReplies,
   listIngestKeys,
   loadSample,
   MIGRATIONS,
@@ -140,6 +142,34 @@ const eventSchema = z.object({
   occurredAt: z.string().trim().min(10).max(40)
 });
 const eventsSchema = z.object({ events: z.array(eventSchema).min(1).max(10_000) });
+const repliesSchema = z.object({
+  replies: z
+    .array(
+      z.object({
+        externalId: z.string().trim().min(1).max(200),
+        account: z.string().trim().min(1).max(320),
+        kind: z.enum(["positive", "neutral", "unsubscribe", "bounce", "complaint"]),
+        body: z.string().max(5000).optional(),
+        occurredAt: z.string().trim().min(10).max(40)
+      })
+    )
+    .min(1)
+    .max(1000)
+});
+const paymentsSchema = z.object({
+  payments: z
+    .array(
+      z.object({
+        externalId: z.string().trim().min(1).max(200),
+        account: z.string().trim().min(1).max(320),
+        amountCents: z.number().int().nonnegative(),
+        period: z.string().trim().max(20).optional(),
+        occurredAt: z.string().trim().min(10).max(40)
+      })
+    )
+    .min(1)
+    .max(1000)
+});
 
 function failure(
   code: WorkspaceError["code"],
@@ -200,7 +230,7 @@ export function createApp(options: ApiOptions) {
       path.startsWith("/v1/auth/") ||
       path === "/v1/health" ||
       path === "/v1/ready" ||
-      path === "/v1/ingest/events"
+      path.startsWith("/v1/ingest/")
     ) {
       return next();
     }
@@ -502,6 +532,63 @@ export function createApp(options: ApiOptions) {
     } catch (error) {
       return connectorFailure(c, error);
     }
+  });
+
+  /** Reply intake from a mail provider webhook. The ingest key names the workspace. */
+  app.post("/v1/ingest/replies", async (c) => {
+    const header = c.req.header("authorization") ?? "";
+    const key = header.toLowerCase().startsWith("bearer ")
+      ? header.slice(7).trim()
+      : (c.req.header("x-fleqi-ingest-key") ?? "");
+    const verified = verifyIngestKey(db, key, now());
+    if (!verified) {
+      return c.json(failure("E_UNAUTHORIZED", "A valid ingest key is required."), 401);
+    }
+    const body = await readJson(c.req.raw);
+    const parsed = repliesSchema.safeParse(body);
+    if (!parsed.success) return invalid(c, parsed.error);
+    const summary = ingestReplies(db, {
+      workspaceId: verified.workspaceId,
+      replies: parsed.data.replies,
+      now: now()
+    });
+    bus.publish({
+      workspaceId: verified.workspaceId,
+      revision: currentRevision(db, verified.workspaceId),
+      at: now(),
+      mode: "live"
+    });
+    return c.json({ ok: true, intake: summary }, 202);
+  });
+
+  /** Payment intake from a billing provider webhook. */
+  app.post("/v1/ingest/payments", async (c) => {
+    const header = c.req.header("authorization") ?? "";
+    const key = header.toLowerCase().startsWith("bearer ")
+      ? header.slice(7).trim()
+      : (c.req.header("x-fleqi-ingest-key") ?? "");
+    const verified = verifyIngestKey(db, key, now());
+    if (!verified) {
+      return c.json(failure("E_UNAUTHORIZED", "A valid ingest key is required."), 401);
+    }
+    const body = await readJson(c.req.raw);
+    const parsed = paymentsSchema.safeParse(body);
+    if (!parsed.success) return invalid(c, parsed.error);
+    const summary = ingestPayments(db, {
+      workspaceId: verified.workspaceId,
+      payments: parsed.data.payments.map((payment) => ({
+        ...payment,
+        period: payment.period ?? payment.occurredAt.slice(0, 7)
+      })),
+      now: now()
+    });
+    bus.publish({
+      workspaceId: verified.workspaceId,
+      revision: currentRevision(db, verified.workspaceId),
+      at: now(),
+      mode: "live"
+    });
+    return c.json({ ok: true, intake: summary }, 202);
   });
 
   app.get("/v1/receipts/:id", (c) => {

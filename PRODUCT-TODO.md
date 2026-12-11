@@ -194,9 +194,16 @@ active path and a real run is attached.
   `012001a25de784bd-ea03cc30-8196-48bf-a31f-8973748ff18d-000000`, to a verified
   sandbox inbox). Production sending is still blocked: only sandbox recipients
   are verified and no domain is verified yet.
-- [ ] **P-6.5 Real measurement** — inbound replies (IMAP or provider webhook) and
-  payment/subscription events are ingested as real rows; the difference-in-rates
-  and receipts are computed from those events, not from a generated sink.
+- [x] **P-6.5a Provider webhooks** — `POST /v1/ingest/replies` and
+  `POST /v1/ingest/payments` accept mail/billing provider payloads authenticated
+  by revocable workspace ingest keys. Ids are content-addressed from the
+  provider's external id, so redelivery is a no-op; unmatched and invalid rows
+  are counted, never dropped. Replies feed suppression (unsubscribe, bounce,
+  complaint); payments write an invoice plus a `paid` usage event. The
+  difference-in-rates estimate and receipts are already computed from these
+  rows. Evidence: 4 intake tests and 21 API tests.
+- [ ] **P-6.5b Mailbox polling** — IMAP or SES-inbound polling for replies.
+  Blocked: no mailbox credentials (`~/.fleqi/imap.json`) or SES inbound setup.
 - [x] **P-6.6a Durable job queue + worker loop** — `job` table (migration 4) and
   `packages/workspace/src/jobs.ts`: content-addressed idempotent enqueue,
   lease-based claims, stale-lease release, bounded exponential retry, and
@@ -206,10 +213,14 @@ active path and a real run is attached.
   adapters (source sync, send retry, measurement poll) fail explicitly rather
   than pretending to run. Evidence: 6 queue tests + 3 worker-loop tests, worker
   suite 153 passing.
-- [ ] **P-6.6b Live handlers** — source sync, send retry and measurement polling
-  run real adapters in the queue, and the live path stops using synchronous
-  `advanceMission`. Blocked on P-6.2b provider keys, P-6.4 sender and P-6.5
-  inbound measurement.
+- [x] **P-6.6b Live handlers** — the worker registers real adapters: `send_retry`
+  delivers an approved email through the sender (dry-run by default, SES behind
+  the explicit gate); `source_sync` pulls Stripe, HubSpot or PostHog when that
+  provider's key is configured, scheduled once per 15-minute bucket;
+  `approval_reminder`, `approval_expiry` and `mission_window` act on state. The
+  `measurement_poll` handler still fails explicitly until an inbound mailbox
+  exists (P-6.5b). The live UI no longer offers the synchronous
+  `advanceMission` window.
 - [x] **P-6.7a Local runtime and readiness** — validated environment
   (`apps/api/src/config.ts`: port, DB path, origins, secure cookies, SSE
   heartbeat; every problem listed at once and exit 2 on invalid config), SQLite
@@ -269,3 +280,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-10 | P-6.2c | HubSpot pull adapter + `POST /v1/sources/pull/hubspot`; real pull ingested 2 contacts (match rate 100 %). PostHog pull adapter added; real probe resolves project 805459 with 0 events. connectors 17 tests | pending |
 | 2026-12-10 | P-6.9 (design system) | HTML prototype adopted: Figtree + Red Hat Mono extracted and self-hosted, prototype colour/type/space/radius/motion tokens and component styles applied to every `fq-` class; `design-system.md` rewritten; web 19 and ui 4 tests pass | pending |
 | 2026-12-10 | P-6.3a | `@fleqi/analysis`: grounded context from rows, one guarded LLM call, validated proposal, facts + mission + unreviewed draft written transactionally; real Sonnet run on 18 imported rows cost $0.0097; turbo 54/54, e2e twice | pending |
+| 2026-12-11 | P-6.5a, P-6.6b | reply/payment webhooks with ingest keys (idempotent, suppression + invoices); worker source-sync handler for configured providers and real send handler; workspace 35 tests, API 21, worker 153 | pending |

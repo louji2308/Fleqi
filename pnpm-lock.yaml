@@ -143,6 +143,9 @@ importers:
 
   apps/worker:
     dependencies:
+      '@fleqi/connectors-core':
+        specifier: workspace:*
+        version: link:../../packages/connectors-core
       '@fleqi/critic-prompts':
         specifier: workspace:*
         version: link:../../packages/prompts/critic

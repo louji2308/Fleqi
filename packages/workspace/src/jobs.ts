@@ -99,7 +99,12 @@ export function enqueueJob(
  * every queued approval, and a window check for every confirmed mission.
  * Safe to call on every tick; identities are unique.
  */
-export function syncDueJobs(db: DatabaseSync, workspaceId: string, now: string): number {
+export function syncDueJobs(
+  db: DatabaseSync,
+  workspaceId: string,
+  now: string,
+  options: { sourceProviders?: string[] } = {}
+): number {
   let queued = 0;
   const approvals = all<{ id: string; reminder_at: string; expires_at: string }>(
     db,
@@ -153,6 +158,18 @@ export function syncDueJobs(db: DatabaseSync, workspaceId: string, now: string):
         kind: "send_retry",
         subject: approval.id,
         runAt: approval.approved_at ?? now,
+        now
+      });
+      queued += 1;
+    }
+    // Provider sync runs at most once per 15-minute bucket per provider.
+    const bucket = new Date(Math.floor(Date.parse(now) / 900_000) * 900_000).toISOString();
+    for (const provider of options.sourceProviders ?? []) {
+      enqueueJob(db, {
+        workspaceId,
+        kind: "source_sync",
+        subject: provider,
+        runAt: bucket,
         now
       });
       queued += 1;
@@ -366,10 +383,11 @@ export async function runDueJobs(
     limit?: number;
     leaseMs?: number;
     handlers?: JobHandlerMap;
+    sourceProviders?: string[];
   }
 ): Promise<JobResult[]> {
   releaseStaleJobs(db, input.now, input.leaseMs ?? 5 * 60 * 1000);
-  syncDueJobs(db, input.workspaceId, input.now);
+  syncDueJobs(db, input.workspaceId, input.now, { sourceProviders: input.sourceProviders });
   const claimed = claimJobs(db, {
     workerId: input.workerId,
     now: input.now,
@@ -389,6 +407,7 @@ export async function runSchedulerTick(
     limitPerWorkspace?: number;
     leaseMs?: number;
     handlers?: JobHandlerMap;
+    sourceProviders?: string[];
   }
 ): Promise<JobResult[]> {
   const workspaces = all<{ id: string }>(db, "SELECT id FROM workspace ORDER BY created_at");
@@ -401,7 +420,8 @@ export async function runSchedulerTick(
         now: input.now,
         limit: input.limitPerWorkspace ?? 20,
         leaseMs: input.leaseMs,
-        handlers: input.handlers
+        handlers: input.handlers,
+        sourceProviders: input.sourceProviders
       }))
     );
   }

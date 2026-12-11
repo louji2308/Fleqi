@@ -309,6 +309,66 @@ describe("product API", () => {
     await reader.cancel();
   });
 
+  it("accepts reply and payment webhooks with an ingest key", async () => {
+    const fresh = harness();
+    await fresh.signup();
+    await fresh.request("/v1/sources/import", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        kind: "crm",
+        label: "CRM export",
+        format: "json",
+        content: JSON.stringify([
+          { external_id: "cus_1", email: "ada@acme.test", seats: 1, signed_up_at: "2026-11-20T09:00:00.000Z" }
+        ])
+      })
+    });
+    const keyResponse = await fresh.request("/v1/ingest-keys", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ label: "Webhooks" })
+    });
+    const key = await json<{ key: string }>(keyResponse);
+    const headers = { "content-type": "application/json", authorization: `Bearer ${key.key}` };
+
+    const reply = await fresh.app.request("/v1/ingest/replies", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        replies: [
+          { externalId: "mail-1", account: "ada@acme.test", kind: "unsubscribe", occurredAt: "2026-12-01T09:00:00.000Z" }
+        ]
+      })
+    });
+    expect(reply.status).toBe(202);
+    expect((await json<{ intake: { accepted: number } }>(reply)).intake.accepted).toBe(1);
+
+    const payment = await fresh.app.request("/v1/ingest/payments", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        payments: [
+          {
+            externalId: "pi_1",
+            account: "cus_1",
+            amountCents: 4900,
+            occurredAt: "2026-12-02T09:00:00.000Z"
+          }
+        ]
+      })
+    });
+    expect(payment.status).toBe(202);
+    expect((await json<{ intake: { accepted: number } }>(payment)).intake.accepted).toBe(1);
+
+    const anonymous = await fresh.app.request("/v1/ingest/replies", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ replies: [] })
+    });
+    expect(anonymous.status).toBe(401);
+  });
+
   it("revokes the session on sign-out", async () => {
     const out = await h.request("/v1/auth/signout", { method: "POST" });
     expect(out.status).toBe(204);
