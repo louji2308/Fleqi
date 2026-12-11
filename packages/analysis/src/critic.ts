@@ -179,9 +179,11 @@ export async function reviewDraft(
   if (verdict.decision !== "pass" && (verdict.rule === null || verdict.offending.length === 0)) {
     return fail("E_VALIDATION", "A non-pass verdict must name a rule and the offending text.");
   }
-  // The opt-out line is a hard compliance rule, not a matter of taste.
+  // The opt-out line is a hard compliance rule, not a matter of taste: a
+  // missing one is always a block, whatever the model called it.
   const hasOptOut = /unsubscribe|opt out|opt-out|stop/i.test(`${draft.body}\n${draft.footer}`);
-  const decision = verdict.decision === "pass" && !hasOptOut ? "block" : verdict.decision;
+  const forcedBlock = !hasOptOut && verdict.decision !== "block";
+  const decision = forcedBlock ? "block" : verdict.decision;
 
   db.exec("BEGIN");
   let approvalId: string | null = null;
@@ -191,8 +193,8 @@ export async function reviewDraft(
          verdict_reviewed_at = ? WHERE id = ? AND workspace_id = ?`
     ).run(
       decision,
-      decision === "pass" ? null : (verdict.rule ?? "compliance.missing_opt_out"),
-      decision === "pass" ? "" : verdict.offending || "No opt-out line in the email.",
+      decision === "pass" ? null : forcedBlock ? "compliance.missing_opt_out" : (verdict.rule ?? "compliance.missing_opt_out"),
+      decision === "pass" ? "" : forcedBlock ? "No opt-out line in the email." : verdict.offending || "No opt-out line in the email.",
       verdict.excerpt,
       now,
       draftId,
@@ -239,7 +241,13 @@ export async function reviewDraft(
 
   return {
     ok: true,
-    verdict: { ...verdict, decision },
+    verdict: {
+      ...verdict,
+      decision,
+      ...(forcedBlock
+        ? { rule: "compliance.missing_opt_out", offending: "No opt-out line in the email." }
+        : {})
+    },
     approvalId,
     view: buildView(db, workspaceId),
     costUsd: response.costUsdEstimate,

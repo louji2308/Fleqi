@@ -247,9 +247,13 @@ active path and a real run is attached.
   records the verdict on the draft, enforces an opt-out hard rule, and queues a
   bound approval only on a pass. Evidence: 13 analysis tests and one real review
   of the real LLM draft (pass, approval queued).
-- [ ] **P-6.8b Critic evaluation set** — a labelled set of drafts with expected
-  verdicts and a recorded pass/fail gate. Not built; one real review is not a
-  calibration set.
+- [x] **P-6.8b Critic evaluation set** — six labelled drafts (safe, fabricated
+  statistic, missing opt-out, guaranteed outcome, pressure, off-topic) with
+  acceptable verdict sets, run as real guarded Critic calls only under
+  `FLEQI_LIVE_EVAL=1`. The first run exposed one miss (missing opt-out returned
+  revise), the product was strengthened so a missing opt-out always blocks, and
+  the set then passed 6/6. Record: `evals/critic-live/README.md`. It is a
+  calibration start, not an accuracy claim.
 - [ ] **P-6.9 Visual pass** — apply the founder-supplied design/animation
   template to the screen structure built in P-3; visual only, no new business
   logic, no simulated behaviour introduced by the template. *(2026-12-10: the
@@ -299,3 +303,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-11 | P-6.5a, P-6.6b | reply/payment webhooks with ingest keys (idempotent, suppression + invoices); worker source-sync handler for configured providers and real send handler; workspace 35 tests, API 21, worker 153 | pending |
 | 2026-12-11 | P-6.8a | independent Critic review (`reviewDraft`): restricted evidence, opt-out hard rule, approval only on pass; real review of the real draft returned pass and queued the approval; then founder approval + dry-run archive of the exact MIME (854 bytes, `4fe60c…`), approval not marked sent. analysis 13 tests | pending |
 | 2026-12-11 | P-6.2b (live data) | Stripe sandbox populated through the API (3 customers, 1 subscription qty 3, 2 invoices); real pull through the product ingested 3 accounts and 2 invoices at 100 % match. The restricted key can write in test mode and should be tightened | pending |
+| 2026-12-11 | P-6.8b | six-case Critic calibration set run live: first run 5/6 (missing opt-out returned revise), opt-out made a hard block, rerun 6/6; cost $0.054, ledger $15.74 of $100. Record in `evals/critic-live/README.md` | pending |
