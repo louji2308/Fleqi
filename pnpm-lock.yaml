@@ -38,6 +38,9 @@ importers:
       '@fleqi/sender':
         specifier: workspace:*
         version: link:../sender
+      '@fleqi/worker':
+        specifier: workspace:*
+        version: link:../worker
       '@fleqi/workspace':
         specifier: workspace:*
         version: link:../../packages/workspace

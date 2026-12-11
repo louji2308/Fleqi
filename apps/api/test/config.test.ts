@@ -30,6 +30,11 @@ describe("API configuration", () => {
     expect(config.heartbeatMs).toBe(0);
   });
 
+  it("accepts the host-injected PORT when FLEQI_PORT is absent", () => {
+    expect(readApiConfig({ PORT: "10000" }, "C:/work").port).toBe(10_000);
+    expect(readApiConfig({ PORT: "10000", FLEQI_PORT: "8080" }, "C:/work").port).toBe(8080);
+  });
+
   it("lists every problem at once instead of failing on the first", () => {
     try {
       readApiConfig({

@@ -120,10 +120,14 @@ export function createAnthropicAdapter(options: AnthropicAdapterOptions): LLMPor
     } catch {
       loaded = undefined;
     }
+    // Hosted instances have no home-directory file: a key supplied through the
+    // environment is the explicit alternative, never a default or a fallback
+    // credential. The spend guard still authorises every chargeable call.
+    loaded ??= env["ANTHROPIC_API_KEY"]?.trim() || undefined;
     if (loaded === undefined) {
       return failure({
         code: "E_ENVIRONMENT_NOT_APPROVED",
-        what_failed: `LLM key file is missing, unreadable or empty (set ${LLM_KEY_FILE_ENV})`,
+        what_failed: `LLM key file is missing, unreadable or empty (set ${LLM_KEY_FILE_ENV} or ANTHROPIC_API_KEY)`,
         retryable: false,
         what_was_protected: PROTECTED_NO_CALL,
         action: "check_connection",

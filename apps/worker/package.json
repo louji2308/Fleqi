@@ -18,6 +18,10 @@
     "./agents/contract-kit": {
       "types": "./dist/agents/contract-kit/index.d.ts",
       "default": "./dist/agents/contract-kit/index.js"
+    },
+    "./jobs": {
+      "types": "./dist/jobs/loop.d.ts",
+      "default": "./dist/jobs/loop.js"
     }
   },
   "files": ["dist"],

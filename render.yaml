@@ -1,0 +1,40 @@
+# Fleqi production stack on Render.
+#
+# One web service serves the API and the built SPA on the same origin, with a
+# persistent disk for the SQLite database and the LLM spend ledger. The durable
+# job loop runs inside the API process here because a disk attaches to a single
+# service; it is the same queue and handlers as `pnpm --filter @fleqi/worker jobs`.
+#
+# Secrets are never in this file. Set them in the Render dashboard (sync: false).
+services:
+  - type: web
+    name: fleqi
+    runtime: node
+    plan: starter
+    region: singapore
+    branch: main
+    autoDeploy: true
+    buildCommand: corepack enable && corepack pnpm install --frozen-lockfile --prod=false && corepack pnpm exec turbo run build --filter=@fleqi/api --filter=@fleqi/web
+    startCommand: node apps/api/dist/server.js
+    healthCheckPath: /v1/ready
+    disk:
+      name: fleqi-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 24.11.1
+      - key: FLEQI_DB_PATH
+        value: /var/data/workspace.db
+      - key: FLEQI_SPEND_LEDGER
+        value: /var/data/spend-ledger.jsonl
+      - key: FLEQI_SECURE_COOKIES
+        value: "1"
+      - key: FLEQI_WEB_DIR
+        value: apps/web/dist
+      - key: FLEQI_WORKER
+        value: "1"
+      - key: FLEQI_JOB_INTERVAL
+        value: "15000"
+      - key: ANTHROPIC_API_KEY
+        sync: false

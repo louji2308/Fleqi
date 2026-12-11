@@ -39,7 +39,8 @@ function url(origin: string): boolean {
 export function readApiConfig(env: NodeJS.ProcessEnv, cwd = process.cwd()): ApiConfig {
   const problems: string[] = [];
 
-  const portRaw = env["FLEQI_PORT"] ?? "4000";
+  // Render and other hosts inject a generic PORT; FLEQI_PORT wins when both are set.
+  const portRaw = env["FLEQI_PORT"] ?? env["PORT"] ?? "4000";
   const port = Number(portRaw);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     problems.push(`FLEQI_PORT must be an integer 1-65535 (got "${portRaw}")`);
