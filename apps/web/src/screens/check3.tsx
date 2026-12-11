@@ -51,8 +51,8 @@ export function Check3Screen() {
   return (
     <Screen
       title="Approve the exact email"
-      lede="Signed-in review with a second factor. This page shows the exact email and binds the approval to it."
-      actions={<Badge tone="info">Founder • aal2 verified</Badge>}
+      lede="Signed-in review. This page shows the exact email and binds the approval to it."
+      actions={<Badge tone="info">Signed in • ask mode</Badge>}
     >
       <Card title="Exact email under review" subtitle={`Sender: ${approval.sender}`}>
         <DefinitionList
@@ -64,7 +64,7 @@ export function Check3Screen() {
           ]}
         />
         <div className="fq-doc" style={{ marginTop: 16 }}>
-          <p className="fq-doc__meta">MIME-rendered body / exact text from approval record</p>
+          <p className="fq-doc__meta">Exact text from the approval record</p>
           <p className="fq-doc__body">{approval.body}</p>
         </div>
         <div className="fq-row">
@@ -212,7 +212,7 @@ export function Check3Screen() {
       <ConfirmSheet
         open={sheetOpen}
         title="Confirm this exact email"
-        confirmLabel="Confirm send"
+        confirmLabel="Confirm approval"
         destructive
         confirmDisabled={pending !== null}
         onConfirm={() => {

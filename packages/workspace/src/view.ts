@@ -325,7 +325,7 @@ export function buildView(db: DatabaseSync, workspaceId?: string): WorkspaceView
       bindingHash: approval.binding_hash,
       issuedAt: approval.issued_at,
       expiresAt: approval.expires_at,
-      sender: "SES sandbox • verified test inbox",
+      sender: simulated ? "SES sandbox • verified test inbox" : "Your workspace sender",
       recipientAlias: draft?.recipientAlias ?? "",
       subject: draft?.subject ?? "",
       body: draft?.body ?? "",

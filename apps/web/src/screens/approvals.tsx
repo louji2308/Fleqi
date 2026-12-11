@@ -1,6 +1,6 @@
-import { Badge, Callout, Card, DataTable, DefinitionList, EmptyState } from "@fleqi/ui";
+import { Badge, Button, Callout, Card, DataTable, DefinitionList, EmptyState } from "@fleqi/ui";
 import { Screen } from "../components/screen";
-import { useWorkspace } from "../data/workspace";
+import { useCommands, useWorkspace } from "../data/workspace";
 
 function decisionTone(decision: "pass" | "revise" | "block") {
   if (decision === "pass") return "ok" as const;
@@ -15,6 +15,7 @@ function decisionTone(decision: "pass" | "revise" | "block") {
  */
 export function ApprovalsScreen() {
   const workspace = useWorkspace();
+  const { run, pending, error } = useCommands();
   const draft = workspace.drafts[0];
   const revision = draft?.revision;
   const passed = revision?.freshVerdict.decision === "pass";
@@ -91,6 +92,26 @@ export function ApprovalsScreen() {
             }
           ]}
         />
+        {!workspace.simulated && draft.verdict.decision !== "pass" && workspace.approvals.length === 0 ? (
+          <div className="fq-row" style={{ marginTop: 12 }}>
+            <Button
+              variant="primary"
+              disabled={pending !== null}
+              onClick={() => void run({ type: "reviewDraft", id: draft.id })}
+            >
+              {pending === "reviewDraft" ? "Reviewing…" : "Run the Critic"}
+            </Button>
+            <span className="fq-small">One independent model call; a Pass queues the approval.</span>
+          </div>
+        ) : null}
+        {!workspace.simulated && draft.verdict.decision === "pass" && workspace.approvals.length > 0 ? (
+          <div className="fq-row" style={{ marginTop: 12 }}>
+            <a className="fq-btn fq-btn--primary" href="#/check3">
+              Review exact email
+            </a>
+          </div>
+        ) : null}
+        {error ? <Callout tone="danger">{error.message}</Callout> : null}
       </Card>
 
       {revision && (

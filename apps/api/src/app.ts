@@ -45,7 +45,7 @@ import {
 } from "@fleqi/workspace";
 import { ConnectorError, importRows, ingestEvents, pullHubSpot, pullPostHog, pullStripe } from "@fleqi/connectors-core";
 import { configureSender, sendApproval } from "@fleqi/sender";
-import { analyzeWorkspace } from "@fleqi/analysis";
+import { analyzeWorkspace, reviewDraft } from "@fleqi/analysis";
 import { SpendGuard, createAnthropicAdapter, type LLMPort } from "@fleqi/llm";
 
 /**
@@ -622,6 +622,32 @@ export function createApp(options: ApiOptions) {
   });
 
   app.post("/v1/mission/advance", (c) => complete(c, advanceMission(db, scoped(c))));
+
+  /**
+   * Independent Critic review of one draft. A passing review queues an
+   * approval bound to the exact email; anything else leaves no approval.
+   */
+  app.post("/v1/drafts/:id/review", async (c) => {
+    const llm = options.llm ?? createAnthropicAdapter({ spendGuard: new SpendGuard() });
+    const workspaceId = sessionOf(c).workspaceId;
+    const outcome = await reviewDraft(db, {
+      workspaceId,
+      draftId: c.req.param("id"),
+      now: now(),
+      llm
+    });
+    if (!outcome.ok) return c.json({ error: outcome.error }, STATUS[outcome.error.code]);
+    bus.publish({ workspaceId, revision: outcome.view.revision, at: now(), mode: outcome.view.mode });
+    return c.json({
+      ...outcome.view,
+      review: {
+        verdict: outcome.verdict,
+        approvalId: outcome.approvalId,
+        costUsd: outcome.costUsd,
+        modelId: outcome.modelId
+      }
+    });
+  });
 
   /**
    * Run one grounded analysis over the workspace's imported rows. The model

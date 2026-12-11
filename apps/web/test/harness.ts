@@ -67,6 +67,11 @@ export function createHarness(): Harness {
             ok: false,
             error: { code: "E_STATE", message: "The test harness has no model." }
           } as const;
+        case "reviewDraft":
+          return {
+            ok: false,
+            error: { code: "E_STATE", message: "The test harness has no model." }
+          } as const;
         case "decideFact":
           return decideFact(db, command.id, command.decision, { now: TEST_NOW });
         case "editFact":

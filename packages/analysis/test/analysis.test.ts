@@ -3,11 +3,12 @@ import { FakeLlm } from "@fleqi/llm/testing";
 import {
   createEmptyWorkspace,
   openDatabase,
+  readApprovalEnvelope,
   seedWorkspace,
   WORKSPACE_ID,
   AS_OF
 } from "@fleqi/workspace";
-import { analyzeWorkspace, buildAnalysisContext, type Proposal } from "../src/index.js";
+import { analyzeWorkspace, buildAnalysisContext, reviewDraft, type Proposal } from "../src/index.js";
 
 const NOW = "2026-12-10T10:00:00.000Z";
 const WS = "22222222-2222-4222-8222-222222222222";
@@ -178,5 +179,126 @@ describe("live analysis", () => {
     const outcome = await analyzeWorkspace(empty, { workspaceId: WS, now: NOW, llm: new FakeLlm([]) });
     expect(outcome.ok).toBe(false);
     if (!outcome.ok) expect(outcome.error.code).toBe("E_STATE");
+  });
+});
+
+const passVerdict = {
+  decision: "pass",
+  rule: null,
+  offending: "",
+  excerpt: "The email cites only the stalled-trial evidence and offers an opt-out."
+};
+
+async function analyzed() {
+  const db = live();
+  const outcome = await analyzeWorkspace(db, { workspaceId: WS, now: NOW, llm: new FakeLlm([{ json: proposal }]) });
+  if (!outcome.ok) throw new Error(outcome.error.message);
+  const draft = db.prepare("SELECT id FROM draft").get() as { id: string };
+  return { db, draftId: draft.id };
+}
+
+describe("Critic review", () => {
+  it("creates a bound approval only when the independent review passes", async () => {
+    const { db, draftId } = await analyzed();
+    const outcome = await reviewDraft(db, {
+      workspaceId: WS,
+      draftId,
+      now: NOW,
+      llm: new FakeLlm([{ json: passVerdict }])
+    });
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+    expect(outcome.verdict.decision).toBe("pass");
+    expect(outcome.approvalId).not.toBeNull();
+
+    const approval = db
+      .prepare("SELECT state, issued_at, expires_at, reminder_at FROM approval WHERE id = ?")
+      .get(outcome.approvalId!) as { state: string; issued_at: string; expires_at: string; reminder_at: string };
+    expect(approval.state).toBe("queued");
+    expect(approval.issued_at).toBe(NOW);
+    expect(approval.expires_at).toBe(new Date(Date.parse(NOW) + 48 * 3600_000).toISOString());
+    expect(approval.reminder_at).toBe(new Date(Date.parse(NOW) + 24 * 3600_000).toISOString());
+
+    // The binding hash is the one the approve command re-checks.
+    const envelope = readApprovalEnvelope(db, outcome.approvalId!, WS);
+    expect(envelope?.bindingValid).toBe(true);
+
+    const again = await reviewDraft(db, {
+      workspaceId: WS,
+      draftId,
+      now: NOW,
+      llm: new FakeLlm([{ json: passVerdict }])
+    });
+    expect(again.ok).toBe(false);
+    if (!again.ok) expect(again.error.code).toBe("E_STATE");
+  });
+
+  it("creates no approval for a revise verdict", async () => {
+    const { db, draftId } = await analyzed();
+    const outcome = await reviewDraft(db, {
+      workspaceId: WS,
+      draftId,
+      now: NOW,
+      llm: new FakeLlm([
+        {
+          json: {
+            decision: "revise",
+            rule: "style.hype",
+            offending: "Here is a two-minute guide",
+            excerpt: "The guide sentence is fine but the claim needs a source."
+          }
+        }
+      ])
+    });
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+    expect(outcome.approvalId).toBeNull();
+    const approvals = db.prepare("SELECT COUNT(*) AS n FROM approval").get() as { n: number };
+    expect(Number(approvals.n)).toBe(0);
+    const draft = db.prepare("SELECT verdict_decision FROM draft WHERE id = ?").get(draftId) as {
+      verdict_decision: string;
+    };
+    expect(draft.verdict_decision).toBe("revise");
+  });
+
+  it("blocks a pass verdict when the opt-out line is missing", async () => {
+    const { db, draftId } = await analyzed();
+    db.prepare("UPDATE draft SET body = 'Your trial has no first project.', footer = 'Fleqi' WHERE id = ?").run(draftId);
+    const outcome = await reviewDraft(db, {
+      workspaceId: WS,
+      draftId,
+      now: NOW,
+      llm: new FakeLlm([{ json: passVerdict }])
+    });
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+    expect(outcome.verdict.decision).toBe("block");
+    expect(outcome.approvalId).toBeNull();
+  });
+
+  it("leaves the draft unreviewed when the verdict is invalid", async () => {
+    const { db, draftId } = await analyzed();
+    const outcome = await reviewDraft(db, {
+      workspaceId: WS,
+      draftId,
+      now: NOW,
+      llm: new FakeLlm([{ json: { decision: "maybe" } }])
+    });
+    expect(outcome.ok).toBe(false);
+    if (!outcome.ok) expect(outcome.error.code).toBe("E_VALIDATION");
+    const approvals = db.prepare("SELECT COUNT(*) AS n FROM approval").get() as { n: number };
+    expect(Number(approvals.n)).toBe(0);
+  });
+
+  it("refuses a non-pass verdict with no rule or offending text", async () => {
+    const { db, draftId } = await analyzed();
+    const outcome = await reviewDraft(db, {
+      workspaceId: WS,
+      draftId,
+      now: NOW,
+      llm: new FakeLlm([{ json: { decision: "revise", rule: null, offending: "", excerpt: "Needs work." } }])
+    });
+    expect(outcome.ok).toBe(false);
+    if (!outcome.ok) expect(outcome.error.code).toBe("E_VALIDATION");
   });
 });

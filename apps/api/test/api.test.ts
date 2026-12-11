@@ -400,7 +400,19 @@ describe("product API", () => {
         claim: "The workspace has a trial with no first project yet."
       }
     };
-    const fresh = harness({ llm: new FakeLlm([{ json: proposal }]) });
+    const fresh = harness({
+      llm: new FakeLlm([
+        { json: proposal },
+        {
+          json: {
+            decision: "pass",
+            rule: null,
+            offending: "",
+            excerpt: "The email cites only the stalled-trial evidence and offers an opt-out."
+          }
+        }
+      ])
+    });
     await fresh.signup();
 
     const rows = Array.from({ length: 6 }, (_, index) => ({
@@ -426,6 +438,14 @@ describe("product API", () => {
 
     const approvals = fresh.db.prepare("SELECT COUNT(*) AS n FROM approval").get() as { n: number };
     expect(Number(approvals.n)).toBe(0);
+
+    const draftId = view.drafts[0]!.id;
+    const reviewed = await fresh.request(`/v1/drafts/${draftId}/review`, { method: "POST" });
+    expect(reviewed.status).toBe(200);
+    const reviewedView = await json<WorkspaceView & { review: { approvalId: string | null } }>(reviewed);
+    expect(reviewedView.review.approvalId).not.toBeNull();
+    expect(reviewedView.approvals.length).toBeGreaterThan(0);
+    expect(reviewedView.approvals[0]!.state).toBe("queued");
   });
 
   it("clears the labelled sample and then accepts real imports", async () => {

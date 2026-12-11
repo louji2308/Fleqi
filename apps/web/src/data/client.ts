@@ -19,6 +19,7 @@ export type WorkspaceCommand =
   | { type: "clearSample" }
   | { type: "importSource"; kind: "crm" | "usage" | "billing"; label: string; format: "csv" | "json"; content: string }
   | { type: "runAnalysis" }
+  | { type: "reviewDraft"; id: string }
   | { type: "decideFact"; id: string; decision: "confirmed" | "rejected" }
   | { type: "editFact"; id: string; statement: string }
   | { type: "freezeBaseline" }
@@ -118,6 +119,8 @@ function commandPath(command: WorkspaceCommand): { method: string; path: string;
       };
     case "runAnalysis":
       return { method: "POST", path: "/v1/analysis/run" };
+    case "reviewDraft":
+      return { method: "POST", path: `/v1/drafts/${encodeURIComponent(command.id)}/review` };
     case "decideFact":
       return {
         method: "POST",

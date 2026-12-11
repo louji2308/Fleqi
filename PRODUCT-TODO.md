@@ -231,9 +231,15 @@ active path and a real run is attached.
 - [ ] **P-6.7b Postgres and hosted deployment** — the Postgres migration path
   and a deployed HTTPS instance. Blocked: the RDS security group does not admit
   the current IP yet, and no deployment target/domain is chosen.
-- [ ] **P-6.8 Critic on real output** — evaluate the Critic against real writer
-  outputs, not only seeded rule fixtures; keep the failed gate recorded until a
-  labelled set passes.
+- [x] **P-6.8a Critic on real output** — `reviewDraft` in `@fleqi/analysis`
+  makes a separate Critic call that receives only the exact draft, its claim
+  ledger and the stored evidence numbers (no writer prompt or reasoning). It
+  records the verdict on the draft, enforces an opt-out hard rule, and queues a
+  bound approval only on a pass. Evidence: 13 analysis tests and one real review
+  of the real LLM draft (pass, approval queued).
+- [ ] **P-6.8b Critic evaluation set** — a labelled set of drafts with expected
+  verdicts and a recorded pass/fail gate. Not built; one real review is not a
+  calibration set.
 - [ ] **P-6.9 Visual pass** — apply the founder-supplied design/animation
   template to the screen structure built in P-3; visual only, no new business
   logic, no simulated behaviour introduced by the template. *(2026-12-10: the
@@ -281,3 +287,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-10 | P-6.9 (design system) | HTML prototype adopted: Figtree + Red Hat Mono extracted and self-hosted, prototype colour/type/space/radius/motion tokens and component styles applied to every `fq-` class; `design-system.md` rewritten; web 19 and ui 4 tests pass | pending |
 | 2026-12-10 | P-6.3a | `@fleqi/analysis`: grounded context from rows, one guarded LLM call, validated proposal, facts + mission + unreviewed draft written transactionally; real Sonnet run on 18 imported rows cost $0.0097; turbo 54/54, e2e twice | pending |
 | 2026-12-11 | P-6.5a, P-6.6b | reply/payment webhooks with ingest keys (idempotent, suppression + invoices); worker source-sync handler for configured providers and real send handler; workspace 35 tests, API 21, worker 153 | pending |
+| 2026-12-11 | P-6.8a | independent Critic review (`reviewDraft`): restricted evidence, opt-out hard rule, approval only on pass; real review of the real draft returned pass and queued the approval; then founder approval + dry-run archive of the exact MIME (854 bytes, `4fe60c…`), approval not marked sent. analysis 13 tests | pending |
