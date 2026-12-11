@@ -1,6 +1,6 @@
-import { Badge, Card, DefinitionList } from "@fleqi/ui";
+import { Badge, Button, Callout, Card, DefinitionList } from "@fleqi/ui";
 import { Screen } from "../components/screen";
-import { useWorkspace } from "../data/workspace";
+import { useCommands, useWorkspace } from "../data/workspace";
 
 /**
  * SC-01 Today (BT-0/9). Problem statement before controls, the founder's
@@ -12,6 +12,7 @@ import { useWorkspace } from "../data/workspace";
  */
 export function TodayScreen() {
   const workspace = useWorkspace();
+  const { run, pending, error } = useCommands();
   const mission = workspace.mission;
   const simulated = workspace.simulated;
   const founder = workspace.workspace.founder;
@@ -78,6 +79,23 @@ export function TodayScreen() {
               Review mission
             </a>
           </div>
+          {!simulated && !hasMission ? (
+            <div className="fq-stack">
+              <div className="fq-row">
+                <Button
+                  variant="primary"
+                  disabled={pending !== null}
+                  onClick={() => void run({ type: "runAnalysis" })}
+                >
+                  {pending === "runAnalysis" ? "Analyzing…" : "Run the analysis"}
+                </Button>
+                <span className="fq-small">
+                  One model call over your imported rows; the spend guard applies.
+                </span>
+              </div>
+              {error ? <Callout tone="danger">{error.message}</Callout> : null}
+            </div>
+          ) : null}
         </Card>
 
         <Card title="Review evidence" subtitle="Provenance, cost, limits and entry cards tied to this revision.">

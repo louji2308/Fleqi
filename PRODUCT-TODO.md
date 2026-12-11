@@ -161,10 +161,21 @@ active path and a real run is attached.
   alternatives); no token is stored or logged. Evidence: 6 pull tests, a real
   HubSpot pull (2 contacts ingested, match rate 100 %) and a real PostHog probe
   (project 805459, 0 events, so no rows yet).
-- [ ] **P-6.3 Real analysis** — Buyer Brain, Conversion Analyst and Orchestrator
-  run on ingested data through `packages/llm` with a configured provider key;
-  facts/missions store evidence references back to the ingested rows; no
-  hard-coded Kestrel numbers in the live path.
+- [x] **P-6.3a Grounded LLM analysis** — `packages/analysis`: computes the
+  context from stored rows (window, sources, activation, stalled segments,
+  billing), makes one real model call through `@fleqi/llm` with the shared
+  `SpendGuard` ($100 ceiling / $95 hard stop), validates the JSON proposal, and
+  writes facts, a mission and an unreviewed draft in one transaction. Numeric
+  mission fields (segment size, holdout, detectable effect, window) are computed
+  in code, never taken from the model; the draft gets no approval because the
+  Critic has not run. The sample is refused. Evidence: 8 analysis tests, 20 API
+  tests, and one real Sonnet run on 18 imported rows (3 inferred facts, proposed
+  solo-segment mission, unreviewed draft, $0.0097 recorded in the spend ledger).
+- [ ] **P-6.3b Full agent runtime on live data** — Buyer Brain and Orchestrator
+  handlers run through `runAgent` with live `RunLedgerPort`, `PolicyGatePort`
+  and `ContextSourcePort` implementations. The current analysis is one
+  consolidated analyst call, not the three-agent loop; those ports exist only as
+  test fakes today.
 - [x] **P-6.4a Sender pipeline** — `apps/sender`: exact MIME construction
   (header-injection stripped, base64 body), immutable archive in the `message`
   table before any transport, and a pre-send re-check of approval state, expiry,
@@ -257,3 +268,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-10 | P-6.2b | Stripe pull adapter + `POST /v1/sources/pull/stripe`, real authenticated pull against the supplied test key (empty test account). HubSpot value rejected (401) → P-6.2c blocked; PostHog key verified. connectors 11 tests | pending |
 | 2026-12-10 | P-6.2c | HubSpot pull adapter + `POST /v1/sources/pull/hubspot`; real pull ingested 2 contacts (match rate 100 %). PostHog pull adapter added; real probe resolves project 805459 with 0 events. connectors 17 tests | pending |
 | 2026-12-10 | P-6.9 (design system) | HTML prototype adopted: Figtree + Red Hat Mono extracted and self-hosted, prototype colour/type/space/radius/motion tokens and component styles applied to every `fq-` class; `design-system.md` rewritten; web 19 and ui 4 tests pass | pending |
+| 2026-12-10 | P-6.3a | `@fleqi/analysis`: grounded context from rows, one guarded LLM call, validated proposal, facts + mission + unreviewed draft written transactionally; real Sonnet run on 18 imported rows cost $0.0097; turbo 54/54, e2e twice | pending |

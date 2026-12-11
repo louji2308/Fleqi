@@ -23,12 +23,18 @@ importers:
 
   apps/api:
     dependencies:
+      '@fleqi/analysis':
+        specifier: workspace:*
+        version: link:../../packages/analysis
       '@fleqi/connectors-core':
         specifier: workspace:*
         version: link:../../packages/connectors-core
       '@fleqi/domain':
         specifier: workspace:*
         version: link:../../packages/domain
+      '@fleqi/llm':
+        specifier: workspace:*
+        version: link:../../packages/llm
       '@fleqi/sender':
         specifier: workspace:*
         version: link:../sender
@@ -158,6 +164,34 @@ importers:
       '@fleqi/workspace':
         specifier: workspace:*
         version: link:../../packages/workspace
+      zod:
+        specifier: ^3.24.1
+        version: 3.25.76
+    devDependencies:
+      '@types/node':
+        specifier: ^22.10.0
+        version: 22.20.5
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.0
+        version: 3.2.7(@types/node@22.20.5)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)
+
+  packages/analysis:
+    dependencies:
+      '@fleqi/domain':
+        specifier: workspace:*
+        version: link:../domain
+      '@fleqi/llm':
+        specifier: workspace:*
+        version: link:../llm
+      '@fleqi/policy':
+        specifier: workspace:*
+        version: link:../policy
+      '@fleqi/workspace':
+        specifier: workspace:*
+        version: link:../workspace
       zod:
         specifier: ^3.24.1
         version: 3.25.76

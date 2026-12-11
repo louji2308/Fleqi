@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { openDatabase, buildView, type WorkspaceView } from "@fleqi/workspace";
+import { FakeLlm } from "@fleqi/llm/testing";
+import type { LLMPort } from "@fleqi/llm";
 import { createApp } from "../src/app.js";
 
 const OWNER = {
@@ -9,10 +11,14 @@ const OWNER = {
   workspaceName: "Test workspace"
 };
 
-function harness(options: { signup?: boolean } = {}) {
+function harness(options: { signup?: boolean; llm?: LLMPort } = {}) {
   const db = openDatabase(":memory:");
   let clock = "2026-12-05T10:00:00.000Z";
-  const { app, bus } = createApp({ db, now: () => clock });
+  const { app, bus } = createApp({
+    db,
+    now: () => clock,
+    ...(options.llm ? { llm: options.llm } : {})
+  });
   let cookie = "";
   let workspaceId = "";
 
@@ -308,6 +314,58 @@ describe("product API", () => {
     expect(out.status).toBe(204);
     const after = await h.request("/v1/workspace");
     expect(after.status).toBe(401);
+  });
+
+  it("runs a grounded analysis on imported rows and writes a mission", async () => {
+    const proposal = {
+      finding: {
+        headline: "Solo trials stall before the first project",
+        detail: "Most solo-seat trials never open a first project dashboard in this workspace."
+      },
+      facts: [
+        {
+          statement: "Activation means an account opens its first project dashboard.",
+          sourceKind: "usage",
+          excerpt: "Dashboard opens are recorded as usage events in the imported data."
+        }
+      ],
+      mission: {
+        goal: "Nudge stalled solo trials to open their first project dashboard.",
+        segmentRule: "solo_stalled",
+        reason: "Solo-seat trials make up the larger stalled segment in this workspace."
+      },
+      draft: {
+        subject: "A quicker first project",
+        body: "Hi there, your trial has not created a first project yet. Here is a two-minute guide. Reply if you want help.",
+        claim: "The workspace has a trial with no first project yet."
+      }
+    };
+    const fresh = harness({ llm: new FakeLlm([{ json: proposal }]) });
+    await fresh.signup();
+
+    const rows = Array.from({ length: 6 }, (_, index) => ({
+      external_id: `cus_${index}`,
+      email: `founder.${index}@acme.test`,
+      seats: 1,
+      signed_up_at: "2026-11-20T09:00:00.000Z"
+    }));
+    const imported = await fresh.request("/v1/sources/import", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ kind: "crm", label: "CRM export", format: "json", content: JSON.stringify(rows) })
+    });
+    expect(imported.status).toBe(200);
+
+    const response = await fresh.request("/v1/analysis/run", { method: "POST" });
+    expect(response.status).toBe(200);
+    const view = await json<WorkspaceView & { analysis: { modelId: string } }>(response);
+    expect(view.mission.status).toBe("proposed");
+    expect(view.mission.segment).toMatch(/Solo-seat/);
+    expect(view.facts.length).toBe(1);
+    expect(view.analysis.modelId).toBe("fake:mid");
+
+    const approvals = fresh.db.prepare("SELECT COUNT(*) AS n FROM approval").get() as { n: number };
+    expect(Number(approvals.n)).toBe(0);
   });
 
   it("clears the labelled sample and then accepts real imports", async () => {

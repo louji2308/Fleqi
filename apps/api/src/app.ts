@@ -43,6 +43,8 @@ import {
 } from "@fleqi/workspace";
 import { ConnectorError, importRows, ingestEvents, pullHubSpot, pullPostHog, pullStripe } from "@fleqi/connectors-core";
 import { configureSender, sendApproval } from "@fleqi/sender";
+import { analyzeWorkspace } from "@fleqi/analysis";
+import { SpendGuard, createAnthropicAdapter, type LLMPort } from "@fleqi/llm";
 
 /**
  * Product API (ARCH §13.8: the server owns state; the SPA only renders it).
@@ -93,6 +95,8 @@ export type ApiOptions = {
   heartbeatMs?: number;
   /** Mark the session cookie `Secure` when served over HTTPS. */
   secureCookies?: boolean;
+  /** Injected model port; production builds the guarded Anthropic adapter on demand. */
+  llm?: LLMPort;
 };
 
 type AppEnv = { Variables: { session: SessionContext } };
@@ -531,6 +535,28 @@ export function createApp(options: ApiOptions) {
   });
 
   app.post("/v1/mission/advance", (c) => complete(c, advanceMission(db, scoped(c))));
+
+  /**
+   * Run one grounded analysis over the workspace's imported rows. The model
+   * port is injected in tests; production builds the Anthropic adapter with the
+   * shared spend guard, so the $100 ceiling / $95 hard stop always applies.
+   */
+  app.post("/v1/analysis/run", async (c) => {
+    const llm = options.llm ?? createAnthropicAdapter({ spendGuard: new SpendGuard() });
+    const workspaceId = sessionOf(c).workspaceId;
+    const outcome = await analyzeWorkspace(db, { workspaceId, now: now(), llm });
+    if (!outcome.ok) return c.json({ error: outcome.error }, STATUS[outcome.error.code]);
+    bus.publish({
+      workspaceId,
+      revision: outcome.view.revision,
+      at: now(),
+      mode: outcome.view.mode
+    });
+    return c.json({
+      ...outcome.view,
+      analysis: { ...outcome.meta, proposal: outcome.proposal }
+    });
+  });
 
   app.post("/v1/approvals/:id/approve", (c) => complete(c, approveDraft(db, c.req.param("id"), scoped(c))));
   app.post("/v1/approvals/:id/undo", (c) => complete(c, undoApproval(db, c.req.param("id"), scoped(c))));

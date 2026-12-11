@@ -61,6 +61,12 @@ export function createHarness(): Harness {
             ok: false,
             error: { code: "E_STATE", message: "The test harness has no connector." }
           } as const;
+        case "runAnalysis":
+          // The screen harness has no model; the analysis package tests cover it.
+          return {
+            ok: false,
+            error: { code: "E_STATE", message: "The test harness has no model." }
+          } as const;
         case "decideFact":
           return decideFact(db, command.id, command.decision, { now: TEST_NOW });
         case "editFact":

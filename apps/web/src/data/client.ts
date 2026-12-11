@@ -17,13 +17,8 @@ export type WorkspaceCommand =
   | { type: "loadSample" }
   | { type: "resetWorkspace" }
   | { type: "clearSample" }
-  | {
-      type: "importSource";
-      kind: "crm" | "usage" | "billing";
-      label: string;
-      format: "csv" | "json";
-      content: string;
-    }
+  | { type: "importSource"; kind: "crm" | "usage" | "billing"; label: string; format: "csv" | "json"; content: string }
+  | { type: "runAnalysis" }
   | { type: "decideFact"; id: string; decision: "confirmed" | "rejected" }
   | { type: "editFact"; id: string; statement: string }
   | { type: "freezeBaseline" }
@@ -121,6 +116,8 @@ function commandPath(command: WorkspaceCommand): { method: string; path: string;
           content: command.content
         }
       };
+    case "runAnalysis":
+      return { method: "POST", path: "/v1/analysis/run" };
     case "decideFact":
       return {
         method: "POST",

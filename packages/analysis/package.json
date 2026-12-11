@@ -1,0 +1,33 @@
+{
+  "name": "@fleqi/analysis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Live analysis: reads ingested workspace rows, asks the configured LLM for a grounded proposal, validates it, and writes facts, a mission and an unreviewed draft through the product store.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fleqi/domain": "workspace:*",
+    "@fleqi/llm": "workspace:*",
+    "@fleqi/policy": "workspace:*",
+    "@fleqi/workspace": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
