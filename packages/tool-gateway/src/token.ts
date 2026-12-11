@@ -39,7 +39,7 @@ export function verifyRunToken(token: RunToken, keys: TokenKeys, now: Date): Ver
   let publicKey: KeyObject;
   let supplied: Buffer;
   try {
-    publicKey = createPublicKey(rawKey);
+    publicKey = typeof rawKey === "string" ? createPublicKey(rawKey) : rawKey;
     supplied = Buffer.from(signature, "base64url");
   } catch {
     return { ok: false, reason: "malformed key or signature" };

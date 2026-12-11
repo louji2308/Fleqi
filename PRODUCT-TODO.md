@@ -171,11 +171,19 @@ active path and a real run is attached.
   Critic has not run. The sample is refused. Evidence: 8 analysis tests, 20 API
   tests, and one real Sonnet run on 18 imported rows (3 inferred facts, proposed
   solo-segment mission, unreviewed draft, $0.0097 recorded in the spend ledger).
-- [ ] **P-6.3b Full agent runtime on live data** — Buyer Brain and Orchestrator
-  handlers run through `runAgent` with live `RunLedgerPort`, `PolicyGatePort`
-  and `ContextSourcePort` implementations. The current analysis is one
-  consolidated analyst call, not the three-agent loop; those ports exist only as
-  test fakes today.
+- [x] **P-6.3b-i Runtime storage ports** — durable append-only agent ledger
+  (`agent_run`, `agent_run_step`, `agent_run_result`, `agent_llm_call`,
+  `agent_verdict`, migration 6) plus live adapters for `RunLedgerPort`,
+  `UsageSink`, `PolicyGatePort` (workspace entitlement, shared spend ceiling,
+  Critic alias) and `ContextSourcePort` (metric contract and mission card), and
+  Ed25519 run-token minting with the gateway's verifier. Evidence: 4 ledger
+  tests + 6 port tests.
+- [ ] **P-6.3b-ii Tool executor and agent stores** — the executor that answers
+  the agents' read/write tools from real findings, offers, measurability,
+  library, drafts and replies, then one real Buyer Brain → Analyst →
+  Orchestrator run. Not built: those agent-owned stores do not exist in the
+  product yet, so a real run stops at assemble with a typed error instead of
+  inventing data.
 - [x] **P-6.4a Sender pipeline** — `apps/sender`: exact MIME construction
   (header-injection stripped, base64 body), immutable archive in the `message`
   table before any transport, and a pre-send re-check of approval state, expiry,

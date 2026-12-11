@@ -382,6 +382,60 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX idx_message_workspace ON message (workspace_id, created_at);
       CREATE INDEX idx_message_approval ON message (approval_id);
     `
+  },
+  {
+    version: 6,
+    name: "agent run ledger",
+    sql: `
+      -- writer: agent_runtime (append-only run ledger; the domain contract is stored verbatim)
+      CREATE TABLE agent_run (
+        run_id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        agent TEXT NOT NULL,
+        status TEXT NOT NULL CHECK (status IN ('open','closed')),
+        started_at TEXT NOT NULL,
+        closed_at TEXT,
+        stop_reason TEXT,
+        run_json TEXT NOT NULL
+      );
+      CREATE INDEX idx_agent_run_workspace ON agent_run (workspace_id, started_at);
+
+      CREATE TABLE agent_run_step (
+        run_id TEXT NOT NULL REFERENCES agent_run(run_id),
+        step_index INTEGER NOT NULL,
+        name TEXT NOT NULL,
+        status TEXT NOT NULL CHECK (status IN ('ok','failed','skipped')),
+        appended_at TEXT NOT NULL,
+        step_json TEXT NOT NULL,
+        detail_json TEXT,
+        PRIMARY KEY (run_id, step_index)
+      );
+
+      CREATE TABLE agent_run_result (
+        run_id TEXT PRIMARY KEY REFERENCES agent_run(run_id),
+        result_json TEXT NOT NULL
+      );
+
+      CREATE TABLE agent_llm_call (
+        llm_call_id TEXT PRIMARY KEY,
+        run_id TEXT NOT NULL REFERENCES agent_run(run_id),
+        workspace_id TEXT NOT NULL,
+        agent TEXT NOT NULL,
+        model_id TEXT NOT NULL,
+        cost_usd REAL,
+        called_at TEXT NOT NULL,
+        call_json TEXT NOT NULL
+      );
+
+      CREATE TABLE agent_verdict (
+        verdict_id TEXT PRIMARY KEY,
+        run_id TEXT NOT NULL REFERENCES agent_run(run_id),
+        draft_id TEXT NOT NULL,
+        decision TEXT NOT NULL,
+        recorded_at TEXT NOT NULL,
+        verdict_json TEXT NOT NULL
+      );
+    `
   }
 ];
 
