@@ -253,14 +253,18 @@ active path and a real run is attached.
   reachable, all migrations applied, sign-up state), and a one-command local run
   (`pnpm dev` → build servers, then API + durable worker + SPA with clean
   shutdown). Verified in the running app.
-- [ ] **P-6.7b Postgres and hosted deployment** — the Postgres migration path
-  and a deployed HTTPS instance. SQLite-backed hosting is ready: one image serves
-  the API and SPA on one origin, runs the durable loop in-process, and keeps the
-  database and spend ledger on a mounted volume (`Dockerfile`, `fly.toml`).
-  Deployment target: **Fly.io** (`fleqi-prod`, region `bom`, 512 MB, 1 GB
-  volume), chosen 2026-12-11. Blocked on the founder completing Fly login and
-  the org's payment method. RDS still does not admit the current IP
-  (`223.239.60.13`), so the Postgres path remains unproven.
+- [x] **P-6.7b Hosted deployment (SQLite + Fly.io)** — live at
+  **https://fleqi-prod.fly.dev** since 2026-12-11. One 512 MB machine in
+  Singapore runs the API, the built SPA on the same origin, and the durable job
+  loop; a 1 GB volume at `/data` holds `workspace.db` (WAL) and
+  `spend-ledger.jsonl`, so restarts and deploys keep both. Secrets (Anthropic
+  key, Gmail IMAP, Stripe test key) are Fly secrets, never in the repo.
+  Verified from the public URL: `/v1/health` ok, `/v1/ready` ready with schema
+  7, `/` and `/leads` return the SPA over HTTPS with Figtree and Red Hat Mono
+  loaded, sign-up is open on the empty database, and the Fly health check
+  passes. The machine stays running (`min_machines_running = 1`) so the worker
+  ticks without traffic. Postgres remains unproven: RDS still does not admit
+  `223.239.60.13`.
 - [x] **P-6.8a Critic on real output** — `reviewDraft` in `@fleqi/analysis`
   makes a separate Critic call that receives only the exact draft, its claim
   ledger and the stored evidence numbers (no writer prompt or reasoning). It
@@ -325,4 +329,5 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-11 | P-6.2b (live data) | Stripe sandbox populated through the API (3 customers, 1 subscription qty 3, 2 invoices); real pull through the product ingested 3 accounts and 2 invoices at 100 % match. The restricted key can write in test mode and should be tightened | pending |
 | 2026-12-11 | P-6.8b | six-case Critic calibration set run live: first run 5/6 (missing opt-out returned revise), opt-out made a hard block, rerun 6/6; cost $0.054, ledger $15.74 of $100. Record in `evals/critic-live/README.md` | pending |
 | 2026-12-11 | P-6.5b | dependency-free IMAP client, per-workspace mailbox cursor, `measurement_poll` worker job feeding `ingestReplies`, inbound-reply list on Leads; live Gmail poll ingested one real reply once (cursor 10718, `email_replied` event), second poll accepted nothing; connectors 24 tests, workspace 41 | pending |
-| 2026-12-11 | P-6.7b (single-origin runtime) | API can serve the built SPA on its own origin (`FLEQI_WEB_DIR`, index fallback, `/v1` untouched) and run the durable loop in-process (`FLEQI_WORKER=1`) for hosts with one disk; generic `PORT` accepted; LLM key can come from `ANTHROPIC_API_KEY`; `render.yaml` blueprint added. Verified on a fresh DB on port 4200: `/` and `/leads` served the SPA, assets 200, `/v1/ready` ready with schema 7, sign-up then sign-in worked, worker ticked in-process | pending |
+| 2026-12-11 | P-6.7b (single-origin runtime) | API can serve the built SPA on its own origin (`FLEQI_WEB_DIR`, index fallback, `/v1` untouched) and run the durable loop in-process (`FLEQI_WORKER=1`) for hosts with one disk; generic `PORT` accepted; LLM key can come from `ANTHROPIC_API_KEY`. Verified on a fresh DB on port 4200: `/` and `/leads` served the SPA, assets 200, `/v1/ready` ready with schema 7, sign-up then sign-in worked, worker ticked in-process | pending |
+| 2026-12-11 | P-6.7b (live) | deployed to Fly.io `fleqi-prod` (sin, shared-cpu-1x 512 MB, 1 GB volume at `/data`); public URL `https://fleqi-prod.fly.dev` serves the SPA over HTTPS with both fonts loaded, `/v1/health` ok, `/v1/ready` schema 7, sign-up open, health check passing; Anthropic, Gmail IMAP and Stripe test secrets set as Fly secrets; first founder account left for the founder | pending |

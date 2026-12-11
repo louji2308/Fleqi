@@ -49,10 +49,10 @@ Not needed: auth passwords (own session auth), SMTP username/password (SES v2 us
 
 ## 4. Decisions pending
 
-- Postgres now (whitelist IP) vs SQLite WAL first.
-- Stripe live vs test mode (either is a real integration; test data will be labelled).
-- Sandbox-only sends vs verified domain.
-- Local-first vs deploy now.
+- Postgres migration: still open. The live instance runs SQLite WAL on a Fly volume; RDS is not reachable from the current IP.
+- Stripe live vs test mode (either is a real integration; test data will be labelled). The live instance currently syncs the **test-mode** key.
+- Sandbox-only sends vs verified domain: production sends stay dry-run; SES live send needs the explicit gate plus a verified domain.
+- ~~Local-first vs deploy now~~ — decided 2026-12-11: deployed to Fly.io at `https://fleqi-prod.fly.dev`.
 
 ## 5. Handling rules
 
