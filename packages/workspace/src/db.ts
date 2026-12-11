@@ -436,6 +436,21 @@ export const MIGRATIONS: Migration[] = [
         verdict_json TEXT NOT NULL
       );
     `
+  },
+  {
+    version: 7,
+    name: "mailbox poll cursor",
+    sql: `
+      -- writer: measurement_poller (one row per workspace mailbox; UID high-water mark)
+      CREATE TABLE mailbox_cursor (
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        mailbox TEXT NOT NULL,
+        uid_validity TEXT,
+        last_uid INTEGER NOT NULL DEFAULT 0,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (workspace_id, mailbox)
+      );
+    `
   }
 ];
 

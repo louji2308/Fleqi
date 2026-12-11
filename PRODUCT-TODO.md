@@ -212,8 +212,23 @@ active path and a real run is attached.
   complaint); payments write an invoice plus a `paid` usage event. The
   difference-in-rates estimate and receipts are already computed from these
   rows. Evidence: 4 intake tests and 21 API tests.
-- [ ] **P-6.5b Mailbox polling** — IMAP or SES-inbound polling for replies.
-  Blocked: no mailbox credentials (`~/.fleqi/imap.json`) or SES inbound setup.
+- [x] **P-6.5b Mailbox polling** — `packages/connectors-core/src/imap.ts` is a
+  dependency-free IMAP4rev1 client over `node:tls` (LOGIN, SELECT, `UID SEARCH
+  SINCE … FROM …`, `UID FETCH (BODY.PEEK[HEADER] BODY.PEEK[TEXT]<0.16384>)` —
+  `PEEK` so polling never marks mail read). It only searches for sender
+  addresses already known to the workspace (privacy: no other mail is touched),
+  decodes encoded-word headers and quoted-printable/multipart bodies, and
+  classifies positive/neutral/unsubscribe/bounce/complaint. A per-workspace
+  `mailbox_cursor` (migration 7) keeps UIDVALIDITY + highest UID so a re-poll is
+  a no-op and a renumbered mailbox resets safely. `measurement_poll` worker job
+  polls on a 15-minute bucket and feeds the same `ingestReplies` path as the
+  webhook, so replies link to the account's latest touch and write an
+  `email_replied` usage event. The Leads screen now lists inbound replies.
+  Evidence: 3 mailbox-polling tests + 2 cursor/linkage tests. **Live proof
+  2026-12-11**: a real Gmail mailbox (`imap.gmail.com`, app password) was
+  polled; a self-addressed test message was ingested once (cursor 10718,
+  `reply` row `positive`, `email_replied` event, `replies.ingested 1 accepted`),
+  and the next poll returned `0 matched messages` — no duplicate.
 - [x] **P-6.6a Durable job queue + worker loop** — `job` table (migration 4) and
   `packages/workspace/src/jobs.ts`: content-addressed idempotent enqueue,
   lease-based claims, stale-lease release, bounded exponential retry, and
@@ -227,9 +242,9 @@ active path and a real run is attached.
   delivers an approved email through the sender (dry-run by default, SES behind
   the explicit gate); `source_sync` pulls Stripe, HubSpot or PostHog when that
   provider's key is configured, scheduled once per 15-minute bucket;
-  `approval_reminder`, `approval_expiry` and `mission_window` act on state. The
-  `measurement_poll` handler still fails explicitly until an inbound mailbox
-  exists (P-6.5b). The live UI no longer offers the synchronous
+  `approval_reminder`, `approval_expiry` and `mission_window` act on state.
+  `measurement_poll` polls the configured mailbox (P-6.5b) and fails explicitly
+  when no mailbox is configured. The live UI no longer offers the synchronous
   `advanceMission` window.
 - [x] **P-6.7a Local runtime and readiness** — validated environment
   (`apps/api/src/config.ts`: port, DB path, origins, secure cookies, SSE
@@ -304,3 +319,4 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-11 | P-6.8a | independent Critic review (`reviewDraft`): restricted evidence, opt-out hard rule, approval only on pass; real review of the real draft returned pass and queued the approval; then founder approval + dry-run archive of the exact MIME (854 bytes, `4fe60c…`), approval not marked sent. analysis 13 tests | pending |
 | 2026-12-11 | P-6.2b (live data) | Stripe sandbox populated through the API (3 customers, 1 subscription qty 3, 2 invoices); real pull through the product ingested 3 accounts and 2 invoices at 100 % match. The restricted key can write in test mode and should be tightened | pending |
 | 2026-12-11 | P-6.8b | six-case Critic calibration set run live: first run 5/6 (missing opt-out returned revise), opt-out made a hard block, rerun 6/6; cost $0.054, ledger $15.74 of $100. Record in `evals/critic-live/README.md` | pending |
+| 2026-12-11 | P-6.5b | dependency-free IMAP client, per-workspace mailbox cursor, `measurement_poll` worker job feeding `ingestReplies`, inbound-reply list on Leads; live Gmail poll ingested one real reply once (cursor 10718, `email_replied` event), second poll accepted nothing; connectors 24 tests, workspace 41 | pending |

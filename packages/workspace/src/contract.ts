@@ -231,6 +231,15 @@ export type WorkspaceView = {
     metricVersion: string;
     receipt: QueryReceipt | null;
   };
+  /** Inbound replies read from the real mailbox (or posted by a webhook). */
+  inbox: Array<{
+    id: string;
+    account: string;
+    kind: string;
+    occurredAt: string;
+    excerpt: string;
+    linkedToTouch: boolean;
+  }>;
   capabilities: Capabilities;
 };
 

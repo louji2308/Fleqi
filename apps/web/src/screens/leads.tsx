@@ -98,6 +98,60 @@ export function LeadsScreen() {
           </Drawer>
         </>
       )}
+
+      <Card
+        title="Inbound replies"
+        subtitle="Read from the connected mailbox or posted by the reply webhook. Unsubscribe, bounce and complaint replies suppress the contact before any send."
+      >
+        {workspace.inbox.length === 0 ? (
+          <EmptyState
+            title="No replies measured yet"
+            hint="Replies are matched to an account by sender address and stored once, even if the mailbox is polled again."
+          />
+        ) : (
+          <DataTable caption="Most recent inbound replies">
+            <thead>
+              <tr>
+                <th scope="col">Account</th>
+                <th scope="col">Kind</th>
+                <th scope="col">Received</th>
+                <th scope="col">Excerpt</th>
+              </tr>
+            </thead>
+            <tbody>
+              {workspace.inbox.map((reply) => (
+                <tr key={reply.id}>
+                  <td>{reply.account}</td>
+                  <td>
+                    <Badge
+                      tone={
+                        reply.kind === "positive"
+                          ? "ok"
+                          : reply.kind === "neutral"
+                            ? "neutral"
+                            : reply.kind === "unsubscribe"
+                              ? "warn"
+                              : "danger"
+                      }
+                    >
+                      {reply.kind}
+                    </Badge>
+                  </td>
+                  <td>{reply.occurredAt.slice(0, 16).replace("T", " ")}</td>
+                  <td>
+                    {reply.excerpt || "—"}
+                    {!reply.linkedToTouch && (
+                      <span className="fq-small" style={{ display: "block" }}>
+                        No touch to attribute this reply to yet.
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </DataTable>
+        )}
+      </Card>
     </Screen>
   );
 }

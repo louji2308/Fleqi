@@ -68,8 +68,8 @@ export function ResultsScreen() {
             </>
           ) : (
             <Callout tone="warn">
-              No live send or inbound measurement channel is configured yet, so this workspace cannot run a
-              window. The sender and reply intake are separate, unbuilt integrations.
+              No completed window yet. A live window needs a configured sender and an inbound channel; replies that
+              arrive are listed under Leads and suppress a contact before any send.
             </Callout>
           )}
         </Card>

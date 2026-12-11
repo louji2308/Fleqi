@@ -103,7 +103,7 @@ export function syncDueJobs(
   db: DatabaseSync,
   workspaceId: string,
   now: string,
-  options: { sourceProviders?: string[] } = {}
+  options: { sourceProviders?: string[]; measurementMailbox?: string } = {}
 ): number {
   let queued = 0;
   const approvals = all<{ id: string; reminder_at: string; expires_at: string }>(
@@ -169,6 +169,18 @@ export function syncDueJobs(
         workspaceId,
         kind: "source_sync",
         subject: provider,
+        runAt: bucket,
+        now
+      });
+      queued += 1;
+    }
+    // Inbound mail is polled on the same bucket; the cursor inside the handler
+    // makes a repeated poll cheap and idempotent.
+    if (options.measurementMailbox) {
+      enqueueJob(db, {
+        workspaceId,
+        kind: "measurement_poll",
+        subject: options.measurementMailbox,
         runAt: bucket,
         now
       });
@@ -384,10 +396,14 @@ export async function runDueJobs(
     leaseMs?: number;
     handlers?: JobHandlerMap;
     sourceProviders?: string[];
+    measurementMailbox?: string;
   }
 ): Promise<JobResult[]> {
   releaseStaleJobs(db, input.now, input.leaseMs ?? 5 * 60 * 1000);
-  syncDueJobs(db, input.workspaceId, input.now, { sourceProviders: input.sourceProviders });
+  syncDueJobs(db, input.workspaceId, input.now, {
+    sourceProviders: input.sourceProviders,
+    measurementMailbox: input.measurementMailbox
+  });
   const claimed = claimJobs(db, {
     workerId: input.workerId,
     now: input.now,
@@ -408,6 +424,7 @@ export async function runSchedulerTick(
     leaseMs?: number;
     handlers?: JobHandlerMap;
     sourceProviders?: string[];
+    measurementMailbox?: string;
   }
 ): Promise<JobResult[]> {
   const workspaces = all<{ id: string }>(db, "SELECT id FROM workspace ORDER BY created_at");
@@ -421,7 +438,8 @@ export async function runSchedulerTick(
         limit: input.limitPerWorkspace ?? 20,
         leaseMs: input.leaseMs,
         handlers: input.handlers,
-        sourceProviders: input.sourceProviders
+        sourceProviders: input.sourceProviders,
+        measurementMailbox: input.measurementMailbox
       }))
     );
   }

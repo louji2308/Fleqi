@@ -8,6 +8,7 @@ import {
 } from "@fleqi/workspace";
 import { configureSender, sendApproval } from "@fleqi/sender";
 import { pullHubSpot, pullPostHog, pullStripe } from "@fleqi/connectors-core";
+import { configuredMailbox, mailboxHandlers } from "./mailbox.js";
 
 /**
  * Worker loop for the durable job queue (P-6.6).
@@ -123,7 +124,8 @@ export function senderHandlers(env: NodeJS.ProcessEnv = process.env): JobHandler
         };
       }
       return { error: `Unknown source ${job.subject}.`, terminal: true };
-    }
+    },
+    ...mailboxHandlers(env)
   };
 }
 
@@ -147,7 +149,8 @@ export async function tick(
     workerId: options.workerId,
     now: now(),
     handlers: options.handlers ?? senderHandlers(),
-    sourceProviders: configuredSources()
+    sourceProviders: configuredSources(),
+    measurementMailbox: configuredMailbox()
   });
 }
 

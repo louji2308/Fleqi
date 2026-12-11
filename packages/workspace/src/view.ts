@@ -434,8 +434,7 @@ export function buildView(db: DatabaseSync, workspaceId?: string): WorkspaceView
         }
       };
 
-  const results = (() => {
-    if (!closedMission) {
+  const results = (() => {    if (!closedMission) {
       return {
         hasResults: false,
         window: "",
@@ -610,6 +609,30 @@ export function buildView(db: DatabaseSync, workspaceId?: string): WorkspaceView
     canSecondIntent: currentApproval?.state === "revoked"
   };
 
+  const inbox = rows<{
+    id: string;
+    alias: string;
+    kind: string;
+    body: string | null;
+    occurred_at: string;
+    touch_id: string | null;
+  }>(
+    db,
+    `SELECT r.id, a.alias, r.kind, r.body, r.occurred_at, r.touch_id
+       FROM reply r
+       JOIN account a ON a.id = r.account_id
+      WHERE r.workspace_id = ?
+      ORDER BY r.occurred_at DESC LIMIT 20`,
+    workspace.id
+  ).map((row) => ({
+    id: row.id,
+    account: row.alias,
+    kind: row.kind,
+    occurredAt: row.occurred_at,
+    excerpt: (row.body ?? "").replace(/^Subject:[^\n]*\n+/, "").replace(/\s+/g, " ").slice(0, 160),
+    linkedToTouch: row.touch_id !== null
+  }));
+
   return {
     viewVersion: WORKSPACE_VIEW_VERSION,
     domainContractVersion: DOMAIN_CONTRACT_VERSION,
@@ -697,6 +720,7 @@ export function buildView(db: DatabaseSync, workspaceId?: string): WorkspaceView
       policy: policyRows
     },
     results,
+    inbox,
     capabilities
   };
 }

@@ -21,7 +21,7 @@
 
 ## 2. Access issues (not missing secrets)
 
-1. **Postgres security group.** `sg-0592bda33503a7e64` allows only the operator IP recorded on 2026-12-03. Current public IP: **`223.239.59.189`**. Add `223.239.59.189/32` on TCP 5432, or keep SQLite WAL for single-node until deployment.
+1. **Postgres security group.** `sg-0592bda33503a7e64` allows only the operator IP recorded on 2026-12-03. Current public IP: **`223.239.60.13`**. Add `223.239.60.13/32` on TCP 5432, or keep SQLite WAL for single-node until deployment.
 2. **SES sandbox.** Sending works only to the two verified addresses. Sending to arbitrary users needs a verified domain (DKIM/SPF) and SES production access. Code will support it; the account limit is external.
 
 ## 3. Still needed
@@ -31,7 +31,7 @@
 | 1 | One real source connector: Stripe restricted **read-only** key (`rk_...`), or HubSpot private-app read token, or PostHog/Mixpanel read credentials | `~/.fleqi/stripe-key.txt`, `~/.fleqi/hubspot-token.txt`, or `~/.fleqi/posthog.json` | real ingestion (P-6.2) — customers, trials, usage, invoices |
 
 *Update 2026-12-10:* the Stripe test key, PostHog key and a HubSpot private-app token arrived. All three are verified read-only; Stripe is in **test mode**, so its rows are labelled as such. The PostHog pull adapter is not built (pushed events already use the events webhook).
-| 2 | Inbound mailbox for real replies: `{ "host", "port", "user", "password", "mailbox", "tls" }` (app password) | `~/.fleqi/imap.json` | reply measurement (P-6.5); alternative is SES inbound + SNS setup |
+| 2 | Inbound mailbox for real replies: `{ "host", "port", "user", "password", "mailbox", "tls" }` (app password) | `~/.fleqi/imap.json` | reply measurement (P-6.5); alternative is SES inbound + SNS setup — **done 2026-12-11**: Gmail app password verified, live poll ingested a real reply once |
 | 3 | Sending scope: stay sandbox/test-inbox **or** provide a domain to verify for SES | answer in chat; DNS access if domain | production sending |
 | 4 | Stripe webhook signing secret, once the endpoint exists | `~/.fleqi/stripe-webhook-secret.txt` | event-driven measurement (optional; polling works first) |
 | 5 | Deployment target + public HTTPS URL (only if deploying now) | answer in chat | auth cookies, webhooks, real users |

@@ -53,9 +53,10 @@ function accountId(db: DatabaseSync, workspaceId: string, reference: string): st
 
 export function ingestReplies(
   db: DatabaseSync,
-  input: { workspaceId: string; replies: ReplyRecord[]; now: string }
+  input: { workspaceId: string; replies: ReplyRecord[]; now: string; source?: string }
 ): IntakeSummary {
   const summary: IntakeSummary = { accepted: 0, duplicates: 0, unmatched: 0, invalid: 0 };
+  const source = input.source ?? "webhook";
   db.exec("BEGIN");
   try {
     for (const reply of input.replies) {
@@ -69,20 +70,51 @@ export function ingestReplies(
         summary.unmatched += 1;
         continue;
       }
+      // A reply is evidence for the metric only when it belongs to a touch.
+      // Use the latest touch sent to that account at or before the reply.
+      const touch = one<{ id: string }>(
+        db,
+        `SELECT t.id FROM touch t
+          WHERE t.account_id = ? AND t.sent_at <= ?
+          ORDER BY t.sent_at DESC LIMIT 1`,
+        account,
+        reply.occurredAt
+      );
       const id = uuidFromHex(sha256Hex(`fleqi/reply/${input.workspaceId}/${reply.externalId}`));
       const result = db
         .prepare(
           `INSERT INTO reply (id, workspace_id, account_id, touch_id, kind, body, occurred_at)
-           VALUES (?, ?, ?, NULL, ?, ?, ?)
+           VALUES (?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT (id) DO NOTHING`
         )
-        .run(id, input.workspaceId, account, reply.kind, reply.body ?? null, reply.occurredAt);
-      if (Number(result.changes) === 1) summary.accepted += 1;
-      else summary.duplicates += 1;
+        .run(
+          id,
+          input.workspaceId,
+          account,
+          touch?.id ?? null,
+          reply.kind,
+          reply.body ?? null,
+          reply.occurredAt
+        );
+      if (Number(result.changes) === 1) {
+        summary.accepted += 1;
+        db.prepare(
+          `INSERT INTO usage_event (id, workspace_id, account_id, kind, occurred_at, metadata, external_id)
+           VALUES (?, ?, ?, 'email_replied', ?, ?, ?)
+           ON CONFLICT (id) DO NOTHING`
+        ).run(
+          uuidFromHex(sha256Hex(`fleqi/usage-event/reply/${id}`)),
+          input.workspaceId,
+          account,
+          reply.occurredAt,
+          JSON.stringify({ source, kind: reply.kind }),
+          `reply:${reply.externalId}`
+        );
+      } else summary.duplicates += 1;
     }
     db.prepare("INSERT INTO decision_log (at, actor, action, detail) VALUES (?, ?, ?, ?)").run(
       input.now,
-      "intake:replies",
+      `intake:replies:${source}`,
       "replies.ingested",
       `${summary.accepted} accepted, ${summary.duplicates} duplicates, ${summary.unmatched} unmatched, ${summary.invalid} invalid.`
     );
@@ -93,6 +125,63 @@ export function ingestReplies(
   }
   return summary;
 }
+
+/** Every address a workspace already knows, used to bound a mailbox search. */
+export function accountAliases(db: DatabaseSync, workspaceId: string): string[] {
+  return db
+    .prepare("SELECT DISTINCT alias FROM account WHERE workspace_id = ? ORDER BY alias")
+    .all(workspaceId)
+    .map((row) => String((row as { alias: string }).alias))
+    .filter((alias) => alias.includes("@"));
+}
+
+export type MailboxCursor = {
+  mailbox: string;
+  uidValidity: string | null;
+  lastUid: number;
+};
+
+/**
+ * The poller's high-water mark, so a second poll fetches only newer mail.
+ * A changed UIDVALIDITY means the server renumbered the mailbox; the cursor is
+ * then reset rather than trusting a stale UID.
+ */
+export function readMailboxCursor(
+  db: DatabaseSync,
+  workspaceId: string,
+  mailbox: string
+): MailboxCursor {
+  const row = one<{ mailbox: string; uid_validity: string | null; last_uid: number }>(
+    db,
+    "SELECT mailbox, uid_validity, last_uid FROM mailbox_cursor WHERE workspace_id = ? AND mailbox = ?",
+    workspaceId,
+    mailbox
+  );
+  return row
+    ? { mailbox: row.mailbox, uidValidity: row.uid_validity, lastUid: Number(row.last_uid) }
+    : { mailbox, uidValidity: null, lastUid: 0 };
+}
+
+export function writeMailboxCursor(
+  db: DatabaseSync,
+  input: {
+    workspaceId: string;
+    mailbox: string;
+    uidValidity: string | null;
+    lastUid: number;
+    now: string;
+  }
+): void {
+  db.prepare(
+    `INSERT INTO mailbox_cursor (workspace_id, mailbox, uid_validity, last_uid, updated_at)
+     VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT (workspace_id, mailbox) DO UPDATE SET
+       uid_validity = excluded.uid_validity,
+       last_uid = excluded.last_uid,
+       updated_at = excluded.updated_at`
+  ).run(input.workspaceId, input.mailbox, input.uidValidity, input.lastUid, input.now);
+}
+
 
 export function ingestPayments(
   db: DatabaseSync,
