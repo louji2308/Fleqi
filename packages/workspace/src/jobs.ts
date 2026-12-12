@@ -21,7 +21,8 @@ export type JobKind =
   | "mission_window"
   | "source_sync"
   | "send_retry"
-  | "measurement_poll";
+  | "measurement_poll"
+  | "agent_run";
 
 export type JobState = "queued" | "running" | "done" | "failed" | "cancelled";
 
@@ -353,6 +354,8 @@ async function handle(
       return { error: "The sender adapter is not configured.", terminal: true };
     case "measurement_poll":
       return { error: "No inbound measurement channel (IMAP/webhook) is configured.", terminal: true };
+    case "agent_run":
+      return { error: "The agent runner is not configured.", terminal: true };
     default: {
       const _never: never = job.kind;
       return { error: `Unknown job kind ${String(_never)}`, terminal: true };

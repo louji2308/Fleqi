@@ -568,40 +568,42 @@ The recorded E2E result for the new window is revision 7, estimate +6 accounts, 
 
 These are visible in the delivered code and are **not** hidden by this document. None of them is a visual-design issue.
 
+**Triaged 2026-12-12 (P-7.3).** Each gap is tagged: `resolved` (the P-6 product work fixed it), `partial` (one half is real, the other stays a limitation), a `P-6.x` item that owns it, or `limitation` (documented, not scheduled). The P-6.x references are in `PRODUCT-TODO.md`; a tag is a pointer, not a claim that a limitation is gone.
+
 **Access and identity**
-1. No login, session, role or tenancy. The actor is fixed (`actor:founder`), and “Founder • aal2 verified” is static copy.
-2. `workspace_id` exists as the chain key but there is no multi-workspace switching.
+1. No login, session, role or tenancy. The actor is fixed (`actor:founder`), and “Founder • aal2 verified” is static copy. — **resolved (P-6.1)**: real accounts, hashed sessions and session-scoped tenancy.
+2. `workspace_id` exists as the chain key but there is no multi-workspace switching. **limitation**: a session belongs to one workspace; membership rows exist but there is no switch UI.
 
 **External effects and claims**
-3. There is no sender app and no crawler app. `advanceMission` writes simulated touches/replies/payments; the sender label still says “SES sandbox • verified test inbox”.
-4. `secondIntent` stores no provider message ID, so the “Provider accepted” block renders a blank provider message ID; it is an internal state, not a provider receipt.
-5. The “MIME-rendered body” heading renders a plain text body, not MIME.
-6. There is no suppression/unsubscribe endpoint and no 24-hour reminder job; both exist only as policy rows.
+3. There is no sender app and no crawler app. `advanceMission` writes simulated touches/replies/payments; the sender label still says “SES sandbox • verified test inbox”. — **partial (P-6.4a)**: the sender exists with an exact-MIME archive, pre-send re-checks and an SES gate; the crawler is still absent and `advanceMission` stays a labelled sample fixture.
+4. `secondIntent` stores no provider message ID, so the “Provider accepted” block renders a blank provider message ID; it is an internal state, not a provider receipt. **limitation**.
+5. The “MIME-rendered body” heading renders a plain text body, not MIME. **limitation** in the review screen; the sender archives the exact MIME in the `message` table.
+6. There is no suppression/unsubscribe endpoint and no 24-hour reminder job; both exist only as policy rows. — **partial (P-6.5a/6.5b/6.6b)**: suppression is fed by replies (webhook and mailbox), and `approval_reminder` is a real durable job; a public unsubscribe endpoint is still not built.
 
 **Flow and gating**
-7. A queue approval exists at seed while the current mission is still `proposed`, and `canApprove` does not require confirmation, so the email can be approved before the mission is confirmed.
-8. Undo is offered only while `queued`. After `approve` the Undo card disappears even though the copy says undo is available “until the sender picks it up”.
-9. Declining the mission while its approval is still `queued` makes Check 3 fall through to the “approval window expired” callout, which is the wrong explanation.
-10. `running` is rendered but no command sets it; `confirmed → closed` is the only path.
-11. Fact controls stay enabled after the baseline freezes; the refusal appears only in the Baseline card.
+7. A queue approval exists at seed while the current mission is still `proposed`, and `canApprove` does not require confirmation, so the email can be approved before the mission is confirmed. **limitation** (`canApprove` still checks only the mission not being declined).
+8. Undo is offered only while `queued`. After `approve` the Undo card disappears even though the copy says undo is available “until the sender picks it up”. **limitation** (`canUndo` requires `queued`).
+9. Declining the mission while its approval is still `queued` makes Check 3 fall through to the “approval window expired” callout, which is the wrong explanation. **limitation**.
+10. `running` is rendered but no command sets it; `confirmed → closed` is the only path. — **resolved (P-6.6b)**: the `mission_window` job moves a confirmed mission to running.
+11. Fact controls stay enabled after the baseline freezes; the refusal appears only in the Baseline card. **limitation**.
 
 **Receipts and provenance**
-12. Findings reuses one activation receipt for the “Activated” and “rate” values by overriding `queryId`/`subject` in the screen.
-13. The Results post-touch drawer keeps the estimate's inputs/numerator while swapping in the post-touch receipt ID and query ID.
-14. The Settings configuration drawer hardcodes fixture `SD-02-kestrel-v1` (the seed is `SD-02-kestrel-kestrel-v2`) and always says `Simulated`; it ignores the row's real source.
-15. Mission's subtitle says “Each field opens the underlying receipt”; the trace fields are plain text with no click target.
+12. Findings reuses one activation receipt for the “Activated” and “rate” values by overriding `queryId`/`subject` in the screen. **limitation** (receipt split).
+13. The Results post-touch drawer keeps the estimate's inputs/numerator while swapping in the post-touch receipt ID and query ID. **limitation** (receipt split).
+14. The Settings configuration drawer hardcodes fixture `SD-02-kestrel-v1` (the seed is `SD-02-kestrel-kestrel-v2`) and always says `Simulated`; it ignores the row's real source. **limitation**.
+15. Mission's subtitle says “Each field opens the underlying receipt”; the trace fields are plain text with no click target. **limitation**.
 
 **Evidence framing**
-16. At seed, Results shows the **prior** mission's closed window without naming that mission; the lede says “Same mission, closed window.”
-17. Today's Cost and Entry rows are static “Unknown” strings; “sample site” is hardcoded in the provenance row.
-18. Mission activity is static copy that names `conversion_orchestrator`; no agent run is displayed or provable from this screen.
+16. At seed, Results shows the **prior** mission's closed window without naming that mission; the lede says “Same mission, closed window.” **limitation**.
+17. Today's Cost and Entry rows are static “Unknown” strings; “sample site” is hardcoded in the provenance row. **limitation**.
+18. Mission activity is static copy that names `conversion_orchestrator`; no agent run is displayed or provable from this screen. — **partial (P-6.3b-ii)**: real agent runs are now recorded in the `agent_run` ledger and executed from the product; the Mission screen still shows static copy instead of them.
 
 **Interaction plumbing**
-19. `clearError()` is never called; a failed command's error stays until the next command or until that screen stops rendering it.
-20. There is no toast, global error banner, undo timer, search, filter, pagination, sorting or per-screen loading skeleton.
-21. Drawers do not trap focus (only the confirm sheet does).
-22. There is no custom not-found route.
-23. `canLoadSample` is always false and the load command is not exposed in the UI.
+19. `clearError()` is never called; a failed command's error stays until the next command or until that screen stops rendering it. **limitation**.
+20. There is no toast, global error banner, undo timer, search, filter, pagination, sorting or per-screen loading skeleton. **limitation**.
+21. Drawers do not trap focus (only the confirm sheet does). **limitation**.
+22. There is no custom not-found route. **limitation**.
+23. `canLoadSample` is always false and the load command is not exposed in the UI. **limitation** for the UI; the API command exists.
 
 ---
 

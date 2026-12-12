@@ -13,8 +13,7 @@ import {
   type ToolInput,
   type WorkspaceId
 } from "@fleqi/domain";
-import type { RunToken } from "@fleqi/worker";
-import { describeToolGatewayContract } from "@fleqi/worker/agents/contract-kit";
+import type { RunToken } from "../src/gateway.js";
 import { createToolGateway } from "../src/gateway.js";
 import { inputHash } from "../src/errors.js";
 import { signRunToken } from "../src/token.js";
@@ -103,26 +102,6 @@ const writeInput: ToolInput<"write_template"> = {
   subject: "Your setup",
   blocks: [{ kind: "fixed", text: "Hi there" }, { kind: "free_line" }]
 };
-
-describeToolGatewayContract("local development gateway", () => {
-  const h = harness();
-  return {
-    gateway: h.gateway,
-    token: h.token,
-    invalidToken: h.invalidToken,
-    closedRunToken: h.closedRunToken,
-    write: { agent: WRITER, tool: "write_template" as GrantedToolName, input: writeInput },
-    reads: [
-      { agent: "buyer_brain" as AgentName, tool: "search_sources" as GrantedToolName, input: { query: "onboarding" } },
-      { agent: "conversion_orchestrator" as AgentName, tool: "get_ranked_findings" as GrantedToolName, input: {} },
-      { agent: "lead_followup" as AgentName, tool: "get_lead" as GrantedToolName, input: { mission_id: MISSION } },
-      { agent: WRITER, tool: "get_evidence_card" as GrantedToolName, input: { evidence_card_id: LOCAL_FIXTURE.evidence_card_id } },
-      { agent: WRITER, tool: "get_facts" as GrantedToolName, input: {} },
-      { agent: WRITER, tool: "get_template" as GrantedToolName, input: { play_id: "activation-nudge", step_id: "step-1" } }
-    ],
-    holdoutMarkers: HOLDOUT_MARKERS
-  };
-});
 
 describe("Tool Gateway receipt and token behaviour", () => {
   it("records redacted write receipts without the input or output value", async () => {

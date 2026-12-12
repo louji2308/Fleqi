@@ -173,15 +173,21 @@ export function createContextSource(db: DatabaseSync): ContextSourcePort {
             ids: { mission_ids: [String(mission.id)] }
           });
         }
-        case "section_current_version":
-          return fail(
-            err(
-              "E_STATE_CONFLICT",
-              "No Brain section store exists in this product yet",
-              "no context was returned",
-              claims.sub
+        case "section_current_version": {
+          const section = request.refs["section"] ?? "facts";
+          const facts = db
+            .prepare(
+              `SELECT statement, state FROM agent_brain_fact
+                WHERE workspace_id = ? AND section = ? AND state IN ('inferred','confirmed')
+                ORDER BY created_at`
             )
-          );
+            .all(String(claims.workspace_id), section) as Array<{ statement: string; state: string }>;
+          const text =
+            facts.length === 0
+              ? `No confirmed facts yet for this section (${section}).`
+              : facts.map((fact) => `- [${fact.state}] ${fact.statement}`).join("\n");
+          return ok({ text, data: { section, facts } });
+        }
         default:
           return fail(
             err("E_STATE_CONFLICT", `Unknown context source ${request.name}`, "no context was returned", claims.sub)

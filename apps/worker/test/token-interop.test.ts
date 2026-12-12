@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { createLocalRunKeys, mintRunToken } from "@fleqi/worker";
-import { verifyRunToken } from "../src/token.js";
+import { verifyRunToken } from "@fleqi/tool-gateway";
+import { createLocalRunKeys, mintRunToken } from "../src/jobs/agent-ports.js";
 
 /**
- * The local workflow-engine issuer lives in the worker package (which the
- * gateway already depends on for its port types). This test proves the two
- * sides agree on the wire format instead of trusting a duplicated constant.
+ * The local workflow-engine issuer lives in the worker package and the verifier
+ * in the gateway. This test proves the two sides agree on the wire format
+ * instead of trusting a duplicated constant. It lives here because only the
+ * deployable depends on both packages.
  */
 
 const NOW = new Date("2026-12-11T10:00:00.000Z");

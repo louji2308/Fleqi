@@ -167,6 +167,9 @@ importers:
       '@fleqi/sender':
         specifier: workspace:*
         version: link:../sender
+      '@fleqi/tool-gateway':
+        specifier: workspace:*
+        version: link:../../packages/tool-gateway
       '@fleqi/workspace':
         specifier: workspace:*
         version: link:../../packages/workspace
@@ -425,13 +428,13 @@ importers:
       '@fleqi/domain':
         specifier: workspace:*
         version: link:../domain
-      '@fleqi/worker':
-        specifier: workspace:*
-        version: link:../../apps/worker
       zod:
         specifier: ^3.24.1
         version: 3.25.76
     devDependencies:
+      '@fleqi/workspace':
+        specifier: workspace:*
+        version: link:../workspace
       '@types/node':
         specifier: ^22.10.0
         version: 22.20.5

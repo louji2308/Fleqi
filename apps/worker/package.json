@@ -24,7 +24,9 @@
       "default": "./dist/jobs/loop.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -33,12 +35,13 @@
   },
   "dependencies": {
     "@fleqi/connectors-core": "workspace:*",
+    "@fleqi/critic-prompts": "workspace:*",
     "@fleqi/domain": "workspace:*",
     "@fleqi/llm": "workspace:*",
-    "@fleqi/prompts": "workspace:*",
-    "@fleqi/critic-prompts": "workspace:*",
     "@fleqi/policy": "workspace:*",
+    "@fleqi/prompts": "workspace:*",
     "@fleqi/sender": "workspace:*",
+    "@fleqi/tool-gateway": "workspace:*",
     "@fleqi/workspace": "workspace:*",
     "zod": "^3.24.1"
   },

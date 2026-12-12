@@ -9,6 +9,7 @@ import {
 import { configureSender, sendApproval } from "@fleqi/sender";
 import { pullHubSpot, pullPostHog, pullStripe } from "@fleqi/connectors-core";
 import { configuredMailbox, mailboxHandlers } from "./mailbox.js";
+import { agentHandlers } from "./agent-run.js";
 
 /**
  * Worker loop for the durable job queue (P-6.6).
@@ -125,7 +126,8 @@ export function senderHandlers(env: NodeJS.ProcessEnv = process.env): JobHandler
       }
       return { error: `Unknown source ${job.subject}.`, terminal: true };
     },
-    ...mailboxHandlers(env)
+    ...mailboxHandlers(env),
+    ...agentHandlers(env)
   };
 }
 

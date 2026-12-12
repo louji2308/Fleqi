@@ -1,6 +1,6 @@
 import { createPublicKey, sign, verify, type KeyObject } from "node:crypto";
 import { RunTokenClaimsSchema, type RunTokenClaims } from "@fleqi/domain";
-import type { RunToken } from "@fleqi/worker";
+import type { RunToken } from "./gateway.js";
 import { stable } from "./errors.js";
 
 /**

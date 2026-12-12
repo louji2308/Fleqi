@@ -180,12 +180,22 @@ active path and a real run is attached.
   Critic alias) and `ContextSourcePort` (metric contract and mission card), and
   Ed25519 run-token minting with the gateway's verifier. Evidence: 4 ledger
   tests + 6 port tests.
-- [ ] **P-6.3b-ii Tool executor and agent stores** — the executor that answers
-  the agents' read/write tools from real findings, offers, measurability,
-  library, drafts and replies, then one real Buyer Brain → Analyst →
-  Orchestrator run. Not built: those agent-owned stores do not exist in the
-  product yet, so a real run stops at assemble with a typed error instead of
-  inventing data.
+- [x] **P-6.3b-ii Tool executor and agent stores** — `createSqliteToolStore`
+  (`packages/tool-gateway/src/sqlite-store.ts`) answers the agents' tools from the
+  product store: Brain (search over real CRM/usage/billing/reply rows, proposed
+  facts, confirmation requests, proof items, tags, versions), Analyst (saved
+  queries run in an isolated per-workspace in-memory database with
+  `query_only`, findings, evidence cards, value numbers, data issues) and
+  Orchestrator (ranked findings, measurability from real accounts, library,
+  offer menu, mission result/status, ledger and verdict totals, mission cards,
+  flags). Agent-owned stores are migration 8; `agent_run` is a durable job
+  (migration 9) started only by `POST /v1/agents/run` (INV-13). The Brain
+  section context now reads stored facts. Evidence: 5 tool-gateway tests + 2
+  worker handler tests. **One real chain 2026-12-12**: live Buyer Brain
+  (`brain.section_builder@1.1.0`), Analyst (`analyst.explain@1.1.0`, wrote
+  finding rank 1 + evidence card from a real saved query) and Orchestrator
+  (`orchestrator.shortlist@1.1.0`) runs through the product gateway on real
+  Sonnet/Opus calls (~$0.057, recorded in the spend ledger).
 - [x] **P-6.4a Sender pipeline** — `apps/sender`: exact MIME construction
   (header-injection stripped, base64 body), immutable archive in the `message`
   table before any transport, and a pre-send re-check of approval state, expiry,
@@ -296,7 +306,7 @@ active path and a real run is attached.
 
 - [x] **P-7.1** `docs/04-delivery/screen-blueprint.md`: 10 routes, 5 overlays, every element, every control, command → HTTP route, state change, navigation, refusal and honest gap, verified against `apps/web/src`, `packages/workspace/src` and `apps/api/src` at `17d0427`
 - [x] **P-7.2** Ownership logged: `docs/04-delivery/screen-blueprint.md` assigned to lead (LN-01); unlisted delivery path, no new directory or runtime code
-- [ ] **P-7.3** Blueprint gaps from §17 triaged into P-6 items where they are product work (auth, sender, reminder job, receipt splits); the rest stay documented as present limitations
+- [x] **P-7.3** Blueprint gaps from §17 triaged in place (2026-12-12): each of the 23 gaps is tagged resolved, partial, owned by a P-6 item or a limitation. Auth (#1), the sender (#3, partial), suppression/reminder (#6, partial) and the running mission state (#10) are resolved or partly resolved by P-6 work; #18 is partial now that real agent runs exist; the rest stay documented as present limitations.
 
 Blueprint is a description of the current build, not a claim that the §17 gaps are fixed.
 
@@ -331,3 +341,5 @@ Blueprint is a description of the current build, not a claim that the §17 gaps 
 | 2026-12-11 | P-6.5b | dependency-free IMAP client, per-workspace mailbox cursor, `measurement_poll` worker job feeding `ingestReplies`, inbound-reply list on Leads; live Gmail poll ingested one real reply once (cursor 10718, `email_replied` event), second poll accepted nothing; connectors 24 tests, workspace 41 | pending |
 | 2026-12-11 | P-6.7b (single-origin runtime) | API can serve the built SPA on its own origin (`FLEQI_WEB_DIR`, index fallback, `/v1` untouched) and run the durable loop in-process (`FLEQI_WORKER=1`) for hosts with one disk; generic `PORT` accepted; LLM key can come from `ANTHROPIC_API_KEY`. Verified on a fresh DB on port 4200: `/` and `/leads` served the SPA, assets 200, `/v1/ready` ready with schema 7, sign-up then sign-in worked, worker ticked in-process | pending |
 | 2026-12-11 | P-6.7b (live) | deployed to Fly.io `fleqi-prod` (sin, shared-cpu-1x 512 MB, 1 GB volume at `/data`); public URL `https://fleqi-prod.fly.dev` serves the SPA over HTTPS with both fonts loaded, `/v1/health` ok, `/v1/ready` schema 7, sign-up open, health check passing; Anthropic, Gmail IMAP and Stripe test secrets set as Fly secrets; first founder account left for the founder | pending |
+| 2026-12-12 | P-6.3b-ii | SQLite tool executor for Brain/Analyst/Orchestrator tools, agent-owned stores (migration 8), `agent_run` durable job (migration 9) and `POST /v1/agents/run`; live chain Buyer Brain → Analyst (finding + evidence card) → Orchestrator on real model calls, ~$0.057; tool-gateway 18 tests, worker 161 | pending |
+| 2026-12-12 | P-7.3 | all 23 blueprint §17 gaps triaged and tagged in `docs/04-delivery/screen-blueprint.md` | pending |

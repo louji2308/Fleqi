@@ -15,9 +15,23 @@ import {
   type ToolOutput,
   type ValidationIssue
 } from "@fleqi/domain";
-import type { RunToken, ToolGatewayPort } from "@fleqi/worker";
 import { fail, inputHash, stable } from "./errors.js";
 import { verifyRunToken, type TokenKeys } from "./token.js";
+
+/**
+ * The gateway side of the run-token contract (ARCH 6.3). Declared here rather
+ * than imported from the worker deployable: the gateway is a library, and a
+ * deployable must not be in its type graph (the shapes are identical, and the
+ * contract kit proves interop).
+ */
+export interface RunToken {
+  readonly value: string;
+  readonly claims: RunTokenClaims;
+}
+
+export interface ToolGatewayPort {
+  call<N extends GrantedToolName>(token: RunToken, tool: N, input: ToolInput<N>): Promise<ContractResult<ToolOutput<N>>>;
+}
 
 /** Tool execution is injected: the gateway is the authorisation boundary, the store is replaceable. */
 export interface ToolExecutionContext {

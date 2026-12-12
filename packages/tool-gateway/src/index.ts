@@ -2,3 +2,4 @@ export { createToolGateway, type ReceiptSink, type ToolExecutionContext, type To
 export { signRunToken, verifyRunToken, type TokenKeys, type VerifyResult } from "./token.js";
 export { fail, inputHash, stable } from "./errors.js";
 export { LOCAL_FIXTURE, LocalToolStore, type LocalStoreOptions } from "./local-store.js";
+export { createSqliteToolStore, runIsolated, stableUuid } from "./sqlite-store.js";

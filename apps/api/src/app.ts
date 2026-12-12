@@ -1,10 +1,11 @@
 import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
+import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import type { DatabaseSync } from "node:sqlite";
 import { z } from "zod";
-import { CONTRACT_VERSION } from "@fleqi/domain";
+import { AgentNameSchema, CONTRACT_VERSION } from "@fleqi/domain";
 import {
   SESSION_COOKIE,
   SESSION_TTL_MS,
@@ -21,6 +22,7 @@ import {
   declineMission,
   decideFact,
   editFact,
+  enqueueJob,
   freezeBaseline,
   ingestPayments,
   ingestReplies,
@@ -135,6 +137,14 @@ const importSchema = z.object({
   content: z.string().min(1).max(5_000_000)
 });
 const ingestKeySchema = z.object({ label: z.string().trim().min(2).max(120) });
+const agentRunSchema = z
+  .object({
+    agent: AgentNameSchema,
+    promptId: z.string().trim().min(3).max(120),
+    inputs: z.record(z.string(), z.unknown()).default({}),
+    missionId: z.string().uuid().optional()
+  })
+  .strict();
 const eventSchema = z.object({
   externalId: z.string().trim().min(1).max(200),
   account: z.string().trim().min(1).max(320),
@@ -385,6 +395,29 @@ export function createApp(options: ApiOptions) {
     }
     throw error;
   }
+
+  /**
+   * Start one agent run. This is the only start path (INV-13): the API enqueues
+   * a durable job, the worker mints the run token and executes it. The job is
+   * content-addressed with a random subject, so double-clicking starts two runs
+   * instead of silently merging them.
+   */
+  app.post("/v1/agents/run", async (c) => {
+    const body = await readJson(c.req.raw);
+    const parsed = agentRunSchema.safeParse(body);
+    if (!parsed.success) return invalid(c, parsed.error);
+    const { workspaceId } = sessionOf(c);
+    const at = now();
+    const jobId = enqueueJob(db, {
+      workspaceId,
+      kind: "agent_run",
+      subject: `${parsed.data.agent}:${parsed.data.promptId}:${randomUUID()}`,
+      payload: parsed.data,
+      runAt: at,
+      now: at
+    });
+    return c.json({ accepted: true, jobId }, 202);
+  });
 
   app.post("/v1/sources/import", async (c) => {
     const body = await readJson(c.req.raw);

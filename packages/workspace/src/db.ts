@@ -451,6 +451,213 @@ export const MIGRATIONS: Migration[] = [
         PRIMARY KEY (workspace_id, mailbox)
       );
     `
+  },
+  {
+    version: 8,
+    name: "agent-owned stores",
+    sql: `
+      -- writer: agent_runtime through the tool gateway (each agent writes only its own store).
+      -- Brain store.
+      CREATE TABLE agent_brain_fact (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        section TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        statement TEXT NOT NULL,
+        citations_json TEXT NOT NULL,
+        trust_source_document_id TEXT,
+        from_third_party_text INTEGER NOT NULL,
+        simulated INTEGER NOT NULL,
+        state TEXT NOT NULL CHECK (state IN ('inferred','confirmed','rejected','superseded')),
+        created_at TEXT NOT NULL
+      );
+      CREATE INDEX idx_brain_fact_ws ON agent_brain_fact (workspace_id, section, state);
+
+      CREATE TABLE agent_confirmation_request (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        fact_ids_json TEXT NOT NULL,
+        reason TEXT NOT NULL,
+        state TEXT NOT NULL CHECK (state IN ('pending','confirmed','rejected')),
+        created_at TEXT NOT NULL
+      );
+
+      CREATE TABLE agent_proof_item (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        source_document_id TEXT NOT NULL,
+        permission_ref TEXT NOT NULL,
+        segment_tags_json TEXT NOT NULL,
+        summary TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+
+      CREATE TABLE agent_text_tag (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        chunk_id TEXT NOT NULL,
+        objection_key TEXT NOT NULL,
+        label TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+
+      CREATE TABLE agent_brain_version (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        builder_run_ids_json TEXT NOT NULL,
+        inputs_hash TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+
+      -- Diagnostics store (saved queries, findings, evidence).
+      CREATE TABLE agent_saved_query (
+        query_id TEXT PRIMARY KEY,
+        proposal_id TEXT NOT NULL,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        diagnostic_id TEXT NOT NULL,
+        title TEXT NOT NULL,
+        rationale TEXT NOT NULL,
+        sql TEXT NOT NULL,
+        params_schema_json TEXT NOT NULL,
+        state TEXT NOT NULL CHECK (state IN ('proposed','approved')),
+        created_at TEXT NOT NULL
+      );
+
+      CREATE TABLE agent_finding (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        diagnostic_id TEXT NOT NULL,
+        query_id TEXT NOT NULL,
+        explanation TEXT NOT NULL,
+        slots_json TEXT NOT NULL,
+        simulated INTEGER NOT NULL,
+        rank INTEGER NOT NULL,
+        segment_id TEXT NOT NULL,
+        conversion_state TEXT NOT NULL,
+        title TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+      CREATE INDEX idx_agent_finding_ws ON agent_finding (workspace_id, rank);
+
+      CREATE TABLE agent_evidence_card (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        finding_id TEXT NOT NULL REFERENCES agent_finding(id),
+        query_id TEXT NOT NULL,
+        stalled_step TEXT NOT NULL,
+        slots_json TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+
+      CREATE TABLE agent_value_number (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        query_id TEXT NOT NULL,
+        name TEXT NOT NULL,
+        slot_json TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+
+      CREATE TABLE agent_data_issue (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        kind TEXT NOT NULL,
+        detail TEXT NOT NULL,
+        query_id TEXT,
+        created_at TEXT NOT NULL
+      );
+
+      -- Missions and library store.
+      CREATE TABLE agent_library_entry (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        mission_id TEXT NOT NULL,
+        play_id TEXT NOT NULL,
+        segment_id TEXT NOT NULL,
+        label TEXT NOT NULL,
+        lesson TEXT NOT NULL,
+        forecast_hit INTEGER,
+        created_at TEXT NOT NULL
+      );
+
+      CREATE TABLE agent_mission_card (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        mission_id TEXT NOT NULL,
+        finding_id TEXT NOT NULL,
+        hypothesis TEXT NOT NULL,
+        conversion_state TEXT NOT NULL,
+        play_id TEXT NOT NULL,
+        offer_id TEXT,
+        metric_id TEXT NOT NULL,
+        segment_id TEXT NOT NULL,
+        forecast_band_id TEXT NOT NULL,
+        plan_json TEXT NOT NULL,
+        skip_reason TEXT,
+        grounds_json TEXT NOT NULL,
+        status TEXT NOT NULL CHECK (status IN ('proposed','accepted','rejected')),
+        created_at TEXT NOT NULL
+      );
+
+      CREATE TABLE agent_mission_flag (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        mission_id TEXT,
+        reason TEXT NOT NULL,
+        detail TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+
+      -- Platform settings store: the play/offer menu the orchestrator chooses from.
+      CREATE TABLE play_catalog (
+        play_id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        conversion_states_json TEXT NOT NULL,
+        requires_offer INTEGER NOT NULL
+      );
+      CREATE TABLE offer_catalog (
+        offer_id TEXT PRIMARY KEY,
+        kind TEXT NOT NULL,
+        cap_description TEXT NOT NULL
+      );
+      INSERT INTO play_catalog (play_id, name, conversion_states_json, requires_offer) VALUES
+        ('activation-nudge','Activation nudge','["new"]',0),
+        ('stall-followup','Stalled setup follow-up','["new","activated_not_paying"]',0),
+        ('winback','Win-back','["gone_quiet"]',1);
+      INSERT INTO offer_catalog (offer_id, kind, cap_description) VALUES
+        ('starter-credit','credit','One starter credit per account, applied once.');
+    `
+  },
+  {
+    version: 9,
+    name: "agent run job kind",
+    sql: `
+      -- writer: job_runner. SQLite cannot alter a CHECK, so the queue is rebuilt
+      -- with the same columns and indexes plus the agent_run kind.
+      CREATE TABLE job_next (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspace(id),
+        kind TEXT NOT NULL CHECK (kind IN
+          ('approval_expiry','approval_reminder','mission_window','source_sync','send_retry','measurement_poll','agent_run')),
+        subject TEXT NOT NULL,
+        payload TEXT NOT NULL DEFAULT '{}',
+        state TEXT NOT NULL CHECK (state IN ('queued','running','done','failed','cancelled')),
+        run_at TEXT NOT NULL,
+        attempts INTEGER NOT NULL DEFAULT 0,
+        max_attempts INTEGER NOT NULL DEFAULT 3,
+        locked_at TEXT,
+        locked_by TEXT,
+        last_error TEXT,
+        note TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      INSERT INTO job_next SELECT * FROM job;
+      DROP TABLE job;
+      ALTER TABLE job_next RENAME TO job;
+      CREATE INDEX idx_job_due ON job (workspace_id, state, run_at);
+      CREATE UNIQUE INDEX idx_job_identity ON job (workspace_id, kind, subject, run_at);
+    `
   }
 ];
 

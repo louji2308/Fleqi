@@ -1,4 +1,15 @@
-import { CONTRACT_VERSION, type LlmCall, type RunId, type VerdictRecord } from "@fleqi/domain";
+import { generateKeyPairSync } from "node:crypto";
+import {
+  AGENT_OWN_STORE,
+  AGENT_TOOL_GRANTS,
+  CONTRACT_VERSION,
+  type AgentName,
+  type LlmCall,
+  type RunId,
+  type RunTokenClaims,
+  type VerdictRecord
+} from "@fleqi/domain";
+import { LOCAL_FIXTURE, LocalToolStore, createToolGateway, signRunToken } from "@fleqi/tool-gateway";
 import {
   describeContextSourceContract,
   describePolicyGateContract,
@@ -46,6 +57,90 @@ const gatewayHarness = () => {
 };
 
 describeToolGatewayContract("in-memory double (test-only)", gatewayHarness);
+
+/**
+ * The same kit against the real gateway over the labelled local store. It lives
+ * in the worker because only the deployable depends on both packages (the
+ * gateway must not depend on a deployable).
+ */
+const realGatewayHarness = () => {
+  const kid = "local-test-key";
+  const now = new Date("2026-11-30T12:00:00.000Z");
+  const { publicKey, privateKey } = generateKeyPairSync("ed25519");
+  const keys = { [kid]: publicKey.export({ type: "spki", format: "pem" }).toString() };
+  const openRun = u(7001) as RunId;
+  const closedRun = u(7002) as RunId;
+  const mission = u(7003);
+  const writer = "conversion_messenger" as const;
+  const holdoutMarkers = [LOCAL_FIXTURE.holdout_lead_id, "holdout-acct"] as const;
+  const gateway = createToolGateway({
+    keys,
+    now: () => now,
+    isRunClosed: (runId) => runId === closedRun,
+    executor: new LocalToolStore(),
+    holdoutMarkers
+  });
+  const token = (
+    agent: AgentName,
+    override: { tool_allowlist?: string[]; write_scopes?: string[] } = {},
+    runId: RunId = openRun
+  ): RunToken => {
+    const grants = AGENT_TOOL_GRANTS[agent];
+    const claims = {
+      iss: "fleqi-workflow-engine",
+      sub: runId,
+      aud: "tool-gateway",
+      workspace_id: LOCAL_FIXTURE.workspace_id,
+      agent,
+      tool_allowlist: override.tool_allowlist ?? [...grants.reads, ...grants.writes],
+      write_scopes: override.write_scopes ?? [AGENT_OWN_STORE[agent]],
+      mission_id: mission,
+      exp: Math.floor(now.getTime() / 1000) + 3600,
+      jti: `jti-${agent}-${runId}`,
+      kid
+    } as RunTokenClaims;
+    return signRunToken(claims, privateKey);
+  };
+  return {
+    gateway,
+    token,
+    invalidToken: (): RunToken => {
+      const { privateKey: rogue } = generateKeyPairSync("ed25519");
+      return signRunToken(
+        {
+          iss: "fleqi-workflow-engine",
+          sub: openRun,
+          aud: "tool-gateway",
+          workspace_id: LOCAL_FIXTURE.workspace_id,
+          agent: writer,
+          tool_allowlist: ["write_template"],
+          write_scopes: ["templates_drafts"],
+          exp: Math.floor(now.getTime() / 1000) + 3600,
+          jti: "jti-invalid",
+          kid
+        } as RunTokenClaims,
+        rogue
+      );
+    },
+    closedRunToken: (agent: AgentName): RunToken => token(agent, {}, closedRun),
+    write: {
+      agent: writer,
+      tool: "write_template" as const,
+      input: { play_id: "activation-nudge", step_id: "step-1", subject: "Hello", blocks: [{ kind: "free_line" as const }] }
+    },
+    reads: [
+      { agent: "buyer_brain" as const, tool: "search_sources" as const, input: { query: "onboarding" } },
+      { agent: "conversion_orchestrator" as const, tool: "get_ranked_findings" as const, input: {} },
+      { agent: "lead_followup" as const, tool: "get_lead" as const, input: { mission_id: mission } },
+      { agent: writer, tool: "get_evidence_card" as const, input: { evidence_card_id: LOCAL_FIXTURE.evidence_card_id } },
+      { agent: writer, tool: "get_facts" as const, input: {} },
+      { agent: writer, tool: "get_template" as const, input: { play_id: "activation-nudge", step_id: "step-1" } }
+    ],
+    holdoutMarkers
+  };
+};
+
+describeToolGatewayContract("real gateway over the local store", realGatewayHarness);
 
 let runCounter = 0;
 describeRunLedgerContract("in-memory double (test-only)", () => ({
